@@ -1,3 +1,4 @@
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   X,
@@ -9,7 +10,8 @@ import {
   Settings as SettingsIcon,
   RefreshCw,
 } from 'lucide-react';
-import { apiClient, ApiError } from '../api/client';
+import { PROFILE, requestExplanation } from '../api/explanation';
+import { ApiError } from '../api/client';
 import { SegmentDTO, TutorExplanationDTO, TutorKeyVocabularyType } from '../api/types';
 import { useStudyStore } from '../stores/useStudyStore';
 
@@ -21,19 +23,6 @@ export interface GrammarTutorDrawerProps {
 }
 
 type DrawerState = 'disabled' | 'loading' | 'ready' | 'error';
-
-const pendingExplanations = new Map<number, Promise<TutorExplanationDTO>>();
-const PROFILE = 'sentence-british-v2';
-function requestExplanation(id: number) {
-  let pending = pendingExplanations.get(id);
-  if (!pending) {
-    pending = apiClient.explainSegment(id, 'en');
-    pendingExplanations.set(id, pending);
-    const clear = () => { if (pendingExplanations.get(id) === pending) pendingExplanations.delete(id); };
-    pending.then(clear, clear);
-  }
-  return pending;
-}
 
 function getVocabularyBadgeStyle(type: TutorKeyVocabularyType): string {
   switch (type) {
@@ -80,9 +69,9 @@ export const GrammarTutorDrawer: React.FC<GrammarTutorDrawerProps> = ({
       return;
     }
     setDrawerState('loading');
-    requestExplanation(segmentId).then(result => {
-      setTutorExplanation(segmentId, PROFILE, result);
+    requestExplanation(segmentId, segment!.text).then(result => {
       if (!active) return;
+      setTutorExplanation(segmentId, PROFILE, result);
       setCurrentExplanation(result);
       setDrawerState('ready');
     }).catch(error => {
@@ -91,31 +80,9 @@ export const GrammarTutorDrawer: React.FC<GrammarTutorDrawerProps> = ({
       setErrorMessage(error instanceof Error ? error.message : 'Unable to connect to the tutor. Please try again.');
     });
     return () => { active = false; };
-  }, [isOpen, segmentId, retry, setTutorExplanation]);
+  }, [isOpen, segmentId, segment?.text, retry, setTutorExplanation]);
 
-  // Keyboard shortcut: Escape closes drawer (Section 8.4)
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        onClose();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
-
-  // Focus management: focus close button on open, return focus on close
-  useEffect(() => {
-    if (isOpen) {
-      closeButtonRef.current?.focus();
-    } else if (triggerRef?.current) {
-      triggerRef.current.focus();
-    }
-  }, [isOpen, triggerRef]);
+  useDialogFocus(drawerRef, isOpen, onClose, closeButtonRef, triggerRef);
 
   const handleFetchExplanation = () => setRetry(value => value + 1);
 
@@ -136,7 +103,7 @@ export const GrammarTutorDrawer: React.FC<GrammarTutorDrawerProps> = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby="tutor-drawer-title"
-        className="fixed inset-y-0 right-0 z-50 w-full sm:w-[480px] bg-surface border-l border-border shadow-2xl flex flex-col text-slate-100 overflow-hidden"
+        className="tutor-drawer fixed inset-y-0 right-0 z-50 w-full sm:w-[480px] bg-surface border-l border-border shadow-2xl flex flex-col text-slate-100 overflow-hidden"
       >
         {/* Header */}
         <header className="px-5 py-4 border-b border-border/80 bg-surface-raised flex items-center justify-between shrink-0">
@@ -183,8 +150,7 @@ export const GrammarTutorDrawer: React.FC<GrammarTutorDrawerProps> = ({
               <AlertCircle className="w-8 h-8 text-amber-400 mx-auto" />
               <h3 className="text-sm font-semibold text-white">Grammar Tutor is Disabled</h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                The AI Grammar Tutor requires a Gemini API key configured in your backend environment.
-                The application core functions 100% locally without cloud credentials.
+                Configure your tutor provider in Settings to enable sentence explanations.
               </p>
               <div className="pt-2">
                 <a
@@ -235,7 +201,7 @@ export const GrammarTutorDrawer: React.FC<GrammarTutorDrawerProps> = ({
 
           {/* STATE: Ready / Structured Explanation */}
           {drawerState === 'ready' && currentExplanation && (
-            <div className="space-y-4 animate-fadeIn">
+            <div className="tutor-results space-y-4 animate-fadeIn">
               <section className="p-4 rounded-panel bg-surface-raised border border-border space-y-2">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-accent">Plain-English Paraphrase</h3>
                 <p className="text-sm text-slate-200 leading-relaxed">{currentExplanation.spanish_translation}</p>

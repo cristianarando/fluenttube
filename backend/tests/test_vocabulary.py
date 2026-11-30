@@ -193,6 +193,28 @@ def test_vocabulary_cache_hit_and_offline_resilience(
     assert res2.json()["translation"] == "tolerate; endure"
 
 
+def test_replaces_corrupt_cached_explanation(client: TestClient, db_session: Session, monkeypatch):
+    monkeypatch.setattr(settings, "TUTOR_PROVIDER", "ollama")
+    mock = MockVocabClient(json.dumps(SAMPLE_VOCAB_RESPONSE))
+    tutor_service.set_client(mock)
+    payload = {"segment_id": seed_video_and_segment(db_session).id, "term": "put up with"}
+    url = "/api/vocabulary/explain"
+    assert client.post(url, json=payload).status_code == 200
+
+    row = db_session.exec(select(VocabularyCache)).one()
+    row.response_json = "[]"
+    db_session.add(row)
+    db_session.commit()
+
+    repaired = client.post(url, json=payload)
+    assert repaired.status_code == 200
+    assert repaired.json()["cached"] is False
+    assert client.post(url, json=payload).json()["cached"] is True
+    restored = db_session.exec(select(VocabularyCache)).one()
+    assert json.loads(restored.response_json)["lemma"] == "put up with"
+    assert mock.call_count == 2
+
+
 def test_vocabulary_explain_repair_retry(
     client: TestClient, db_session: Session, monkeypatch
 ):

@@ -79,7 +79,7 @@ describe('GrammarTutorDrawer Component', () => {
 
     await waitFor(() => {
       expect(screen.getByText(/Grammar Tutor is Disabled/i)).toBeInTheDocument();
-      expect(screen.getByText(/requires a Gemini API key/i)).toBeInTheDocument();
+      expect(screen.getByText(/Configure your tutor provider/i)).toBeInTheDocument();
       expect(screen.getByText(/View Settings & Setup Guide/i)).toBeInTheDocument();
     });
   });

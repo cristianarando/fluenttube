@@ -3,6 +3,7 @@ from fastapi import APIRouter, Response, status
 from sqlalchemy import text
 from sqlmodel import Session
 from backend.app.config import settings
+from backend.app.services.llm_tutor import tutor_service
 from backend.app.database import engine
 from backend.app.schemas import (
     HealthResponseDTO,
@@ -32,8 +33,5 @@ def get_health(response: Response) -> HealthResponseDTO:
         database=db_status,
         ffmpeg_available=ffmpeg_exists,
         speech=SpeechHealthDTO(**speech_health),
-        tutor=TutorHealthDTO(
-            enabled=bool(settings.TUTOR_ENABLED and settings.GEMINI_API_KEY),
-            provider=settings.TUTOR_PROVIDER if (settings.TUTOR_ENABLED and settings.GEMINI_API_KEY) else None,
-        ),
+        tutor=TutorHealthDTO(**tutor_service.health()),
     )

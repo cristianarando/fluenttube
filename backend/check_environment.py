@@ -130,11 +130,8 @@ def check_environment() -> dict:
         with engine.connect() as conn:
             conn.execute(text("SELECT 1"))
         db_ok = True
-        tutor_info = {
-            "enabled": bool(settings.TUTOR_ENABLED and settings.GEMINI_API_KEY),
-            "provider": settings.TUTOR_PROVIDER,
-            "has_key": bool(settings.GEMINI_API_KEY),
-        }
+        from backend.app.services.llm_tutor import tutor_service
+        tutor_info = {**tutor_service.health(), "has_key": bool(settings.GEMINI_API_KEY)}
     except Exception as e:
         tutor_info["error"] = str(e)
 
@@ -203,7 +200,7 @@ def main():
 
     print(f"Database:     {'CONNECTED' if report['database']['connected'] else 'ERROR / UNINITIALIZED'}")
     print(f"Cached Models: {', '.join(report['models']['cached_models']) if report['models']['cached_models'] else 'None'}")
-    print(f"AI Tutor:     {'ENABLED (' + report['tutor']['provider'] + ')' if report['tutor']['enabled'] else 'DISABLED (Optional Gemini key not set)'}")
+    print(f"AI Tutor:     {'ENABLED (' + report['tutor']['provider'] + ')' if report['tutor']['enabled'] else 'DISABLED (check tutor settings)'}")
     print("=" * 60)
 
 if __name__ == "__main__":
