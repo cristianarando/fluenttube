@@ -1,16 +1,6 @@
-<div align="center">
+# FluentTube
 
-![FluentTube AI](docs/assets/banner.svg)
-
-**A local-first English practice app built around videos you care about.**
-
-[![Repository checks](https://github.com/cristianarando/fluenttube/actions/workflows/checks.yml/badge.svg)](https://github.com/cristianarando/fluenttube/actions/workflows/checks.yml)
-
-**Local-First Desktop Web App** · React · TypeScript · FastAPI · SQLite · Faster-Whisper
-
-[Screenshots](#screenshots) · [Getting started](#getting-started) · [Architecture](#architecture) · [Documentation](docs/README.md)
-
-</div>
+[Getting started](#getting-started) · [Architecture](docs/architecture.md) · [API contracts](docs/contracts.md) · [Backup and restore](docs/backup.md)
 
 ## What it does
 
@@ -19,31 +9,16 @@ FluentTube turns English speech into short exercises. Import a video, listen to 
 - **Bring your own video:** import MP4 or WebM files, with local transcription and native playback.
 - **A focused practice flow:** Listen → Write → Speak, with replay, speed controls and sentence looping.
 - **Dictation in sentence order:** checks completed words as you type, recognises contractions and hyphenated words, and keeps your place in the input. Hints reveal successive letters of the current unfinished word.
+- **Daily practice:** Resume the sentence, activity and draft. Hints remain attached to the attempt across reloads. Use **Practise my mistakes** for a short review or **Correct transcript** to fix the reference while retaining the earlier attempts.
 - **Offline word inspector:** British IPA for over 67,000 spellings, plus English meanings, parts of speech and available examples from local dictionaries. Contextual uses come first; other uses stay collapsed.
 - **British sentence IPA:** a continuous pronunciation guide below the shadowing sentence, even when the video has another accent. Click an underlined reading to choose a variant.
 - **Speaking practice:** record yourself, compare original and recorded audio, and review recognised words, timing and experimental pitch contours.
-- **Phonetics Lab:** explore sound guides, articulation diagrams, listening quizzes, scheduled reviews and a guided course.
+- **Phonetics Lab:** watch all 44 British sounds in their example words or in isolation. Pause at a gesture, inspect the sound chart, or practise with listening quizzes and the guided course.
+- **Grammar** opens a local British English reference beside Phonetics Lab. Search 100 A1–C2 lessons and eight **Words & patterns** collections together. Compare uses with examples and diagrams, browse 200 multi-word verbs by base verb, ending or meaning, and return to the same reading position or video draft.
 - **A personal library:** search, filters, progress, resume, review completed videos and remove unwanted videos with confirmation.
 - **One-click sentence explanations:** plain-English paraphrase, contextual meaning, useful vocabulary, idioms, phrasal verbs, examples and British connected-speech tips when an optional tutor is configured.
 - **A quieter workspace:** the video stays visible above the scrolling sentence list on desktop. Compact study notes dismiss with an outside click or Escape; study tools share the footer without overlapping.
 - **Recoverable imports:** long local transcriptions save completed five-minute parts and can resume after a restart.
-
-## Screenshots
-
-The charcoal and blue interface, captured from the running app with synthetic content in an isolated demo library. See the [screenshots notes](docs/assets/screenshots/README.md) for details.
-
-| Your library | Dictation feedback |
-| :---: | :---: |
-| [![Video library with search, progress filters and completed videos](docs/assets/screenshots/library.jpg)](docs/assets/screenshots/library.jpg) | [![Sentence practice with playback controls and word-by-word dictation feedback](docs/assets/screenshots/dictation.jpg)](docs/assets/screenshots/dictation.jpg) |
-
-*Click an image to view it at full size.*
-
-<details>
-<summary><strong>See the speaking workspace</strong></summary>
-
-![Speaking practice with the target sentence, original playback and recording controls](docs/assets/screenshots/speaking.jpg)
-
-</details>
 
 ## Getting started
 
@@ -101,7 +76,7 @@ Copy `backend/.env.example` to `backend/.env` and keep real credentials there. T
 | `GEMINI_API_KEY` | Optional credential for the Gemini tutor |
 | `TUTOR_MODEL` | Provider model name; availability depends on your account |
 
-You can practice without an API key. When used, cloud tutor features send sentence context or vocabulary text to the configured provider. British IPA and dictionary definitions use bundled local data without accounts, paid APIs or runtime downloads. Optional reference speech uses an online synthetic voice. Local video transcription runs on your computer. See [dataset attribution and licenses](THIRD_PARTY_NOTICES.md).
+You can practice without an API key. When used, cloud tutor features send sentence context or vocabulary text to the configured provider. British IPA and dictionary definitions use bundled local data without accounts, paid APIs or runtime downloads. The guided course and three illustrated contrast pairs have bundled audio. Other sound guides and dictionary playback can use an online synthetic voice. Local video transcription runs on your computer. See [dataset attribution and licenses](THIRD_PARTY_NOTICES.md).
 
 The API binds to `127.0.0.1:8000`; this is a single-user local application, not an authenticated public hosting service. API documentation is available at [localhost:8000/api/docs](http://127.0.0.1:8000/api/docs) while running.
 
@@ -168,12 +143,10 @@ Backend tests use isolated storage. The credential check looks for common key fo
 - Browser drafts and preferences are stored separately from the SQLite library.
 - Removing a video permanently removes its practice history and the app's stored local copies after confirmation.
 
-## Backup and publishing
+## Backup and restore
 
-GitHub backs up the **source code**, not your videos or personal progress. See [backup and publishing](docs/PUBLISHING.md) for the pre-push checklist and local data backup instructions, and [security](SECURITY.md) for credential handling.
+Download a portable ZIP from **Settings → Library backup** to save the database, videos and this browser’s drafts together. Follow the [restore guide](docs/backup.md) to open a snapshot in a separate folder.
 
-## Project status and license
-
-This is a portfolio and personal learning project under active development. See the [documentation index](docs/README.md) for the current architecture, API contracts and backup guide.
+## License
 
 No open-source license has been granted. The source is available for review; contact the repository owner for permission to reuse or redistribute it. Third-party dependencies retain their own licenses.

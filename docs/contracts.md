@@ -1,6 +1,6 @@
 # FluentTube AI — API Contracts & Schema Reference
 
-See [architecture](architecture.md) for responsibilities and [the OpenAPI snapshot](openapi.json) for the complete schema.
+See [architecture](architecture.md) for responsibilities and [the running API schema](http://127.0.0.1:8000/api/openapi.json) for the complete schema.
 
 ---
 
@@ -113,7 +113,7 @@ Internal server errors (500) return `INTERNAL_ERROR` without leaking stack trace
 
 ## 4. OpenAPI Specification
 
-The machine-readable OpenAPI schema is exported at [`openapi.json`](openapi.json).
+The local API also serves [interactive endpoint documentation](http://127.0.0.1:8000/api/docs).
 Frontend TypeScript definitions in [`frontend/src/api/types.ts`](../frontend/src/api/types.ts) mirror these contracts.
 
 
@@ -148,3 +148,18 @@ Source/license/version metadata remains in API responses and third-party notices
 Sentence IPA displays one reading per word, initially the first local dictionary reading. Words with alternatives are underlined buttons; opening one exposes a labelled selector below the continuous sentence. Selecting a variant replaces that word in place and restores focus. Variant controls close with Escape or an outside click. Choices are isolated by sentence within the active guide.
 
 The word inspector prioritises senses matching the contextual part of speech (when available); other grammatical uses are collapsed. Local function-word definitions supplement WordNet, which does not index prepositions/articles. WordNet examples using only a synonym rather than the queried lemma are omitted.
+
+
+## Daily practice
+
+| Request | Behaviour |
+| --- | --- |
+| POST /api/segments/{id}/sessions | Pass {"resume":true} to recover the latest session on the current transcript, including hint prefixes and last result. An empty object starts a fresh session. |
+| PATCH /api/segments/{id}/transcript | Send previous_text and text. A stale edit or active speaking evaluation returns 409. |
+| GET /api/videos/{id}/mistakes | Returns up to ten segment_ids from the current transcripts with hints, dictation errors or missing/extra/substituted spoken words. |
+| GET /api/segments/{id}/shadowing-attempts | Includes reference_text, current_transcript, alignments and available insertion and timing details. |
+| GET /api/jobs/recoverable/local | Lists active local imports and failed jobs with a saved source. Inspect error.details.can_resume before resuming. |
+| DELETE /api/jobs/{id} | Discards a failed local import and its owned files. |
+| GET /api/videos/{id}/thumbnail | Serves the saved JPEG for a library row with has_thumbnail. |
+| GET /api/phonetics/course/{id}/takes/{index} | Returns the bundled audio for a labelled course example. |
+| POST /api/backup | Accepts drafts and preferences as nullable local-storage strings and returns a ZIP, or 409 while jobs are active. |

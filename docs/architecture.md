@@ -4,13 +4,15 @@ FluentTube is a single-user local application. React and TypeScript render the l
 
 ## Media and speech
 
+The video routes delegate library reads to `library_queries.py` and transactional changes to `library_commands.py`. Playback, deletion and backup share the file naming rules in `media_files.py` so each operation can find the same thumbnail and transcription checkpoint.
+
 MP4 and WebM uploads are stored locally and processed with FFmpeg and Faster-Whisper. A bounded background queue tracks jobs. Long imports checkpoint completed transcription parts and can resume without uploading again. The native video player streams local media with byte-range requests. Transcription supports CPU and optional NVIDIA acceleration.
 
 Recordings are compared with the original segment using local speech recognition and timing feedback. Experimental pitch and energy displays help compare takes; they do not assess individual phonemes or certify pronunciation. Phonetics Lab adds sound guides, articulation diagrams, listening quizzes, reviews and a guided course.
 
 ## Practice state
 
-TanStack Query handles server data; Zustand and browser storage preserve practice preferences and drafts. The backend persists library progress, sessions and attempts. Drafts that have not been submitted are separate from the database backup.
+TanStack Query handles server data; Zustand and browser storage preserve practice preferences and drafts. The backend persists library progress, sessions and attempts. The portable backup bundles browser state with SQLite and the stored media. The server reopens the existing dictation session on return and tracks the longest hint per word. Correcting a transcript creates a revision, invalidates derived caches and starts a fresh practice history for the edited text. Earlier attempts retain their original reference.
 
 Dictation validates words in order as they are completed. Contractions and internal hyphens remain readable display units while normalisation accepts equivalent forms. Hints reveal successive letters of the first unfinished word; the backend records assisted words once. Completed or revealed segments unlock the answer-dependent speaking tools and sentence IPA.
 
@@ -28,7 +30,7 @@ Bundled data, original licenses, source revisions and hashes live in `backend/ap
 
 The AI tutor supplies separate contextual explanations. The fixed sentence profile provides a plain-English paraphrase and contextual explanations, vocabulary, idioms, phrasal verbs, examples and British connected-speech tips. Opening the sentence explanation starts the request immediately. Reference speech can use an online synthetic British voice. Neither service resolves the local dictionary entries.
 
-Source code and bundled dictionaries belong in Git. Databases, uploaded videos, recordings, credentials and downloaded speech models stay private. See [backup instructions](PUBLISHING.md).
+Source code and bundled dictionaries belong in Git. Databases, uploaded videos, recordings, credentials and downloaded speech models stay private. See [backup instructions](backup.md).
 
 ## Technical trade-offs
 

@@ -152,10 +152,9 @@ def main():
         "gpu_benchmark": gpu_results,
     }
 
-    # Save benchmark artifact to docs/benchmarks-t17.json
-    out_dir = BACKEND_DIR.parent / "docs"
+    out_dir = BACKEND_DIR.parent / "logs" / "benchmarks"
     out_dir.mkdir(parents=True, exist_ok=True)
-    report_file = out_dir / "benchmarks-t17.json"
+    report_file = out_dir / "whisper.json"
     with open(report_file, "w", encoding="utf-8") as f:
         json.dump(full_report, f, indent=2)
 

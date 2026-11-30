@@ -6,7 +6,7 @@ import {
   POLL_INTERVAL_MS,
   SEEK_GUARD_TIMEOUT_MS,
 } from '../src/player/useSegmentPlayback';
-import { FakePlayerAdapter } from '../src/player/FakePlayerAdapter';
+import { FakePlayerAdapter } from './fixtures/FakePlayerAdapter';
 import { PlayerState } from '../src/player/types';
 
 describe('calculateCutoff (Section 9 Rule 7)', () => {

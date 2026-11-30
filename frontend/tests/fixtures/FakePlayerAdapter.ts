@@ -1,4 +1,4 @@
-import { PlayerAdapter, PlayerError, PlayerState } from './types';
+import { PlayerAdapter, PlayerError, PlayerState } from '../../src/player/types';
 
 export class FakePlayerAdapter implements PlayerAdapter {
   videoId: string;
