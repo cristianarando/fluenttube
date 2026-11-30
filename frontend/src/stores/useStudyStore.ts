@@ -12,6 +12,7 @@ import {
 export type StudyStep = 'listen' | 'dictate' | 'shadow';
 
 export interface StudyState {
+  resumeView?: {source: string; segmentId: number | null; step: StudyStep};
   video: VideoDetailDTO | null;
   activeSegmentId: number | null;
   activePosition: number;
@@ -123,12 +124,15 @@ export const useStudyStore = create<StudyState>()(persist((set, get) => ({
       }
     }
 
-    const initial = resolveInitialSegment(video);
+    const saved = get().resumeView;
+    const restored = saved?.source === video.source_key ? video.segments.find(row => row.id === saved.segmentId) : undefined;
+    const initial = restored ?? resolveInitialSegment(video);
     set({
       video,
       activeSegmentId: initial ? initial.id : null,
       activePosition: initial ? initial.position : 0,
-      activeStep: video.last_segment_id || video.segments.some(s => s.completed || s.revealed) ? 'dictate' : 'listen',
+      activeStep: restored && saved ? saved.step : video.last_segment_id || video.segments.some(s => s.completed || s.revealed) ? 'dictate' : 'listen',
+      resumeView: undefined,
       isTutorOpen: false,
     });
   },
@@ -336,6 +340,7 @@ export const useStudyStore = create<StudyState>()(persist((set, get) => ({
   },
   reset: () => {
     set({
+      resumeView: undefined,
       video: null,
       activeSegmentId: null,
       activePosition: 0,
@@ -357,5 +362,8 @@ export const useStudyStore = create<StudyState>()(persist((set, get) => ({
   },
 }), {
   name: 'fluenttube_study_drafts',
-  partialize: state => ({ drafts: state.drafts }),
+  partialize: state => ({
+    drafts: state.drafts, retryingSegmentId: state.retryingSegmentId,
+    resumeView: state.video ? {source: state.video.source_key, segmentId: state.activeSegmentId, step: state.activeStep} : state.resumeView,
+  }),
 }));

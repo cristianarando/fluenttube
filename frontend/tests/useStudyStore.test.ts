@@ -64,7 +64,7 @@ describe('useStudyStore and resolveInitialSegment', () => {
     useStudyStore.getState().setDraft(205, 'An unfinished sentence');
     useStudyStore.getState().setIsRecording(true);
     const saved = localStorage.getItem('fluenttube_study_drafts')!;
-    expect(JSON.parse(saved).state).toEqual({ drafts: { 205: 'An unfinished sentence' } });
+    expect(JSON.parse(saved).state).toEqual({ drafts: { 205: 'An unfinished sentence' }, retryingSegmentId: null });
     useStudyStore.getState().reset();
     localStorage.setItem('fluenttube_study_drafts', saved);
     await useStudyStore.persist.rehydrate();

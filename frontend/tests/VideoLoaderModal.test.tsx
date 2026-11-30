@@ -245,7 +245,7 @@ describe('VideoLoaderModal Component', () => {
     renderWithQueryClient(<VideoLoaderModal isOpen initialJobId={failed.id} onClose={vi.fn()} onSuccess={vi.fn()} />);
     expect(await screen.findByText('Processing was interrupted')).toBeInTheDocument();
     expect(screen.queryByText(/server shutdown/)).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Continue processing' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Continue import' }));
     expect(await screen.findByText('Restoring your saved video...')).toBeInTheDocument();
     expect(resume).toHaveBeenCalledWith(failed.id);
     expect(upload).not.toHaveBeenCalled();

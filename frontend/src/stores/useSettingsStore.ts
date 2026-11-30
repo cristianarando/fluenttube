@@ -4,7 +4,6 @@ export interface UserPreferences {
   playbackSpeed: number;
   autoLoop: boolean;
   autoAdvance: boolean;
-  soundEffect: boolean;
   explanationLanguage: string;
 }
 
@@ -12,7 +11,6 @@ export interface SettingsState extends UserPreferences {
   setPlaybackSpeed: (speed: number) => void;
   setAutoLoop: (loop: boolean) => void;
   setAutoAdvance: (advance: boolean) => void;
-  setSoundEffect: (sound: boolean) => void;
   setExplanationLanguage: (lang: string) => void;
   resetPreferences: () => void;
 }
@@ -23,7 +21,6 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   playbackSpeed: 1.0,
   autoLoop: true,
   autoAdvance: false,
-  soundEffect: true,
   explanationLanguage: 'en',
 };
 
@@ -32,7 +29,13 @@ function loadStoredPreferences(): UserPreferences {
     if (typeof localStorage !== 'undefined') {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        return { ...DEFAULT_PREFERENCES, ...JSON.parse(raw) };
+        const saved = JSON.parse(raw);
+        return {
+          playbackSpeed: [0.75, 1, 1.25].includes(saved?.playbackSpeed) ? saved.playbackSpeed : DEFAULT_PREFERENCES.playbackSpeed,
+          autoLoop: typeof saved?.autoLoop === 'boolean' ? saved.autoLoop : DEFAULT_PREFERENCES.autoLoop,
+          autoAdvance: typeof saved?.autoAdvance === 'boolean' ? saved.autoAdvance : DEFAULT_PREFERENCES.autoAdvance,
+          explanationLanguage: 'en',
+        };
       }
     }
   } catch (err) {
@@ -54,42 +57,17 @@ function savePreferences(prefs: UserPreferences): void {
 export const useSettingsStore = create<SettingsState>((set, get) => {
   const initial = loadStoredPreferences();
 
+  function update(change: Partial<UserPreferences>) {
+    set(change);
+    const { playbackSpeed, autoLoop, autoAdvance, explanationLanguage } = get();
+    savePreferences({ playbackSpeed, autoLoop, autoAdvance, explanationLanguage });
+  }
   return {
     ...initial,
-
-    setAutoAdvance: (autoAdvance) => {
-      set({ autoAdvance });
-      const { playbackSpeed, autoLoop, soundEffect, explanationLanguage } = get();
-      savePreferences({ playbackSpeed, autoLoop, autoAdvance, soundEffect, explanationLanguage });
-    },
-
-    setPlaybackSpeed: (playbackSpeed) => {
-      set({ playbackSpeed });
-      const { autoLoop, autoAdvance, soundEffect, explanationLanguage } = get();
-      savePreferences({ playbackSpeed, autoLoop, autoAdvance, soundEffect, explanationLanguage });
-    },
-
-    setAutoLoop: (autoLoop) => {
-      set({ autoLoop });
-      const { playbackSpeed, autoAdvance, soundEffect, explanationLanguage } = get();
-      savePreferences({ playbackSpeed, autoLoop, autoAdvance, soundEffect, explanationLanguage });
-    },
-
-    setSoundEffect: (soundEffect) => {
-      set({ soundEffect });
-      const { playbackSpeed, autoLoop, autoAdvance, explanationLanguage } = get();
-      savePreferences({ playbackSpeed, autoLoop, autoAdvance, soundEffect, explanationLanguage });
-    },
-
-    setExplanationLanguage: (explanationLanguage) => {
-      set({ explanationLanguage });
-      const { playbackSpeed, autoLoop, autoAdvance, soundEffect } = get();
-      savePreferences({ playbackSpeed, autoLoop, autoAdvance, soundEffect, explanationLanguage });
-    },
-
-    resetPreferences: () => {
-      set(DEFAULT_PREFERENCES);
-      savePreferences(DEFAULT_PREFERENCES);
-    },
+    setPlaybackSpeed: playbackSpeed => update({ playbackSpeed }),
+    setAutoLoop: autoLoop => update({ autoLoop }),
+    setAutoAdvance: autoAdvance => update({ autoAdvance }),
+    setExplanationLanguage: explanationLanguage => update({ explanationLanguage }),
+    resetPreferences: () => update(DEFAULT_PREFERENCES),
   };
 });

@@ -84,7 +84,6 @@ export const BritishInspector: React.FC<BritishInspectorProps> = ({
 
     setActiveTab('word');
     setIsLoadingDict(true);
-    setIsLoadingVocab(true);
     setVocabError(null);
     setVocabResult(null);
     setDictEntry(null);
@@ -109,43 +108,6 @@ export const BritishInspector: React.FC<BritishInspectorProps> = ({
         }
       });
 
-    // 2. Fetch Local Contextual AI Explanation (Section 6 contract)
-    if (segment) {
-      apiClient
-        .explainVocabulary({
-          segment_id: segment.id,
-          term: term,
-          explanation_language: 'en',
-        })
-        .then((res) => {
-          if (activeLookupKeyRef.current === lookupKey) {
-            setVocabResult(res);
-          }
-        })
-        .catch((err: any) => {
-          if (activeLookupKeyRef.current === lookupKey) {
-            const code = err?.code || '';
-            if (
-              code === 'TUTOR_PROVIDER_UNAVAILABLE' ||
-              code === 'TUTOR_DISABLED' ||
-              code === 'TUTOR_TIMEOUT' ||
-              err?.statusCode === 503 ||
-              err?.statusCode === 504
-            ) {
-              setVocabError('The optional tutor is unavailable. Dictionary entries remain available. Check your tutor settings and try again.');
-            } else {
-              setVocabError(err?.message || 'Contextual AI explanation unavailable.');
-            }
-          }
-        })
-        .finally(() => {
-          if (activeLookupKeyRef.current === lookupKey) {
-            setIsLoadingVocab(false);
-          }
-        });
-    } else {
-      setIsLoadingVocab(false);
-    }
     return () => {
       activeLookupKeyRef.current = null;
     };
@@ -263,7 +225,7 @@ export const BritishInspector: React.FC<BritishInspectorProps> = ({
           }`}
         >
           <Sparkles className="w-3.5 h-3.5" />
-          <span>B2 Tutor & Connected Speech</span>
+          <span>Sentence explanation</span>
         </button>
       </div>
 
@@ -330,6 +292,7 @@ export const BritishInspector: React.FC<BritishInspectorProps> = ({
                       <button type="button" onClick={() => setLookupRetry(value => value + 1)}>Retry dictionary</button>
                     </div>
                   )}
+                  {segment && !vocabResult && !isLoadingVocab && !vocabError && <button className="quiet-button" onClick={handleRetryVocab}>Explain this word in context</button>}
                   {isLoadingVocab && <p role="status" className="text-xs text-text-muted mt-2">Loading contextual explanation…</p>}
 
                 </div>
@@ -351,7 +314,7 @@ export const BritishInspector: React.FC<BritishInspectorProps> = ({
                     <div className="flex-1">
                       <p className="font-semibold text-white">Optional tutor unavailable</p>
                       <p className="text-[11px] text-amber-200/90 mt-0.5 leading-relaxed">
-                        {vocabError}
+                        {vocabError} Check your tutor settings and try again.
                       </p>
                       <button
                         type="button"
@@ -443,7 +406,7 @@ export const BritishInspector: React.FC<BritishInspectorProps> = ({
             )}
           </div>
         ) : (
-          /* B2 Tutor & Connected Speech Tab */
+          /* Sentence explanation Tab */
           <div className="space-y-4">
             {isLoadingTutor ? (
               <div className="py-16 flex flex-col items-center justify-center text-text-muted space-y-3">

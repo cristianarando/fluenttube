@@ -1,4 +1,7 @@
+import { OpenWordAtlas } from '../components/phoneticsNavigation';
+import { GrammarButton } from '../grammar/GrammarButton';
 import React from 'react';
+import { BackupControls } from '../components/BackupControls';
 import { useQuery } from '@tanstack/react-query';
 import {
   ArrowLeft,
@@ -6,7 +9,6 @@ import {
   Database,
   Mic,
   Sparkles,
-  Volume2,
   Repeat,
   Gauge,
   Key,
@@ -22,13 +24,12 @@ export interface SettingsPageProps {
 }
 
 export const SettingsPage: React.FC<SettingsPageProps> = ({ onBackToLibrary }) => {
+  const openLab = React.useContext(OpenWordAtlas);
   const {
     playbackSpeed,
     autoLoop,
-    soundEffect,
     setPlaybackSpeed,
     setAutoLoop,
-    setSoundEffect,
   } = useSettingsStore();
 
   const {
@@ -45,7 +46,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBackToLibrary }) =
     <div className="min-h-screen bg-background text-slate-100 flex flex-col">
       {/* Top Header */}
       <header className="border-b border-border bg-surface sticky top-0 z-30 w-full">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
           <div className="flex items-center space-x-3">
             <button
               type="button"
@@ -60,6 +61,8 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBackToLibrary }) =
             <h1 className="text-sm font-semibold text-white">System Settings & Health</h1>
           </div>
 
+          <div className="flex items-center gap-2">{openLab && <button type="button" className="quiet-button" onClick={()=>openLab()}>Phonetics Lab</button>}
+            <GrammarButton/>
           <button
             type="button"
             onClick={() => refetchHealth()}
@@ -68,12 +71,12 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBackToLibrary }) =
             title="Refresh system diagnostics"
           >
             <RefreshCw className="w-4 h-4" />
-          </button>
+          </button></div>
         </div>
       </header>
 
       {/* Main Settings Content */}
-      <main id="main-content" className="flex-1 max-w-5xl w-full mx-auto p-4 sm:p-6 pb-24 sm:pb-24 space-y-6">
+      <main id="main-content" className="settings-workspace">
         {/* Section 2: Local User Preferences */}
         <section aria-labelledby="preferences-heading" className="p-6 rounded-panel bg-surface border border-border space-y-5">
           <div className="flex items-center space-x-2 border-b border-border/80 pb-3">
@@ -111,7 +114,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBackToLibrary }) =
               </div>
             </div>
 
-            <p className="text-xs text-text-secondary">Sentence explanations provide a plain-English paraphrase, contextual grammar notes and British pronunciation tips.</p>
+
 
             {/* Auto-Loop Toggle */}
             <div className="space-y-2">
@@ -135,30 +138,11 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBackToLibrary }) =
               </label>
             </div>
 
-            {/* Sound Effect Toggle */}
-            <div className="space-y-2">
-              <label className="text-xs font-semibold text-white flex items-center space-x-2">
-                <Volume2 className="w-3.5 h-3.5 text-accent" />
-                <span>Audio Sound Effects</span>
-              </label>
-              <p className="text-[11px] text-text-secondary">
-                Play subtle chime on exact dictation matches
-              </p>
-              <label className="flex items-center space-x-2.5 pt-1 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={soundEffect}
-                  onChange={(e) => setSoundEffect(e.target.checked)}
-                  className="settings-toggle"
-                />
-                <span className="text-xs text-slate-300">
-                  {soundEffect ? 'Sound effects enabled' : 'Muted'}
-                </span>
-              </label>
-            </div>
+
           </div>
         </section>
 
+        <BackupControls/>
         {/* Section 1: System Health & Hardware Diagnostics */}
         <section aria-labelledby="diagnostics-heading" className="space-y-3">
           <div className="flex items-center space-x-2">
@@ -245,40 +229,34 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBackToLibrary }) =
               <div className="flex items-center space-x-2">
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    health?.tutor.enabled ? 'bg-emerald-400' : 'bg-slate-500'
+                    health?.tutor.state === 'available' ? 'bg-emerald-400' : health?.tutor.enabled ? 'bg-amber-400' : 'bg-slate-500'
                   }`}
                 />
                 <span className="text-sm font-bold text-white">
-                  {health?.tutor.enabled ? 'Enabled' : 'Disabled'}
+                  {health?.tutor.state ?? (health?.tutor.enabled ? 'Configured' : 'Disabled')}
                 </span>
               </div>
               <span className="text-[11px] text-text-secondary font-mono">
-                {health?.tutor.provider ? `${health.tutor.provider} (cloud)` : 'Unconfigured'}
+                {health?.tutor.provider ? `${health.tutor.provider} (${health.tutor.provider === 'ollama' ? 'local' : 'cloud'})` : 'Unconfigured'}
               </span>
             </div>
           </div>
         </section>
 
         {/* Section 3: AI Tutor Setup Instructions (Section 8.2 Security Guard: No frontend API key input!) */}
-        <section aria-labelledby="tutor-setup-heading" className="p-6 rounded-panel bg-surface border border-border space-y-4">
-          <div className="flex items-center space-x-2 border-b border-border/80 pb-3">
-            <Key className="w-4 h-4 text-amber-400" />
-            <h2 id="tutor-setup-heading" className="text-xs font-bold uppercase tracking-wider text-text-primary">
-              AI Grammar Tutor Configuration Guide
-            </h2>
-          </div>
-
+        <details className="settings-help"><summary><Key size={16}/> AI Grammar Tutor Configuration Guide</summary>
           <div className="space-y-3 text-xs text-text-secondary leading-relaxed">
+            <p className="text-xs text-text-secondary">Sentence explanations provide a plain-English paraphrase, contextual grammar notes and British pronunciation tips.</p>
             <p>
-              To protect your credentials, <strong className="text-white">API keys are never entered in the web interface</strong> or exposed in client bundles. Configure your Gemini API key in the backend environment file.
+              To protect your credentials, <strong className="text-white">API keys are never entered in the web interface</strong> or exposed in client bundles. Choose Gemini or Ollama in the backend environment file.
             </p>
 
             <div className="p-4 rounded-control bg-background border border-border font-mono text-[11px] text-text-secondary break-all space-y-1">
               <p className="text-text-secondary"># In backend/.env:</p>
               <p className="text-accent">TUTOR_ENABLED=true</p>
-              <p className="text-emerald-400">GEMINI_API_KEY=AIzaSyYourActualApiKeyHere</p>
-              <p className="text-accent">TUTOR_MODEL=gemini-3.5-flash-lite</p>
-              <p className="text-accent">TUTOR_TIMEOUT_SECONDS=30</p>
+              <p className="text-emerald-400">GEMINI_API_KEY=&lt;your API key&gt;</p>
+              <p className="text-accent">TUTOR_PROVIDER=gemini</p>
+              <p>For a local tutor, use TUTOR_PROVIDER=ollama with your installed Ollama model.</p>
             </div>
 
             <div className="flex items-start space-x-2 text-[11px] text-slate-400 bg-surface-raised/50 p-3 rounded-control border border-border/60">
@@ -288,7 +266,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBackToLibrary }) =
               </p>
             </div>
           </div>
-        </section>
+        </details>
 
 
         {/* Section 4: Privacy & Offline Boundaries */}

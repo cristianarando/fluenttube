@@ -4,7 +4,7 @@ import { renderWithQueryClient } from './testUtils';
 import { DictationBox } from '../src/components/DictationBox';
 import { apiClient } from '../src/api/client';
 import { useStudyStore } from '../src/stores/useStudyStore';
-import { SegmentDTO, SessionResponseDTO, DictationResultDTO } from '../src/api/types';
+import { SegmentDTO, SessionResponseDTO, DictationResultDTO, HintResponseDTO } from '../src/api/types';
 
 describe('DictationBox Component', () => {
   const sampleSegment: SegmentDTO = {
@@ -62,6 +62,25 @@ describe('DictationBox Component', () => {
     fireEvent.keyDown(button, { key: 'Tab' });
     await waitFor(() => expect(input).toHaveValue("I'm "));
     expect(input).toHaveFocus();
+    expect(useStudyStore.getState().sessions[101].hinted_display_indices).toEqual([0]);
+  });
+
+  it('records a delayed word hint without replacing a newer draft', async () => {
+    let finishHint!: (value: HintResponseDTO) => void;
+    const response = new Promise<HintResponseDTO>(resolve => { finishHint = resolve; });
+    const hint = vi.spyOn(apiClient, 'getHint').mockReturnValue(response);
+    renderWithQueryClient(<DictationBox segment={sampleSegment} />);
+    const input = screen.getByRole('textbox');
+    act(() => input.focus());
+    fireEvent.keyDown(input, { key: 'Tab' });
+    fireEvent.keyDown(input, { key: 'Tab' });
+    await waitFor(() => expect(hint).toHaveBeenCalledTimes(1));
+    fireEvent.change(input, { target: { value: "I'm learning" } });
+    await act(async () => {
+      finishHint({ display_token_index: 0, hint_letter: 'I', hint_prefix: "I'm", hinted_display_indices: [0] });
+      await response;
+    });
+    expect(input).toHaveValue("I'm learning");
     expect(useStudyStore.getState().sessions[101].hinted_display_indices).toEqual([0]);
   });
 
@@ -361,7 +380,7 @@ describe('DictationBox Component', () => {
     renderWithQueryClient(<DictationBox segment={sampleSegment} />);
 
     await waitFor(() => {
-      expect(apiClient.createSession).toHaveBeenCalledWith(101);
+      expect(apiClient.createSession).toHaveBeenCalledWith(101, { resume: true });
       expect(useStudyStore.getState().sessions[101]).toEqual(mockSession);
     });
   });

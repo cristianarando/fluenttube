@@ -1,3 +1,6 @@
+import { OpenWordAtlas } from '../components/phoneticsNavigation';
+import { GrammarButton } from '../grammar/GrammarButton';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import React, { useEffect, useMemo, useState, useRef } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
@@ -7,13 +10,10 @@ import {
   Search,
   Settings,
   Headphones,
-  CheckCircle2,
   AlertCircle,
   RefreshCw,
   X,
-  BookOpen,
-  Mic,
-  Film,
+  MoreHorizontal,
   Trash2,
 } from 'lucide-react';
 import { apiClient } from '../api/client';
@@ -45,8 +45,10 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
   onSelectVideo,
   onNavigateToSettings,
 }) => {
+  const openLab = React.useContext(OpenWordAtlas);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [pendingJobId, setPendingJobId] = useState<string | null>(null);
+  const [pendingJobId, setPendingJobId] = useState<string | null>(() => localStorage.getItem('fluenttube_pending_job_id'));
+  const [importVisit, setImportVisit] = useState(0);
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
   const [sort, setSort] = useState('recent');
@@ -65,41 +67,23 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
     },
     onError: (error) => setRemoveError(error instanceof Error ? error.message : 'We couldn’t remove this video. Try again.'),
   });
+  useDialogFocus(removeDialogRef, Boolean(videoToRemove), () => {
+    if (!removeVideo.isPending) setVideoToRemove(null);
+  });
+  const imports = useQuery({queryKey: ['imports'], queryFn: () => apiClient.getLocalImports()});
+  const restored = useRef(false);
+  function openJob(id: string | null) {
+    setPendingJobId(id);
+    setImportVisit(visit => visit + 1);
+    setIsModalOpen(true);
+    if (id) localStorage.setItem('fluenttube_pending_job_id', id);
+  }
   useEffect(() => {
-    if (!videoToRemove) return;
-    const previousFocus = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    removeDialogRef.current?.querySelector<HTMLButtonElement>('button')?.focus();
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !removeVideo.isPending) { event.preventDefault(); setVideoToRemove(null); }
-      if (event.key !== 'Tab') return;
-      const controls = Array.from(removeDialogRef.current?.querySelectorAll<HTMLButtonElement>('button:not([disabled])') ?? []);
-      const first = controls[0], last = controls[controls.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', onKeyDown); previousFocus?.focus(); };
-  }, [videoToRemove, removeVideo.isPending]);
-  useEffect(() => {
-    const saved = localStorage.getItem('fluenttube_pending_job_id');
-    if (saved) {
-      setPendingJobId(saved);
-      setIsModalOpen(true);
-      return;
-    }
-    let cancelled = false;
-    apiClient.getLocalImports().then(jobs => {
-      const recoverable = jobs.find(job => job.status !== 'failed' || job.error?.details?.can_resume);
-      if (!cancelled && recoverable) {
-        setPendingJobId(recoverable.id);
-        setIsModalOpen(true);
-        localStorage.setItem('fluenttube_pending_job_id', recoverable.id);
-      }
-    }).catch(() => {});
-    return () => { cancelled = true; };
-  }, []);
+    if (restored.current || (!pendingJobId && !imports.data)) return;
+    restored.current = true;
+    const id = pendingJobId ?? imports.data?.find(job => job.status !== 'failed')?.id;
+    if (id) openJob(id);
+  }, [imports.data, pendingJobId]);
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['videos'],
     queryFn: async () => {
@@ -132,16 +116,30 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
       result.sort((a, b) => a.duration_seconds - b.duration_seconds);
     return result;
   }, [videos, search, filter, sort]);
-  const completed = videos.reduce((sum, v) => sum + v.completed_count, 0);
-  const resume = videos.find(
-    (v) => !isComplete(v) && (v.last_segment_id || v.completed_count)
-  );
-  const openImport = () => setIsModalOpen(true);
+  const [page,setPage] = useState(0);
+  const [pageSize,setPageSize] = useState(6);
+  const list = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const size = () => {
+      const available = window.innerHeight - (list.current?.getBoundingClientRect().top ?? 0) - 60;
+      setPageSize(window.innerWidth >= 900 ? Math.max(1, Math.floor(available / 74)) : 6);
+    };
+    size(); window.addEventListener('resize',size);
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(size) : undefined;
+    if (list.current?.parentElement) observer?.observe(list.current.parentElement);
+    return () => {window.removeEventListener('resize',size);observer?.disconnect();};
+  }, [Boolean(videos.length)]);
+  useEffect(() => setPage(0),[search,filter,sort]);
+  const pageCount = Math.max(1,Math.ceil(visibleVideos.length/pageSize));
+  const currentPage = Math.min(page,pageCount-1);
+  const resume = videos.find(v => !isComplete(v) && (v.last_segment_id || v.completed_count))
+    ?? videos.find(v => !isComplete(v)) ?? videos[0];
+  const openImport = () => openJob(null);
 
   return (
     <div className="min-h-screen bg-background text-text-primary">
       <header className="border-b border-border-subtle bg-background/95 sticky top-0 z-30 backdrop-blur-xl">
-        <div className="library-shell h-20 flex items-center justify-between gap-4">
+        <div className="library-shell h-14 flex items-center justify-between gap-4">
           <a
             href="#/"
             className="flex items-center gap-3"
@@ -150,14 +148,13 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
             <span className="brand-mark">
               <Headphones size={23} />
             </span>
-            <span className="text-lg font-bold tracking-tight">
+            <span className="library-wordmark text-lg font-bold tracking-tight">
               fluent<span className="text-accent">tube</span>
-              <span className="hidden sm:block text-[10px] font-medium tracking-[0.15em] uppercase text-text-secondary">
-                A little practice. Real progress.
-              </span>
+
             </span>
           </a>
-          <div className="flex items-center gap-2 sm:gap-4">
+          <div className="library-actions flex items-center gap-2 sm:gap-4">{openLab && <button type="button" className="quiet-button" onClick={()=>openLab()}>Phonetics Lab</button>}
+            <GrammarButton/>
             <button
               className="quiet-button"
               aria-label="Settings"
@@ -171,7 +168,7 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
               <Settings size={18} />
               <span className="hidden sm:inline">Settings</span>
             </button>
-            <button
+            {videos.length > 0 && <button
               className="primary-button"
               aria-label="Import Video"
               onClick={openImport}
@@ -180,104 +177,28 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
               <span>
                 Import<span className="hidden sm:inline"> Video</span>
               </span>
-            </button>
+            </button>}
           </div>
         </div>
       </header>
-      <main id="main-content" className="library-shell py-8 sm:py-12 pb-24 sm:pb-24 space-y-9">
-        <section className="library-hero">
-          <div className="relative z-10 max-w-xl">
-            <p className="eyebrow mb-4">
-              <span className="h-2 w-2 rounded-full bg-accent" />
-              YOUR ENGLISH, EVERY DAY
-            </p>
-            <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.12]">
-              Good videos.
-              <br />
-              <span className="text-accent">Better English.</span>
-            </h1>
-            <p className="text-text-secondary mt-5 text-sm sm:text-base max-w-md leading-relaxed">
-              Turn something you love watching into something you love learning.
-              One sentence at a time.
-            </p>
-            <button
-              className="primary-button mt-6"
-              onClick={() => (resume ? onSelectVideo(resume.id) : openImport())}
-            >
-              {resume ? 'Pick up where you left off' : 'Add your first video'}
-              <ArrowRight size={17} />
-            </button>
-            {resume && (
-              <p className="text-xs text-text-secondary mt-3 truncate">
-                Continue: {resume.title}
-              </p>
-            )}
-          </div>
-          <div
-            className={`hero-guide ${videos.length ? 'hidden md:block' : ''}`}
-            aria-label="How practice works"
-          >
-            <p className="eyebrow text-text-secondary mb-5">
-              YOUR NEXT 5 MINUTES
-            </p>
-            {[
-              {
-                Icon: Headphones,
-                title: 'Listen closely',
-                text: 'Replay a short sentence at your pace.',
-              },
-              {
-                Icon: BookOpen,
-                title: 'Write what you hear',
-                text: 'Check your answer. Learn from each try.',
-              },
-              {
-                Icon: Mic,
-                title: 'Make it your own',
-                text: 'Say it out loud and compare.',
-              },
-            ].map(({ Icon, title, text }, i) => (
-              <div key={title} className="flex gap-4 items-start py-3">
-                <span className="guide-icon">
-                  <Icon size={19} />
-                </span>
-                <div>
-                  <h2 className="text-sm font-semibold">
-                    <span className="text-text-secondary mr-2">0{i + 1}</span>
-                    {title}
-                  </h2>
-                  <p className="text-xs text-text-secondary mt-1 leading-relaxed">
-                    {text}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-        {!isLoading && !isError && videos.length > 0 && (
-          <div className="library-stats">
-            <span>
-              <strong className="text-white text-lg mr-2">
-                {videos.length}
-              </strong>
-              videos in your library
-            </span>
-            <span>
-              <strong className="text-accent text-lg mr-2">{completed}</strong>
-              sentences completed
-            </span>
-            <span className="flex items-center gap-2">
-              <CheckCircle2 size={16} className="text-accent" />
-              Your progress is saved automatically
-            </span>
-          </div>
-        )}
+      <main id="main-content" className="library-shell library-workspace">
+        <aside className="library-side">
+        {resume && <section className="resume-strip" aria-label="Your next practice">
+          <div><p className="eyebrow">Your next practice</p><h1>{resume.title}</h1>
+            <p className="text-sm text-text-secondary">{resume.completed_count} of {resume.segment_count} sentences completed</p></div>
+          <button className="primary-button" onClick={() => onSelectVideo(resume.id)}>
+            {isComplete(resume) ? 'Review video' : resume.resume_position != null
+              ? 'Continue · sentence ' + (resume.resume_position + 1) + ' of ' + resume.segment_count
+              : resume.last_segment_id || resume.completed_count ? 'Continue studying' : 'Start practice'} <ArrowRight size={17}/></button>
+        </section>}
+        {Boolean(imports.data?.length) && <section aria-label="Saved imports" className="space-y-2"><h2 className="font-semibold">Saved imports</h2>
+          {imports.data?.map(job => <button className="secondary-button" key={job.id} onClick={() => openJob(job.id)}>
+            {job.title || 'Local video'} · {job.status === 'failed' ? 'Needs attention' : 'Processing'}</button>)}
+        </section>}
+        </aside>
         <section aria-label="Video library" className="space-y-5">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="eyebrow text-text-secondary mb-2">
-                WATCH. PRACTICE. REPEAT.
-              </p>
               <h2 className="text-2xl font-semibold tracking-tight">
                 Your library
               </h2>
@@ -340,13 +261,13 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
           {isLoading && (
             <div
               role="status"
-              className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
+              className="grid gap-2"
             >
               <span className="sr-only">Loading your video library...</span>
               {[1, 2, 3].map((id) => (
                 <div
                   key={id}
-                  className="h-72 bg-surface rounded-2xl animate-pulse border border-border-subtle"
+                  className="h-14 bg-surface rounded-2xl animate-pulse border border-border-subtle"
                 />
               ))}
             </div>
@@ -375,12 +296,11 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
                 Your study library is empty
               </h3>
               <p className="text-sm text-text-secondary mt-3 mb-6 max-w-md mx-auto leading-relaxed">
-                Upload an MP4 or WebM file with English speech to get started. A
-                short video about something you enjoy is a great first choice.
+                Upload an MP4 or WebM file with English speech. FluentTube turns it into sentences for listening, dictation and speaking.
               </p>
               <button className="primary-button mx-auto" onClick={openImport}>
                 <Plus size={17} />
-                Import Your First Video
+                Import a video
               </button>
             </div>
           )}
@@ -405,100 +325,33 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
                 </button>
               </div>
             )}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {!isError &&
-              visibleVideos.map((v) => {
-                const pct = v.segment_count
-                  ? Math.min(
-                      100,
-                      Math.round((v.completed_count / v.segment_count) * 100)
-                    )
-                  : 0;
-                const started = Boolean(v.completed_count || v.last_segment_id);
-                return (
-                  <article key={v.id} className="video-card group">
-                    <div className="relative aspect-video bg-surface-raised overflow-hidden">
-                      <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-background text-text-muted"><Film size={40} /><span className="text-sm">{v.source_type === 'unavailable' ? 'Media unavailable' : 'Local video'}</span></div>
-                      <span className="absolute bottom-3 right-3 bg-black/80 text-white rounded-md text-xs px-2 py-1 tabular-nums">
-                        {formatDuration(v.duration_seconds)}
-                      </span>
-                      <button
-                        type="button"
-                        className="absolute top-3 right-3 inline-flex items-center justify-center gap-2 rounded-lg bg-black/80 text-white px-3 py-2 text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent disabled:opacity-50 transition-opacity"
-                        aria-label={`Remove ${v.title} from library`}
-                        title="Remove from library"
-                        onClick={() => { setRemoveError(''); setVideoToRemove(v); }}
-                      >
-                        <Trash2 size={15} />
-                        <span className="hidden sm:inline">Remove</span>
-                      </button>
-                      <span
-                        className={`absolute top-3 left-3 rounded-full text-[11px] font-medium px-2.5 py-1 ${isComplete(v) ? 'bg-accent text-background' : 'bg-background/90 text-white'}`}
-                      >
-                        {isComplete(v)
-                          ? 'Completed'
-                          : started
-                            ? 'In progress'
-                            : 'Ready when you are'}
-                      </span>
-                    </div>
-                    <div className="p-5 flex flex-col flex-1">
-                      <p className="text-xs text-text-secondary mb-2">
-                        {v.channel || 'Video'}
-                      </p>
-                      <h3
-                        className="font-semibold leading-snug line-clamp-2 mb-5"
-                        title={v.title}
-                      >
-                        {v.title}
-                      </h3>
-                      <div className="mt-auto">
-                        <div className="flex justify-between text-xs text-text-secondary mb-2">
-                          <span>
-                            {v.completed_count} / {v.segment_count} sentences
-                          </span>
-                          <span className="text-accent">{pct}%</span>
-                        </div>
-                        <div
-                          role="progressbar"
-                          aria-label={`${v.title} progress`}
-                          aria-valuenow={pct}
-                          aria-valuemin={0}
-                          aria-valuemax={100}
-                          className="h-1 bg-surface-raised rounded-full overflow-hidden"
-                        >
-                          <div
-                            className="h-full bg-accent rounded-full"
-                            style={{ width: `${pct}%` }}
-                          />
-                        </div>
-                        <button
-                          className="video-action"
-                          onClick={() => onSelectVideo(v.id)}
-                        >
-                          <Play size={15} />
-                          <span>
-                            {isComplete(v)
-                              ? 'Review Practice'
-                              : started
-                                ? 'Continue Practice'
-                                : 'Start Practice'}
-                          </span>
-                          <ArrowRight size={16} className="ml-auto" />
-                        </button>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
+          <div className="library-list" ref={list}>
+            {!isError && visibleVideos.slice(currentPage*pageSize,(currentPage+1)*pageSize).map(v => {
+              const pct = v.segment_count ? Math.round(100 * v.completed_count / v.segment_count) : 0;
+              const started = Boolean(v.completed_count || v.last_segment_id);
+              return <article key={v.id} className="library-row">
+                {v.has_thumbnail && <img loading="lazy" className="library-thumb" alt="" src={apiClient.getThumbnailUrl(v.id)} />}
+                <div className="min-w-0 flex-1"><h3 className="font-semibold truncate" title={v.title}>{v.title}</h3>
+                  <p className="text-xs text-text-secondary flex flex-wrap gap-x-3 gap-y-1">
+                    {v.channel && <span>{v.channel}</span>}<span>{formatDuration(v.duration_seconds)}</span>
+                    <span>{v.completed_count} / {v.segment_count} sentences</span>
+                    {v.source_type === 'unavailable' && <span>Media unavailable</span>}</p></div>
+                <div className="row-progress" role="progressbar" aria-label={v.title + ' progress'} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+                  <span>{pct}%</span><progress max={100} value={pct}/></div>
+                <button className="secondary-button row-action" onClick={() => onSelectVideo(v.id)}><Play size={14}/>{isComplete(v) ? 'Review Practice' : started ? 'Continue Practice' : 'Start Practice'}</button>
+                <details className="relative"><summary className="quiet-button cursor-pointer" aria-label={'Options for ' + v.title}><MoreHorizontal size={18}/></summary>
+                  <button className="row-menu" onClick={event => { event.currentTarget.closest('details')?.removeAttribute('open'); setRemoveError(''); setVideoToRemove(v); }}>Remove {v.title} from library</button></details>
+              </article>;
+            })}
           </div>
+          {pageCount > 1 && <nav className="library-pages" aria-label="Library pages">
+            <button className="quiet-button" disabled={!currentPage} onClick={()=>setPage(currentPage-1)}>Previous</button>
+            <span>{currentPage*pageSize+1}–{Math.min((currentPage+1)*pageSize,visibleVideos.length)} of {visibleVideos.length}</span>
+            <button className="quiet-button" disabled={currentPage+1===pageCount} onClick={()=>setPage(currentPage+1)}>Next</button></nav>}
         </section>
-        <footer className="text-xs text-text-secondary border-t border-border-subtle pt-6 pb-4 flex flex-wrap justify-between gap-3">
-          <span>Small steps sound better every day.</span>
-          <span>FluentTube · Your personal English practice space</span>
-        </footer>
       </main>
       <VideoLoaderModal
+        key={importVisit}
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         initialJobId={pendingJobId}

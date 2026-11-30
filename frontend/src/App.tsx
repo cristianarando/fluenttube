@@ -7,6 +7,8 @@ import { PhoneticsLab } from './components/PhoneticsLab';
 import { OpenWordAtlas, type WordReading } from './components/phoneticsNavigation';
 import { useStudyStore } from './stores/useStudyStore';
 import { SettingsPage } from './pages/SettingsPage';
+import { OpenGrammar } from './grammar/GrammarButton';
+const GrammarReader = React.lazy(() => import('./grammar/GrammarReader'));
 
 type ViewState =
   | { type: 'library' }
@@ -29,7 +31,8 @@ function parseHashRoute(): ViewState {
 }
 
 export const AppContent: React.FC = () => {
-  const [labOpen, setLabOpen] = useState(false);
+  const [workspace, setWorkspace] = useState<'phonetics'|'grammar'|null>(null);
+  const trigger = React.useRef<HTMLElement | null>(null);
   const [reading, setReading] = useState<WordReading>();
   const isRecording = useStudyStore(state => state.isRecording);
   const [currentView, setCurrentView] = useState<ViewState>(parseHashRoute);
@@ -57,18 +60,29 @@ export const AppContent: React.FC = () => {
     setCurrentView({ type: 'settings' });
   };
 
-  function openLab(word?: WordReading) {
+  function openReference(kind: 'phonetics'|'grammar', opener: HTMLElement | null) {
     if (isRecording) return;
-    document.querySelectorAll('video,audio').forEach(media => (media as HTMLMediaElement).pause());
-    setReading(word); setLabOpen(true);
+    document.querySelectorAll<HTMLMediaElement>('video,audio').forEach(media => { if (!media.paused) media.pause(); });
+    trigger.current=opener;
+    setWorkspace(kind);
   }
-  return <OpenWordAtlas.Provider value={isRecording ? null : openLab}>
-    {currentView.type === 'study' ? <StudyPage videoId={currentView.videoId} onBackToLibrary={navigateToLibrary} />
+  function openLab(word?: WordReading) {
+    setReading(word);
+    openReference('phonetics', document.activeElement as HTMLElement | null);
+  }
+  function closeReference() {
+    setWorkspace(null);
+    requestAnimationFrame(()=>{ if (trigger.current?.isConnected) trigger.current.focus({preventScroll:true}); });
+  }
+  return <OpenWordAtlas.Provider value={isRecording ? null : openLab}><OpenGrammar.Provider value={opener=>openReference('grammar',opener)}>
+    <div ref={node => { if (node) node.inert = workspace!==null; }}>
+    {currentView.type === 'study' ? <StudyPage key={currentView.videoId} suspended={workspace!==null} videoId={currentView.videoId} onBackToLibrary={navigateToLibrary} />
       : currentView.type === 'settings' ? <SettingsPage onBackToLibrary={navigateToLibrary} />
       : <LibraryPage onSelectVideo={navigateToStudy} onNavigateToSettings={navigateToSettings} />}
-    {currentView.type !== 'study' && <button disabled={isRecording} className="secondary-button fixed bottom-4 right-4 z-40 shadow-lg" onClick={() => openLab()}>Phonetics Lab</button>}
-    {labOpen && <PhoneticsLab reading={reading} onClose={() => setLabOpen(false)} />}
-  </OpenWordAtlas.Provider>;
+    </div>
+    {workspace==='phonetics' && <PhoneticsLab reading={reading} onClose={closeReference} />}
+    {workspace==='grammar' && <React.Suspense fallback={<p role="status">Opening Grammar…</p>}><GrammarReader onClose={closeReference}/></React.Suspense>}
+  </OpenGrammar.Provider></OpenWordAtlas.Provider>;
 };
 
 export const App: React.FC = () => {

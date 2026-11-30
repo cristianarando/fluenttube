@@ -32,6 +32,7 @@ export function useKeyboardShortcuts({
     if (!enabled) return;
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.defaultPrevented || document.querySelector('dialog[open], [aria-modal="true"]')) return;
       // Escape: Close modal/drawer
       if (e.key === 'Escape' && onClose) {
         e.preventDefault();
@@ -54,17 +55,17 @@ export function useKeyboardShortcuts({
       }
 
       // Alt+Left / Alt+Right: Segment navigation (blocked during recording)
-      if (e.altKey && e.key === 'ArrowLeft') {
+      if (e.altKey && e.key === 'ArrowLeft' && onPrevSegment) {
         e.preventDefault(); // Prevent browser back navigation
-        if (!isRecording && onPrevSegment) {
+        if (!isRecording) {
           onPrevSegment();
         }
         return;
       }
 
-      if (e.altKey && e.key === 'ArrowRight') {
+      if (e.altKey && e.key === 'ArrowRight' && onNextSegment) {
         e.preventDefault(); // Prevent browser forward navigation
-        if (!isRecording && onNextSegment) {
+        if (!isRecording) {
           onNextSegment();
         }
         return;

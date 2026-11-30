@@ -23,7 +23,7 @@ describe('LibraryPage Component', () => {
 
     expect(await screen.findByText('Your study library is empty')).toBeInTheDocument();
     expect(screen.getByText(/Upload an MP4 or WebM file with English speech/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /import your first video/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /import a video/i })).toBeInTheDocument();
   });
 
   it('renders video cards with metadata, duration, and completion progress', async () => {
@@ -62,7 +62,7 @@ describe('LibraryPage Component', () => {
     const handleSelectVideo = vi.fn();
     renderWithQueryClient(<LibraryPage onSelectVideo={handleSelectVideo} />);
 
-    expect(await screen.findByText('Never Gonna Give You Up')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', {name: 'Never Gonna Give You Up', level: 3})).toBeInTheDocument();
     expect(screen.getByText('Rick Astley')).toBeInTheDocument();
     expect(screen.getByText('03:32')).toBeInTheDocument(); // 212s = 03:32
     expect(screen.getByText('5 / 20 sentences')).toBeInTheDocument();
@@ -91,7 +91,7 @@ describe('LibraryPage Component', () => {
       expect(screen.getByText('Your study library is empty')).toBeInTheDocument();
     });
 
-    const topImportBtn = screen.getByRole('button', { name: /^import video$/i });
+    const topImportBtn = screen.getByRole('button', { name: /^import a video$/i });
     fireEvent.click(topImportBtn);
 
     expect(await screen.findByRole('dialog')).toBeInTheDocument();
@@ -139,7 +139,7 @@ describe('LibraryPage Component', () => {
     const search = await screen.findByRole('textbox', { name: 'Search videos' });
     fireEvent.change(search, { target: { value: ' LEARNING LAB ' } });
     expect(screen.getAllByRole('article')).toHaveLength(2);
-    expect(screen.queryByRole('heading', { name: 'Travel stories' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Travel stories', level: 3 })).not.toBeInTheDocument();
     fireEvent.change(search, { target: { value: 'not in library' } });
     expect(screen.getByText('No videos match just yet')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Clear search and filters' }));
@@ -166,7 +166,7 @@ describe('LibraryPage Component', () => {
     await screen.findByRole('textbox', { name: 'Search videos' });
     fireEvent.change(screen.getByLabelText('Sort videos'), { target: { value: 'shortest' } });
     expect(within(screen.getAllByRole('article')[0]).getByRole('heading')).toHaveTextContent('A new beginning');
-    fireEvent.click(screen.getByRole('button', { name: 'Pick up where you left off' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Continue studying' }));
     expect(select).toHaveBeenCalledWith(11);
   });
 
@@ -179,10 +179,24 @@ describe('LibraryPage Component', () => {
     expect(getVideos).toHaveBeenCalledWith(100, 1);
   });
 
+  it('pages long libraries and searches the entire collection from a later page', async () => {
+    const items = Array.from({length:40}, (_,i)=>({...libraryVideos[0],id:i+1,title:'Lesson '+(i+1)}));
+    vi.spyOn(apiClient,'getVideos').mockResolvedValue({items,total:items.length});
+    renderWithQueryClient(<LibraryPage onSelectVideo={vi.fn()}/>);
+    const pages = within(await screen.findByRole('navigation',{name:'Library pages'}));
+    const initial = screen.getAllByRole('article').length;
+    expect(initial).toBeLessThan(items.length);
+    fireEvent.click(pages.getByRole('button',{name:'Next'}));
+    expect(within(screen.getAllByRole('article')[0]).getByRole('heading')).toHaveTextContent('Lesson '+(initial+1));
+    fireEvent.change(screen.getByLabelText('Search videos'),{target:{value:'Lesson 40'}});
+    expect(within(screen.getByRole('article')).getByRole('heading')).toHaveTextContent('Lesson 40');
+    expect(screen.queryByRole('navigation',{name:'Library pages'})).toBeNull();
+  });
+
   it('shows a local source without requesting a remote thumbnail', async () => {
     vi.spyOn(apiClient, 'getVideos').mockResolvedValue({ items: [{ ...libraryVideos[0], source_key: 'local:example', source_type: 'local', channel: 'Local video' }], total: 1 });
     const { container } = renderWithQueryClient(<LibraryPage onSelectVideo={vi.fn()} />);
-    expect(await screen.findAllByText('Local video')).toHaveLength(2);
+    expect(await screen.findByText('Local video')).toBeVisible();
     expect(container.querySelector('img')).toBeNull();
   });
 

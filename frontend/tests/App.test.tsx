@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import App from '../src/App';
 import { apiClient } from '../src/api/client';
@@ -82,7 +82,7 @@ describe('App Component & Routing', () => {
     expect(titles.length).toBeGreaterThanOrEqual(1);
 
     // Click "Start Practice"
-    const startBtn = screen.getByRole('button', { name: /start practice/i });
+    const startBtn = within(screen.getByRole('article')).getByRole('button', { name: /start practice/i });
     fireEvent.click(startBtn);
 
     // Navigates to study view

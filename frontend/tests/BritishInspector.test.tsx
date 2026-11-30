@@ -60,7 +60,7 @@ describe('BritishInspector Component & Contextual Dictionary', () => {
     expect(screen.getByText(/Click any word or select text/i)).toBeInTheDocument();
   });
 
-  it('triggers 1-click lookup and renders contextual meaning and translation', async () => {
+  it('looks up the word locally and requests contextual meaning only on demand', async () => {
     const openAtlas = vi.fn();
     const vocabSpy = vi
       .spyOn(apiClient, 'explainVocabulary')
@@ -87,6 +87,8 @@ describe('BritishInspector Component & Contextual Dictionary', () => {
       /></OpenWordAtlas.Provider>
     );
 
+    expect(vocabSpy).not.toHaveBeenCalled();
+    fireEvent.click(await screen.findByRole('button', {name: 'Explain this word in context'}));
     await waitFor(() => {
       expect(vocabSpy).toHaveBeenCalledWith({
         segment_id: 101,
@@ -132,6 +134,7 @@ describe('BritishInspector Component & Contextual Dictionary', () => {
       />
     );
 
+    fireEvent.click(await screen.findByRole('button', {name: 'Explain this word in context'}));
     await waitFor(() => {
       expect(screen.getByText(/Optional tutor unavailable/i)).toBeInTheDocument();
       expect(screen.getByText(/Check your tutor settings/i)).toBeInTheDocument();
@@ -162,6 +165,7 @@ it('shows dictionary, variants and editorial status while the tutor is pending',
   expect(screen.getByText('UK /riːd/')).toBeInTheDocument();
   expect(screen.getByText('UK /red/')).toBeInTheDocument();
   expect(screen.queryByText(/review pending|Pronunciation source|fluenttube-original-gb-seed/)).toBeNull();
+  fireEvent.click(await screen.findByRole('button', {name: 'Explain this word in context'}));
   expect(screen.getByRole('status')).toHaveTextContent('Loading contextual');
 });
 
@@ -230,6 +234,8 @@ it('prioritises the contextual grammatical use and puts unrelated senses behind 
     { part_of_speech: 'preposition', meaning: 'Responsible for the origin of something.', examples: ['Who is behind these memes?'], lemma: 'behind' },
   ] });
   render(<BritishInspector {...inspectorProps} selectedWord="behind" />);
+  fireEvent.click(await screen.findByRole('button', {name: 'Explain this word in context'}));
+  await waitFor(() => expect(screen.getByText('Other uses of this word')).toBeVisible());
   expect(await screen.findByText('Responsible for the origin of something.')).toBeVisible();
   expect(screen.getByText('The part of the body you sit on.')).not.toBeVisible();
   expect(screen.getByText('Other uses of this word')).toBeVisible();

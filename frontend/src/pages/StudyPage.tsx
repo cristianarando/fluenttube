@@ -1,3 +1,5 @@
+import {useMistakeReview} from '../hooks/useMistakeReview';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import React, { useEffect, useRef, useState, useCallback, useContext } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
@@ -21,25 +23,29 @@ import {
 import { apiClient } from '../api/client';
 import { useStudyStore, StudyStep } from '../stores/useStudyStore';
 import { SegmentList } from '../components/SegmentList';
+import { TranscriptEditor } from '../components/TranscriptEditor';
 import { VideoPlayer, VideoPlayerRef } from '../components/VideoPlayer';
 import { DictationBox } from '../components/DictationBox';
 import { ShadowingStudio } from '../components/ShadowingStudio';
 import { GrammarTutorDrawer } from '../components/GrammarTutorDrawer';
 import { OpenWordAtlas } from '../components/phoneticsNavigation';
+import { GrammarButton } from '../grammar/GrammarButton';
 import { BritishInspector } from '../components/BritishInspector';
 import { useKeyboardShortcuts } from '../hooks/useKeyboardShortcuts';
 import { PlayerAdapter } from '../player/types';
 import { TutorExplanationDTO } from '../api/types';
-import { useSettingsStore } from '../stores/useSettingsStore';
+import { requestExplanation } from '../api/explanation';
 
 export interface StudyPageProps {
   videoId: number;
+  suspended?: boolean;
   onBackToLibrary: () => void;
   customPlayerAdapter?: PlayerAdapter;
 }
 
 export const StudyPage: React.FC<StudyPageProps> = ({
   videoId,
+  suspended = false,
   onBackToLibrary,
   customPlayerAdapter,
 }) => {
@@ -68,20 +74,22 @@ export const StudyPage: React.FC<StudyPageProps> = ({
   const [isLoadingTutor, setIsLoadingTutor] = useState<boolean>(false);
   const [tutorError, setTutorError] = useState<string | null>(null);
   const [isInspectorOpen, setIsInspectorOpen] = useState(false);
-  const explanationLanguage = useSettingsStore(s => s.explanationLanguage);
+
 
   const playerRef = useRef<VideoPlayerRef>(null);
   const tutorTriggerRef = useRef<HTMLButtonElement>(null);
   const pendingAutoPlayRef = useRef<boolean>(false);
   const pendingNavigationRef = useRef<(() => void) | null>(null);
   const inspectorRef = useRef<HTMLElement>(null);
+  const recordingDialog = useRef<HTMLDivElement>(null);
+  useDialogFocus(recordingDialog, showRecordingWarning, () => setShowRecordingWarning(false));
 
   useEffect(() => {
     if (isInspectorOpen) inspectorRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
   }, [isInspectorOpen, selectedWord]);
 
   useEffect(() => {
-    if (!isInspectorOpen) return;
+    if (!isInspectorOpen || suspended) return;
     const onOutside = (event: PointerEvent) => {
       if (event.target instanceof Node && !inspectorRef.current?.contains(event.target)) setIsInspectorOpen(false);
     };
@@ -94,7 +102,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
       document.removeEventListener('pointerdown', onOutside, true);
       document.removeEventListener('keydown', onEscape);
     };
-  }, [isInspectorOpen]);
+  }, [isInspectorOpen, suspended]);
 
   const { data: fetchedVideo, isLoading, isError, error } = useQuery({
     queryKey: ['video', videoId],
@@ -113,8 +121,15 @@ export const StudyPage: React.FC<StudyPageProps> = ({
   const isRetrying = useStudyStore(s => s.retryingSegmentId) === activeSegmentId;
   const isSegmentUnlocked = activeSegment ? Boolean((activeSegment.completed || activeSegment.revealed) && !isRetrying) : false;
   const totalSegments = currentVideo?.segments.length ?? 0;
-  const isLastSegment = activePosition >= totalSegments - 1;
-  const isFirstSegment = activePosition <= 0;
+  const review = useMistakeReview(videoId, suspended);
+  const reviewIndex = activeSegmentId == null ? -1 : review.sentences.indexOf(activeSegmentId);
+  const isLastSegment = reviewIndex >= 0 ? reviewIndex === review.sentences.length-1 : activePosition >= totalSegments - 1;
+  const isFirstSegment = reviewIndex >= 0 ? reviewIndex === 0 : activePosition <= 0;
+  const [speechSegment,setSpeechSegment] = useState<number | null>(null);
+  useEffect(() => {
+    if (activeStep === 'shadow') setSpeechSegment(activeSegmentId);
+    else if (speechSegment !== activeSegmentId) setSpeechSegment(null);
+  }, [activeStep,activeSegmentId,speechSegment]);
   const activeTutorSegmentRef = useRef<number | null>(null);
 
   // Reset selected word and explanation when switching segments (F-12)
@@ -134,7 +149,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
     setIsLoadingTutor(true);
     setTutorError(null);
     try {
-      const res = await apiClient.explainSegment(reqSegmentId, explanationLanguage);
+      const res = await requestExplanation(reqSegmentId, activeSegment.text);
       if (activeTutorSegmentRef.current === reqSegmentId) {
         setTutorExplanation(res);
       }
@@ -155,7 +170,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
         setIsLoadingTutor(false);
       }
     }
-  }, [activeSegment, explanationLanguage]);
+  }, [activeSegment]);
 
   const changeStep = (step: StudyStep) => {
     if (isRecording && step !== activeStep) {
@@ -167,24 +182,25 @@ export const StudyPage: React.FC<StudyPageProps> = ({
     setActiveStep(step);
   };
 
-  // Handle switching segment
-  const handleSelectSegment = (segmentId: number) => {
-    if (isRecording) {
-      pendingNavigationRef.current = () => {
-        const result = selectSegment(segmentId);
-        if (result.success && currentVideo) apiClient.updateVideoProgress(currentVideo.id, segmentId).catch(() => {});
-      };
-    }
-    const res = selectSegment(segmentId);
-    if (res.success && video) {
-      apiClient.updateVideoProgress(video.id, segmentId).catch((err) => {
-        console.warn('Failed to update progress on server:', err);
-      });
-    }
+  // Serialize writes so that a delayed request cannot overwrite the last sentence.
+  const pendingProgress = useRef(Promise.resolve());
+  const lastProgress = useRef<number | null>(null);
+  useEffect(() => {
+    if (!activeSegment || activeSegment.id === lastProgress.current || suspended) return;
+    const id = activeSegment.id;
+    lastProgress.current = id;
+    pendingProgress.current = pendingProgress.current.then(async () => {
+      await apiClient.updateVideoProgress(videoId, id);
+    }).catch(() => { if (lastProgress.current === id) lastProgress.current = null; });
+  }, [activeSegment?.id, videoId, suspended]);
+  const handleSelectSegment = (id: number) => {
+    if (isRecording) pendingNavigationRef.current = () => { selectSegment(id); };
+    selectSegment(id);
   };
 
   const handleNextSegment = (autoPlay = false) => {
     if (isLastSegment || !video) return;
+    if (reviewIndex >= 0) { void review.open(review.sentences[reviewIndex + 1]); return; }
     const nextSeg = video.segments[activePosition + 1];
     if (nextSeg) {
       if (autoPlay && typeof document !== 'undefined' && !document.hidden && !isRecording) {
@@ -196,6 +212,10 @@ export const StudyPage: React.FC<StudyPageProps> = ({
 
   // Continuous dictation: automatically play next sentence once segment bounds commit (F-02)
   useEffect(() => {
+    if (suspended) {
+      pendingAutoPlayRef.current = false;
+      return;
+    }
     if (pendingAutoPlayRef.current && activeSegment && !isRecording) {
       pendingAutoPlayRef.current = false;
       if (typeof document !== 'undefined' && document.hidden) return;
@@ -204,10 +224,11 @@ export const StudyPage: React.FC<StudyPageProps> = ({
       }, 70);
       return () => window.clearTimeout(t);
     }
-  }, [activeSegmentId, activeSegment, isRecording]);
+  }, [activeSegmentId, activeSegment, isRecording, suspended]);
 
   const handlePrevSegment = () => {
     if (isFirstSegment || !video) return;
+    if (reviewIndex >= 0) { void review.open(review.sentences[reviewIndex - 1]); return; }
     const prevSeg = video.segments[activePosition - 1];
     if (prevSeg) {
       handleSelectSegment(prevSeg.id);
@@ -216,7 +237,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
 
   const handleBackToLibrary = () => {
     const returnToLibrary = () => {
-      queryClient.invalidateQueries({ queryKey: ['videos'] });
+      void pendingProgress.current.then(() => queryClient.invalidateQueries({ queryKey: ['videos'] }));
       onBackToLibrary();
     };
     if (isRecording) {
@@ -229,7 +250,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
 
   // Keyboard shortcuts map
   useKeyboardShortcuts({
-    enabled: !isTutorOpen,
+    enabled: !suspended && !isTutorOpen && !showRecordingWarning && !review.busy,
     onReplay: () => playerRef.current?.replay(),
     onPrevSegment: handlePrevSegment,
     onNextSegment: () => handleNextSegment(false),
@@ -249,6 +270,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
       {/* Recording Warning Modal */}
       {showRecordingWarning && (
         <div
+          ref={recordingDialog}
           role="dialog"
           aria-modal="true"
           aria-labelledby="recording-warning-title"
@@ -532,24 +554,24 @@ export const StudyPage: React.FC<StudyPageProps> = ({
                     }`}
                   >
                     <Sparkles className="w-3.5 h-3.5" />
-                    <span>Explain sentence</span>
+                    <span>Explain this sentence</span>
                   </button>
                 </div>
               </div>
 
               <div id="practice-panel" role="tabpanel" aria-labelledby={`step-${activeStep}`} className="space-y-4">
-              {activeStep === 'listen' && activeSegment && <div className="bg-surface border border-border rounded-panel p-6 sm:p-8 space-y-5">
-                <span className="guide-icon"><Headphones size={22} /></span>
-                <div><p className="eyebrow mb-3">STEP 01 · GET THE SOUND</p><h2 className="text-2xl font-semibold tracking-tight">First, just listen.</h2><p className="text-sm text-text-secondary leading-relaxed mt-3">Play this short sentence a few times. Focus on the sounds and rhythm. You don’t need to catch every word yet.</p></div>
-                <button className="secondary-button" onClick={() => playerRef.current?.replay()}><Play size={17} />Listen to this sentence</button>
-                <p className="text-xs text-text-secondary">Too fast? Slow the video down with the speed controls below it.</p>
-                <button className="primary-button w-full" onClick={() => changeStep('dictate')}>I’m ready to write<ChevronRight size={17} /></button>
+              {activeStep === 'listen' && activeSegment && <div className="listen-panel"><h2><Headphones size={20}/> First, just listen.</h2>
+                <p>Listen for the rhythm of the sentence. You can slow it down below the video.</p>
+                <div><button className="secondary-button" onClick={() => playerRef.current?.replay()}><Play size={16}/>Listen to this sentence</button>
+                  <button className="primary-button" onClick={() => changeStep('dictate')}>I’m ready to write<ChevronRight size={16}/></button></div>
               </div>}
               {/* Keep drafts and sessions intact while switching activities. */}
               <div hidden={activeStep !== 'dictate'}>
               {activeSegment ? (
                 <DictationBox
-                  isActive={activeStep === 'dictate' && !isTutorOpen && !showRecordingWarning}
+                  key={activeSegment.id + activeSegment.text}
+                  onReplay={() => playerRef.current?.replay()}
+                  isActive={!suspended && activeStep === 'dictate' && !isTutorOpen && !showRecordingWarning}
                   segment={activeSegment}
                   onNext={handleNextSegment}
                   isLastSegment={isLastSegment}
@@ -565,16 +587,29 @@ export const StudyPage: React.FC<StudyPageProps> = ({
               </div>
 
               <div hidden={activeStep !== 'shadow'} className="space-y-4">
-              <ShadowingStudio
+              {(activeStep === 'shadow' || (activeSegmentId != null && speechSegment === activeSegmentId)) && <ShadowingStudio
+                key={activeSegment?.text}
                 segment={activeSegment}
                 onListenOriginal={() => playerRef.current?.replay()}
                 onBeforeRecord={() => playerRef.current?.pause()}
-              />
+              />}
               </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-xs text-text-secondary"><span>Take your time. Your progress is saved as you practice.</span><div className="flex flex-wrap items-center gap-3"><button className="quiet-button" disabled={isRecording || !openPhoneticsLab} onClick={() => openPhoneticsLab?.()}>Phonetics Lab</button><button className="quiet-button" aria-expanded={isInspectorOpen} onClick={() => setIsInspectorOpen(!isInspectorOpen)}><BookOpen size={16} />Vocabulary & study notes</button></div></div>
-              {video.completed_count === video.segment_count && video.segment_count > 0 && <div role="status" className="bg-accent/10 border border-accent/30 rounded-panel p-5"><h2 className="font-semibold text-accent">You’ve practiced every sentence. Nicely done.</h2><p className="text-sm text-text-secondary mt-2">Review a sentence, try speaking it, or pick a new video.</p><button className="primary-button mt-4" onClick={handleBackToLibrary}>Back to your library<ChevronRight size={16} /></button></div>}
+              <div className="study-tools flex flex-wrap items-center justify-end gap-2 text-xs text-text-secondary">
+                {review.message && <p role="status">{review.message}</p>}
+                {reviewIndex >= 0 ? <><span>Review {reviewIndex+1} of {review.sentences.length}</span><button className="quiet-button" onClick={()=>review.reset('Review finished.')}>Finish review</button></> :
+                  <button className="quiet-button" disabled={isRecording || review.busy} onClick={()=>void review.open()}>Practise my mistakes</button>}
+                {activeSegment && <TranscriptEditor key={activeSegment.id} segment={activeSegment} disabled={isRecording || review.busy} onSave={updated=>{
+                  useStudyStore.getState().forgetVideo(-1,[activeSegment.id]); setVideo(updated); setActiveStep('dictate');
+                  queryClient.setQueryData(['video',videoId],updated); void queryClient.invalidateQueries({queryKey:['videos']});
+                  activeTutorSegmentRef.current = null; setTutorExplanation(null); setIsInspectorOpen(false); review.reset(); setSpeechSegment(null);
+                }}/>}
+                <button className="quiet-button" disabled={isRecording || review.busy || !openPhoneticsLab} onClick={() => openPhoneticsLab?.()}>Phonetics Lab</button>
+                <GrammarButton disabled={isRecording || review.busy}/>
+                <button className="quiet-button" aria-expanded={isInspectorOpen} onClick={() => setIsInspectorOpen(!isInspectorOpen)}><BookOpen size={16}/>Vocabulary &amp; study notes</button>
+              </div>
+              {video.completed_count === video.segment_count && video.segment_count > 0 && <div role="status" className="study-complete"><h2 className="font-semibold text-accent">You’ve practiced every sentence. Nicely done.</h2><button className="secondary-button" onClick={handleBackToLibrary}>Back to your library<ChevronRight size={16} /></button></div>}
             </section>
 
             {/* COLUMN 3: RIGHT (Fixed British Study Inspector) */}

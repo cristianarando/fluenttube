@@ -1,3 +1,4 @@
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Loader2, AlertCircle, CheckCircle2, ArrowRight, RotateCcw, FileVideo } from 'lucide-react';
 import { apiClient } from '../api/client';
@@ -41,7 +42,6 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
   const [submitError, setSubmitError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const closeRef = useRef<() => void>(() => {});
   const isModalOpenRef = useRef(isOpen);
 
   useEffect(() => {
@@ -66,6 +66,7 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
     onSucceeded: (result) => {
       localStorage.removeItem('fluenttube_pending_job_id');
       queryClient.invalidateQueries({ queryKey: ['videos'] });
+      queryClient.invalidateQueries({ queryKey: ['imports'] });
       const videoId = result?.video_id as number | undefined;
       // If modal was closed by user, do not force unwanted navigation
       if (isModalOpenRef.current && videoId) {
@@ -75,6 +76,7 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
       setActiveJobId(null);
     },
     onFailed: (_error, failedJob) => {
+      queryClient.invalidateQueries({ queryKey: ['imports'] });
       if (failedJob.kind === 'local_ingest' && failedJob.error?.details?.can_resume !== false) localStorage.setItem('fluenttube_pending_job_id', failedJob.id);
       else {
         localStorage.removeItem('fluenttube_pending_job_id');
@@ -89,35 +91,14 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
     setSelectedFile(null);
     onClose();
   };
-  closeRef.current = handleClose;
-
+  useDialogFocus(dialogRef, isOpen, handleClose, inputRef);
   useEffect(() => {
-    if (!isOpen) return;
-    const previousFocus = document.activeElement as HTMLElement | null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const timer = window.setTimeout(() => {
-      const focusable = dialogRef.current?.querySelector<HTMLElement>('input:not([disabled]), button:not([disabled])');
-      (inputRef.current ?? focusable)?.focus();
-    }, 0);
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') { event.preventDefault(); closeRef.current(); }
-      if (event.key !== 'Tab') return;
-      const controls = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), a[href], select:not([disabled])') ?? []).filter(el => el.getClientRects().length > 0);
-      const first = controls[0];
-      const last = controls[controls.length - 1];
-      if (!first) return;
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.clearTimeout(timer);
-      document.body.style.overflow = previousOverflow;
-      document.removeEventListener('keydown', onKeyDown);
-      previousFocus?.focus();
-    };
-  }, [isOpen]);
+    if ((jobError as {statusCode?: number} | null)?.statusCode === 404) {
+      if (localStorage.getItem('fluenttube_pending_job_id') === activeJobId) localStorage.removeItem('fluenttube_pending_job_id');
+      setActiveJobId(null);
+      setSubmitError('This saved import is no longer available. Choose another file.');
+    }
+  }, [jobError, activeJobId]);
 
   const handleReset = () => {
     localStorage.removeItem('fluenttube_pending_job_id');
@@ -137,6 +118,7 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
       const response = await apiClient.uploadVideo(selectedFile);
       if (response.job_id) {
         setActiveJobId(response.job_id);
+        queryClient.invalidateQueries({queryKey:['imports']});
         localStorage.setItem('fluenttube_pending_job_id', response.job_id);
         setSelectedFile(null);
       }
@@ -156,11 +138,22 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
     try {
       const resumed = await apiClient.resumeLocalJob(activeJobId);
       queryClient.setQueryData(['job', resumed.id], resumed);
+      queryClient.invalidateQueries({queryKey:['imports']});
       localStorage.setItem('fluenttube_pending_job_id', resumed.id);
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : 'The saved import could not be continued.');
     } finally { setIsSubmitting(false); }
   };
+  async function discardImport() {
+    if (!activeJobId || !window.confirm('Discard the saved copy and its transcription progress?')) return;
+    setIsSubmitting(true);
+    try {
+      await apiClient.discardImport(activeJobId);
+      handleReset();
+      await queryClient.invalidateQueries({queryKey: ['imports']});
+    } catch (error) { setSubmitError(error instanceof Error ? error.message : 'Could not discard import.'); }
+    finally { setIsSubmitting(false); }
+  }
   const failed = job?.status === 'failed';
   const canResumeLocal = failed && job?.kind === 'local_ingest' && job?.error?.details?.can_resume !== false;
   const failure = importFailure(job?.error?.code ?? '', job?.error?.message ?? '');
@@ -294,8 +287,9 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
                   </p>
                   <p className="pl-6 text-xs">Your library and previous progress are safe.</p>
                   <div className="flex flex-wrap gap-2 pt-2">
-                    {canResumeLocal && <button className="primary-button" disabled={isSubmitting} onClick={() => { void resumeLocalImport(); }}><RotateCcw size={15} />{isSubmitting ? 'Continuing…' : 'Continue processing'}</button>}
+                    {canResumeLocal && <button className="primary-button" disabled={isSubmitting} onClick={() => { void resumeLocalImport(); }}><RotateCcw size={15} />{isSubmitting ? 'Continuing…' : 'Continue import'}</button>}
                   </div>
+                  <button className="quiet-button" disabled={isSubmitting} onClick={discardImport}>Discard import</button>
                   {submitError && <p className="text-danger">{submitError}</p>}
                 </div>
               )}

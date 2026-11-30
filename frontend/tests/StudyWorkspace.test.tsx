@@ -198,27 +198,27 @@ describe('StudyPage Workspace Integration', () => {
     renderWithQueryClient(<StudyPage videoId={5} onBackToLibrary={vi.fn()} />);
     await screen.findByText('Sentence 2 of 2');
 
-    const textarea = screen.getByPlaceholderText(/transcribe the sentence here/i);
+    const textarea = () => screen.getByRole('textbox',{name:'Type what you hear'});
 
     // Type a draft for Sentence 2
-    fireEvent.change(textarea, { target: { value: 'Draft for sentence two' } });
-    expect(textarea).toHaveValue('Draft for sentence two');
+    fireEvent.change(textarea(), { target: { value: 'Draft for sentence two' } });
+    expect(textarea()).toHaveValue('Draft for sentence two');
 
     // Navigate to Sentence 1
     const prevBtn = screen.getByRole('button', { name: /previous sentence/i });
     fireEvent.click(prevBtn);
     expect(screen.getByText('Sentence 1 of 2')).toBeInTheDocument();
-    expect(textarea).toHaveValue('');
+    expect(textarea()).toHaveValue('');
 
     // Type draft for Sentence 1
-    fireEvent.change(textarea, { target: { value: 'Sentence one draft' } });
-    expect(textarea).toHaveValue('Sentence one draft');
+    fireEvent.change(textarea(), { target: { value: 'Sentence one draft' } });
+    expect(textarea()).toHaveValue('Sentence one draft');
 
     // Navigate back to Sentence 2 and verify draft was restored
     const nextBtn = screen.getByRole('button', { name: /next sentence/i });
     fireEvent.click(nextBtn);
     expect(screen.getByText('Sentence 2 of 2')).toBeInTheDocument();
-    expect(textarea).toHaveValue('Draft for sentence two');
+    expect(textarea()).toHaveValue('Draft for sentence two');
   });
 
   it('renders disabled action buttons with clear tooltip reasons', async () => {
@@ -362,6 +362,35 @@ describe('StudyPage Workspace Integration', () => {
     fireEvent.click(toggle);
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(screen.queryByRole('region', { name: 'British Study Inspector' })).toBeNull();
+  });
+
+  it('keeps the underlying draft, step and sentence while the atlas owns the keyboard', async () => {
+    vi.spyOn(apiClient, 'getVideo').mockResolvedValue(mockVideoDetail);
+    const progress = vi.spyOn(apiClient, 'updateVideoProgress').mockResolvedValue({last_segment_id:502,last_opened_at:'2026-11-29'});
+    const {rerender} = renderWithQueryClient(<StudyPage videoId={5} onBackToLibrary={vi.fn()} />);
+    const draft = await screen.findByLabelText('Type what you hear');
+    fireEvent.change(draft, {target:{value:'my draft'}});
+    await waitFor(() => expect(progress).toHaveBeenCalled());
+    progress.mockClear();
+    rerender(<StudyPage videoId={5} suspended onBackToLibrary={vi.fn()} />);
+    fireEvent.keyDown(window,{altKey:true, key:'ArrowLeft'});
+    expect(useStudyStore.getState().activeSegmentId).toBe(502);
+    expect(useStudyStore.getState().activeStep).toBe('dictate');
+    expect(draft).toHaveValue('my draft');
+    expect(progress).not.toHaveBeenCalled();
+  });
+
+  it('opens a fresh mistake review and defers oral history until Speak', async () => {
+    vi.spyOn(apiClient, 'getVideo').mockResolvedValue(mockVideoDetail);
+    vi.spyOn(apiClient, 'getMistakes').mockResolvedValue({segment_ids:[501]});
+    const history=vi.spyOn(apiClient, 'getShadowingAttempts').mockResolvedValue({items:[],total:0});
+    renderWithQueryClient(<StudyPage videoId={5} onBackToLibrary={vi.fn()} />);
+    fireEvent.click(await screen.findByRole('button',{name:'Practise my mistakes'}));
+    expect(await screen.findByText('Review 1 of 1')).toBeVisible();
+    expect(useStudyStore.getState().retryingSegmentId).toBe(501);
+    expect(history).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button',{name:'Finish review'}));
+    expect(await screen.findByText('Review finished.')).toBeVisible();
   });
 
 });
