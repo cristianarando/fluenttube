@@ -166,6 +166,27 @@ def test_pitch_register_invariance_and_silence(tmp_path):
     json.dumps(result, allow_nan=False)
 
 
+def test_timing_survives_short_voicing_and_silence(tmp_path):
+    path = tmp_path / "short.wav"
+    samples = np.zeros(16000, dtype="<i2")
+    samples[4800:6400] = (12000 * np.sin(2 * np.pi * 150 * np.arange(1600) / 16000)).astype("<i2")
+    with wave.open(str(path), "wb") as output:
+        output.setnchannels(1)
+        output.setsampwidth(2)
+        output.setframerate(16000)
+        output.writeframes(samples.tobytes())
+    result = analyze_audio(path)
+    assert result["pitch_range_semitones"] is None
+    assert result["activity_window"] == {"start_seconds": .3, "end_seconds": .4}
+    assert max(result["energy_rms"]) > .1
+    assert len(result["energy_rms"]) <= 240
+    assert result["energy_rms"][0] == result["energy_rms"][-1] == 0
+    write_signal(path, silent=True)
+    silence = analyze_audio(path)
+    assert silence["activity_window"] is None
+    assert not any(silence["energy_rms"])
+
+
 def test_concurrent_capture_replay_and_failed_retry(tmp_path):
     engine = get_engine(f"sqlite:///{tmp_path / 'jobs.db'}")
     init_db(engine)

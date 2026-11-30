@@ -10,14 +10,13 @@ from typing import Optional
 
 from sqlmodel import Session
 
-from backend.app.config import settings
+from backend.app.config import BACKEND_DIR, settings
 from backend.app.models import DictionaryCache
 from backend.app.schemas import DictionaryEntryDTO
 
 logger = logging.getLogger(__name__)
 
-TTS_CACHE_DIR = Path(settings.MEDIA_ROOT) / "tts_uk"
-TTS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+TTS_CACHE_DIR = BACKEND_DIR / settings.MEDIA_ROOT / "tts_uk"
 
 DEFAULT_BRITISH_VOICE = "en-GB-RyanNeural"  # Professional natural UK voice
 
@@ -50,6 +49,7 @@ async def get_or_create_british_audio(
         raise ValueError("Audio synthesis text cannot be empty.")
 
     slug = hashlib.sha256((voice + "\0" + clean_text).encode("utf-8")).hexdigest()
+    TTS_CACHE_DIR.mkdir(parents=True, exist_ok=True)
     file_path = TTS_CACHE_DIR / f"{slug}.mp3"
 
     if file_path.exists() and file_path.stat().st_size > 0:

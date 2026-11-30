@@ -94,3 +94,8 @@ coverage/
 htmlcov/
 *.transcript.json
 *.chunk.wav
+
+# Teaching clips shipped with the offline atlas
+!backend/app/content/audio/*.mp3
+!frontend/public/phonetics/*.ogg
+!frontend/public/phonetics/*.webp

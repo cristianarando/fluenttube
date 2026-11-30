@@ -9,3 +9,10 @@ These datasets ship as local data files in `backend/app/resources/`. They are no
 The IPA dictionaries cover 67,333 distinct spellings in the bundled revisions. WordNet covers 147,306 distinct indexed spellings including compounds. Neither resource covers every proper name, inflection or phrase. Sentence guides show the first reading by default and let the learner select alternatives, without inferring which homograph is intended. Stress markers in Britfone and this UK dataset attach to the stressed vowel. IPA is broad dictionary pronunciation, not an analysis of the recording.
 
 WordNet provides English definitions, parts of speech and examples where its entries contain examples. The optional AI tutor supplies separate contextual English explanations; optional Edge TTS supplies online synthetic audio. These optional services are not used to resolve local dictionary entries.
+
+## Spoken examples in the contrast pilot
+
+- [En-uk-a ship.ogg](https://commons.wikimedia.org/wiki/File:En-uk-a_ship.ogg) by Association Shtooka, Judith Franck · CC BY 3.0 us https://creativecommons.org/licenses/by/3.0/us/deed.en. Original recording, unchanged.
+- [En-uk-a sheep.ogg](https://commons.wikimedia.org/wiki/File:En-uk-a_sheep.ogg) by Association Shtooka, Judith Franck · CC BY 3.0 us https://creativecommons.org/licenses/by/3.0/us/deed.en. Original recording, unchanged.
+
+The packaged MP3 demonstrations use synthetic speech generated from the app’s teaching text. Most use en-GB-RyanNeural. D58 also uses en-GB-SoniaNeural. The American comparison takes in D56, D57 and D59 use en-US-GuyNeural. The three articulation illustrations were generated for this project.

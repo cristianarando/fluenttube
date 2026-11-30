@@ -22,12 +22,37 @@ LESSONS = {lesson["id"]: lesson for lesson in CONTENT["lessons"]}
 UNITS = {u["id"]: u for u in json.loads((Path(__file__).parent.parent / "content" / "phonetics_course.json").read_text(encoding="utf8"))}
 
 
+AUDIO_ROOT = Path(__file__).resolve().parents[1] / "content" / "audio"
+COURSE_AUDIO = json.loads((AUDIO_ROOT.parent / "course_audio.json").read_text(encoding="utf8"))
+PILOT_WORDS = {"ship", "sheep", "fan", "van", "thin", "sin", "sip", "happy"}
+
+
+async def word_audio(word):
+    if word in PILOT_WORDS:
+        return AUDIO_ROOT / (word + ".mp3")
+    return await get_or_create_british_audio(word)
+
+
+@router.get("/examples/{word}")
+def pilot_audio(word: str):
+    if word not in PILOT_WORDS:
+        raise AppException(code="RESOURCE_NOT_FOUND", message="Example not found.", status_code=404)
+    return FileResponse(AUDIO_ROOT / (word + ".mp3"), media_type="audio/mpeg")
+
+
+@router.get("/course/{unit_id}/takes/{index}")
+def course_take(unit_id: str, index: int):
+    if unit_id not in COURSE_AUDIO or not 0 <= index < len(COURSE_AUDIO[unit_id]):
+        raise AppException(code="RESOURCE_NOT_FOUND", message="Example not found.", status_code=404)
+    return FileResponse(AUDIO_ROOT / f"{unit_id}-{index}.mp3", media_type="audio/mpeg")
+
+
 @router.get("/course")
 def course(session: Session = Depends(get_session)):
     history = session.exec(select(PhoneticsReview).where(PhoneticsReview.lesson_id.in_(list(UNITS)))).all()
     completed = {row.lesson_id for row in history if row.correct}
     return [{**{k: u[k] for k in ("id", "title", "example", "instruction", "focus")},
-             "completed": u["id"] in completed} for u in UNITS.values()]
+             "takes": COURSE_AUDIO.get(u["id"], []), "completed": u["id"] in completed} for u in UNITS.values()]
 
 
 def lesson_by_id(lesson_id):
@@ -43,7 +68,7 @@ async def compare_voice(lesson_id: str, audio_file: UploadFile = File(...)):
     from backend.app.services.audio_service import (
         stream_and_validate_upload, convert_to_pcm16k_mono, ensure_temp_dir, safe_cleanup,
     )
-    from backend.app.services.prosody import analyze_audio
+    from backend.app.services.prosody import analyze_audio, VERSION
     from backend.app.services.local_video import extract_audio_chunk
     key = str(uuid4())
     raw = None
@@ -52,13 +77,13 @@ async def compare_voice(lesson_id: str, audio_file: UploadFile = File(...)):
     try:
         raw = await stream_and_validate_upload(audio_file, key)
         await run_in_threadpool(convert_to_pcm16k_mono, raw, recording)
-        example = await get_or_create_british_audio(lesson["word"])
+        example = await word_audio(lesson["word"])
         await run_in_threadpool(extract_audio_chunk, example, reference, 0, 30)
         a = await run_in_threadpool(analyze_audio, reference)
         b = await run_in_threadpool(analyze_audio, recording)
         return {"status": "experimental" if a["status"] == b["status"] == "estimated" else "unscorable",
                 "reference": a, "recording": b, "word": lesson["word"],
-                "normalization_method": "median-semitones-1",
+                "normalization_method": VERSION,
                 "reference_source": "synthetic-en-GB-RyanNeural",
                 "warning_codes": ["DESCRIPTIVE_ONLY_NOT_CALIBRATED"]}
     except AppException:
@@ -81,7 +106,7 @@ def catalog():
 async def lesson_audio(lesson_id: str):
     text = UNITS[lesson_id]["example"] if lesson_id in UNITS else lesson_by_id(lesson_id)["word"]
     try:
-        path = await get_or_create_british_audio(text)
+        path = await word_audio(text)
     except Exception as exc:
         raise AppException(code="AUDIO_UNAVAILABLE", message="British audio is unavailable. Retry when connected.", status_code=503, retryable=True) from exc
     return FileResponse(path, media_type="audio/mpeg", headers={"X-Audio-Source": "edge-tts-en-GB-RyanNeural"})

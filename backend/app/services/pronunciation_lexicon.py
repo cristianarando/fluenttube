@@ -6,31 +6,13 @@ Unknown words never reuse unverified IPA from the legacy cache.
 """
 import unicodedata
 import csv
+import json
 import re
 from pathlib import Path
 from functools import lru_cache
 
 VERSION = "gb-seed-2"
-READINGS = {
-    "car": ["kɑː"], "bird": ["bɜːd"], "lot": ["lɒt"],
-    "thought": ["θɔːt"], "water": ["ˈwɔːtə"], "tomato": ["təˈmɑːtəʊ"],
-    "schedule": ["ˈʃedjuːl", "ˈskedʒuːl"], "read": ["riːd", "red"],
-    "record": ["ˈrekɔːd", "rɪˈkɔːd"], "lead": ["liːd", "led"],
-    "present": ["ˈprezənt", "prɪˈzent"], "ship": ["ʃɪp"],
-    "sheep": ["ʃiːp"], "world": ["wɜːld"], "hello": ["həˈləʊ"],
-    "can't": ["kɑːnt"],
-    "bed": ["bed"], "bad": ["bæd"], "cart": ["kɑːt"], "cot": ["kɒt"],
-    "caught": ["kɔːt"], "full": ["fʊl"], "fool": ["fuːl"], "cut": ["kʌt"],
-    "about": ["əˈbaʊt"], "late": ["leɪt"], "light": ["laɪt"], "boy": ["bɔɪ"],
-    "coat": ["kəʊt"], "cow": ["kaʊ"], "near": ["nɪə", "nɪː"],
-    "square": ["skweə", "skwɛː"], "cure": ["kjʊə", "kjɔː"],
-    "pin": ["pɪn"], "bin": ["bɪn"], "tin": ["tɪn"], "din": ["dɪn"],
-    "goat": ["ɡəʊt"], "fan": ["fæn"], "van": ["væn"], "thin": ["θɪn"],
-    "then": ["ðen"], "sip": ["sɪp"], "zip": ["zɪp"], "vision": ["ˈvɪʒən"],
-    "hat": ["hæt"], "cheap": ["tʃiːp"], "jeep": ["dʒiːp"], "sum": ["sʌm"],
-    "sun": ["sʌn"], "sung": ["sʌŋ"], "right": ["raɪt"], "yes": ["jes"],
-    "wet": ["wet"], "banana": ["bəˈnɑːnə"], "information": ["ˌɪnfəˈmeɪʃən"],
-}
+READINGS = json.loads((Path(__file__).resolve().parents[3] / "shared" / "teaching-readings.json").read_text(encoding="utf-8"))
 
 
 @lru_cache(maxsize=1)
