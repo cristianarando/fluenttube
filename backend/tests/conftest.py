@@ -20,6 +20,30 @@ def isolate_application_storage(tmp_path, monkeypatch):
     monkeypatch.setattr(jobs.job_runner, "engine", engine)
     for module in (local_video, shadowing_service):
         monkeypatch.setattr(module, "default_engine", engine)
-    yield
+    yield engine
     jobs.job_runner.stop()
     engine.dispose()
+
+
+@pytest.fixture
+def db_session(isolate_application_storage):
+    from sqlmodel import Session
+
+    with Session(isolate_application_storage) as session:
+        yield session
+
+
+@pytest.fixture
+def tutor_client(db_session, monkeypatch):
+    from fastapi.testclient import TestClient
+    from backend.app.database import get_session
+    from backend.app.main import app
+    from backend.app.services.llm_tutor import tutor_service
+
+    monkeypatch.setitem(app.dependency_overrides, get_session, lambda: db_session)
+    client = TestClient(app, base_url="http://localhost:8000")
+    try:
+        yield client
+    finally:
+        tutor_service.set_client(None)
+        client.close()

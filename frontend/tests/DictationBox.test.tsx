@@ -130,7 +130,7 @@ describe('DictationBox Component', () => {
     });
   });
 
-  it('fetches and displays first-letter hint with Alt+H or Hint button', async () => {
+  it('reveals the first letter with Alt+H while typing', async () => {
     const hintSpy = vi.spyOn(apiClient, 'getHint').mockResolvedValue({
       display_token_index: 0,
       hint_letter: 'I',
@@ -139,11 +139,9 @@ describe('DictationBox Component', () => {
 
     renderWithQueryClient(<DictationBox segment={sampleSegment} />);
 
-    const hintBtn = screen.getByRole('button', { name: /get hint/i });
-    expect(hintBtn).toBeEnabled();
-
-    // Click Hint button
-    fireEvent.click(hintBtn);
+    const input = screen.getByRole('textbox');
+    act(() => input.focus());
+    fireEvent.keyDown(input, { key: 'h', altKey: true });
 
     await waitFor(() => {
       expect(hintSpy).toHaveBeenCalledWith('sess-uuid-101', 0, 1);

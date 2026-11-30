@@ -14,45 +14,15 @@ Verifies:
 
 import json
 from datetime import datetime, timezone
-from typing import Optional
-import pytest
 from fastapi.testclient import TestClient
-from sqlmodel import Session, SQLModel, create_engine, select
-from sqlmodel.pool import StaticPool
+from sqlmodel import Session, select
 
 from backend.app.config import settings
-from backend.app.database import get_session
-from backend.app.main import app
 from backend.app.models import Segment, Video, VocabularyCache
 from backend.app.services.llm_tutor import (
     BaseTutorClient,
-    VOCAB_PROMPT_VERSION,
     tutor_service,
 )
-
-
-@pytest.fixture(name="db_session")
-def db_session_fixture():
-    engine = create_engine(
-        "sqlite:///:memory:",
-        connect_args={"check_same_thread": False},
-        poolclass=StaticPool,
-    )
-    SQLModel.metadata.create_all(engine)
-    with Session(engine) as session:
-        yield session
-
-
-@pytest.fixture(name="client")
-def client_fixture(db_session: Session):
-    def get_session_override():
-        return db_session
-
-    app.dependency_overrides[get_session] = get_session_override
-    client = TestClient(app, base_url="http://localhost:8000")
-    yield client
-    app.dependency_overrides.clear()
-    tutor_service.set_client(None)
 
 
 def seed_video_and_segment(session: Session) -> Segment:
@@ -114,7 +84,7 @@ SAMPLE_VOCAB_RESPONSE = {
 }
 
 
-def test_vocabulary_explain_success(client: TestClient, db_session: Session, monkeypatch):
+def test_vocabulary_explain_success(tutor_client: TestClient, db_session: Session, monkeypatch):
     monkeypatch.setattr(settings, "TUTOR_ENABLED", True)
     monkeypatch.setattr(settings, "TUTOR_PROVIDER", "ollama")
     monkeypatch.setattr(settings, "OLLAMA_MODEL", "llama3.2")
@@ -124,7 +94,7 @@ def test_vocabulary_explain_success(client: TestClient, db_session: Session, mon
 
     seg = seed_video_and_segment(db_session)
 
-    res = client.post(
+    res = tutor_client.post(
         "/api/vocabulary/explain",
         json={
             "segment_id": seg.id,
@@ -159,7 +129,7 @@ def test_vocabulary_explain_success(client: TestClient, db_session: Session, mon
 
 
 def test_vocabulary_cache_hit_and_offline_resilience(
-    client: TestClient, db_session: Session, monkeypatch
+    tutor_client: TestClient, db_session: Session, monkeypatch
 ):
     monkeypatch.setattr(settings, "TUTOR_ENABLED", True)
     monkeypatch.setattr(settings, "TUTOR_PROVIDER", "ollama")
@@ -171,7 +141,7 @@ def test_vocabulary_cache_hit_and_offline_resilience(
     seg = seed_video_and_segment(db_session)
 
     # First call - cache miss
-    res1 = client.post(
+    res1 = tutor_client.post(
         "/api/vocabulary/explain",
         json={"segment_id": seg.id, "term": "put up with", "explanation_language": "en"},
     )
@@ -184,7 +154,7 @@ def test_vocabulary_cache_hit_and_offline_resilience(
     tutor_service.set_client(None)
 
     # Second call - should return from cache directly without error (F-13)
-    res2 = client.post(
+    res2 = tutor_client.post(
         "/api/vocabulary/explain",
         json={"segment_id": seg.id, "term": "put up with", "explanation_language": "en"},
     )
@@ -193,30 +163,30 @@ def test_vocabulary_cache_hit_and_offline_resilience(
     assert res2.json()["translation"] == "tolerate; endure"
 
 
-def test_replaces_corrupt_cached_explanation(client: TestClient, db_session: Session, monkeypatch):
+def test_replaces_corrupt_cached_explanation(tutor_client: TestClient, db_session: Session, monkeypatch):
     monkeypatch.setattr(settings, "TUTOR_PROVIDER", "ollama")
     mock = MockVocabClient(json.dumps(SAMPLE_VOCAB_RESPONSE))
     tutor_service.set_client(mock)
     payload = {"segment_id": seed_video_and_segment(db_session).id, "term": "put up with"}
     url = "/api/vocabulary/explain"
-    assert client.post(url, json=payload).status_code == 200
+    assert tutor_client.post(url, json=payload).status_code == 200
 
     row = db_session.exec(select(VocabularyCache)).one()
     row.response_json = "[]"
     db_session.add(row)
     db_session.commit()
 
-    repaired = client.post(url, json=payload)
+    repaired = tutor_client.post(url, json=payload)
     assert repaired.status_code == 200
     assert repaired.json()["cached"] is False
-    assert client.post(url, json=payload).json()["cached"] is True
+    assert tutor_client.post(url, json=payload).json()["cached"] is True
     restored = db_session.exec(select(VocabularyCache)).one()
     assert json.loads(restored.response_json)["lemma"] == "put up with"
     assert mock.call_count == 2
 
 
 def test_vocabulary_explain_repair_retry(
-    client: TestClient, db_session: Session, monkeypatch
+    tutor_client: TestClient, db_session: Session, monkeypatch
 ):
     monkeypatch.setattr(settings, "TUTOR_ENABLED", True)
     monkeypatch.setattr(settings, "TUTOR_PROVIDER", "ollama")
@@ -240,7 +210,7 @@ def test_vocabulary_explain_repair_retry(
 
     seg = seed_video_and_segment(db_session)
 
-    res = client.post(
+    res = tutor_client.post(
         "/api/vocabulary/explain",
         json={"segment_id": seg.id, "term": "put up with", "explanation_language": "en"},
     )
@@ -249,8 +219,8 @@ def test_vocabulary_explain_repair_retry(
     assert flaky_client.calls == 2  # Repaired on second call
 
 
-def test_vocabulary_explain_missing_segment(client: TestClient):
-    res = client.post(
+def test_vocabulary_explain_missing_segment(tutor_client: TestClient):
+    res = tutor_client.post(
         "/api/vocabulary/explain",
         json={"segment_id": 99999, "term": "noise"},
     )
@@ -258,9 +228,9 @@ def test_vocabulary_explain_missing_segment(client: TestClient):
     assert res.json()["error"]["code"] == "RESOURCE_NOT_FOUND"
 
 
-def test_vocabulary_explain_empty_term(client: TestClient, db_session: Session):
+def test_vocabulary_explain_empty_term(tutor_client: TestClient, db_session: Session):
     seg = seed_video_and_segment(db_session)
-    res = client.post(
+    res = tutor_client.post(
         "/api/vocabulary/explain",
         json={"segment_id": seg.id, "term": "   "},
     )

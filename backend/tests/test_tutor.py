@@ -22,48 +22,17 @@ Tests:
 import asyncio
 from datetime import datetime, timezone
 import json
-from typing import Optional
-import pytest
 from fastapi.testclient import TestClient
-from sqlmodel import Session, SQLModel, create_engine, select
-from sqlmodel.pool import StaticPool
+from sqlmodel import Session, select
 
 from backend.app.config import settings
-from backend.app.database import get_session
-from backend.app.main import app
 from backend.app.models import Segment, TutorCache, Video
-from backend.app.schemas import TutorExplanationContent
 from backend.app.services.llm_tutor import (
     BaseTutorClient,
     TutorService,
     compute_context_hash,
     tutor_service,
 )
-
-
-# Test in-memory database fixture
-@pytest.fixture(name="db_session")
-def db_session_fixture():
-    engine = create_engine(
-        "sqlite:///:memory:",
-        connect_args={"check_same_thread": False},
-        poolclass=StaticPool,
-    )
-    SQLModel.metadata.create_all(engine)
-    with Session(engine) as session:
-        yield session
-
-
-@pytest.fixture(name="client")
-def client_fixture(db_session: Session):
-    def get_session_override():
-        return db_session
-
-    app.dependency_overrides[get_session] = get_session_override
-    client = TestClient(app, base_url="http://localhost:8000")
-    yield client
-    app.dependency_overrides.clear()
-    tutor_service.set_client(None)
 
 
 # Helper to seed a test video with 3 segments
@@ -171,7 +140,7 @@ def test_import_without_api_key():
     assert custom_settings.GEMINI_API_KEY is None
 
 
-def test_tutor_disabled_returns_503(client: TestClient, db_session: Session, monkeypatch):
+def test_tutor_disabled_returns_503(tutor_client: TestClient, db_session: Session, monkeypatch):
     """When tutor is disabled in config, /api/tutor/explain returns 503 TUTOR_DISABLED."""
     monkeypatch.setattr(settings, "TUTOR_ENABLED", False)
     monkeypatch.setattr(settings, "GEMINI_API_KEY", None)
@@ -179,7 +148,7 @@ def test_tutor_disabled_returns_503(client: TestClient, db_session: Session, mon
     _, segments = seed_test_video(db_session, completed=True)
     target_segment = segments[1]
 
-    resp = client.post(
+    resp = tutor_client.post(
         "/api/tutor/explain",
         json={"segment_id": target_segment.id, "language": "es"},
     )
@@ -188,7 +157,7 @@ def test_tutor_disabled_returns_503(client: TestClient, db_session: Session, mon
     assert data["error"]["code"] == "TUTOR_DISABLED"
 
 
-def test_tutor_empty_api_key_returns_503(client: TestClient, db_session: Session, monkeypatch):
+def test_tutor_empty_api_key_returns_503(tutor_client: TestClient, db_session: Session, monkeypatch):
     """When tutor is enabled but API key is empty string, returns 503 TUTOR_DISABLED."""
     monkeypatch.setattr(settings, "TUTOR_ENABLED", True)
     monkeypatch.setattr(settings, "TUTOR_PROVIDER", "gemini")
@@ -197,7 +166,7 @@ def test_tutor_empty_api_key_returns_503(client: TestClient, db_session: Session
     _, segments = seed_test_video(db_session, completed=True)
     target_segment = segments[1]
 
-    resp = client.post(
+    resp = tutor_client.post(
         "/api/tutor/explain",
         json={"segment_id": target_segment.id, "language": "es"},
     )
@@ -206,12 +175,12 @@ def test_tutor_empty_api_key_returns_503(client: TestClient, db_session: Session
     assert data["error"]["code"] == "TUTOR_DISABLED"
 
 
-def test_tutor_segment_not_found_returns_404(client: TestClient, db_session: Session, monkeypatch):
+def test_tutor_segment_not_found_returns_404(tutor_client: TestClient, db_session: Session, monkeypatch):
     """Requesting tutor explanation for nonexistent segment returns 404 RESOURCE_NOT_FOUND."""
     monkeypatch.setattr(settings, "TUTOR_ENABLED", True)
     monkeypatch.setattr(settings, "GEMINI_API_KEY", "dummy_key")
 
-    resp = client.post(
+    resp = tutor_client.post(
         "/api/tutor/explain",
         json={"segment_id": 99999, "language": "es"},
     )
@@ -220,7 +189,7 @@ def test_tutor_segment_not_found_returns_404(client: TestClient, db_session: Ses
     assert data["error"]["code"] == "RESOURCE_NOT_FOUND"
 
 
-def test_tutor_segment_locked_returns_409(client: TestClient, db_session: Session, monkeypatch):
+def test_tutor_segment_locked_returns_409(tutor_client: TestClient, db_session: Session, monkeypatch):
     """Requesting tutor explanation for uncompleted and unrevealed segment returns 409 SEGMENT_LOCKED."""
     monkeypatch.setattr(settings, "TUTOR_ENABLED", True)
     monkeypatch.setattr(settings, "GEMINI_API_KEY", "dummy_key")
@@ -228,7 +197,7 @@ def test_tutor_segment_locked_returns_409(client: TestClient, db_session: Sessio
     _, segments = seed_test_video(db_session, completed=False, revealed=False)
     locked_segment = segments[1]
 
-    resp = client.post(
+    resp = tutor_client.post(
         "/api/tutor/explain",
         json={"segment_id": locked_segment.id, "language": "es"},
     )
@@ -284,7 +253,7 @@ def test_context_hash_deterministic():
     assert h1 != h_model
 
 
-def test_tutor_valid_json_response_and_caching(client: TestClient, db_session: Session, monkeypatch):
+def test_tutor_valid_json_response_and_caching(tutor_client: TestClient, db_session: Session, monkeypatch):
     """
     Verifies valid response parsing, returned fields matching Section 11 schema,
     persistence in TutorCache table, and subsequent cache hit returning cached=True without client call.
@@ -299,7 +268,7 @@ def test_tutor_valid_json_response_and_caching(client: TestClient, db_session: S
     target_segment = segments[1]
 
     # First call: cache miss
-    resp1 = client.post(
+    resp1 = tutor_client.post(
         "/api/tutor/explain",
         json={"segment_id": target_segment.id, "language": "es"},
     )
@@ -324,7 +293,7 @@ def test_tutor_valid_json_response_and_caching(client: TestClient, db_session: S
     assert cached_row.language == "en"
 
     # Second call: cache hit
-    resp2 = client.post(
+    resp2 = tutor_client.post(
         "/api/tutor/explain",
         json={"segment_id": target_segment.id, "language": "es"},
     )
@@ -336,7 +305,7 @@ def test_tutor_valid_json_response_and_caching(client: TestClient, db_session: S
     assert mock_client.call_count == 1
 
 
-def test_tutor_fixed_profile_ignores_old_language_preferences(client: TestClient, db_session: Session, monkeypatch):
+def test_tutor_fixed_profile_ignores_old_language_preferences(tutor_client: TestClient, db_session: Session, monkeypatch):
     """Old language preferences use the same fixed bilingual profile."""
     monkeypatch.setattr(settings, "TUTOR_ENABLED", True)
     monkeypatch.setattr(settings, "GEMINI_API_KEY", "test_key")
@@ -348,13 +317,13 @@ def test_tutor_fixed_profile_ignores_old_language_preferences(client: TestClient
     target = segments[1]
 
     # 1. First call with legacy language code
-    resp_es = client.post("/api/tutor/explain", json={"segment_id": target.id, "language": "es"})
+    resp_es = tutor_client.post("/api/tutor/explain", json={"segment_id": target.id, "language": "es"})
     assert resp_es.status_code == 200
     assert resp_es.json()["cached"] is False
     assert mock_client.call_count == 1
 
     # 2. French call: cache miss because language differs
-    resp_fr = client.post("/api/tutor/explain", json={"segment_id": target.id, "language": "fr"})
+    resp_fr = tutor_client.post("/api/tutor/explain", json={"segment_id": target.id, "language": "fr"})
     assert resp_fr.status_code == 200
     assert resp_fr.json()["cached"] is True
     assert resp_fr.json()["language"] == "en"
@@ -362,7 +331,7 @@ def test_tutor_fixed_profile_ignores_old_language_preferences(client: TestClient
 
 
 def test_tutor_single_repair_retry_on_malformed_json_succeeds(
-    client: TestClient, db_session: Session, monkeypatch
+    tutor_client: TestClient, db_session: Session, monkeypatch
 ):
     """
     When the first response is malformed JSON, a single structured repair retry is sent.
@@ -378,7 +347,7 @@ def test_tutor_single_repair_retry_on_malformed_json_succeeds(
     _, segments = seed_test_video(db_session, completed=True)
     target = segments[1]
 
-    resp = client.post("/api/tutor/explain", json={"segment_id": target.id, "language": "es"})
+    resp = tutor_client.post("/api/tutor/explain", json={"segment_id": target.id, "language": "es"})
     assert resp.status_code == 200
     data = resp.json()
     assert data["cached"] is False
@@ -388,7 +357,7 @@ def test_tutor_single_repair_retry_on_malformed_json_succeeds(
 
 
 def test_tutor_repair_retry_failure_returns_502(
-    client: TestClient, db_session: Session, monkeypatch
+    tutor_client: TestClient, db_session: Session, monkeypatch
 ):
     """
     When both initial and repair retry responses are malformed,
@@ -403,7 +372,7 @@ def test_tutor_repair_retry_failure_returns_502(
     _, segments = seed_test_video(db_session, completed=True)
     target = segments[1]
 
-    resp = client.post("/api/tutor/explain", json={"segment_id": target.id, "language": "es"})
+    resp = tutor_client.post("/api/tutor/explain", json={"segment_id": target.id, "language": "es"})
     assert resp.status_code == 502
     data = resp.json()
     assert data["error"]["code"] == "TUTOR_INVALID_RESPONSE"
@@ -411,7 +380,7 @@ def test_tutor_repair_retry_failure_returns_502(
 
 
 def test_tutor_quota_429_returns_429_without_retry(
-    client: TestClient, db_session: Session, monkeypatch
+    tutor_client: TestClient, db_session: Session, monkeypatch
 ):
     """Provider quota or rate limit error returns 429 TUTOR_QUOTA_EXCEEDED without triggering retry loop."""
     monkeypatch.setattr(settings, "TUTOR_ENABLED", True)
@@ -426,7 +395,7 @@ def test_tutor_quota_429_returns_429_without_retry(
     _, segments = seed_test_video(db_session, completed=True)
     target = segments[1]
 
-    resp = client.post("/api/tutor/explain", json={"segment_id": target.id, "language": "es"})
+    resp = tutor_client.post("/api/tutor/explain", json={"segment_id": target.id, "language": "es"})
     assert resp.status_code == 429
     data = resp.json()
     assert data["error"]["code"] == "TUTOR_QUOTA_EXCEEDED"
@@ -434,7 +403,7 @@ def test_tutor_quota_429_returns_429_without_retry(
 
 
 def test_tutor_auth_401_returns_502_without_retry(
-    client: TestClient, db_session: Session, monkeypatch
+    tutor_client: TestClient, db_session: Session, monkeypatch
 ):
     """Provider authentication failure returns 502 TUTOR_AUTH_ERROR without triggering retry loop."""
     monkeypatch.setattr(settings, "TUTOR_ENABLED", True)
@@ -449,7 +418,7 @@ def test_tutor_auth_401_returns_502_without_retry(
     _, segments = seed_test_video(db_session, completed=True)
     target = segments[1]
 
-    resp = client.post("/api/tutor/explain", json={"segment_id": target.id, "language": "es"})
+    resp = tutor_client.post("/api/tutor/explain", json={"segment_id": target.id, "language": "es"})
     assert resp.status_code == 502
     data = resp.json()
     assert data["error"]["code"] == "TUTOR_AUTH_ERROR"
@@ -457,7 +426,7 @@ def test_tutor_auth_401_returns_502_without_retry(
 
 
 def test_tutor_timeout_returns_504_without_retry(
-    client: TestClient, db_session: Session, monkeypatch
+    tutor_client: TestClient, db_session: Session, monkeypatch
 ):
     """Provider timeout returns 504 TUTOR_TIMEOUT without triggering retry loop."""
     monkeypatch.setattr(settings, "TUTOR_ENABLED", True)
@@ -472,7 +441,7 @@ def test_tutor_timeout_returns_504_without_retry(
     _, segments = seed_test_video(db_session, completed=True)
     target = segments[1]
 
-    resp = client.post("/api/tutor/explain", json={"segment_id": target.id, "language": "es"})
+    resp = tutor_client.post("/api/tutor/explain", json={"segment_id": target.id, "language": "es"})
     assert resp.status_code == 504
     data = resp.json()
     assert data["error"]["code"] == "TUTOR_TIMEOUT"
