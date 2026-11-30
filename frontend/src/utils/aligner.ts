@@ -9,45 +9,12 @@
  * - Unified round_half_up: floor(x + 0.5)
  */
 
-export const RULES_VERSION = 1;
-export const MAX_INPUT_LENGTH = 2000;
-export const MAX_TOKENS = 256;
+import rules from '../../../shared/normalization-rules.json';
 
-export const DEFAULT_CONTRACTIONS: Record<string, string[]> = {
-  "i'm": ["i", "am"],
-  "you're": ["you", "are"],
-  "we're": ["we", "are"],
-  "they're": ["they", "are"],
-  "i've": ["i", "have"],
-  "you've": ["you", "have"],
-  "we've": ["we", "have"],
-  "they've": ["they", "have"],
-  "don't": ["do", "not"],
-  "doesn't": ["does", "not"],
-  "didn't": ["did", "not"],
-  "can't": ["can", "not"],
-  "cannot": ["can", "not"],
-  "won't": ["will", "not"],
-  "isn't": ["is", "not"],
-  "aren't": ["are", "not"],
-  "wasn't": ["was", "not"],
-  "weren't": ["were", "not"],
-  "haven't": ["have", "not"],
-  "hasn't": ["has", "not"],
-  "hadn't": ["had", "not"],
-  "couldn't": ["could", "not"],
-  "shouldn't": ["should", "not"],
-  "wouldn't": ["would", "not"],
-  "i'll": ["i", "will"],
-  "you'll": ["you", "will"],
-  "he'll": ["he", "will"],
-  "she'll": ["she", "will"],
-  "it'll": ["it", "will"],
-  "we'll": ["we", "will"],
-  "they'll": ["they", "will"],
-  "gonna": ["going", "to"],
-  "wanna": ["want", "to"],
-};
+export const RULES_VERSION = rules.rules_version;
+export const MAX_INPUT_LENGTH = rules.max_input_length;
+export const MAX_TOKENS = rules.max_tokens;
+export const DEFAULT_CONTRACTIONS: Record<string, string[]> = rules.contractions;
 
 export interface DisplayToken {
   index: number;

@@ -22,60 +22,11 @@ from typing import Any, Optional
 # Load shared normalization rules
 RULES_FILE = Path(__file__).resolve().parents[3] / "shared" / "normalization-rules.json"
 
-DEFAULT_CONTRACTIONS: dict[str, list[str]] = {
-    "i'm": ["i", "am"],
-    "you're": ["you", "are"],
-    "we're": ["we", "are"],
-    "they're": ["they", "are"],
-    "i've": ["i", "have"],
-    "you've": ["you", "have"],
-    "we've": ["we", "have"],
-    "they've": ["they", "have"],
-    "don't": ["do", "not"],
-    "doesn't": ["does", "not"],
-    "didn't": ["did", "not"],
-    "can't": ["can", "not"],
-    "cannot": ["can", "not"],
-    "won't": ["will", "not"],
-    "isn't": ["is", "not"],
-    "aren't": ["are", "not"],
-    "wasn't": ["was", "not"],
-    "weren't": ["were", "not"],
-    "haven't": ["have", "not"],
-    "hasn't": ["has", "not"],
-    "hadn't": ["had", "not"],
-    "couldn't": ["could", "not"],
-    "shouldn't": ["should", "not"],
-    "wouldn't": ["would", "not"],
-    "i'll": ["i", "will"],
-    "you'll": ["you", "will"],
-    "he'll": ["he", "will"],
-    "she'll": ["she", "will"],
-    "it'll": ["it", "will"],
-    "we'll": ["we", "will"],
-    "they'll": ["they", "will"],
-    "gonna": ["going", "to"],
-    "wanna": ["want", "to"],
-}
-
-if RULES_FILE.exists():
-    try:
-        with open(RULES_FILE, "r", encoding="utf-8") as f:
-            _rules_data = json.load(f)
-            RULES_VERSION: int = _rules_data.get("rules_version", 1)
-            MAX_INPUT_LENGTH: int = _rules_data.get("max_input_length", 2000)
-            MAX_TOKENS: int = _rules_data.get("max_tokens", 256)
-            CONTRACTIONS: dict[str, list[str]] = _rules_data.get("contractions", DEFAULT_CONTRACTIONS)
-    except Exception:
-        RULES_VERSION = 1
-        MAX_INPUT_LENGTH = 2000
-        MAX_TOKENS = 256
-        CONTRACTIONS = DEFAULT_CONTRACTIONS
-else:
-    RULES_VERSION = 1
-    MAX_INPUT_LENGTH = 2000
-    MAX_TOKENS = 256
-    CONTRACTIONS = DEFAULT_CONTRACTIONS
+_rules = json.loads(RULES_FILE.read_text(encoding="utf-8"))
+RULES_VERSION = _rules["rules_version"]
+MAX_INPUT_LENGTH = _rules["max_input_length"]
+MAX_TOKENS = _rules["max_tokens"]
+CONTRACTIONS = _rules["contractions"]
 
 # Words: sequence of letters/digits with internal apostrophes
 # Internal hyphens stay visible; exterior punctuation serves as delimiters
