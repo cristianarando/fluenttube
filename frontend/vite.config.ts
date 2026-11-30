@@ -1,9 +1,10 @@
 /// <reference types="vitest" />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { grammarIndex } from './grammarIndex';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), grammarIndex()],
   server: {
     host: '127.0.0.1',
     port: 5173,

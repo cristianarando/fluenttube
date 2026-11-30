@@ -1,0 +1,48 @@
+import {Fragment} from 'react';
+import {BookOpen} from 'lucide-react';
+import {LessonFigure} from './LessonFigure';
+import {families,sections,type Entry,type Lesson,type Section} from './model';
+import {lessonWords, wordById, wordTarget} from './navigation';
+import type {WordPosition} from './patterns/model';
+
+interface Props {entry:Entry; lesson:Lesson; follow:(id:string,section:Section)=>void; openWord:(position:WordPosition)=>void}
+const defaultSource={title:'Cambridge English Grammar Today',url:'https://dictionary.cambridge.org/grammar/british-grammar/'};
+
+export function GrammarArticle({entry,lesson,follow,openWord}:Props) {
+  function rich(text:string) {
+    return text.split(/(\[\[.*?\]\])/g).map((part,i)=>{
+      if (!part.startsWith('[[')) return <Fragment key={i}>{part}</Fragment>;
+      const [target,label]=part.slice(2,-2).split('~');
+      const [id,section]=target.split('#');
+      return <button key={i} className="grammar-inline" onClick={()=>follow(id,section as Section)}>{label}</button>;
+    });
+  }
+  const [opening,contrast,context]=lesson.pairs;
+  const source=lesson.source??defaultSource;
+  return <article className="grammar-article" aria-label={lesson.title}>
+    <section data-section="form" aria-label={sections.form}>
+      <div className="grammar-meta"><span>{entry.level}</span>{families[entry.family]}</div>
+      <h2 tabIndex={-1}>{lesson.title}</h2><p className="grammar-lead">{rich(lesson.intro)}</p>
+      <div className="grammar-form"><b>Form</b><span>{lesson.form}</span></div>
+      <blockquote>{opening.first}<br/>{opening.second}</blockquote><p>{rich(opening.comment)}</p>
+    </section>
+    <section data-section="comparison"><h3>{sections.comparison}</h3>
+      <div className="grammar-pair"><blockquote>{contrast.first}</blockquote><blockquote>{contrast.second}</blockquote></div>
+      <p>{rich(contrast.comment)}</p><p>{rich(lesson.detail)}</p>
+    </section>
+    <section data-section="context"><h3>{sections.context}</h3>
+      <blockquote>{context.first}<br/>{context.second}</blockquote><p>{rich(context.comment)}</p>
+      {lesson.notes && <ul>{lesson.notes.map(note=><li key={note}>{rich(note)}</li>)}</ul>}
+    </section>
+    <section data-section="memory"><h3>{sections.memory}</h3>
+      <LessonFigure lesson={lesson}/>
+      {lessonWords[entry.id] && <div className="pattern-links"><div><b>Words &amp; patterns</b>
+        {lessonWords[entry.id].map(target=>{
+          const pos=wordTarget(target);
+          return <button className="grammar-inline" key={target} onClick={()=>openWord(pos)}>{wordById.get(pos.id)!.word}</button>;
+        })}
+      </div></div>}
+      <a className="grammar-source" href={source.url} target="_blank" rel="noreferrer"><BookOpen size={15}/>{source.title}</a>
+    </section>
+  </article>;
+}

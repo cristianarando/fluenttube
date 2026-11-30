@@ -1,0 +1,865 @@
+[
+  {
+    "id": "future-continuous",
+    "title": "Future continuous and neutral enquiries",
+    "family": "Time",
+    "aliases": [
+      "will be doing",
+      "future progressive",
+      "will you be using"
+    ],
+    "intro": "The future continuous imagines an activity in progress at a future point. In a question it can treat an action as part of someone's existing plans. That changes the social force of the enquiry.",
+    "form": "Will + be + verb‑ing · Will + subject + be + verb‑ing?",
+    "pairs": [
+      {
+        "first": "At noon the crew will be testing the pumps.",
+        "second": "At noon the crew will test the pumps.",
+        "comment": "The continuous locates us inside testing. The simple future can announce the scheduled action without choosing an internal view."
+      },
+      {
+        "first": "Will you use the van tomorrow?",
+        "second": "Will you be using the van tomorrow?",
+        "comment": "The first can sound like a request or a decision to be made. The second asks what arrangements are already envisaged."
+      },
+      {
+        "first": "“I'll be passing the pharmacy on my way home.”",
+        "second": "“In that case, could you collect my prescription?”",
+        "comment": "The first speaker frames the trip as incidental to an existing journey. That makes the second speaker's request easier to introduce."
+      }
+    ],
+    "detail": "Politeness depends on context and tone. A future continuous question from a manager can still sound intrusive. Compare [[indirectness#comparison~distance in requests]] and [[future-perfect#form~viewing a future outcome]].",
+    "diagram": {
+      "steps": [
+        "Now",
+        "Viewpoint tomorrow",
+        "Activity already unfolding"
+      ],
+      "caption": "Think of opening a window onto tomorrow's schedule."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/future-continuous-i-will-be-working"
+    }
+  },
+  {
+    "id": "future-perfect",
+    "title": "Future perfect simple",
+    "family": "Time",
+    "aliases": [
+      "will have done",
+      "by then",
+      "future completion"
+    ],
+    "intro": "Look back from a future reference point at a result, count or state already established by then. A deadline is common, but the chosen viewpoint may be recoverable from the conversation.",
+    "form": "Will + have + past participle · by + future point",
+    "pairs": [
+      {
+        "first": "By May we will have fitted forty meters.",
+        "second": "In May we will fit forty meters.",
+        "comment": "The first counts installations by a boundary, possibly including earlier months. The second places the work inside May."
+      },
+      {
+        "first": "When you arrive, Jo will have left.",
+        "second": "When you arrive, Jo will leave.",
+        "comment": "The perfect puts departure before arrival. The simple form readily suggests that arrival triggers departure."
+      },
+      {
+        "first": "“Can we quote final figures at noon?”",
+        "second": "“By then, we’ll have received all six returns.”",
+        "comment": "The response offers the expected state of the evidence at noon. It leaves the individual arrival times unspecified."
+      }
+    ],
+    "detail": "With a state, especially know or own, the simple perfect can measure duration. The boundary does not by itself entail that the state ends there. Compare [[future-perfect-continuous#comparison~duration and activity]].",
+    "diagram": {
+      "steps": [
+        "Earlier work",
+        "Result established",
+        "Future checkpoint"
+      ],
+      "caption": "Stand at the checkpoint and take stock."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/future-perfect-simple-i-will-have-worked-eight-hours"
+    }
+  },
+  {
+    "id": "future-perfect-continuous",
+    "title": "Future perfect continuous",
+    "family": "Time",
+    "aliases": [
+      "will have been",
+      "future perfect progressive",
+      "will have been doing"
+    ],
+    "intro": "Stand at a future point and look back over an activity. This construction foregrounds the stretch of work, waiting or change leading up to that point. Whether the activity continues afterwards depends on the situation.",
+    "form": "Subject + will + have + been + verb‑ing",
+    "pairs": [
+      {
+        "first": "By Friday, the engineers will have been monitoring the bridge for six weeks.",
+        "second": "Will they have been monitoring it for long enough to detect a seasonal change?",
+        "comment": "Friday supplies the viewpoint. For six weeks measures the activity leading to it. In the question, will moves ahead of the subject and the other parts stay together."
+      },
+      {
+        "first": "By Friday, the engineers will have inspected all six supports.",
+        "second": "By Friday, they will have been inspecting the bridge for six weeks.",
+        "comment": "The first commits the writer to a completed count. The second tells the client how much time the activity has occupied. It leaves open how many supports are ready to sign off."
+      },
+      {
+        "first": "By June, I'll have lived here for ten years.",
+        "second": "By June, I'll have been living here for ten years.",
+        "comment": "Both can describe the same uninterrupted residence. The simple form can present a biographical fact. The continuous invites the listener to picture the stretch of time as part of the speaker's experience."
+      }
+    ],
+    "detail": "A duration phrase works with a state too. “By June, I'll have known Maya for ten years” uses the simple perfect because know describes an established relationship here. Follow [[stative-dynamic#comparison~stative and dynamic meanings]] for verbs whose interpretation can switch. Compare [[time-boundaries#comparison~by and until]] if the deadline is unclear.",
+    "diagram": {
+      "steps": [
+        "Monitoring starts",
+        "Today, monitoring continues",
+        "Friday, six weeks accumulated"
+      ],
+      "caption": "Shade the activity up to Friday. Leave the line after Friday open."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/future-perfect-continuous-i-will-have-been-working-here-ten-years"
+    },
+    "notes": [
+      "Negative form. “By Friday, we won’t have been monitoring the bridge for a full six weeks.” This can mean that monitoring will be under way but the six-week threshold will still be unmet. It need not mean that nobody will have monitored the bridge.",
+      "The activity can begin in the future. If monitoring starts next month, “By December, we’ll have been monitoring it for six months” is still possible. The form measures backwards from December. Today need not fall inside the activity.",
+      "Professional rewrite. “Six weeks of monitoring will have elapsed by Friday” foregrounds the milestone and omits the team. Keep the active version if the report needs to identify who has been monitoring the bridge."
+    ]
+  },
+  {
+    "id": "stative-dynamic",
+    "title": "Stative and dynamic meanings",
+    "family": "Verbs",
+    "aliases": [
+      "stative verb",
+      "state verb",
+      "dynamic verb",
+      "stative meanings",
+      "action verbs"
+    ],
+    "intro": "A stative meaning presents a relationship, possession, perception or attitude as holding. A dynamic meaning presents an activity or development. A single verb can support both readings, which is why lists of verbs that “never take -ing” can mislead.",
+    "form": "Think + opinion / be thinking about + issue · have + possession / be having + experience",
+    "pairs": [
+      {
+        "first": "I think the estimate is low.",
+        "second": "I've been thinking about the estimate.",
+        "comment": "The first states an opinion. The second reports a process of consideration and leaves the conclusion open."
+      },
+      {
+        "first": "I see what you mean.",
+        "second": "I'm seeing the architect on Tuesday.",
+        "comment": "See expresses understanding in the first example. The second describes a planned appointment. The continuous selects a different meaning of the verb."
+      },
+      {
+        "first": "“You're being unusually patient with this supplier.”",
+        "second": "“I am patient with suppliers. This one just needs more time.”",
+        "comment": "Being patient describes behaviour on this occasion. The reply claims a more general characteristic. The speakers differ in how they interpret the same conduct."
+      }
+    ],
+    "detail": "A temporary state still commonly takes the simple form. “I own this flat for now” does not require a progressive. Conversely, “I'm loving the new route” is an expressive conversational choice highlighting an unfolding experience. For a future duration, return to [[future-perfect-continuous#comparison~future perfect continuous]].",
+    "diagram": {
+      "steps": [
+        "Current opinion",
+        "Change the meaning",
+        "Ongoing deliberation"
+      ],
+      "caption": "Ask whether the speaker presents something as holding or happening."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/verbs-types"
+    }
+  },
+  {
+    "id": "narrative-viewpoint",
+    "title": "Narrative viewpoint and aspect",
+    "family": "Time",
+    "aliases": [
+      "narrative tenses",
+      "foreground background",
+      "flashback"
+    ],
+    "intro": "Narrators choose a reference time and decide which events advance it. Simple past verbs can move the story forward. Progressive forms open a scene from within, and perfect forms let a writer step back to explain what is already visible.",
+    "form": "Past simple for a narrative step · past progressive for a scene · past perfect for an earlier event",
+    "pairs": [
+      {
+        "first": "The light flickered as she opened the door.",
+        "second": "The light was flickering as she opened the door.",
+        "comment": "The simple form can register a single event. The progressive supplies an ongoing detail in the scene she encountered."
+      },
+      {
+        "first": "The guard left when I arrived.",
+        "second": "The guard had left when I arrived.",
+        "comment": "The first gives two nearby narrative steps. The second makes the absence of the guard part of the situation at arrival."
+      },
+      {
+        "first": "“The corridor was empty. A window was rattling upstairs.”",
+        "second": "“Someone had forced the latch. I backed towards the entrance.”",
+        "comment": "Was establishes the scene. Was rattling supplies its sound. Had forced reconstructs an earlier event. Backed returns to the advancing sequence."
+      }
+    ],
+    "detail": "To revise a report, underline the events readers should place on the main timeline. Different tenses can accurately describe the same facts while directing attention differently. Compare [[passage-time#context~time across a whole passage]].",
+    "diagram": {
+      "steps": [
+        "Earlier explanation",
+        "Current scene",
+        "Next narrative step"
+      ],
+      "caption": "Keep a finger on the story's current point when introducing a flashback."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/past-continuous-or-past-simple"
+    }
+  },
+  {
+    "id": "past-modals",
+    "title": "Deduction and criticism about the past",
+    "family": "Modality",
+    "aliases": [
+      "must have",
+      "can't have",
+      "might have",
+      "should have",
+      "could have"
+    ],
+    "intro": "A modal followed by perfect have directs attention to an earlier event. The modal communicates the speaker's assessment of evidence, possibility, expectation or obligation. Context decides whether could have describes a live possibility or a missed opportunity.",
+    "form": "Modal + have + past participle",
+    "pairs": [
+      {
+        "first": "The alarm must have sounded.",
+        "second": "The alarm might have sounded.",
+        "comment": "Both infer something about the past. Must commits the speaker to a strong conclusion. Might keeps other accounts open."
+      },
+      {
+        "first": "You should have copied the receipts.",
+        "second": "The receipts should have arrived by now.",
+        "comment": "The first readily sounds like criticism. The second expresses an expectation that may prove wrong."
+      },
+      {
+        "first": "“The screen froze before anyone touched the keyboard.”",
+        "second": "“Then the operator can't have caused the initial fault.”",
+        "comment": "Can't have rules out a proposed explanation on the evidence given. It makes a claim about the cause, rather than denying the operator's general ability."
+      }
+    ],
+    "detail": "Must have done is normally a deduction about the past. For a past requirement use had to do. A missing obligation needs a different analysis in [[past-necessity#comparison~needn't have and didn't need to]].",
+    "diagram": {
+      "steps": [
+        "Evidence now",
+        "Candidate event then",
+        "Strength of inference"
+      ],
+      "caption": "Decide whether the speaker judges evidence, conduct or opportunity."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/modality-tense"
+    },
+    "notes": [
+      "Could have can also identify an unused opportunity. “You could have called” often implies that no call was made. “She could have called while we were out” can instead leave open whether a call occurred. The surrounding evidence decides."
+    ]
+  },
+  {
+    "id": "past-necessity",
+    "title": "Needn’t have and didn’t need to",
+    "family": "Modality",
+    "aliases": [
+      "needn't have",
+      "didn't need to",
+      "didn't have to",
+      "unnecessary action"
+    ],
+    "intro": "Both forms concern the absence of necessity. Needn't have done presents the action as performed and judges it unnecessary in retrospect. Didn't need to do states that no requirement existed. Context must establish whether anyone acted.",
+    "form": "Needn't + have + participle · didn't need + to-infinitive",
+    "pairs": [
+      {
+        "first": "I needn't have printed the forms.",
+        "second": "I didn't need to print the forms.",
+        "comment": "The first normally tells you that printing took place. The second alone does not settle the question."
+      },
+      {
+        "first": "We didn't need to book, so we walked straight in.",
+        "second": "We didn't need to book, but I booked anyway.",
+        "comment": "Both continuations are coherent. Treating didn't need to as proof of inaction would misread the second."
+      },
+      {
+        "first": "“Here are the signed hard copies.”",
+        "second": "“You needn't have brought them. The scans were sufficient.”",
+        "comment": "The response recognises the completed effort. Depending on tone, it can sound grateful, regretful or mildly reproachful."
+      }
+    ],
+    "detail": "A Cambridge-style reformulation must preserve whether the act happened. Replacing “There was no obligation to attend” with “They needn't have attended” adds a claim unless attendance was already established. See [[equivalence#comparison~meaning-preserving reformulation]].",
+    "diagram": {
+      "steps": [
+        "Was it required?",
+        "Did it happen?",
+        "What does the speaker know?"
+      ],
+      "caption": "Keep obligation and occurrence in separate boxes."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/need"
+    }
+  },
+  {
+    "id": "mixed-conditionals",
+    "title": "Mixed conditionals",
+    "family": "Modality",
+    "aliases": [
+      "past condition present result",
+      "present condition past result",
+      "mixed conditional"
+    ],
+    "intro": "An unreal condition and its imagined result can belong to different times. Work out the time of each independently. Labels such as second and third conditional become less useful when they encourage learners to match forms automatically.",
+    "form": "If + past perfect, would + base verb · if + remote past, would have + participle",
+    "pairs": [
+      {
+        "first": "If we'd renewed in May, we'd still be covered.",
+        "second": "If we'd renewed in May, we'd have received a new certificate.",
+        "comment": "Both imagine a past renewal. The first changes today's cover. The second changes a past consequence."
+      },
+      {
+        "first": "If I spoke Welsh, I'd have handled yesterday's call.",
+        "second": "If I'd spoken Welsh during the call, the client might have stayed.",
+        "comment": "One imagines a general ability. The other imagines using the language on a particular occasion."
+      },
+      {
+        "first": "“I didn't keep the receipt.”",
+        "second": "“If you'd kept it, we could ask for a refund now.”",
+        "comment": "The missing earlier action changes what is currently possible. Could presents an option, rather than promising a successful refund."
+      }
+    ],
+    "detail": "A causal link must make sense as well as the tenses. Write a factual paraphrase of both clauses before editing the hypothetical version. See [[counterfactual-time#context~time in extended counterfactual reasoning]].",
+    "diagram": {
+      "steps": [
+        "Unreal cause in May",
+        "Calendar advances",
+        "Imagined state today"
+      ],
+      "caption": "Date the cause and result separately."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/conditionals"
+    }
+  },
+  {
+    "id": "wishes",
+    "title": "Wishes, regrets and would rather",
+    "family": "Modality",
+    "aliases": [
+      "wish",
+      "if only",
+      "would rather",
+      "wish would"
+    ],
+    "intro": "Wish can present reality as different from what the speaker wants. A remote past commonly expresses dissatisfaction with the present. A past perfect looks back at a missed alternative. Would often targets a desired change in behaviour or circumstances.",
+    "form": "Wish + past / past perfect · wish + subject + would · would rather + subject + past",
+    "pairs": [
+      {
+        "first": "I wish I had a spare key.",
+        "second": "I wish I'd taken the spare key.",
+        "comment": "The first concerns present possession. The second regrets an earlier decision."
+      },
+      {
+        "first": "I'd rather leave now.",
+        "second": "I'd rather you left now.",
+        "comment": "With one participant, rather takes a bare infinitive. Adding a separate subject commonly brings a remote past even when departure is still ahead."
+      },
+      {
+        "first": "“I wish the printer would stop jamming.”",
+        "second": "“I wish we'd replaced it last year.”",
+        "comment": "One speaker wants an irritating pattern to change. The other looks backwards to an opportunity the organisation missed."
+      }
+    ],
+    "detail": "Hope suits a still-open outcome, as in “I hope the train arrives soon”. Wishes do not all have the same time reference. See [[hypotheticals#comparison~remote past forms]] for a related use of grammatical distance.",
+    "diagram": {
+      "steps": [
+        "Open hope",
+        "Unwanted present",
+        "Regretted past"
+      ],
+      "caption": "Locate the reality you want to change before choosing the form."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/wish"
+    }
+  },
+  {
+    "id": "causatives",
+    "title": "Have and get something done",
+    "family": "Verbs",
+    "aliases": [
+      "causative",
+      "have something done",
+      "get someone to"
+    ],
+    "intro": "A causative arrangement presents the subject as organising work carried out by someone else. The same have-pattern can describe an unwelcome experience. Context identifies agency and intention.",
+    "form": "Have/get + object + past participle · get + person + to-infinitive · have + person + bare infinitive",
+    "pairs": [
+      {
+        "first": "I repaired the boiler.",
+        "second": "I had the boiler repaired.",
+        "comment": "The first normally identifies me as the repairer. The second presents me as arranging the work."
+      },
+      {
+        "first": "She had her bag stolen.",
+        "second": "She had her bag cleaned.",
+        "comment": "Stolen normally suggests an adverse event she experienced. Cleaned readily suggests a service she commissioned."
+      },
+      {
+        "first": "“We got the supplier to replace the valve.”",
+        "second": "“We got the valve replaced before the inspection.”",
+        "comment": "The first names and may suggest persuading the supplier. The second highlights the completed arrangement."
+      }
+    ],
+    "detail": "Check which noun immediately follows have. “I had repaired the boiler” is past perfect. “I had the boiler repaired” places the object between had and repaired. See [[past-perfect#form~past perfect]].",
+    "diagram": {
+      "steps": [
+        "Organiser",
+        "Item affected",
+        "Work performed"
+      ],
+      "caption": "Insert “by a technician” to test the service reading."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/have-something-done"
+    }
+  },
+  {
+    "id": "reporting-passives",
+    "title": "Impersonal and personal reporting passives",
+    "family": "Verbs",
+    "aliases": [
+      "is said to",
+      "it is believed that",
+      "is thought to have"
+    ],
+    "intro": "A reporting passive lets a writer attribute information without naming each source. An impersonal it-clause introduces a proposition. A personal passive puts an entity from that proposition first, keeping it available as the topic.",
+    "form": "It is believed that + clause · subject + is believed + to-infinitive / to have + participle",
+    "pairs": [
+      {
+        "first": "It is believed that the tunnel is safe.",
+        "second": "The tunnel is believed to be safe.",
+        "comment": "Both attribute the assessment. The second keeps the tunnel at the start of a paragraph about infrastructure."
+      },
+      {
+        "first": "The witness is said to live abroad.",
+        "second": "The witness is said to have lived abroad.",
+        "comment": "The simple infinitive readily describes a current situation. The perfect infinitive places residence earlier."
+      },
+      {
+        "first": "“Two samples are thought to have been contaminated.”",
+        "second": "“The laboratory has requested independent tests.”",
+        "comment": "The first marks contamination as a reported assessment. The second names a verifiable action. An editor should keep the two levels of commitment distinct."
+      }
+    ],
+    "detail": "“Experts believe” and “it is believed” give readers different information about the source. A passive can conceal how narrow the evidence is. See [[evidential-stance#comparison~evidential stance]].",
+    "diagram": {
+      "steps": [
+        "Someone reports a claim",
+        "Choose the topic",
+        "Show when the reported event belongs"
+      ],
+      "caption": "Separate the time of reporting from the time inside the report."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/passive-other-forms"
+    }
+  },
+  {
+    "id": "reporting-patterns",
+    "title": "Reporting verbs and their complements",
+    "family": "Verbs",
+    "aliases": [
+      "suggest recommend deny insist accuse",
+      "reporting verb"
+    ],
+    "intro": "Reporting verbs interpret what someone did with words. Promise, warn, deny and suggest select different complement patterns and place different responsibilities on participants. Replacing said with a more precise verb can also introduce an unsupported interpretation.",
+    "form": "Deny + -ing · warn + person + to-infinitive · accuse + person + of + -ing",
+    "pairs": [
+      {
+        "first": "She promised to file the appeal.",
+        "second": "She advised me to file the appeal.",
+        "comment": "In the first, she makes a commitment about her own action. In the second, I am the intended actor."
+      },
+      {
+        "first": "He denied sharing the draft.",
+        "second": "He refused to share the draft.",
+        "comment": "Denial disputes a claim about sharing. Refusal rejects a request or proposed action. They cannot substitute for each other in minutes."
+      },
+      {
+        "first": "“The auditor suggested checking the receipts.”",
+        "second": "“The chair instructed the clerk to check them.”",
+        "comment": "The first reports a proposal and leaves the checker open. The second assigns the task and carries institutional authority."
+      }
+    ],
+    "detail": "Learn the verb, complement and implied actor together. When no participant is named, a finite that-clause can resolve ambiguity. See [[mandative#comparison~suggest that the clerk check the figures]].",
+    "diagram": {
+      "steps": [
+        "What speech act?",
+        "Who acts next?",
+        "Choose the complement"
+      ],
+      "caption": "A reporting verb interprets the speaker's intention."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/reported-speech-indirect-speech"
+    }
+  },
+  {
+    "id": "reporting-viewpoint",
+    "title": "Backshift and continuing truth",
+    "family": "Clauses",
+    "aliases": [
+      "backshift",
+      "reported time",
+      "sequence of tense"
+    ],
+    "intro": "Reporting relocates an utterance into the reporter's perspective. A past reporting verb often licences a past form for something simultaneous with the original speech. Keeping a present form can signal current relevance or endorsement.",
+    "form": "Said + past for a shifted viewpoint · said + present for a claim treated as current",
+    "pairs": [
+      {
+        "first": "Maya said the office was in Cardiff.",
+        "second": "Maya said the office is in Cardiff.",
+        "comment": "The shifted past can simply reflect said. It does not establish that the office has moved. The present presents the location as still relevant."
+      },
+      {
+        "first": "On Monday he said, “I'll come tomorrow.”",
+        "second": "On Thursday she reported that he had promised to come on Tuesday.",
+        "comment": "Tuesday identifies the original tomorrow from a later vantage point. Leaving tomorrow unchanged could name the wrong day."
+      },
+      {
+        "first": "“The adviser said the rate was fixed.”",
+        "second": "“The contract says it is fixed until June.”",
+        "comment": "The first reports the adviser's account. The second brings in a current source and specifies a boundary. Tense contributes to the change of perspective."
+      }
+    ],
+    "detail": "Reported speech can combine backshift with an explicit current claim, as in “She said she was ill, and she still is”. For shifts across longer accounts see [[passage-time#comparison~time across a passage]].",
+    "diagram": {
+      "steps": [
+        "Original speaker and day",
+        "Reporting speaker and day",
+        "Adjust the reference"
+      ],
+      "caption": "Convert today and tomorrow by calendar date before choosing words."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/reported-speech-indirect-speech"
+    }
+  },
+  {
+    "id": "complement-change",
+    "title": "Verb patterns that change meaning",
+    "family": "Verbs",
+    "aliases": [
+      "stop doing stop to do",
+      "remember forget",
+      "try to try ing",
+      "regret"
+    ],
+    "intro": "Some verbs accept both an -ing clause and a to-infinitive. Their meanings can diverge sharply. Work out whether the second action is an activity already experienced, a task still to perform or the purpose of a separate action.",
+    "form": "Remember/stop/try/regret + -ing or to-infinitive, according to the intended relation",
+    "pairs": [
+      {
+        "first": "I stopped checking the figures.",
+        "second": "I stopped to check the figures.",
+        "comment": "The first ends the checking. The second interrupts another activity so that checking can take place."
+      },
+      {
+        "first": "Remember to lock the gate.",
+        "second": "I remember locking the gate.",
+        "comment": "The instruction concerns an outstanding task. The recollection looks back on an experience presented as real."
+      },
+      {
+        "first": "“I tried restarting the router.”",
+        "second": "“I tried to restart it, but the switch was jammed.”",
+        "comment": "The first presents restarting as a method tested. The second describes an attempt and its obstacle. Success is not guaranteed by tried to."
+      }
+    ],
+    "detail": "“Regret to inform” conventionally introduces bad news in formal communication. “Regret informing” looks back critically at an earlier disclosure. Compare [[purpose-patterns#comparison~infinitives of purpose]].",
+    "diagram": {
+      "steps": [
+        "First activity",
+        "Second action",
+        "Purpose, memory or experiment?"
+      ],
+      "caption": "Draw two actions for stop to do and one discontinued activity for stop doing."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/stop-ing-form-or-to-infinitive"
+    }
+  },
+  {
+    "id": "relative-prepositions",
+    "title": "Relative clauses and preposition placement",
+    "family": "Clauses",
+    "aliases": [
+      "to whom",
+      "in which",
+      "stranded preposition",
+      "relative punctuation"
+    ],
+    "intro": "A preposition in a relative clause can remain with its verb or appear before a relative pronoun. The fronted pattern is common in formal writing. The choice also interacts with the kind of relative and whether the pronoun can be omitted.",
+    "form": "Person + (who/whom/that) … to · person + to whom … · thing + in which …",
+    "pairs": [
+      {
+        "first": "The colleague I wrote to replied.",
+        "second": "The colleague to whom I wrote replied.",
+        "comment": "Both identify the recipient. The second foregrounds the relation and sounds more formal. After a fronted preposition the pronoun is required."
+      },
+      {
+        "first": "The report, which I referred to yesterday, is public.",
+        "second": "The report to which I referred yesterday is public.",
+        "comment": "The commas in the first present a supplementary comment. The second can select one report from several. Form and punctuation make separate contributions."
+      },
+      {
+        "first": "“The trial ended early, which surprised the panel.”",
+        "second": "“The trial which surprised the panel ended early.”",
+        "comment": "In the first, which can refer to the whole preceding event. In the second the relative identifies the trial. Moving the clause changes its potential antecedent."
+      }
+    ],
+    "detail": "A verb particle cannot always be moved like a preposition. “The word I looked up” refers to a lookup. “Up which I looked” loses that meaning. See [[dependent-prepositions#comparison~particles and prepositions]].",
+    "diagram": {
+      "steps": [
+        "Find the missing participant",
+        "Locate its preposition",
+        "Choose register and punctuation"
+      ],
+      "caption": "Test the base clause “I wrote to the colleague” before moving to."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/relative-pronouns"
+    }
+  },
+  {
+    "id": "participles",
+    "title": "Participial clauses and implied subjects",
+    "family": "Clauses",
+    "aliases": [
+      "participle clause",
+      "dangling modifier",
+      "reduced adverbial clause",
+      "dangling participle"
+    ],
+    "intro": "A participial clause condenses a circumstance, often time, reason or accompanying action. Its subject is usually recovered from the main clause. The reader must infer a relation that a finite connector could have made explicit.",
+    "form": "Verb‑ing / having + participle / past participle + main clause with a recoverable subject",
+    "pairs": [
+      {
+        "first": "Walking into reception, I noticed the leak.",
+        "second": "When I walked into reception, the leak was obvious.",
+        "comment": "The explicit subject in the second avoids making the leak the imagined walker. A punctuation change alone cannot repair a dangling subject."
+      },
+      {
+        "first": "Having checked the seals, we signed the form.",
+        "second": "Checking the seals, we noticed a crack.",
+        "comment": "Having checked places completion before signing. Checking readily overlaps the discovery."
+      },
+      {
+        "first": "“Stored in a damp cellar, the files deteriorated.”",
+        "second": "“Because the files were stored in a damp cellar, the ink ran.”",
+        "comment": "In the first, the files are what was stored. In the second, an explicit clause allows ink to be the subject of the main consequence."
+      }
+    ],
+    "detail": "Use a full clause when agency or the causal relation matters. For a phrase with its own expressed subject, see [[absolute-clauses#comparison~absolute constructions]].",
+    "diagram": {
+      "steps": [
+        "Compressed clause",
+        "Who performs or undergoes it?",
+        "Main subject"
+      ],
+      "caption": "Restore a full clause to test the intended participant."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/clauses-finite-and-non-finite"
+    }
+  },
+  {
+    "id": "institutional-articles",
+    "title": "School, hospital and institutional reference",
+    "family": "Nouns",
+    "aliases": [
+      "at school",
+      "at the school",
+      "in hospital",
+      "institutions",
+      "zero article"
+    ],
+    "intro": "In British English, certain institutional nouns can appear without an article when the conventional activity or role is prominent. An article invites a reading of an identifiable institution, building or one member of a class.",
+    "form": "At school / at the school / at a school · in hospital / in the hospital",
+    "pairs": [
+      {
+        "first": "Leah is at school.",
+        "second": "Leah is at the school.",
+        "comment": "The first readily presents her as attending school. The second locates her at an identifiable school and leaves her role open."
+      },
+      {
+        "first": "Ben is in hospital.",
+        "second": "Ben is in the hospital to service a lift.",
+        "comment": "In hospital conventionally suggests a patient in British English. The article and purpose phrase in the second foreground the building."
+      },
+      {
+        "first": "“The trust wants to open a school near the port.”",
+        "second": "“Children living nearby could then walk to school.”",
+        "comment": "A school introduces a new institution. To school shifts to the pupils' routine. It can refer to the same place under a different description."
+      }
+    ],
+    "detail": "The bare pattern belongs to particular expressions. It does not licence removing the article from every public building. “She went to the library” is ordinary even for a regular user. Review [[articles#comparison~how listeners identify a referent]].",
+    "diagram": {
+      "steps": [
+        "One building",
+        "Participant in its activity",
+        "Visitor to that particular site"
+      ],
+      "caption": "Imagine a pupil and a surveyor arriving at the same gate."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/a-an-and-the"
+    }
+  },
+  {
+    "id": "quantifier-scope",
+    "title": "All, each, both and neither",
+    "family": "Nouns",
+    "aliases": [
+      "all of",
+      "either neither",
+      "each every",
+      "not all"
+    ],
+    "intro": "Quantifiers determine how a claim applies across a group. Each invites attention to individual members. All can describe collective action or a property shared by the group. A negative may apply to the quantifier or to each member.",
+    "form": "Each of + plural noun + singular verb · both/either/neither of + a pair",
+    "pairs": [
+      {
+        "first": "Each engineer signed a form.",
+        "second": "All the engineers signed a form.",
+        "comment": "Each favours individual acts. Neither sentence alone guarantees a different physical form for every person."
+      },
+      {
+        "first": "Not all the doors were locked.",
+        "second": "None of the doors were locked.",
+        "comment": "The first rules out universal locking and leaves open how many were locked. The second rules out any locked door."
+      },
+      {
+        "first": "“Either route will get us there.”",
+        "second": "“Neither route will get us there before noon.”",
+        "comment": "Either offers each of two alternatives as adequate. Neither denies adequacy for the tighter time limit. The deadline changes the proposition being quantified."
+      }
+    ],
+    "detail": "“Both applicants didn't attend” risks two readings in writing. Specify “Neither attended” or “Only one attended” when the records support that claim. Read [[negation-scope#comparison~the scope of negation]].",
+    "diagram": {
+      "steps": [
+        "Group",
+        "Distribute the claim",
+        "Locate the negative"
+      ],
+      "caption": "Check the weakest conclusion the words actually support."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/all-or-every"
+    }
+  },
+  {
+    "id": "concession",
+    "title": "Concession and contrast",
+    "family": "Clauses",
+    "aliases": [
+      "although even though",
+      "despite in spite of",
+      "whereas while"
+    ],
+    "intro": "A concession acknowledges a fact that might lead a reader to expect a different outcome. A contrast can simply compare two facts. Choose a connector for the relationship and the grammatical material following it.",
+    "form": "Although/even though + clause · despite/in spite of + noun or -ing · whereas + clause",
+    "pairs": [
+      {
+        "first": "Although bookings fell, revenue rose.",
+        "second": "Bookings fell whereas revenue rose.",
+        "comment": "Although highlights the unexpected resilience of revenue. Whereas presents opposing movements and leaves the expectation implicit."
+      },
+      {
+        "first": "Despite the delay, we met the deadline.",
+        "second": "Even though we were delayed, we met the deadline.",
+        "comment": "The first compresses the obstacle into a noun phrase. The second identifies the affected participants and can be extended to explain how."
+      },
+      {
+        "first": "“Even if the grant is refused, the pilot will run.”",
+        "second": "“Even though the grant was refused, the pilot ran.”",
+        "comment": "Even if entertains a condition whose truth need not be known. Even though presents the refusal as established. Changing the connector changes the evidence the writer claims."
+      }
+    ],
+    "detail": "However can connect whole sentences, but it does not join two independent clauses with a comma alone in formal prose. See [[concessive-patterns#context~advanced concessive patterns]].",
+    "diagram": {
+      "steps": [
+        "Expected obstacle",
+        "Outcome nevertheless",
+        "Is the obstacle known?"
+      ],
+      "caption": "Use even if for an entertained possibility and even though for an accepted fact."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/conjunctions-contrasting"
+    }
+  },
+  {
+    "id": "comparison-data",
+    "title": "Reporting changes and comparisons in data",
+    "family": "Modifiers",
+    "aliases": [
+      "IELTS data",
+      "by versus to",
+      "percentage points",
+      "twice as high"
+    ],
+    "intro": "Descriptions of figures require a grammatical baseline. Distinguish an endpoint from a difference, a share from a change in that share, and the quantity counted from the group in which it is measured.",
+    "form": "Rise from A to B · rise by an amount · the proportion of X who … · twice as high as",
+    "pairs": [
+      {
+        "first": "Attendance rose to 60 per cent.",
+        "second": "Attendance rose by 60 per cent.",
+        "comment": "To states the endpoint. By expresses relative change from a baseline and does not itself identify the endpoint."
+      },
+      {
+        "first": "The rate went from 20 to 30 per cent.",
+        "second": "The rate rose by ten percentage points.",
+        "comment": "These can report the same movement. Relative to 20 per cent, the increase is 50 per cent. All three descriptions require the same denominator."
+      },
+      {
+        "first": "“In May, 80 per cent of respondents cycled. In June, 60 per cent did.”",
+        "second": "“The share fell, although the number of cyclists may have risen.”",
+        "comment": "Did stands for cycled. The explanation distinguishes proportions from headcounts when the number of respondents can change. It avoids inventing a cause from a chart."
+      }
+    ],
+    "detail": "For an IELTS Academic description, choose a tense that matches the dates and distinguish observations from forecasts. A past series and a projected future series can require different forms in the same paragraph. See [[balanced-comparisons#comparison~parallel comparisons]].",
+    "diagram": {
+      "steps": [
+        "Baseline",
+        "Difference",
+        "Endpoint"
+      ],
+      "caption": "Write down the denominator before turning figures into a sentence."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/prepositions-increase-in-or-increase-of"
+    },
+    "notes": [
+      "A doubling from 12 to 24 is a rise of 100 per cent, or a final value of 200 per cent of the original. “Rose by 200 per cent” would project 36 from the same baseline."
+    ]
+  }
+]

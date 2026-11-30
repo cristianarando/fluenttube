@@ -1,0 +1,640 @@
+[
+  {
+    "id": "at",
+    "word": "at",
+    "senses": [
+      {
+        "id": "meeting-point",
+        "label": "Meeting point",
+        "groups": [
+          "Place"
+        ],
+        "form": "at + place or address",
+        "definition": "Treat a place as a point on a route or as the site of an activity. This leaves the precise position inside or outside open.",
+        "examples": [
+          "Meet me at the station after lunch.",
+          "The surveyor is at the school to inspect the roof."
+        ],
+        "note": "In the station commits the writer to an interior location. At school can describe a pupil attending lessons; at the school identifies a site.",
+        "related": [
+          "prepositions/in",
+          "prepositions/to"
+        ],
+        "visual": "station-point",
+        "lesson": "prepositions"
+      },
+      {
+        "id": "clock-point-and-occasion",
+        "label": "Clock point and occasion",
+        "groups": [
+          "Time"
+        ],
+        "form": "at + clock time / at the weekend",
+        "definition": "Locate an event at a point on a schedule. British expressions also include at night and at the weekend.",
+        "examples": [
+          "The first workshop starts at nine.",
+          "I usually visit my parents at the weekend."
+        ],
+        "note": "Use on Monday for a named day and in May for a month. At nine gives a time; by nine gives a latest acceptable time.",
+        "related": [
+          "prepositions/on#day-or-date",
+          "prepositions/in#period-and-delay"
+        ],
+        "lesson": "time-boundaries"
+      }
+    ]
+  },
+  {
+    "id": "in",
+    "word": "in",
+    "senses": [
+      {
+        "id": "inside-a-boundary",
+        "label": "Inside a boundary",
+        "groups": [
+          "Place"
+        ],
+        "form": "in + space or area",
+        "definition": "Locate someone or something within an actual or imagined boundary.",
+        "examples": [
+          "We waited in the station when the rain started.",
+          "Her flat is in York, near the museum."
+        ],
+        "note": "At the station uses it as a reference point. In the station makes the boundary of the building relevant.",
+        "visual": "station-inside",
+        "related": [
+          "prepositions/at",
+          "prepositions/into"
+        ],
+        "lesson": "prepositions"
+      },
+      {
+        "id": "period-and-delay",
+        "label": "Period and delay",
+        "groups": [
+          "Time"
+        ],
+        "form": "in + month, year, period or length of time",
+        "definition": "A calendar period contains an event. A duration can instead measure the wait until an event or the time taken to complete it.",
+        "examples": [
+          "The new rota starts in September.",
+          "I'll be back in ten minutes."
+        ],
+        "note": "She finished in ten minutes measures completion time. She worked for ten minutes describes how long the activity lasted.",
+        "lesson": "time-boundaries"
+      }
+    ]
+  },
+  {
+    "id": "on",
+    "word": "on",
+    "senses": [
+      {
+        "id": "surface-and-transport",
+        "label": "Surface and transport",
+        "groups": [
+          "Place"
+        ],
+        "form": "on + surface / public transport",
+        "definition": "Locate something on a supporting surface. Conventional vehicle expressions also use on when speaking of passengers.",
+        "examples": [
+          "The plan is on the table beside the door.",
+          "I left my gloves on the train to York."
+        ],
+        "note": "Being on the train normally means being aboard it, even inside the carriage. In a taxi is the usual British expression.",
+        "visual": "on",
+        "related": [
+          "prepositions/onto",
+          "prepositions/in"
+        ],
+        "lesson": "prepositions"
+      },
+      {
+        "id": "day-or-date",
+        "label": "Day or date",
+        "groups": [
+          "Time"
+        ],
+        "form": "on + named day, date or particular morning",
+        "definition": "Attach an event to a calendar day, including a morning identified by day.",
+        "examples": [
+          "The clinic reopens on Monday.",
+          "The keys were delivered on the morning of 5 May."
+        ],
+        "note": "In the morning refers to part of a day. On Monday morning identifies a particular day.",
+        "lesson": "time-boundaries"
+      }
+    ]
+  },
+  {
+    "id": "by",
+    "word": "by",
+    "senses": [
+      {
+        "id": "beside-a-landmark",
+        "label": "Beside a landmark",
+        "groups": [
+          "Place"
+        ],
+        "form": "by + landmark",
+        "definition": "Place something near a landmark, often close enough for the landmark to identify it.",
+        "examples": [
+          "The collection box is by the stairs.",
+          "We stood by the gate while the lorry reversed."
+        ],
+        "note": "At the gate treats it as a point. By the gate makes proximity salient without promising contact.",
+        "lesson": "prepositions"
+      },
+      {
+        "id": "latest-acceptable-time",
+        "label": "Latest acceptable time",
+        "groups": [
+          "Time"
+        ],
+        "form": "by + deadline",
+        "definition": "The action must be complete at or before the specified point. Earlier completion remains possible.",
+        "examples": [
+          "Send the invoice by Friday.",
+          "By nine, all the visitors had registered."
+        ],
+        "note": "Stay until Friday asks for continuation up to Friday. Send by Friday asks for a result by a boundary.",
+        "visual": "by",
+        "related": [
+          "prepositions/until"
+        ],
+        "lesson": "time-boundaries"
+      }
+    ]
+  },
+  {
+    "id": "until",
+    "word": "until",
+    "senses": [
+      {
+        "id": "continuing-to-a-boundary",
+        "label": "Continuing to a boundary",
+        "groups": [
+          "Time"
+        ],
+        "form": "until + time or clause",
+        "definition": "The situation extends up to the stated boundary. With a negative, the boundary can be the earliest time something happens.",
+        "examples": [
+          "Reception stays open until six.",
+          "The courier didn't arrive until six."
+        ],
+        "note": "By six imposes a latest time. Until six measures how far a state or activity continues.",
+        "visual": "until",
+        "related": [
+          "prepositions/by#latest-acceptable-time"
+        ],
+        "lesson": "time-boundaries"
+      }
+    ]
+  },
+  {
+    "id": "since",
+    "word": "since",
+    "senses": [
+      {
+        "id": "starting-point",
+        "label": "Starting point",
+        "groups": [
+          "Time"
+        ],
+        "form": "since + starting point or clause",
+        "definition": "Locate the start of an interval seen from a later reference point. This often accompanies perfect aspect.",
+        "examples": [
+          "We've rented the workshop since April.",
+          "The road had been closed since the river rose."
+        ],
+        "note": "For six months measures duration. Since six months ago supplies a starting point, though for six months is usually simpler.",
+        "visual": "since",
+        "related": [
+          "prepositions/for"
+        ],
+        "lesson": "time-boundaries"
+      }
+    ]
+  },
+  {
+    "id": "for",
+    "word": "for",
+    "senses": [
+      {
+        "id": "length-of-an-interval",
+        "label": "Length of an interval",
+        "groups": [
+          "Time"
+        ],
+        "form": "for + duration",
+        "definition": "Measure how long a state or activity lasts. The interval can be past, present or future.",
+        "examples": [
+          "The gates were closed for two hours.",
+          "I'll be in Leeds for three days next week."
+        ],
+        "note": "During the meeting locates an event within it. For two hours measures a span.",
+        "visual": "for",
+        "related": [
+          "prepositions/since",
+          "prepositions/during"
+        ],
+        "lesson": "time-boundaries"
+      }
+    ]
+  },
+  {
+    "id": "during",
+    "word": "during",
+    "senses": [
+      {
+        "id": "inside-an-event-or-period",
+        "label": "Inside an event or period",
+        "groups": [
+          "Time"
+        ],
+        "form": "during + noun phrase",
+        "definition": "Locate something within a named period. Context determines whether it occupied the whole period or part of it.",
+        "examples": [
+          "The lights failed during the hearing.",
+          "The ward stayed open during the repairs."
+        ],
+        "note": "While the committee met takes a clause. During the meeting takes a noun phrase.",
+        "visual": "during",
+        "related": [
+          "connectors/while#simultaneous-events"
+        ],
+        "lesson": "time-boundaries"
+      }
+    ]
+  },
+  {
+    "id": "before",
+    "word": "before",
+    "senses": [
+      {
+        "id": "earlier-than-a-boundary",
+        "label": "Earlier than a boundary",
+        "groups": [
+          "Time"
+        ],
+        "form": "before + point or event",
+        "definition": "Situate an event earlier than the named time or event.",
+        "examples": [
+          "Send changes before the meeting.",
+          "The train left before nine."
+        ],
+        "note": "By nine generally includes nine as an acceptable endpoint. Before nine excludes that point.",
+        "lesson": "time-boundaries"
+      }
+    ]
+  },
+  {
+    "id": "after",
+    "word": "after",
+    "senses": [
+      {
+        "id": "later-than-an-event",
+        "label": "Later than an event",
+        "groups": [
+          "Time"
+        ],
+        "form": "after + point or event",
+        "definition": "Place an event later than a particular reference point.",
+        "examples": [
+          "The technician rang after the inspection.",
+          "The office reopens after lunch."
+        ],
+        "note": "In an hour counts forward from a reference point. After lunch names the reference event itself.",
+        "related": [
+          "prepositions/before"
+        ],
+        "lesson": "time-boundaries"
+      }
+    ]
+  },
+  {
+    "id": "on-time",
+    "word": "on time",
+    "senses": [
+      {
+        "id": "meeting-a-schedule",
+        "label": "Meeting a schedule",
+        "groups": [
+          "Time"
+        ],
+        "form": "on time for + scheduled event",
+        "definition": "Match an expected time or deadline. The emphasis is punctuality.",
+        "examples": [
+          "The briefing began on time at nine.",
+          "Our train arrived on time despite the rain."
+        ],
+        "note": "In time to speak to the chair means early enough for that purpose. You can be punctual for the meeting and miss the private conversation.",
+        "visual": "on-time",
+        "related": [
+          "prepositions/in-time"
+        ],
+        "lesson": "time-boundaries"
+      }
+    ]
+  },
+  {
+    "id": "in-time",
+    "word": "in time",
+    "senses": [
+      {
+        "id": "early-enough-for-a-purpose",
+        "label": "Early enough for a purpose",
+        "groups": [
+          "Time"
+        ],
+        "form": "in time for + noun / in time to + verb",
+        "definition": "Arrive while an opportunity is still available. Its boundary depends on what you want to do.",
+        "examples": [
+          "We reached the hall in time to speak to the chair before nine.",
+          "Although we were late for the start, we arrived in time for the vote."
+        ],
+        "note": "On time measures against the advertised schedule. State the purpose when using in time.",
+        "visual": "in-time",
+        "related": [
+          "prepositions/on-time"
+        ],
+        "lesson": "time-boundaries"
+      }
+    ]
+  },
+  {
+    "id": "into",
+    "word": "into",
+    "senses": [
+      {
+        "id": "crossing-into-an-interior",
+        "label": "Crossing into an interior",
+        "groups": [
+          "Movement"
+        ],
+        "form": "into + destination",
+        "definition": "Movement crosses the boundary of a place and ends inside it.",
+        "examples": [
+          "She carried the chairs into the hall.",
+          "The dog ran into the garden from the lane."
+        ],
+        "note": "They walked in the garden can describe movement entirely inside. Into the garden specifies the transition.",
+        "lesson": "prepositions"
+      }
+    ]
+  },
+  {
+    "id": "onto",
+    "word": "onto",
+    "senses": [
+      {
+        "id": "reaching-a-surface",
+        "label": "Reaching a surface",
+        "groups": [
+          "Movement"
+        ],
+        "form": "onto + destination surface",
+        "definition": "Movement ends on a supporting surface. The change of position is foregrounded.",
+        "examples": [
+          "The porter lifted the case onto the platform.",
+          "The child climbed onto the bench."
+        ],
+        "note": "On the platform describes a position. Onto the platform traces the movement towards it.",
+        "visual": "onto",
+        "related": [
+          "prepositions/on"
+        ],
+        "lesson": "prepositions"
+      }
+    ]
+  },
+  {
+    "id": "across",
+    "word": "across",
+    "senses": [
+      {
+        "id": "crossing-from-side-to-side",
+        "label": "Crossing from side to side",
+        "groups": [
+          "Movement"
+        ],
+        "form": "across + area",
+        "definition": "Trace a path towards the other side of a surface or area viewed as a span.",
+        "examples": [
+          "The walkers went across the field to the stile.",
+          "She slid the envelope across the desk."
+        ],
+        "note": "Through a wood draws attention to the space surrounding the traveller. Across a wood could emphasise traversing its width.",
+        "visual": "across",
+        "related": [
+          "prepositions/through"
+        ],
+        "lesson": "prepositions"
+      }
+    ]
+  },
+  {
+    "id": "through",
+    "word": "through",
+    "senses": [
+      {
+        "id": "passing-within-a-space",
+        "label": "Passing within a space",
+        "groups": [
+          "Movement"
+        ],
+        "form": "through + space or opening",
+        "definition": "Trace a path inside a surrounding space or via an opening, often emerging on the far side.",
+        "examples": [
+          "The footpath runs through the wood.",
+          "Feed the ribbon through the slot."
+        ],
+        "note": "Across the field profiles the span. Through the field can emphasise being among crops or moving within the area.",
+        "visual": "through",
+        "related": [
+          "prepositions/across"
+        ],
+        "lesson": "prepositions"
+      }
+    ]
+  },
+  {
+    "id": "above",
+    "word": "above",
+    "senses": [
+      {
+        "id": "higher-level",
+        "label": "Higher level",
+        "groups": [
+          "Place"
+        ],
+        "form": "above + landmark",
+        "definition": "Locate something higher than a reference point without implying contact or a path across it.",
+        "examples": [
+          "The flat above the shop is empty.",
+          "The note sits above the diagram."
+        ],
+        "note": "Over often overlaps with above. Over is especially useful for covering or crossing, as in a blanket over the box.",
+        "visual": "above",
+        "related": [
+          "prepositions/over"
+        ],
+        "lesson": "prepositions"
+      }
+    ]
+  },
+  {
+    "id": "over",
+    "word": "over",
+    "senses": [
+      {
+        "id": "covering-or-crossing",
+        "label": "Covering or crossing",
+        "groups": [
+          "Place",
+          "Movement"
+        ],
+        "form": "over + landmark",
+        "definition": "Describe a position above something, a covering, or a path from one side to the other.",
+        "examples": [
+          "We put a sheet over the crates.",
+          "The footbridge goes over the stream."
+        ],
+        "note": "Above the stream supplies height. Over the stream in the bridge example also supports a crossing reading.",
+        "visual": "over",
+        "related": [
+          "prepositions/above"
+        ],
+        "lesson": "prepositions"
+      }
+    ]
+  },
+  {
+    "id": "under",
+    "word": "under",
+    "senses": [
+      {
+        "id": "beneath-a-landmark",
+        "label": "Beneath a landmark",
+        "groups": [
+          "Place",
+          "Movement"
+        ],
+        "form": "under + landmark",
+        "definition": "Locate an item below another or describe a route passing beneath it.",
+        "examples": [
+          "The emergency key is under the counter.",
+          "The cycle route goes under the railway."
+        ],
+        "note": "Below can mark a lower position on a scale. Under often suggests a direct spatial relationship or cover.",
+        "lesson": "prepositions"
+      }
+    ]
+  },
+  {
+    "id": "between",
+    "word": "between",
+    "senses": [
+      {
+        "id": "separate-landmarks",
+        "label": "Separate landmarks",
+        "groups": [
+          "Place"
+        ],
+        "form": "between + identifiable points",
+        "definition": "Describe a position or relationship relative to distinct items. More than two items can participate if their separate identities matter.",
+        "examples": [
+          "The gate stands between the clinic and the library.",
+          "A path runs between the three buildings."
+        ],
+        "note": "Among the buildings presents them as a surrounding group. The choice depends on the relationship being described.",
+        "lesson": "prepositions"
+      }
+    ]
+  },
+  {
+    "id": "among",
+    "word": "among",
+    "senses": [
+      {
+        "id": "within-a-group",
+        "label": "Within a group",
+        "groups": [
+          "Place"
+        ],
+        "form": "among + plural group",
+        "definition": "Place something within a surrounding set whose members are viewed collectively.",
+        "examples": [
+          "We found the receipt among the loose papers.",
+          "A few old oaks stood among the houses."
+        ],
+        "note": "Between the houses draws attention to identifiable gaps or boundaries. Among describes the wider setting.",
+        "lesson": "prepositions"
+      }
+    ]
+  },
+  {
+    "id": "to",
+    "word": "to",
+    "senses": [
+      {
+        "id": "destination-or-recipient",
+        "label": "Destination or recipient",
+        "groups": [
+          "Movement"
+        ],
+        "form": "to + destination / recipient",
+        "definition": "Identify a goal of movement or transfer. It leaves open how far into a space someone went.",
+        "examples": [
+          "She walked to the station.",
+          "I sent the amended booking to reception."
+        ],
+        "note": "Into the station entails entry. Towards the station gives direction without asserting arrival.",
+        "lesson": "prepositions"
+      }
+    ]
+  },
+  {
+    "id": "towards",
+    "word": "towards",
+    "senses": [
+      {
+        "id": "direction",
+        "label": "Direction",
+        "groups": [
+          "Movement"
+        ],
+        "form": "towards + landmark",
+        "definition": "Orient a path or movement relative to a landmark without guaranteeing arrival.",
+        "examples": [
+          "We walked towards the harbour until it rained.",
+          "The stage tilted towards the audience."
+        ],
+        "note": "To the harbour more readily presents a destination reached or intended. Towards highlights orientation.",
+        "lesson": "prepositions"
+      }
+    ]
+  },
+  {
+    "id": "from",
+    "word": "from",
+    "senses": [
+      {
+        "id": "source-or-starting-boundary",
+        "label": "Source or starting boundary",
+        "groups": [
+          "Movement",
+          "Time"
+        ],
+        "form": "from + source / from … to …",
+        "definition": "Identify a spatial source or a point from which an arrangement applies.",
+        "examples": [
+          "The shuttle runs from the pier to the gallery.",
+          "From Monday, the office will close at five."
+        ],
+        "note": "Since Monday looks back over an interval. From Monday can introduce a future change.",
+        "lesson": "prepositions"
+      }
+    ]
+  }
+]

@@ -1,0 +1,4625 @@
+[
+  {
+    "id": "put-off",
+    "word": "put off",
+    "senses": [
+      {
+        "id": "postponing",
+        "label": "Postponing",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "s",
+        "form": "put + object + off / put off + noun",
+        "definition": "Move a planned activity to a later time.",
+        "examples": [
+          "We put off the meeting until Thursday.",
+          "The chair wanted an answer, but we put it off again."
+        ],
+        "note": "Put the meeting off also works. Call off usually cancels the event; put off leaves a later date in view.",
+        "related": [
+          "multi/call-off",
+          "multi/put-back"
+        ],
+        "lesson": "dependent-prepositions"
+      },
+      {
+        "id": "discouraging",
+        "label": "Discouraging",
+        "groups": [
+          "Feelings and relationships"
+        ],
+        "placement": "m",
+        "form": "put + person + off (+ noun or -ing)",
+        "definition": "Make someone less keen to eat, try or continue something.",
+        "examples": [
+          "The smell put me off my lunch.",
+          "The cost put her off applying for the post."
+        ],
+        "note": "The person goes before off. Applying names the activity she is discouraged from doing.",
+        "related": [
+          "complements/avoid"
+        ],
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "call-off",
+    "word": "call off",
+    "senses": [
+      {
+        "id": "cancelling",
+        "label": "Cancelling",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "s",
+        "form": "call + object + off / call off + noun",
+        "definition": "Cancel an event that was expected to take place.",
+        "examples": [
+          "The referee called off the match after the pitch flooded.",
+          "We called it off before the visitors set out."
+        ],
+        "note": "Putting a match off suggests postponement. Calling it off leaves any future arrangement to a new decision.",
+        "related": [
+          "multi/put-off"
+        ],
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "turn-off",
+    "word": "turn off",
+    "senses": [
+      {
+        "id": "stopping-a-device",
+        "label": "Stopping a device",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "s",
+        "form": "turn + object + off / turn off + noun",
+        "definition": "Stop a device or supply by operating a control.",
+        "examples": [
+          "Please turn the heater off before you leave.",
+          "It was still running, so Ben turned it off."
+        ],
+        "note": "Turn the dial down reduces the setting. Turning it off stops operation.",
+        "visual": "placement",
+        "related": [
+          "multi/turn-on"
+        ],
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "look-after",
+    "word": "look after",
+    "senses": [
+      {
+        "id": "caring-for",
+        "label": "Caring for",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "p",
+        "form": "look after + object",
+        "definition": "Take care of someone or something for a period.",
+        "examples": [
+          "Could you look after the dog on Friday?",
+          "I looked after her while her sister collected the prescription."
+        ],
+        "note": "After introduces the person or thing cared for. Look for her would mean try to find her.",
+        "visual": "placement",
+        "related": [
+          "multi/look-for",
+          "multi/put-up-with"
+        ],
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "put-up-with",
+    "word": "put up with",
+    "senses": [
+      {
+        "id": "tolerating",
+        "label": "Tolerating",
+        "groups": [
+          "Feelings and relationships"
+        ],
+        "placement": "t",
+        "form": "put up with + object",
+        "definition": "Accept continuing inconvenience or behaviour you dislike.",
+        "examples": [
+          "We put up with the noise during the repairs.",
+          "I can put up with it for a week, but not all winter."
+        ],
+        "note": "With takes the troublesome thing. Keep it after with even though put can separate in put it off.",
+        "visual": "placement",
+        "related": [
+          "multi/look-after"
+        ],
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "carry-out",
+    "word": "carry out",
+    "senses": [
+      {
+        "id": "performing",
+        "label": "Performing",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "carry + object + out / carry out + noun",
+        "definition": "Perform a planned task, test or instruction.",
+        "examples": [
+          "The laboratory carried out a second test.",
+          "Once the plan was approved, a different team carried it out."
+        ],
+        "note": "Draw up a plan creates it. Carry it out implements it.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "draw-up",
+    "word": "draw up",
+    "senses": [
+      {
+        "id": "preparing-a-document",
+        "label": "Preparing a document",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "draw + object + up / draw up + noun",
+        "definition": "Prepare a formal document or list in usable form.",
+        "examples": [
+          "The solicitor drew up a short agreement.",
+          "We drew it up before either party transferred money."
+        ],
+        "note": "Draw up describes the drafting stage. Sign and implement refer to later acts.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "set-out",
+    "word": "set out",
+    "senses": [
+      {
+        "id": "presenting-clearly",
+        "label": "Presenting clearly",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "s",
+        "form": "set + object + out / set out + noun",
+        "definition": "Present information in an organised form.",
+        "examples": [
+          "The letter sets out the conditions for renewal.",
+          "The director set them out in a table."
+        ],
+        "note": "Set up a scheme establishes it. Set out the scheme explains its design.",
+        "lesson": "dependent-prepositions"
+      },
+      {
+        "id": "starting-a-journey",
+        "label": "Starting a journey",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "set out (no direct object)",
+        "definition": "Begin a journey from a particular place or at a particular time.",
+        "examples": [
+          "We set out at first light.",
+          "They set out from Perth with enough food for two days."
+        ],
+        "note": "Setting out for Leeds names a destination. Setting out to solve a problem introduces a purpose.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "rule-out",
+    "word": "rule out",
+    "senses": [
+      {
+        "id": "excluding",
+        "label": "Excluding",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "rule + object + out / rule out + noun",
+        "definition": "Eliminate an explanation, option or candidate from consideration.",
+        "examples": [
+          "The survey ruled out a leak in the roof.",
+          "We cannot rule it out until the samples arrive."
+        ],
+        "note": "Cannot rule it out leaves a possibility open. It does not say that possibility is likely.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "follow-up",
+    "word": "follow up",
+    "senses": [
+      {
+        "id": "pursuing-a-lead",
+        "label": "Pursuing a lead",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "follow + object + up / follow up + noun",
+        "definition": "Take further action after an enquiry, discovery or earlier contact.",
+        "examples": [
+          "A reporter followed up the tip about the missing returns.",
+          "It looked promising, so we followed it up."
+        ],
+        "note": "Follow up on the report is a related construction. A follow-up is the noun for the subsequent contact.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "hand-over",
+    "word": "hand over",
+    "senses": [
+      {
+        "id": "transferring-control",
+        "label": "Transferring control",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "hand + object + over / hand over + noun",
+        "definition": "Give an item, responsibility or authority to a recipient.",
+        "examples": [
+          "The site manager handed over the keys at noon.",
+          "She handed them over to the new tenant."
+        ],
+        "note": "Hand in a form submits it. Hand over the keys foregrounds the change of possession.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-over",
+    "word": "get over",
+    "senses": [
+      {
+        "id": "recovering",
+        "label": "Recovering",
+        "groups": [
+          "Health and change"
+        ],
+        "placement": "p",
+        "form": "get over + object",
+        "definition": "Recover from an illness, shock or disappointment.",
+        "examples": [
+          "It took Lee a fortnight to get over the infection.",
+          "She got over it in time for the concert."
+        ],
+        "note": "Get through an illness emphasises enduring it. Get over it looks towards recovery.",
+        "lesson": "dependent-prepositions"
+      },
+      {
+        "id": "overcoming-a-difficulty",
+        "label": "Overcoming a difficulty",
+        "groups": [
+          "Problems and solutions"
+        ],
+        "placement": "p",
+        "form": "get over + object",
+        "definition": "Find a way past a barrier to progress.",
+        "examples": [
+          "We got over the scheduling problem by hiring a second van.",
+          "The software was unfamiliar, but we soon got over that."
+        ],
+        "note": "The following noun names an obstacle. Get it over with instead means finish an unwelcome task.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "bring-up",
+    "word": "bring up",
+    "senses": [
+      {
+        "id": "introducing-a-topic",
+        "label": "Introducing a topic",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "s",
+        "form": "bring + object + up / bring up + noun",
+        "definition": "Introduce a subject for discussion.",
+        "examples": [
+          "The treasurer brought up the rent increase.",
+          "I meant to bring it up before the meeting ended."
+        ],
+        "note": "Bring up starts the discussion. Follow up returns to something already raised.",
+        "lesson": "dependent-prepositions"
+      },
+      {
+        "id": "raising-a-child",
+        "label": "Raising a child",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "s",
+        "form": "bring + object + up / bring up + noun",
+        "definition": "Care for a child through their early development.",
+        "examples": [
+          "Her grandparents brought her up in Hull.",
+          "They brought up three children above the shop."
+        ],
+        "note": "The passive was brought up in tells you about upbringing. Was born in locates a birth.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "break-down",
+    "word": "break down",
+    "senses": [
+      {
+        "id": "mechanical-failure",
+        "label": "Mechanical failure",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "i",
+        "form": "break down (no direct object)",
+        "definition": "Stop working unexpectedly, especially when describing machinery or transport.",
+        "examples": [
+          "The minibus broke down outside Kendal.",
+          "If the pump breaks down, call the caretaker."
+        ],
+        "note": "The machine broke down gives no agent. Someone broke it describes damage caused by a person.",
+        "lesson": "dependent-prepositions"
+      },
+      {
+        "id": "analysing-parts",
+        "label": "Analysing parts",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "break + object + down / break down + noun",
+        "definition": "Divide a figure or task into parts that are easier to interpret.",
+        "examples": [
+          "The report breaks down costs by site.",
+          "We broke them down into rent, wages and materials."
+        ],
+        "note": "The by-phrase gives the classification. Break up usually describes fragmentation or an ending.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "break-in",
+    "word": "break in",
+    "senses": [
+      {
+        "id": "entering-by-force",
+        "label": "Entering by force",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "break in (no direct object)",
+        "definition": "Enter a place unlawfully by forcing access.",
+        "examples": [
+          "Someone broke in during the night.",
+          "The alarm rang before they could break in."
+        ],
+        "note": "To name the place use break into the office. An interruption in conversation is a separate sense.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "break-into",
+    "word": "break into",
+    "senses": [
+      {
+        "id": "forced-entry",
+        "label": "Forced entry",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "p",
+        "form": "break into + object",
+        "definition": "Force entry into a specified place.",
+        "examples": [
+          "Thieves broke into the empty warehouse.",
+          "They broke into it through a side window."
+        ],
+        "note": "Into introduces the premises. Break in can stand alone when the premises are understood.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "break-off",
+    "word": "break off",
+    "senses": [
+      {
+        "id": "ending-abruptly",
+        "label": "Ending abruptly",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "s",
+        "form": "break + object + off / break off + noun",
+        "definition": "End talks or contact before they reach an agreed conclusion.",
+        "examples": [
+          "Both sides broke off negotiations on Monday.",
+          "They broke them off after the new condition was announced."
+        ],
+        "note": "A pause allows discussion to continue. Breaking off talks signals a stronger interruption.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "break-out",
+    "word": "break out",
+    "senses": [
+      {
+        "id": "starting-suddenly",
+        "label": "Starting suddenly",
+        "groups": [
+          "Health and change"
+        ],
+        "placement": "i",
+        "form": "break out (no direct object)",
+        "definition": "Begin unexpectedly, especially of a fire, disease or conflict.",
+        "examples": [
+          "A fire broke out in the stockroom.",
+          "Fighting broke out after the gates closed."
+        ],
+        "note": "The event is the subject. The sentence leaves its cause open.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "break-up",
+    "word": "break up",
+    "senses": [
+      {
+        "id": "ending-a-relationship",
+        "label": "Ending a relationship",
+        "groups": [
+          "Feelings and relationships"
+        ],
+        "placement": "i",
+        "form": "break up (no direct object)",
+        "definition": "Cease to be a couple or continuing group.",
+        "examples": [
+          "The two founders broke up after years together.",
+          "They broke up shortly before the shop opened."
+        ],
+        "note": "Break up with Kim identifies the former partner. Break down concentrates on failure of a system or relationship.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "bring-about",
+    "word": "bring about",
+    "senses": [
+      {
+        "id": "causing-a-change",
+        "label": "Causing a change",
+        "groups": [
+          "Health and change"
+        ],
+        "placement": "s",
+        "form": "bring + object + about / bring about + noun",
+        "definition": "Cause a result or change to occur.",
+        "examples": [
+          "The new timetable brought about a sharp fall in complaints.",
+          "A modest change in wording brought it about."
+        ],
+        "note": "Bring about assigns a causal role. Happen after establishes only a sequence.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "bring-back",
+    "word": "bring back",
+    "senses": [
+      {
+        "id": "returning-or-reviving",
+        "label": "Returning or reviving",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "s",
+        "form": "bring + object + back / bring back + noun",
+        "definition": "Return an item or restore something that had disappeared.",
+        "examples": [
+          "Please bring back the library pass tomorrow.",
+          "The evening bus was popular, so the council brought it back."
+        ],
+        "note": "Bring normally takes the speaker's or listener's standpoint. Take it back can point towards a different destination.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "bring-forward",
+    "word": "bring forward",
+    "senses": [
+      {
+        "id": "making-earlier",
+        "label": "Making earlier",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "s",
+        "form": "bring + object + forward / bring forward + noun",
+        "definition": "Move an event to an earlier time or date.",
+        "examples": [
+          "We brought the hearing forward from July to June.",
+          "The clerk brought it forward by a week."
+        ],
+        "note": "In British scheduling this is the reverse of putting the hearing back. State the new date to prevent confusion.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "bring-in",
+    "word": "bring in",
+    "senses": [
+      {
+        "id": "introducing-a-measure",
+        "label": "Introducing a measure",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "bring + object + in / bring in + noun",
+        "definition": "Introduce a system, rule or person into an existing setting.",
+        "examples": [
+          "The trust brought in new booking rules.",
+          "It brought them in after consulting clinic staff."
+        ],
+        "note": "Bring up a rule mentions it. Bring it in establishes its use.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "bring-out",
+    "word": "bring out",
+    "senses": [
+      {
+        "id": "releasing-publicly",
+        "label": "Releasing publicly",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "bring + object + out / bring out + noun",
+        "definition": "Publish or release a product for people to use.",
+        "examples": [
+          "The press brought out a revised handbook.",
+          "It brought it out in time for the autumn intake."
+        ],
+        "note": "Bring out can also highlight a quality. A publisher and a publication date favour the release reading.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "bring-round",
+    "word": "bring round",
+    "senses": [
+      {
+        "id": "persuading",
+        "label": "Persuading",
+        "groups": [
+          "Feelings and relationships"
+        ],
+        "placement": "s",
+        "form": "bring + object + round / bring round + noun",
+        "definition": "Persuade someone to accept a position they initially resisted.",
+        "examples": [
+          "The figures brought the trustees round.",
+          "We brought them round to the idea of a shorter lease."
+        ],
+        "note": "To introduces the position accepted. Talk round can emphasise the persuasive conversation.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "call-back",
+    "word": "call back",
+    "senses": [
+      {
+        "id": "returning-a-call",
+        "label": "Returning a call",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "s",
+        "form": "call + object + back / call back + noun",
+        "definition": "Telephone someone again or in response to a message.",
+        "examples": [
+          "The receptionist called the applicant back.",
+          "She called him back once the line was free."
+        ],
+        "note": "Call back can also appear without an object. A callback is the return contact.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "call-for",
+    "word": "call for",
+    "senses": [
+      {
+        "id": "requiring-or-requesting",
+        "label": "Requiring or requesting",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "p",
+        "form": "call for + object",
+        "definition": "Demand a response or publicly request a change.",
+        "examples": [
+          "The damage calls for urgent repairs.",
+          "Residents called for an independent inspection."
+        ],
+        "note": "In the first sentence circumstances create a need. In the second people actively make a request.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "call-in",
+    "word": "call in",
+    "senses": [
+      {
+        "id": "requesting-assistance",
+        "label": "Requesting assistance",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "s",
+        "form": "call + object + in / call in + noun",
+        "definition": "Ask a specialist to attend or assist.",
+        "examples": [
+          "The owners called in a surveyor.",
+          "They called her in after spotting a crack."
+        ],
+        "note": "Calling on a colleague can mean visiting or appealing to them. Calling a specialist in suggests bringing expertise to the situation.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "call-on",
+    "word": "call on",
+    "senses": [
+      {
+        "id": "appealing-to-someone",
+        "label": "Appealing to someone",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "p",
+        "form": "call on + object",
+        "definition": "Address a request to a particular person or organisation.",
+        "examples": [
+          "The union called on the board to publish the figures.",
+          "Parents called on it to reopen the nursery."
+        ],
+        "note": "The to-infinitive names the requested action. Call for publication expresses a similar demand without naming the addressee.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "call-up",
+    "word": "call up",
+    "senses": [
+      {
+        "id": "summoning",
+        "label": "Summoning",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "s",
+        "form": "call + object + up / call up + noun",
+        "definition": "Summon someone for military service or select them for a team.",
+        "examples": [
+          "The coach called up a young defender.",
+          "She called him up after two players were injured."
+        ],
+        "note": "Calling him up for the squad describes selection. Calling him back may simply involve a telephone.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "carry-on",
+    "word": "carry on",
+    "senses": [
+      {
+        "id": "continuing",
+        "label": "Continuing",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "i",
+        "form": "carry on (+ -ing / with + noun)",
+        "definition": "Continue an activity, often despite disruption.",
+        "examples": [
+          "The tutors carried on teaching during the move.",
+          "After the announcement, we carried on with the rehearsal."
+        ],
+        "note": "Carry out names performance of a task. Carry on draws attention to its continuation.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "catch-on",
+    "word": "catch on",
+    "senses": [
+      {
+        "id": "becoming-popular",
+        "label": "Becoming popular",
+        "groups": [
+          "Health and change"
+        ],
+        "placement": "i",
+        "form": "catch on (no direct object)",
+        "definition": "Become widely accepted or fashionable.",
+        "examples": [
+          "The repair café caught on quickly.",
+          "The idea caught on among local shops."
+        ],
+        "note": "Catch on to a trick instead describes somebody beginning to understand it.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "catch-up",
+    "word": "catch up",
+    "senses": [
+      {
+        "id": "reaching-the-same-point",
+        "label": "Reaching the same point",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "catch up (with + person / on + work)",
+        "definition": "Reach the progress of others or clear work left behind.",
+        "examples": [
+          "I missed two classes and spent Saturday catching up.",
+          "We need to catch up on the invoices before Friday."
+        ],
+        "note": "With introduces a person or moving benchmark. On can introduce outstanding tasks or news.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "check-in",
+    "word": "check in",
+    "senses": [
+      {
+        "id": "registering-arrival",
+        "label": "Registering arrival",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "check in (no direct object)",
+        "definition": "Register on arrival at a hotel, desk or transport service.",
+        "examples": [
+          "We checked in at the hotel before lunch.",
+          "Passengers can check in online from midday."
+        ],
+        "note": "Check into a hotel can name the establishment directly. Check the reservation simply means verify it.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "check-out",
+    "word": "check out",
+    "senses": [
+      {
+        "id": "examining",
+        "label": "Examining",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "check + object + out / check out + noun",
+        "definition": "Investigate something to see what it offers or whether it is sound.",
+        "examples": [
+          "The editor checked out the witness's story.",
+          "The premises looked ideal, so we checked them out."
+        ],
+        "note": "Check out of a hotel is a different construction for leaving after settling the account.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "clear-up",
+    "word": "clear up",
+    "senses": [
+      {
+        "id": "resolving-confusion",
+        "label": "Resolving confusion",
+        "groups": [
+          "Problems and solutions"
+        ],
+        "placement": "s",
+        "form": "clear + object + up / clear up + noun",
+        "definition": "Remove uncertainty or explain an apparent contradiction.",
+        "examples": [
+          "The map cleared up the misunderstanding.",
+          "One call to reception cleared it up."
+        ],
+        "note": "Clear out a room removes its contents. Clear up a point makes the meaning clear.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "come-across",
+    "word": "come across",
+    "senses": [
+      {
+        "id": "finding-by-chance",
+        "label": "Finding by chance",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "p",
+        "form": "come across + object",
+        "definition": "Encounter something or someone unexpectedly.",
+        "examples": [
+          "I came across an old survey in the archive.",
+          "We came across it while looking for the lease."
+        ],
+        "note": "Look for describes a deliberate search. Come across identifies an incidental discovery.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "come-apart",
+    "word": "come apart",
+    "senses": [
+      {
+        "id": "separating-into-pieces",
+        "label": "Separating into pieces",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "i",
+        "form": "come apart (no direct object)",
+        "definition": "Separate into parts, deliberately or through wear.",
+        "examples": [
+          "The filter comes apart for cleaning.",
+          "The stitching came apart after the first wash."
+        ],
+        "note": "Take it apart names a person dismantling it. Come apart takes the object itself as subject.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "come-back",
+    "word": "come back",
+    "senses": [
+      {
+        "id": "returning",
+        "label": "Returning",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "come back (no direct object)",
+        "definition": "Return towards the reference place or to a former state.",
+        "examples": [
+          "Come back after the morning session.",
+          "Her appetite came back within days."
+        ],
+        "note": "Go back can describe movement away from the current reference point. Come back often centres the place one returns to.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "come-by",
+    "word": "come by",
+    "senses": [
+      {
+        "id": "obtaining",
+        "label": "Obtaining",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "p",
+        "form": "come by + object",
+        "definition": "Obtain something, often with a suggestion that it is hard to find.",
+        "examples": [
+          "Good spare parts are difficult to come by.",
+          "How did you come by that original drawing?"
+        ],
+        "note": "Come by the office can also mean visit. A scarce item as object favours the obtain reading.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "come-down",
+    "word": "come down",
+    "senses": [
+      {
+        "id": "falling-in-level",
+        "label": "Falling in level",
+        "groups": [
+          "Money and quantities"
+        ],
+        "placement": "i",
+        "form": "come down (no direct object)",
+        "definition": "Fall in amount, rate or level.",
+        "examples": [
+          "Material costs came down in April.",
+          "Her temperature came down overnight."
+        ],
+        "note": "Bring prices down gives someone or something a causal role. Prices come down leaves that cause open.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "come-in",
+    "word": "come in",
+    "senses": [
+      {
+        "id": "entering",
+        "label": "Entering",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "come in (no direct object)",
+        "definition": "Enter the place where a speaker is or where an event is centred.",
+        "examples": [
+          "Come in and shut the door behind you.",
+          "The nurses came in as the bell rang."
+        ],
+        "note": "Go in suits an observer outside. The choice locates the speaker's viewpoint.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "come-off",
+    "word": "come off",
+    "senses": [
+      {
+        "id": "becoming-detached",
+        "label": "Becoming detached",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "i",
+        "form": "come off (no direct object)",
+        "definition": "Become detached from a surface or an object.",
+        "examples": [
+          "The handle came off in my hand.",
+          "The label came off when the jar got wet."
+        ],
+        "note": "Take the label off names an agent. Come off reports what happened to the label.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "come-on",
+    "word": "come on",
+    "senses": [
+      {
+        "id": "starting-to-operate",
+        "label": "Starting to operate",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "i",
+        "form": "come on (no direct object)",
+        "definition": "Begin operating, especially of lights, heating or a signal.",
+        "examples": [
+          "The landing lights came on automatically.",
+          "The warning lamp came on as we climbed the hill."
+        ],
+        "note": "Switch them on assigns an actor. Come on can report an automatic change.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "come-out",
+    "word": "come out",
+    "senses": [
+      {
+        "id": "becoming-public",
+        "label": "Becoming public",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "i",
+        "form": "come out (no direct object)",
+        "definition": "Be released, published or revealed.",
+        "examples": [
+          "The revised figures came out yesterday.",
+          "Details of the agreement came out during the inquiry."
+        ],
+        "note": "Bring out a book highlights its publisher. A book comes out puts the release itself first.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "come-round",
+    "word": "come round",
+    "senses": [
+      {
+        "id": "regaining-consciousness",
+        "label": "Regaining consciousness",
+        "groups": [
+          "Health and change"
+        ],
+        "placement": "i",
+        "form": "come round (no direct object)",
+        "definition": "Become conscious again after fainting or an anaesthetic.",
+        "examples": [
+          "The patient came round in recovery.",
+          "She came round a few minutes after the fall."
+        ],
+        "note": "Bring someone round takes an agent. Come round describes the patient's change of state.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "come-through",
+    "word": "come through",
+    "senses": [
+      {
+        "id": "arriving-successfully",
+        "label": "Arriving successfully",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "i",
+        "form": "come through (no direct object)",
+        "definition": "Arrive or be received after a wait, especially of news or approval.",
+        "examples": [
+          "The permit came through this morning.",
+          "Our test results came through together."
+        ],
+        "note": "Get through to someone describes making contact. A message coming through foregrounds receipt.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "come-to",
+    "word": "come to",
+    "senses": [
+      {
+        "id": "amounting-to",
+        "label": "Amounting to",
+        "groups": [
+          "Money and quantities"
+        ],
+        "placement": "p",
+        "form": "come to + object",
+        "definition": "Add up to a particular total.",
+        "examples": [
+          "The materials came to ninety pounds.",
+          "Including delivery, it came to nearly a hundred."
+        ],
+        "note": "Come down to price means price is the deciding factor. Come to a price gives the total.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "come-up",
+    "word": "come up",
+    "senses": [
+      {
+        "id": "arising",
+        "label": "Arising",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "i",
+        "form": "come up (no direct object)",
+        "definition": "Arise for discussion or become relevant.",
+        "examples": [
+          "Funding came up during lunch.",
+          "The same question comes up at every briefing."
+        ],
+        "note": "Someone brings up a question. A question comes up even when its introducer is unknown.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "come-up-with",
+    "word": "come up with",
+    "senses": [
+      {
+        "id": "devising",
+        "label": "Devising",
+        "groups": [
+          "Problems and solutions"
+        ],
+        "placement": "t",
+        "form": "come up with + object",
+        "definition": "Think of and propose an idea, solution or explanation.",
+        "examples": [
+          "The team came up with a cheaper route.",
+          "She came up with it while checking the map."
+        ],
+        "note": "The proposal follows with. Come across a route suggests finding it by chance.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "count-on",
+    "word": "count on",
+    "senses": [
+      {
+        "id": "relying",
+        "label": "Relying",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "p",
+        "form": "count on + object",
+        "definition": "Depend on a person or expect support to be available.",
+        "examples": [
+          "You can count on the volunteers on Saturday.",
+          "We counted on them to unlock the hall."
+        ],
+        "note": "Count the volunteers asks how many. Count on them expresses reliance.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "cut-back",
+    "word": "cut back",
+    "senses": [
+      {
+        "id": "reducing-consumption",
+        "label": "Reducing consumption",
+        "groups": [
+          "Money and quantities"
+        ],
+        "placement": "i",
+        "form": "cut back (on + item)",
+        "definition": "Reduce consumption or expenditure, often deliberately.",
+        "examples": [
+          "We had to cut back after the rent rose.",
+          "The lab cut back on disposable gloves where reuse was appropriate."
+        ],
+        "note": "Cut off a supply stops it. Cut back on it reduces the amount.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "cut-down",
+    "word": "cut down",
+    "senses": [
+      {
+        "id": "felling",
+        "label": "Felling",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "s",
+        "form": "cut + object + down / cut down + noun",
+        "definition": "Fell a tree or similar upright object.",
+        "examples": [
+          "The forester cut down the diseased elm.",
+          "She cut it down before the autumn storms."
+        ],
+        "note": "Cut back branches trims part of the tree. Cutting it down removes the standing tree.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "cut-down-on",
+    "word": "cut down on",
+    "senses": [
+      {
+        "id": "reducing-an-amount",
+        "label": "Reducing an amount",
+        "groups": [
+          "Money and quantities"
+        ],
+        "placement": "t",
+        "form": "cut down on + object",
+        "definition": "Reduce the amount of something regularly used or consumed.",
+        "examples": [
+          "The team cut down on unnecessary travel.",
+          "They cut down on it by meeting online."
+        ],
+        "note": "Cut out travel would eliminate it. Cut down on leaves a reduced amount.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "cut-off",
+    "word": "cut off",
+    "senses": [
+      {
+        "id": "disconnecting",
+        "label": "Disconnecting",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "s",
+        "form": "cut + object + off / cut off + noun",
+        "definition": "Stop a supply or break a connection.",
+        "examples": [
+          "The storm cut off power to the island.",
+          "The operator cut it off during repairs."
+        ],
+        "note": "Cut down on electricity describes consumption. Cut off electricity removes the supply.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "cut-out",
+    "word": "cut out",
+    "senses": [
+      {
+        "id": "eliminating",
+        "label": "Eliminating",
+        "groups": [
+          "Health and change"
+        ],
+        "placement": "s",
+        "form": "cut + object + out / cut out + noun",
+        "definition": "Remove an item or activity from a routine or process.",
+        "examples": [
+          "We cut out the duplicate approval stage.",
+          "The editor cut it out of the revised workflow."
+        ],
+        "note": "Cut back suggests a reduction. Cut out removes the named item entirely.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "deal-with",
+    "word": "deal with",
+    "senses": [
+      {
+        "id": "handling",
+        "label": "Handling",
+        "groups": [
+          "Problems and solutions"
+        ],
+        "placement": "p",
+        "form": "deal with + object",
+        "definition": "Take action on a problem or address a topic.",
+        "examples": [
+          "Our duty manager deals with complaints.",
+          "She dealt with it before the next sitting."
+        ],
+        "note": "Deal in antiques concerns trade. Deal with a complaint concerns handling it.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "die-down",
+    "word": "die down",
+    "senses": [
+      {
+        "id": "becoming-less-intense",
+        "label": "Becoming less intense",
+        "groups": [
+          "Health and change"
+        ],
+        "placement": "i",
+        "form": "die down (no direct object)",
+        "definition": "Become quieter or less intense over time.",
+        "examples": [
+          "We waited for the applause to die down.",
+          "The wind died down towards evening."
+        ],
+        "note": "Die out suggests eventual disappearance. Dying down can leave some activity.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "die-out",
+    "word": "die out",
+    "senses": [
+      {
+        "id": "disappearing-gradually",
+        "label": "Disappearing gradually",
+        "groups": [
+          "Health and change"
+        ],
+        "placement": "i",
+        "form": "die out (no direct object)",
+        "definition": "Gradually cease to exist as a practice, species or tradition.",
+        "examples": [
+          "The craft nearly died out in the valley.",
+          "Some regional expressions have died out entirely."
+        ],
+        "note": "Wear out describes deterioration through use. Die out can describe loss across generations.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "do-away-with",
+    "word": "do away with",
+    "senses": [
+      {
+        "id": "abolishing",
+        "label": "Abolishing",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "t",
+        "form": "do away with + object",
+        "definition": "Remove a rule or arrangement so that it no longer operates.",
+        "examples": [
+          "The library did away with late fees.",
+          "Several branches did away with them last winter."
+        ],
+        "note": "Do without means manage in the absence of something. Do away with stresses active removal.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "do-up",
+    "word": "do up",
+    "senses": [
+      {
+        "id": "fastening",
+        "label": "Fastening",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "s",
+        "form": "do + object + up / do up + noun",
+        "definition": "Fasten clothing or a fastening.",
+        "examples": [
+          "Could you do up the last button?",
+          "I couldn't do it up with cold fingers."
+        ],
+        "note": "Undo reverses the fastening. Do up a flat has a separate renovation sense.",
+        "lesson": "dependent-prepositions"
+      },
+      {
+        "id": "renovating",
+        "label": "Renovating",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "s",
+        "form": "do + object + up / do up + noun",
+        "definition": "Repair and improve a building or room.",
+        "examples": [
+          "They bought a cottage and did it up gradually.",
+          "The owners did up the kitchen before selling."
+        ],
+        "note": "Tidy up deals with order. Doing up the kitchen suggests improvements to its condition.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "do-without",
+    "word": "do without",
+    "senses": [
+      {
+        "id": "managing-in-the-absence-of",
+        "label": "Managing in the absence of",
+        "groups": [
+          "Problems and solutions"
+        ],
+        "placement": "p",
+        "form": "do without + object",
+        "definition": "Manage even though a resource is unavailable.",
+        "examples": [
+          "We can do without the projector today.",
+          "The office did without it until the new one arrived."
+        ],
+        "note": "Do away with the projector suggests a decision to remove it. Doing without may be temporary.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "dress-up",
+    "word": "dress up",
+    "senses": [
+      {
+        "id": "wearing-special-clothes",
+        "label": "Wearing special clothes",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "i",
+        "form": "dress up (no direct object)",
+        "definition": "Wear smart clothes or a costume for an occasion.",
+        "examples": [
+          "We dressed up for the awards dinner.",
+          "The children dressed up as explorers."
+        ],
+        "note": "For introduces an event; as introduces the identity represented by a costume.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "drop-by",
+    "word": "drop by",
+    "senses": [
+      {
+        "id": "making-a-short-visit",
+        "label": "Making a short visit",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "i",
+        "form": "drop by (no direct object)",
+        "definition": "Make a brief, often informal visit.",
+        "examples": [
+          "I dropped by after the afternoon shift.",
+          "Do drop by when you're in Bristol."
+        ],
+        "note": "Stay over includes spending the night. Drop by suggests a shorter visit.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "drop-off",
+    "word": "drop off",
+    "senses": [
+      {
+        "id": "delivering",
+        "label": "Delivering",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "s",
+        "form": "drop + object + off / drop off + noun",
+        "definition": "Take a person or item somewhere and leave them there.",
+        "examples": [
+          "The driver dropped off the equipment at reception.",
+          "She dropped it off on her way home."
+        ],
+        "note": "Pick it up reverses the journey. Drop off can also mean fall asleep when no object follows.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "drop-out",
+    "word": "drop out",
+    "senses": [
+      {
+        "id": "leaving-before-completion",
+        "label": "Leaving before completion",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "i",
+        "form": "drop out (of + course or activity)",
+        "definition": "Leave a course or organised activity before its end.",
+        "examples": [
+          "Two runners dropped out before the final lap.",
+          "He dropped out of the evening course in May."
+        ],
+        "note": "Miss a class can describe one absence. Dropping out suggests leaving the course.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "end-up",
+    "word": "end up",
+    "senses": [
+      {
+        "id": "reaching-an-eventual-outcome",
+        "label": "Reaching an eventual outcome",
+        "groups": [
+          "Health and change"
+        ],
+        "placement": "i",
+        "form": "end up + location, adjective or -ing",
+        "definition": "Reach a final situation, often unintentionally.",
+        "examples": [
+          "We ended up sharing the last taxi.",
+          "The delivery ended up at the wrong depot."
+        ],
+        "note": "End the meeting names an act of closure. End up describes where a chain of events leads.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "fall-apart",
+    "word": "fall apart",
+    "senses": [
+      {
+        "id": "deteriorating",
+        "label": "Deteriorating",
+        "groups": [
+          "Health and change"
+        ],
+        "placement": "i",
+        "form": "fall apart (no direct object)",
+        "definition": "Lose physical integrity or organisational coherence.",
+        "examples": [
+          "The binding fell apart in the rain.",
+          "Negotiations fell apart when the sponsor withdrew."
+        ],
+        "note": "Break off talks often names a decision. Talks falling apart describes their collapse.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "fall-behind",
+    "word": "fall behind",
+    "senses": [
+      {
+        "id": "losing-pace",
+        "label": "Losing pace",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "i",
+        "form": "fall behind (with work / on payments)",
+        "definition": "Fail to maintain the expected rate of progress.",
+        "examples": [
+          "We fell behind with the orders in December.",
+          "She fell behind on repayments while the shop was closed."
+        ],
+        "note": "Catch up repairs the gap. Falling behind does not necessarily mean the task will never be completed.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "fall-for",
+    "word": "fall for",
+    "senses": [
+      {
+        "id": "being-deceived",
+        "label": "Being deceived",
+        "groups": [
+          "Feelings and relationships"
+        ],
+        "placement": "p",
+        "form": "fall for + object",
+        "definition": "Believe a misleading claim or trick.",
+        "examples": [
+          "Three buyers fell for the fake advert.",
+          "The second email looked convincing, but nobody fell for it."
+        ],
+        "note": "Fall for a person can mean become romantically attracted. A trick or claim points to deception.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "fall-out",
+    "word": "fall out",
+    "senses": [
+      {
+        "id": "quarrelling",
+        "label": "Quarrelling",
+        "groups": [
+          "Feelings and relationships"
+        ],
+        "placement": "i",
+        "form": "fall out (with + person / over + issue)",
+        "definition": "Have a quarrel that damages a relationship.",
+        "examples": [
+          "The partners fell out over the rent.",
+          "I fell out with him during the negotiations."
+        ],
+        "note": "With names the other person and over names the dispute. Fall out of a bag describes physical movement.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "figure-out",
+    "word": "figure out",
+    "senses": [
+      {
+        "id": "finding-an-explanation",
+        "label": "Finding an explanation",
+        "groups": [
+          "Problems and solutions"
+        ],
+        "placement": "s",
+        "form": "figure + object + out / figure out + noun",
+        "definition": "Reach an understanding by thinking or investigating.",
+        "examples": [
+          "Can you figure out the new booking system?",
+          "It took us a morning to figure it out."
+        ],
+        "note": "Find out can involve being told a fact. Figure out emphasises the reasoning.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "fill-in",
+    "word": "fill in",
+    "senses": [
+      {
+        "id": "completing-a-form",
+        "label": "Completing a form",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "s",
+        "form": "fill + object + in / fill in + noun",
+        "definition": "Write information in the spaces provided.",
+        "examples": [
+          "Please fill in the customs form.",
+          "You can fill it in at the desk."
+        ],
+        "note": "Fill someone in on the decision instead means give them missing information. Fill in a form is particularly familiar in British English.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "fill-out",
+    "word": "fill out",
+    "senses": [
+      {
+        "id": "completing-details",
+        "label": "Completing details",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "s",
+        "form": "fill + object + out / fill out + noun",
+        "definition": "Complete the required fields of a document.",
+        "examples": [
+          "All visitors filled out a declaration.",
+          "I filled it out on my phone."
+        ],
+        "note": "Fill in is also common in Britain for forms. Fill out can separately describe a body becoming fuller.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "fill-up",
+    "word": "fill up",
+    "senses": [
+      {
+        "id": "filling-to-capacity",
+        "label": "Filling to capacity",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "s",
+        "form": "fill + object + up / fill up + noun",
+        "definition": "Make a container full, especially with fuel or liquid.",
+        "examples": [
+          "We filled up the tank before the motorway.",
+          "It was almost empty, so we filled it up."
+        ],
+        "note": "Fill in a form supplies missing information. Fill a tank up concerns capacity.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "find-out",
+    "word": "find out",
+    "senses": [
+      {
+        "id": "discovering-information",
+        "label": "Discovering information",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "find + object + out / find out + noun",
+        "definition": "Discover a fact through enquiry, observation or a source.",
+        "examples": [
+          "We found out the reason for the delay.",
+          "I found it out by checking the dispatch log."
+        ],
+        "note": "Find the key locates an object. Find out where the key is introduces information.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-across",
+    "word": "get across",
+    "senses": [
+      {
+        "id": "communicating-successfully",
+        "label": "Communicating successfully",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "s",
+        "form": "get + object + across / get across + noun",
+        "definition": "Communicate an idea so that another person understands it.",
+        "examples": [
+          "The sketch got the principle across.",
+          "We got it across more easily with a diagram."
+        ],
+        "note": "Get across to the audience highlights successful communication. Get over a problem concerns recovery or overcoming difficulty.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-along",
+    "word": "get along",
+    "senses": [
+      {
+        "id": "having-a-workable-relationship",
+        "label": "Having a workable relationship",
+        "groups": [
+          "Feelings and relationships"
+        ],
+        "placement": "i",
+        "form": "get along (with + person)",
+        "definition": "Have a friendly or manageable relationship.",
+        "examples": [
+          "The neighbours get along well.",
+          "She gets along with her new supervisor."
+        ],
+        "note": "Get on with is also common in Britain. Both describe the relationship when followed by a person.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-around",
+    "word": "get around",
+    "senses": [
+      {
+        "id": "moving-between-places",
+        "label": "Moving between places",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "get around (no direct object)",
+        "definition": "Travel between places despite distance or difficulty.",
+        "examples": [
+          "You can get around easily by tram.",
+          "My father gets around with a walking stick."
+        ],
+        "note": "Get around a restriction has an object and means evade or overcome it. Get round is common in Britain too.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-at",
+    "word": "get at",
+    "senses": [
+      {
+        "id": "suggesting-indirectly",
+        "label": "Suggesting indirectly",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "p",
+        "form": "get at + object",
+        "definition": "Mean or imply something while speaking, especially when the point is unclear.",
+        "examples": [
+          "I see what you're getting at now.",
+          "What was the chair getting at with that question?"
+        ],
+        "note": "Get across a point stresses successful communication. Get at can leave listeners working out the intended meaning.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-away",
+    "word": "get away",
+    "senses": [
+      {
+        "id": "escaping-or-leaving",
+        "label": "Escaping or leaving",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "get away (no direct object)",
+        "definition": "Leave a place, often to escape pressure or take a break.",
+        "examples": [
+          "The driver got away before the gate closed.",
+          "We hope to get away for a few days in May."
+        ],
+        "note": "Get away with an offence adds the idea of escaping consequences.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-away-with",
+    "word": "get away with",
+    "senses": [
+      {
+        "id": "escaping-consequences",
+        "label": "Escaping consequences",
+        "groups": [
+          "Problems and solutions"
+        ],
+        "placement": "t",
+        "form": "get away with + object",
+        "definition": "Do something wrong or risky without the expected penalty.",
+        "examples": [
+          "The supplier got away with charging twice.",
+          "Nobody should get away with it again."
+        ],
+        "note": "With introduces the conduct. Getting away from a place describes movement alone.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-back",
+    "word": "get back",
+    "senses": [
+      {
+        "id": "returning",
+        "label": "Returning",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "get back (no direct object)",
+        "definition": "Return to a place or previous activity.",
+        "examples": [
+          "We got back from Leeds just before midnight.",
+          "I'll finish the note when I get back."
+        ],
+        "note": "Get the deposit back takes an object and means recover possession. The intransitive return reading does not.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-by",
+    "word": "get by",
+    "senses": [
+      {
+        "id": "managing-with-limited-resources",
+        "label": "Managing with limited resources",
+        "groups": [
+          "Problems and solutions"
+        ],
+        "placement": "i",
+        "form": "get by (on + resource)",
+        "definition": "Manage with limited money, skill or equipment.",
+        "examples": [
+          "We got by on one van for a month.",
+          "My French is rusty, but I can get by."
+        ],
+        "note": "Get away with suggests avoiding a consequence. Get by concerns sufficiency.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-down-to",
+    "word": "get down to",
+    "senses": [
+      {
+        "id": "starting-serious-work",
+        "label": "Starting serious work",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "t",
+        "form": "get down to + object",
+        "definition": "Begin applying attention to a task after preparations or distractions.",
+        "examples": [
+          "Let's get down to the estimates.",
+          "They got down to checking the receipts after lunch."
+        ],
+        "note": "To here introduces a noun or -ing form. Get round to stresses finally finding the opportunity.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-in",
+    "word": "get in",
+    "senses": [
+      {
+        "id": "arriving",
+        "label": "Arriving",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "get in (no direct object)",
+        "definition": "Arrive, particularly when reporting a travel time.",
+        "examples": [
+          "Our train got in just before ten.",
+          "What time did the ferry get in?"
+        ],
+        "note": "Get on a train describes boarding it. Get in at ten describes arrival.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-into",
+    "word": "get into",
+    "senses": [
+      {
+        "id": "starting-an-interest",
+        "label": "Starting an interest",
+        "groups": [
+          "Feelings and relationships"
+        ],
+        "placement": "p",
+        "form": "get into + object",
+        "definition": "Develop an interest or involvement in an activity.",
+        "examples": [
+          "I got into rowing at university.",
+          "She got into it after helping at the regatta."
+        ],
+        "note": "Get down to rowing would focus on starting the work on a particular occasion.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-off",
+    "word": "get off",
+    "senses": [
+      {
+        "id": "leaving-public-transport",
+        "label": "Leaving public transport",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "p",
+        "form": "get off + object",
+        "definition": "Leave a bus, train or similar vehicle at a stop.",
+        "examples": [
+          "We got off the bus near the college.",
+          "We got off it at the next stop."
+        ],
+        "note": "Get out of normally suits a car or taxi. Get off the train follows the usual on/off pairing.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-on",
+    "word": "get on",
+    "senses": [
+      {
+        "id": "boarding",
+        "label": "Boarding",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "p",
+        "form": "get on + object",
+        "definition": "Board public transport or mount something one rides.",
+        "examples": [
+          "Get on the number eight bus here.",
+          "I got on it just before the doors closed."
+        ],
+        "note": "Get in a car and get on a bus use different conventional viewpoints.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-on-with",
+    "word": "get on with",
+    "senses": [
+      {
+        "id": "continuing-a-task",
+        "label": "Continuing a task",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "t",
+        "form": "get on with + object",
+        "definition": "Continue doing something or start attending to it without further delay.",
+        "examples": [
+          "We got on with the stocktake while the manager was out.",
+          "Please get on with it before the shop opens."
+        ],
+        "note": "With a person as object it can instead describe a relationship, as in get on with Jo.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-out",
+    "word": "get out",
+    "senses": [
+      {
+        "id": "leaving-an-enclosure",
+        "label": "Leaving an enclosure",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "get out (no direct object)",
+        "definition": "Leave an enclosed place or escape confinement.",
+        "examples": [
+          "Everyone got out before the lift stopped completely.",
+          "The cat got out through the kitchen window."
+        ],
+        "note": "Use get out of the car when the source is named. Get off the bus uses another conventional pattern.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-round-to",
+    "word": "get round to",
+    "senses": [
+      {
+        "id": "finally-finding-time",
+        "label": "Finally finding time",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "t",
+        "form": "get round to + object",
+        "definition": "Find the time or opportunity to tackle a deferred task.",
+        "examples": [
+          "I finally got round to renewing my pass.",
+          "We haven't got round to it this week."
+        ],
+        "note": "To is a preposition here. Renewing, rather than a bare infinitive, names the deferred activity.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-through",
+    "word": "get through",
+    "senses": [
+      {
+        "id": "completing-or-enduring",
+        "label": "Completing or enduring",
+        "groups": [
+          "Problems and solutions"
+        ],
+        "placement": "p",
+        "form": "get through + object",
+        "definition": "Finish a quantity of work or endure a difficult period.",
+        "examples": [
+          "We got through all the invoices by noon.",
+          "Her neighbours helped her get through the winter."
+        ],
+        "note": "Get through to the office concerns establishing contact. Here the object names the work or experience.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-together",
+    "word": "get together",
+    "senses": [
+      {
+        "id": "meeting-socially",
+        "label": "Meeting socially",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "i",
+        "form": "get together (no direct object)",
+        "definition": "Meet as a group for a shared purpose or social activity.",
+        "examples": [
+          "The neighbours get together once a month.",
+          "We got together to organise the street fair."
+        ],
+        "note": "Bring the neighbours together describes another party arranging their meeting.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "get-up",
+    "word": "get up",
+    "senses": [
+      {
+        "id": "rising",
+        "label": "Rising",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "i",
+        "form": "get up (no direct object)",
+        "definition": "Leave bed or rise from a seated position.",
+        "examples": [
+          "I get up at six on market days.",
+          "He got up from the bench when the train arrived."
+        ],
+        "note": "Wake up means stop sleeping. You can wake up long before you get up.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "give-away",
+    "word": "give away",
+    "senses": [
+      {
+        "id": "giving-without-payment",
+        "label": "Giving without payment",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "s",
+        "form": "give + object + away / give away + noun",
+        "definition": "Transfer possession without charging the recipient.",
+        "examples": [
+          "The centre gave away the surplus paint.",
+          "It gave it away to local schools."
+        ],
+        "note": "Give back returns an item to its former owner. Giving it away can create a new owner.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "give-back",
+    "word": "give back",
+    "senses": [
+      {
+        "id": "returning-possession",
+        "label": "Returning possession",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "s",
+        "form": "give + object + back / give back + noun",
+        "definition": "Return an item to the person or body it belongs to.",
+        "examples": [
+          "Please give the pass back at reception.",
+          "I gave it back on my last day."
+        ],
+        "note": "Take back can emphasise the original owner's action. Give back takes the returner as subject.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "give-in",
+    "word": "give in",
+    "senses": [
+      {
+        "id": "yielding",
+        "label": "Yielding",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "i",
+        "form": "give in (to + pressure or person)",
+        "definition": "Stop resisting a demand, temptation or pressure.",
+        "examples": [
+          "The landlord finally gave in.",
+          "We refused to give in to pressure for an early signature."
+        ],
+        "note": "To introduces the pressure or party that prevailed. Give up can instead mean abandon the activity itself.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "give-out",
+    "word": "give out",
+    "senses": [
+      {
+        "id": "distributing",
+        "label": "Distributing",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "s",
+        "form": "give + object + out / give out + noun",
+        "definition": "Distribute items to several recipients.",
+        "examples": [
+          "Stewards gave out maps at the entrance.",
+          "They gave them out before the walk began."
+        ],
+        "note": "Hand out is close in this sense. Give out can also mean cease functioning when the equipment itself is the subject.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "give-up",
+    "word": "give up",
+    "senses": [
+      {
+        "id": "abandoning",
+        "label": "Abandoning",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "s",
+        "form": "give up + noun or -ing / give + pronoun + up",
+        "definition": "Stop doing, using or pursuing something.",
+        "examples": [
+          "I gave up driving to work last winter.",
+          "The search was expensive, but the team refused to give it up."
+        ],
+        "note": "Give in to a demand describes yielding. Give up a search ends the search itself.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "go-ahead",
+    "word": "go ahead",
+    "senses": [
+      {
+        "id": "proceeding",
+        "label": "Proceeding",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "i",
+        "form": "go ahead (with + plan)",
+        "definition": "Proceed with a plan or give another person permission to act.",
+        "examples": [
+          "The concert went ahead despite the rain.",
+          "Can I open the file? Go ahead."
+        ],
+        "note": "Go on may mean continue an activity already underway. Go ahead can authorise its start.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "go-away",
+    "word": "go away",
+    "senses": [
+      {
+        "id": "leaving-or-disappearing",
+        "label": "Leaving or disappearing",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "go away (no direct object)",
+        "definition": "Leave the current location or cease to be present.",
+        "examples": [
+          "The visitors went away after lunch.",
+          "The warning light went away after the reset."
+        ],
+        "note": "Come back reverses physical departure. A warning disappearing does not establish that its cause is fixed.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "go-back",
+    "word": "go back",
+    "senses": [
+      {
+        "id": "returning-to-an-earlier-place",
+        "label": "Returning to an earlier place",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "go back (no direct object)",
+        "definition": "Return to a place or topic treated as away from the present viewpoint.",
+        "examples": [
+          "We went back to the archive on Tuesday.",
+          "Could we go back to the figures on page four?"
+        ],
+        "note": "Come back often centres the destination. Go back can revisit an earlier point in a discussion.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "go-down",
+    "word": "go down",
+    "senses": [
+      {
+        "id": "falling-in-amount",
+        "label": "Falling in amount",
+        "groups": [
+          "Money and quantities"
+        ],
+        "placement": "i",
+        "form": "go down (no direct object)",
+        "definition": "Decrease in size, price, rate or level.",
+        "examples": [
+          "The water level went down overnight.",
+          "Workshop attendance went down after the route changed."
+        ],
+        "note": "Take a price down suggests a person's action. Go down reports the movement.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "go-for",
+    "word": "go for",
+    "senses": [
+      {
+        "id": "choosing",
+        "label": "Choosing",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "p",
+        "form": "go for + object",
+        "definition": "Choose or try to obtain something from among alternatives.",
+        "examples": [
+          "We went for the quieter venue.",
+          "Given the two designs, I'd go for the second."
+        ],
+        "note": "Go ahead with a plan emphasises proceeding after the choice has been made.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "go-off",
+    "word": "go off",
+    "senses": [
+      {
+        "id": "sounding-or-activating",
+        "label": "Sounding or activating",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "i",
+        "form": "go off (no direct object)",
+        "definition": "Activate, especially of an alarm or explosive device.",
+        "examples": [
+          "The smoke alarm went off during the rehearsal.",
+          "My alarm goes off at half past six."
+        ],
+        "note": "A light going off can mean it stops shining. The kind of device determines what changes.",
+        "lesson": "dependent-prepositions"
+      },
+      {
+        "id": "spoiling",
+        "label": "Spoiling",
+        "groups": [
+          "Health and change"
+        ],
+        "placement": "i",
+        "form": "go off (no direct object)",
+        "definition": "Become unsuitable to eat or drink, particularly in British usage.",
+        "examples": [
+          "The milk went off during the power cut.",
+          "Keep the fish chilled or it'll go off."
+        ],
+        "note": "Go off coffee with a person as subject can mean lose one's liking for it.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "go-on",
+    "word": "go on",
+    "senses": [
+      {
+        "id": "continuing",
+        "label": "Continuing",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "i",
+        "form": "go on (+ -ing)",
+        "definition": "Continue an activity already under way.",
+        "examples": [
+          "The hearing went on until dusk.",
+          "The technician went on explaining the procedure."
+        ],
+        "note": "Go on to explain a new point suggests a next stage. Go on explaining suggests continuation.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "go-out",
+    "word": "go out",
+    "senses": [
+      {
+        "id": "ceasing-to-burn",
+        "label": "Ceasing to burn",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "i",
+        "form": "go out (no direct object)",
+        "definition": "Stop burning or shining, especially of a fire or light.",
+        "examples": [
+          "The corridor lights went out at noon.",
+          "The fire went out while we fetched dry wood."
+        ],
+        "note": "Put it out identifies an actor who extinguishes it. Go out reports the result.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "go-over",
+    "word": "go over",
+    "senses": [
+      {
+        "id": "reviewing",
+        "label": "Reviewing",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "p",
+        "form": "go over + object",
+        "definition": "Review or examine material attentively.",
+        "examples": [
+          "Let's go over the safety briefing together.",
+          "We went over it with the new starters."
+        ],
+        "note": "Skim suggests a quick reading. Go over can involve careful checking or rehearsal.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "go-through",
+    "word": "go through",
+    "senses": [
+      {
+        "id": "experiencing-or-examining",
+        "label": "Experiencing or examining",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "p",
+        "form": "go through + object",
+        "definition": "Work through material systematically or experience a process from within.",
+        "examples": [
+          "We went through the invoices one by one.",
+          "Both bids went through an independent review."
+        ],
+        "note": "The first subject examines material. In the second, the bids undergo the review.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "go-up",
+    "word": "go up",
+    "senses": [
+      {
+        "id": "increasing",
+        "label": "Increasing",
+        "groups": [
+          "Money and quantities"
+        ],
+        "placement": "i",
+        "form": "go up (no direct object)",
+        "definition": "Increase in price, level or number.",
+        "examples": [
+          "Rail fares went up in March.",
+          "Call volumes go up whenever the timetable changes."
+        ],
+        "note": "Put fares up names a decision by the operator. Fares go up leaves the cause open.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "grow-up",
+    "word": "grow up",
+    "senses": [
+      {
+        "id": "reaching-maturity",
+        "label": "Reaching maturity",
+        "groups": [
+          "Health and change"
+        ],
+        "placement": "i",
+        "form": "grow up (no direct object)",
+        "definition": "Spend childhood becoming an adult, often in a specified setting.",
+        "examples": [
+          "Mina grew up in a village near Perth.",
+          "They grew up speaking Welsh at home."
+        ],
+        "note": "Bring up a child describes a carer's role. Grow up takes the child as subject.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "hand-back",
+    "word": "hand back",
+    "senses": [
+      {
+        "id": "returning-an-item",
+        "label": "Returning an item",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "s",
+        "form": "hand + object + back / hand back + noun",
+        "definition": "Return an item, often directly to its owner or recipient.",
+        "examples": [
+          "The tutor handed back the scripts.",
+          "She handed them back with a note on each cover."
+        ],
+        "note": "Hand in is typically the submission. Hand back is the return.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "hand-in",
+    "word": "hand in",
+    "senses": [
+      {
+        "id": "submitting",
+        "label": "Submitting",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "hand + object + in / hand in + noun",
+        "definition": "Submit an item or document to an authority or receiving point.",
+        "examples": [
+          "Please hand in the assessment by Friday.",
+          "I handed it in before lunch."
+        ],
+        "note": "Hand over can mark a transfer of control. Hand in a form usually describes submission.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "hand-out",
+    "word": "hand out",
+    "senses": [
+      {
+        "id": "distributing-items",
+        "label": "Distributing items",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "s",
+        "form": "hand + object + out / hand out + noun",
+        "definition": "Distribute items among several people.",
+        "examples": [
+          "Staff handed out blankets at the station.",
+          "They handed them out one per passenger."
+        ],
+        "note": "Hand over need not involve several recipients. Hand out foregrounds distribution.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "hang-on",
+    "word": "hang on",
+    "senses": [
+      {
+        "id": "waiting-briefly",
+        "label": "Waiting briefly",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "i",
+        "form": "hang on (no direct object)",
+        "definition": "Ask someone to wait, especially in speech or on a call.",
+        "examples": [
+          "Hang on while I find the reference number.",
+          "We hung on for five minutes before the operator answered."
+        ],
+        "note": "Hold on has a similar conversational use. Wait a moment is more neutral in a formal exchange.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "hang-up",
+    "word": "hang up",
+    "senses": [
+      {
+        "id": "ending-a-call",
+        "label": "Ending a call",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "i",
+        "form": "hang up (no direct object)",
+        "definition": "End a telephone call by disconnecting.",
+        "examples": [
+          "The caller hung up before we could take a name.",
+          "Please don't hang up while I transfer you."
+        ],
+        "note": "Hang up on a person can suggest an abrupt discourteous end. Hang the coat up takes a different object and meaning.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "hold-back",
+    "word": "hold back",
+    "senses": [
+      {
+        "id": "withholding",
+        "label": "Withholding",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "s",
+        "form": "hold + object + back / hold back + noun",
+        "definition": "Keep information, emotion or resources from being expressed or released.",
+        "examples": [
+          "The witness held back one important detail.",
+          "She held it back until the chair asked directly."
+        ],
+        "note": "Hold up a report delays it. Hold back a detail can mean deliberately omit it.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "hold-on",
+    "word": "hold on",
+    "senses": [
+      {
+        "id": "waiting-or-maintaining-a-grip",
+        "label": "Waiting or maintaining a grip",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "i",
+        "form": "hold on (no direct object)",
+        "definition": "Wait briefly or keep one's grip in a difficult situation.",
+        "examples": [
+          "Hold on while I check the delivery slot.",
+          "The caller held on until an adviser was free."
+        ],
+        "note": "Hold on to the rail introduces something physically retained. On its own in a call, hold on usually asks for patience.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "hold-up",
+    "word": "hold up",
+    "senses": [
+      {
+        "id": "delaying",
+        "label": "Delaying",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "s",
+        "form": "hold + object + up / hold up + noun",
+        "definition": "Prevent someone or something from progressing on time.",
+        "examples": [
+          "Roadworks held up the delivery.",
+          "They held us up for nearly an hour."
+        ],
+        "note": "Hold off making a decision can be voluntary. Being held up suggests an obstacle.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "join-in",
+    "word": "join in",
+    "senses": [
+      {
+        "id": "participating",
+        "label": "Participating",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "i",
+        "form": "join in (with + activity)",
+        "definition": "Begin participating in a shared activity.",
+        "examples": [
+          "Even the visitors joined in when the choir sang.",
+          "You're welcome to join in with the discussion."
+        ],
+        "note": "Join the choir can make someone a member. Join in with a song can last one occasion.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "keep-on",
+    "word": "keep on",
+    "senses": [
+      {
+        "id": "persisting",
+        "label": "Persisting",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "i",
+        "form": "keep on + -ing",
+        "definition": "Continue or repeatedly do something, often despite resistance or annoyance.",
+        "examples": [
+          "The bell kept on ringing after the test.",
+          "She kept on checking the seals until she found the leak."
+        ],
+        "note": "Keep someone on can mean retain an employee. The following -ing action identifies the persistence reading.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "keep-up",
+    "word": "keep up",
+    "senses": [
+      {
+        "id": "maintaining-pace",
+        "label": "Maintaining pace",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "i",
+        "form": "keep up (with + person or demand)",
+        "definition": "Maintain the pace or level required as others or circumstances move ahead.",
+        "examples": [
+          "The smaller van struggled to keep up.",
+          "We couldn't keep up with demand in December."
+        ],
+        "note": "Catch up closes an existing gap. Keep up prevents the gap opening.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "kick-off",
+    "word": "kick off",
+    "senses": [
+      {
+        "id": "beginning-an-event",
+        "label": "Beginning an event",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "i",
+        "form": "kick off (no direct object)",
+        "definition": "Begin a match, meeting or organised activity.",
+        "examples": [
+          "The festival kicks off on Thursday.",
+          "The workshop kicked off with a short demonstration."
+        ],
+        "note": "Kick the meeting off gives an organiser an active role. In minutes, began is a neutral alternative.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "knock-down",
+    "word": "knock down",
+    "senses": [
+      {
+        "id": "demolishing",
+        "label": "Demolishing",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "s",
+        "form": "knock + object + down / knock down + noun",
+        "definition": "Demolish a structure or cause an upright object to fall.",
+        "examples": [
+          "The council knocked down the unsafe wall.",
+          "They knocked it down after moving the stalls."
+        ],
+        "note": "Take down a temporary stand can imply careful dismantling. Knock down suggests force or demolition.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "lay-off",
+    "word": "lay off",
+    "senses": [
+      {
+        "id": "releasing-employees",
+        "label": "Releasing employees",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "lay + object + off / lay off + noun",
+        "definition": "Stop employing workers or providing them with work, often because demand has fallen.",
+        "examples": [
+          "The factory laid off twenty temporary workers.",
+          "It laid them off when the order was cancelled."
+        ],
+        "note": "Dismissal for misconduct attributes fault. Lay off commonly concerns the employer's need for labour.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "lay-out",
+    "word": "lay out",
+    "senses": [
+      {
+        "id": "arranging-visibly",
+        "label": "Arranging visibly",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "s",
+        "form": "lay + object + out / lay out + noun",
+        "definition": "Arrange items or information so that people can inspect them.",
+        "examples": [
+          "The designer laid out the options on one page.",
+          "She laid them out beside the original drawing."
+        ],
+        "note": "Lay out a plan can describe its presentation. Carry it out means perform the plan.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "leave-out",
+    "word": "leave out",
+    "senses": [
+      {
+        "id": "omitting",
+        "label": "Omitting",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "s",
+        "form": "leave + object + out / leave out + noun",
+        "definition": "Omit an item, detail or person from what is included.",
+        "examples": [
+          "The minutes left out a crucial qualification.",
+          "The editor left it out to save space."
+        ],
+        "note": "Cross out marks written material for removal. Leave it out may mean it was never written in.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "let-down",
+    "word": "let down",
+    "senses": [
+      {
+        "id": "disappointing",
+        "label": "Disappointing",
+        "groups": [
+          "Feelings and relationships"
+        ],
+        "placement": "s",
+        "form": "let + object + down / let down + noun",
+        "definition": "Fail to provide the support or performance someone reasonably expected.",
+        "examples": [
+          "The delivery firm let the clinic down.",
+          "They let us down on our busiest morning."
+        ],
+        "note": "Turn somebody down refuses their request. Let somebody down disappoints a person who was relying on you.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "let-in",
+    "word": "let in",
+    "senses": [
+      {
+        "id": "admitting",
+        "label": "Admitting",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "s",
+        "form": "let + object + in / let in + noun",
+        "definition": "Allow someone or something to enter.",
+        "examples": [
+          "The porter let the engineers in at seven.",
+          "He let them in through the loading bay."
+        ],
+        "note": "Let in is about admission. Let someone in on a plan means share previously restricted information.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "let-out",
+    "word": "let out",
+    "senses": [
+      {
+        "id": "releasing",
+        "label": "Releasing",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "s",
+        "form": "let + object + out / let out + noun",
+        "definition": "Allow a person or animal to leave an enclosure.",
+        "examples": [
+          "A steward let the visitors out through the side gate.",
+          "She let them out once the yard was clear."
+        ],
+        "note": "Leave out the visitors means omit them. Let them out means release them.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "look-ahead",
+    "word": "look ahead",
+    "senses": [
+      {
+        "id": "considering-the-future",
+        "label": "Considering the future",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "i",
+        "form": "look ahead (to + event)",
+        "definition": "Consider what is likely to happen or what will be needed later.",
+        "examples": [
+          "The final chapter looks ahead to next winter.",
+          "We looked ahead when setting the maintenance budget."
+        ],
+        "note": "Look forward to often expresses pleasure in anticipation. Look ahead can be entirely analytical.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "look-around",
+    "word": "look around",
+    "senses": [
+      {
+        "id": "inspecting-a-place",
+        "label": "Inspecting a place",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "p",
+        "form": "look around (+ place)",
+        "definition": "Move through a place to see what is there.",
+        "examples": [
+          "We looked around the vacant workshop.",
+          "The agent let us look around it before the auction."
+        ],
+        "note": "Look round is also familiar in Britain. Look for a workshop means try to find one.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "look-at",
+    "word": "look at",
+    "senses": [
+      {
+        "id": "directing-attention",
+        "label": "Directing attention",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "p",
+        "form": "look at + object",
+        "definition": "Direct one's eyes or attention towards something for consideration.",
+        "examples": [
+          "Look at the figures in the final column.",
+          "The panel looked at them before issuing its advice."
+        ],
+        "note": "In look tired, tired describes the subject. Look at the evidence takes an object after at.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "look-back",
+    "word": "look back",
+    "senses": [
+      {
+        "id": "reconsidering-the-past",
+        "label": "Reconsidering the past",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "i",
+        "form": "look back (on + period)",
+        "definition": "Think about or review an earlier time.",
+        "examples": [
+          "We looked back on the first year of the scheme.",
+          "Looking back, I can see why the estimate was low."
+        ],
+        "note": "Look over a document means inspect it. Look back introduces hindsight.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "look-for",
+    "word": "look for",
+    "senses": [
+      {
+        "id": "searching",
+        "label": "Searching",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "p",
+        "form": "look for + object",
+        "definition": "Search or try to locate a person or item.",
+        "examples": [
+          "The porter looked for the missing pass.",
+          "We looked for it in both offices."
+        ],
+        "note": "Look after a pass means keep it safe. Look for it means its location is unknown or being sought.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "look-forward-to",
+    "word": "look forward to",
+    "senses": [
+      {
+        "id": "anticipating-with-pleasure",
+        "label": "Anticipating with pleasure",
+        "groups": [
+          "Feelings and relationships"
+        ],
+        "placement": "t",
+        "form": "look forward to + object",
+        "definition": "Anticipate an event with pleasure or politely signal the next expected contact.",
+        "examples": [
+          "I look forward to hearing your proposals.",
+          "We're looking forward to the first sailing of the year."
+        ],
+        "note": "To takes a noun or -ing form here. In correspondence I look forward to hearing from you is conventional even without strong emotion.",
+        "related": [
+          "dependent/objection-to",
+          "multi/look-ahead"
+        ],
+        "lesson": "verb-complements"
+      }
+    ]
+  },
+  {
+    "id": "look-into",
+    "word": "look into",
+    "senses": [
+      {
+        "id": "investigating",
+        "label": "Investigating",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "p",
+        "form": "look into + object",
+        "definition": "Investigate an issue in order to find facts or explanations.",
+        "examples": [
+          "The authority is looking into the drainage problem.",
+          "They promised to look into it before the next storm."
+        ],
+        "note": "Look over tends towards inspection of an item. Look into a complaint can require a fuller inquiry.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "look-out",
+    "word": "look out",
+    "senses": [
+      {
+        "id": "warning-of-danger",
+        "label": "Warning of danger",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "i",
+        "form": "look out (no direct object)",
+        "definition": "Warn someone to pay immediate attention to possible danger.",
+        "examples": [
+          "Look out! The gate is swinging back.",
+          "We heard the driver shout for us to look out."
+        ],
+        "note": "Look out for the gate means watch for it. Look out on its own is a warning.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "look-over",
+    "word": "look over",
+    "senses": [
+      {
+        "id": "inspecting",
+        "label": "Inspecting",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "look over + object / look + object + over",
+        "definition": "Inspect an item, often to check its condition or find an obvious problem.",
+        "examples": [
+          "Could you look over the revised bill?",
+          "I looked it over before authorising payment."
+        ],
+        "note": "Both look over the bill and look the bill over occur. The short pronoun naturally comes before over in look it over.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "look-up",
+    "word": "look up",
+    "senses": [
+      {
+        "id": "consulting-a-source",
+        "label": "Consulting a source",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "look + object + up / look up + noun",
+        "definition": "Search a reference source for a particular fact or entry.",
+        "examples": [
+          "I looked up the postcode in the directory.",
+          "She looked it up while the customer waited."
+        ],
+        "note": "Look for a reference book locates the book. Look up a postcode retrieves information from a source.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "look-up-to",
+    "word": "look up to",
+    "senses": [
+      {
+        "id": "admiring",
+        "label": "Admiring",
+        "groups": [
+          "Feelings and relationships"
+        ],
+        "placement": "t",
+        "form": "look up to + object",
+        "definition": "Regard someone with admiration or respect.",
+        "examples": [
+          "Younger players look up to the captain.",
+          "They look up to her because she coaches patiently."
+        ],
+        "note": "Look her up means find or contact her. Look up to her expresses esteem.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "make-out",
+    "word": "make out",
+    "senses": [
+      {
+        "id": "discerning",
+        "label": "Discerning",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "make + object + out / make out + noun",
+        "definition": "Manage to see, hear or understand something indistinct.",
+        "examples": [
+          "I could barely make out the number on the van.",
+          "The writing was faint, but we made it out."
+        ],
+        "note": "Make up a number invents it. Make out the number deciphers what is already there.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "make-up",
+    "word": "make up",
+    "senses": [
+      {
+        "id": "inventing",
+        "label": "Inventing",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "s",
+        "form": "make + object + up / make up + noun",
+        "definition": "Invent an account, excuse or detail.",
+        "examples": [
+          "The child made up a story about the missing key.",
+          "She made it up on the way home."
+        ],
+        "note": "Make out a story can mean discern its words. Make up a story originates its contents.",
+        "lesson": "dependent-prepositions"
+      },
+      {
+        "id": "constituting",
+        "label": "Constituting",
+        "groups": [
+          "Money and quantities"
+        ],
+        "placement": "f",
+        "form": "parts + make up + whole",
+        "definition": "Constitute a whole by contributing its component parts.",
+        "examples": [
+          "Three districts make up the partnership.",
+          "Local firms make up most of the membership."
+        ],
+        "note": "The passive is the partnership is made up of three districts. Separating up can suggest inventing or assembling instead.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "make-up-for",
+    "word": "make up for",
+    "senses": [
+      {
+        "id": "compensating",
+        "label": "Compensating",
+        "groups": [
+          "Problems and solutions"
+        ],
+        "placement": "t",
+        "form": "make up for + object",
+        "definition": "Offset a loss or compensate for a disadvantage.",
+        "examples": [
+          "The extra session made up for the cancelled lesson.",
+          "It helped, but it didn't make up for the whole week."
+        ],
+        "note": "Make up an excuse invents it. Make up for a mistake attempts to remedy its effects.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "move-in",
+    "word": "move in",
+    "senses": [
+      {
+        "id": "taking-up-residence",
+        "label": "Taking up residence",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "move in (no direct object)",
+        "definition": "Begin living or working in a new place.",
+        "examples": [
+          "The tenants moved in on Friday.",
+          "We moved in before the upstairs rooms were ready."
+        ],
+        "note": "Move into the flat names the destination. Move it in describes moving an object.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "move-on",
+    "word": "move on",
+    "senses": [
+      {
+        "id": "progressing-to-another-stage",
+        "label": "Progressing to another stage",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "i",
+        "form": "move on (no direct object)",
+        "definition": "Leave one place, topic or stage and proceed to another.",
+        "examples": [
+          "We moved on to the staffing question.",
+          "The ward team moved on after reviewing the first case."
+        ],
+        "note": "Go over a question revisits it. Move on indicates a change of focus.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "move-out",
+    "word": "move out",
+    "senses": [
+      {
+        "id": "leaving-a-residence",
+        "label": "Leaving a residence",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "move out (no direct object)",
+        "definition": "Stop occupying a place as a home or workplace.",
+        "examples": [
+          "The last tenant moved out in June.",
+          "We moved out while the roof was replaced."
+        ],
+        "note": "Go out can be a brief departure. Moving out changes occupancy.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "pass-away",
+    "word": "pass away",
+    "senses": [
+      {
+        "id": "dying",
+        "label": "Dying",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "i",
+        "form": "pass away (no direct object)",
+        "definition": "A gentle expression for dying, commonly used when speaking about a person.",
+        "examples": [
+          "Her grandfather passed away on Sunday.",
+          "Several former members have passed away since the reunion."
+        ],
+        "note": "Die is direct and appropriate in many contexts. Pass away often marks sensitivity towards listeners.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "pass-on",
+    "word": "pass on",
+    "senses": [
+      {
+        "id": "relaying",
+        "label": "Relaying",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "s",
+        "form": "pass + object + on / pass on + noun",
+        "definition": "Transmit information or an item to another person.",
+        "examples": [
+          "Please pass on my thanks to the team.",
+          "The clerk passed them on that afternoon."
+        ],
+        "note": "Pass on an invitation can separately mean decline it. The recipient phrase helps identify the relay reading.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "pay-back",
+    "word": "pay back",
+    "senses": [
+      {
+        "id": "repaying",
+        "label": "Repaying",
+        "groups": [
+          "Money and quantities"
+        ],
+        "placement": "s",
+        "form": "pay + object + back / pay back + noun",
+        "definition": "Return money borrowed or owed to a person.",
+        "examples": [
+          "I paid back the loan within six months.",
+          "She paid it back in small instalments."
+        ],
+        "note": "Pay for something gives its price. Pay it back reverses a debt.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "pay-off",
+    "word": "pay off",
+    "senses": [
+      {
+        "id": "clearing-a-debt",
+        "label": "Clearing a debt",
+        "groups": [
+          "Money and quantities"
+        ],
+        "placement": "s",
+        "form": "pay + object + off / pay off + noun",
+        "definition": "Pay the remainder of a debt so that nothing is owed.",
+        "examples": [
+          "The owners paid off the mortgage in March.",
+          "They paid it off after selling the old workshop."
+        ],
+        "note": "Pay back some money need not clear the balance. Paying off the mortgage normally closes it.",
+        "lesson": "dependent-prepositions"
+      },
+      {
+        "id": "producing-a-benefit",
+        "label": "Producing a benefit",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "i",
+        "form": "pay off (no direct object)",
+        "definition": "Produce a worthwhile return on previous effort.",
+        "examples": [
+          "The extra rehearsals paid off on opening night.",
+          "Her patience paid off when the final witness replied."
+        ],
+        "note": "The effort is the subject. Nobody receives a direct object in this reading.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "pick-out",
+    "word": "pick out",
+    "senses": [
+      {
+        "id": "selecting-or-identifying",
+        "label": "Selecting or identifying",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "pick + object + out / pick out + noun",
+        "definition": "Select or recognise one item among several.",
+        "examples": [
+          "The archivist picked out two relevant photographs.",
+          "I picked them out by the dates on their backs."
+        ],
+        "note": "Pick up the photographs involves collecting them. Pick them out identifies them in a group.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "pick-up",
+    "word": "pick up",
+    "senses": [
+      {
+        "id": "collecting",
+        "label": "Collecting",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "s",
+        "form": "pick + object + up / pick up + noun",
+        "definition": "Collect a person or item from a particular place.",
+        "examples": [
+          "I'll pick up the keys from reception.",
+          "The driver picked us up at the station."
+        ],
+        "note": "Drop off describes delivering or leaving someone. Pick up begins the leg of a journey with them.",
+        "lesson": "dependent-prepositions"
+      },
+      {
+        "id": "learning-informally",
+        "label": "Learning informally",
+        "groups": [
+          "Health and change"
+        ],
+        "placement": "s",
+        "form": "pick + object + up / pick up + noun",
+        "definition": "Acquire a skill or expression through exposure rather than deliberate instruction.",
+        "examples": [
+          "She picked up some Welsh in the village.",
+          "I picked it up from listening to the market traders."
+        ],
+        "note": "Study Welsh suggests organised effort. Pick up highlights incidental acquisition.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "point-out",
+    "word": "point out",
+    "senses": [
+      {
+        "id": "drawing-attention",
+        "label": "Drawing attention",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "s",
+        "form": "point + object + out / point out + noun",
+        "definition": "Draw someone's attention to a fact or feature.",
+        "examples": [
+          "The clerk pointed out a duplicate payment.",
+          "She pointed it out before the books were closed."
+        ],
+        "note": "Point at the receipt can be a physical gesture. Point out the discrepancy can be entirely verbal.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "pull-off",
+    "word": "pull off",
+    "senses": [
+      {
+        "id": "succeeding-at-something-difficult",
+        "label": "Succeeding at something difficult",
+        "groups": [
+          "Problems and solutions"
+        ],
+        "placement": "s",
+        "form": "pull + object + off / pull off + noun",
+        "definition": "Succeed in carrying out a difficult or unexpected action.",
+        "examples": [
+          "The crew pulled off a remarkable rescue.",
+          "Few people thought they could pull it off."
+        ],
+        "note": "Carry out reports performance. Pull off also conveys that success was difficult or doubtful.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "pull-out",
+    "word": "pull out",
+    "senses": [
+      {
+        "id": "withdrawing",
+        "label": "Withdrawing",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "i",
+        "form": "pull out (of + activity)",
+        "definition": "Withdraw from a planned event, deal or commitment.",
+        "examples": [
+          "The sponsor pulled out days before the launch.",
+          "Two bidders pulled out of the tender."
+        ],
+        "note": "Pull back can mean reduce involvement. Pull out generally ends participation in the named activity.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "pull-over",
+    "word": "pull over",
+    "senses": [
+      {
+        "id": "stopping-at-the-roadside",
+        "label": "Stopping at the roadside",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "pull over (no direct object)",
+        "definition": "Move a vehicle to the side of the road and stop.",
+        "examples": [
+          "We pulled over to check the tyres.",
+          "The driver pulled over near a lay-by."
+        ],
+        "note": "Pull up describes coming to a stop. Pull over additionally indicates moving towards the roadside.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "pull-up",
+    "word": "pull up",
+    "senses": [
+      {
+        "id": "coming-to-a-stop",
+        "label": "Coming to a stop",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "pull up (no direct object)",
+        "definition": "Bring a moving vehicle to a stop at a particular point.",
+        "examples": [
+          "A taxi pulled up outside the surgery.",
+          "We pulled up beside the loading bay."
+        ],
+        "note": "Pull someone up on a mistake is a separate sense involving correction.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "put-aside",
+    "word": "put aside",
+    "senses": [
+      {
+        "id": "reserving",
+        "label": "Reserving",
+        "groups": [
+          "Money and quantities"
+        ],
+        "placement": "s",
+        "form": "put + object + aside / put aside + noun",
+        "definition": "Reserve money, time or materials for a future purpose.",
+        "examples": [
+          "We put aside two hours for the handover.",
+          "They put it aside for the annual inspection."
+        ],
+        "note": "Put off postpones an activity. Put time aside protects time for one.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "put-away",
+    "word": "put away",
+    "senses": [
+      {
+        "id": "storing",
+        "label": "Storing",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "s",
+        "form": "put + object + away / put away + noun",
+        "definition": "Return an item to its usual storage place.",
+        "examples": [
+          "Please put away the sample jars.",
+          "I put them away in the locked cupboard."
+        ],
+        "note": "Throw away discards an item. Put away normally keeps it for later use.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "put-back",
+    "word": "put back",
+    "senses": [
+      {
+        "id": "delaying-a-schedule",
+        "label": "Delaying a schedule",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "s",
+        "form": "put + object + back / put back + noun",
+        "definition": "Reschedule an event for a later time or delay its progress.",
+        "examples": [
+          "The chair put the hearing back to November.",
+          "A late report put it back another week."
+        ],
+        "note": "Bring forward moves an event earlier. Specify the resulting date to avoid ambiguity.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "put-down",
+    "word": "put down",
+    "senses": [
+      {
+        "id": "placing-on-a-surface",
+        "label": "Placing on a surface",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "s",
+        "form": "put + object + down / put down + noun",
+        "definition": "Move a held item onto a surface and release it.",
+        "examples": [
+          "The courier put down the parcel beside the door.",
+          "She put it down carefully because the label said glass."
+        ],
+        "note": "Put it away would place the parcel in storage. Put it down can be momentary.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "put-forward",
+    "word": "put forward",
+    "senses": [
+      {
+        "id": "proposing",
+        "label": "Proposing",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "s",
+        "form": "put + object + forward / put forward + noun",
+        "definition": "Offer an idea, name or proposal for consideration.",
+        "examples": [
+          "The residents put forward a cheaper alternative.",
+          "They put it forward during the consultation."
+        ],
+        "note": "Carry out the proposal implements it. Put it forward opens it to consideration.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "put-in",
+    "word": "put in",
+    "senses": [
+      {
+        "id": "submitting-a-request",
+        "label": "Submitting a request",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "put + object + in / put in + noun",
+        "definition": "Submit an application, request or claim through an agreed process.",
+        "examples": [
+          "We put in a request for a larger room.",
+          "She put it in before the booking deadline."
+        ],
+        "note": "Put in for a transfer uses for to introduce the thing requested.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "put-on",
+    "word": "put on",
+    "senses": [
+      {
+        "id": "wearing-an-item",
+        "label": "Wearing an item",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "s",
+        "form": "put + object + on / put on + noun",
+        "definition": "Place clothing or wearable equipment on the body.",
+        "examples": [
+          "Put on the protective glasses before entering.",
+          "He put them on at the door."
+        ],
+        "note": "Wear describes the resulting state. Put on focuses on the action that produces it.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "put-out",
+    "word": "put out",
+    "senses": [
+      {
+        "id": "extinguishing",
+        "label": "Extinguishing",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "s",
+        "form": "put + object + out / put out + noun",
+        "definition": "Cause a fire or flame to stop burning.",
+        "examples": [
+          "The caretaker put out the small fire.",
+          "She put it out with a fire blanket."
+        ],
+        "note": "The fire went out supplies no agent. The caretaker put it out assigns responsibility.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "put-through",
+    "word": "put through",
+    "senses": [
+      {
+        "id": "connecting-a-call",
+        "label": "Connecting a call",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "m",
+        "form": "put + caller + through (to + recipient)",
+        "definition": "Connect a caller to the person or department requested.",
+        "examples": [
+          "Could you put me through to payroll?",
+          "The operator put the caller through immediately."
+        ],
+        "note": "Get through describes successful contact from the caller's viewpoint. Put through describes the intermediary's action.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "put-together",
+    "word": "put together",
+    "senses": [
+      {
+        "id": "assembling",
+        "label": "Assembling",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "s",
+        "form": "put + object + together / put together + noun",
+        "definition": "Assemble materials, ideas or people into an organised whole.",
+        "examples": [
+          "Our team put together a briefing pack.",
+          "We put it together from the latest site reports."
+        ],
+        "note": "Put it away describes storage after use. Put it together describes assembly.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "put-up",
+    "word": "put up",
+    "senses": [
+      {
+        "id": "displaying",
+        "label": "Displaying",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "s",
+        "form": "put + object + up / put up + noun",
+        "definition": "Fix an item in a position where it can be seen.",
+        "examples": [
+          "Volunteers put up notices by the entrance.",
+          "They put them up before the first visitors arrived."
+        ],
+        "note": "Put up with the notices means tolerate them. With changes both meaning and object position.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "run-into",
+    "word": "run into",
+    "senses": [
+      {
+        "id": "encountering-a-difficulty",
+        "label": "Encountering a difficulty",
+        "groups": [
+          "Problems and solutions"
+        ],
+        "placement": "p",
+        "form": "run into + object",
+        "definition": "Encounter a difficulty or unexpected obstacle.",
+        "examples": [
+          "The project ran into trouble over access rights.",
+          "We ran into a shortage of drivers that weekend."
+        ],
+        "note": "Run out of drivers means the supply is exhausted. Run into a shortage need not mean none remain.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "run-out",
+    "word": "run out",
+    "senses": [
+      {
+        "id": "being-exhausted",
+        "label": "Being exhausted",
+        "groups": [
+          "Money and quantities"
+        ],
+        "placement": "i",
+        "form": "run out (no direct object)",
+        "definition": "Become exhausted or reach the end of validity.",
+        "examples": [
+          "The ink ran out halfway through the labels.",
+          "Our parking permit runs out in July."
+        ],
+        "note": "The supply is the subject here. We ran out of ink takes the user as subject.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "run-out-of",
+    "word": "run out of",
+    "senses": [
+      {
+        "id": "exhausting-a-supply",
+        "label": "Exhausting a supply",
+        "groups": [
+          "Money and quantities"
+        ],
+        "placement": "t",
+        "form": "run out of + object",
+        "definition": "Use or lose the remaining supply of something available.",
+        "examples": [
+          "The shop ran out of stamps at noon.",
+          "We ran out of them before the final mailing."
+        ],
+        "note": "Of introduces the resource. Run low on indicates some still remains.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "set-aside",
+    "word": "set aside",
+    "senses": [
+      {
+        "id": "allocating",
+        "label": "Allocating",
+        "groups": [
+          "Money and quantities"
+        ],
+        "placement": "s",
+        "form": "set + object + aside / set aside + noun",
+        "definition": "Reserve money, time or space for a particular purpose.",
+        "examples": [
+          "The trust set aside funds for roof repairs.",
+          "It set them aside when the grant arrived."
+        ],
+        "note": "Set aside a ruling can instead mean overturn it. The object determines the reading.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "set-back",
+    "word": "set back",
+    "senses": [
+      {
+        "id": "hindering-progress",
+        "label": "Hindering progress",
+        "groups": [
+          "Problems and solutions"
+        ],
+        "placement": "s",
+        "form": "set + object + back / set back + noun",
+        "definition": "Delay progress, usually by causing an obstacle or loss.",
+        "examples": [
+          "The flood set back the restoration by months.",
+          "A further shortage set it back again."
+        ],
+        "note": "Put back a meeting can be an orderly rescheduling. Set back a project suggests disruption.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "set-off",
+    "word": "set off",
+    "senses": [
+      {
+        "id": "starting-a-journey",
+        "label": "Starting a journey",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "set off (no direct object)",
+        "definition": "Leave to begin a journey.",
+        "examples": [
+          "We set off for the coast at dawn.",
+          "The crew set off before the forecast changed."
+        ],
+        "note": "Set off an alarm takes an object and means trigger it.",
+        "lesson": "dependent-prepositions"
+      },
+      {
+        "id": "triggering",
+        "label": "Triggering",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "s",
+        "form": "set + object + off / set off + noun",
+        "definition": "Cause an alarm, reaction or chain of events to start.",
+        "examples": [
+          "Steam set off the smoke detector.",
+          "Opening the panel set it off again."
+        ],
+        "note": "Here a cause precedes the verb. In the travellers set off, the subject instead starts a journey.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "set-up",
+    "word": "set up",
+    "senses": [
+      {
+        "id": "establishing",
+        "label": "Establishing",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "set + object + up / set up + noun",
+        "definition": "Establish an organisation, system or arrangement so that it can operate.",
+        "examples": [
+          "The council set up a repair service.",
+          "It set it up in response to residents' requests."
+        ],
+        "note": "Set out the rules explains them. Set up a service brings it into operation.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "show-up",
+    "word": "show up",
+    "senses": [
+      {
+        "id": "arriving",
+        "label": "Arriving",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "show up (no direct object)",
+        "definition": "Arrive or make an appearance, often where one was expected.",
+        "examples": [
+          "Only six guests showed up for the viewing.",
+          "The engineer showed up just before closing time."
+        ],
+        "note": "Turn up is also common in Britain. Show someone up means embarrass them and takes an object.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "shut-down",
+    "word": "shut down",
+    "senses": [
+      {
+        "id": "stopping-operation",
+        "label": "Stopping operation",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "s",
+        "form": "shut + object + down / shut down + noun",
+        "definition": "Close or stop the operation of a service, machine or organisation.",
+        "examples": [
+          "The engineer shut down the faulty compressor.",
+          "She shut it down before replacing the belt."
+        ],
+        "note": "Shut the door closes an opening. Shut down the unit stops its operation.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "sign-up",
+    "word": "sign up",
+    "senses": [
+      {
+        "id": "registering",
+        "label": "Registering",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "i",
+        "form": "sign up (for + course / to + verb)",
+        "definition": "Register to participate or commit to doing something.",
+        "examples": [
+          "Eight colleagues signed up for the first-aid course.",
+          "I signed up to help with the check-in desk."
+        ],
+        "note": "Sign in records arrival or access. Sign up establishes participation.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "sort-out",
+    "word": "sort out",
+    "senses": [
+      {
+        "id": "resolving",
+        "label": "Resolving",
+        "groups": [
+          "Problems and solutions"
+        ],
+        "placement": "s",
+        "form": "sort + object + out / sort out + noun",
+        "definition": "Resolve a difficulty or organise confused material into a workable state.",
+        "examples": [
+          "We sorted out the billing error before payday.",
+          "One email from accounts sorted it out."
+        ],
+        "note": "Find out what happened identifies the cause. Sort it out brings a practical resolution.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "speak-up",
+    "word": "speak up",
+    "senses": [
+      {
+        "id": "speaking-audibly-or-openly",
+        "label": "Speaking audibly or openly",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "i",
+        "form": "speak up (no direct object)",
+        "definition": "Raise one's voice or voice a concern that might otherwise remain unspoken.",
+        "examples": [
+          "Could you speak up at the back?",
+          "Two apprentices spoke up about the broken guard."
+        ],
+        "note": "Speak up for a colleague explicitly identifies whom one defends. Speak up alone can refer simply to volume.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "stand-by",
+    "word": "stand by",
+    "senses": [
+      {
+        "id": "supporting",
+        "label": "Supporting",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "p",
+        "form": "stand by + object",
+        "definition": "Continue to support a person or maintain an earlier statement.",
+        "examples": [
+          "The editor stood by the reporter.",
+          "She stood by her account during the hearing."
+        ],
+        "note": "Stand by without an object can mean wait in readiness. Stand by a person describes continued support.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "stand-for",
+    "word": "stand for",
+    "senses": [
+      {
+        "id": "representing",
+        "label": "Representing",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "p",
+        "form": "stand for + object",
+        "definition": "Represent the meaning of an abbreviation or symbol.",
+        "examples": [
+          "VAT stands for value added tax.",
+          "What do those initials stand for in this report?"
+        ],
+        "note": "In won't stand for abuse, stand for has the separate meaning tolerate.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "stand-out",
+    "word": "stand out",
+    "senses": [
+      {
+        "id": "being-distinctive",
+        "label": "Being distinctive",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "i",
+        "form": "stand out (no direct object)",
+        "definition": "Be especially noticeable against a background or among alternatives.",
+        "examples": [
+          "The missing figure stands out in the graph.",
+          "Her proposal stood out from the other submissions."
+        ],
+        "note": "Point out directs somebody else's attention. Stand out describes what attracts it.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "step-down",
+    "word": "step down",
+    "senses": [
+      {
+        "id": "leaving-a-position",
+        "label": "Leaving a position",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "i",
+        "form": "step down (as + role / from + position)",
+        "definition": "Resign from a position of responsibility.",
+        "examples": [
+          "The chair stepped down after the annual meeting.",
+          "He stepped down as treasurer but remained a member."
+        ],
+        "note": "Step aside can be temporary. Step down usually concerns relinquishing the role.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "take-after",
+    "word": "take after",
+    "senses": [
+      {
+        "id": "resembling-family",
+        "label": "Resembling family",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "p",
+        "form": "take after + object",
+        "definition": "Resemble an older relative in looks or behaviour.",
+        "examples": [
+          "Nia takes after her grandmother in temperament.",
+          "She takes after her most when tackling a difficult job."
+        ],
+        "note": "Look like focuses on appearance. Take after can concern habits or character.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "take-away",
+    "word": "take away",
+    "senses": [
+      {
+        "id": "removing",
+        "label": "Removing",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "s",
+        "form": "take + object + away / take away + noun",
+        "definition": "Remove an item from the current location.",
+        "examples": [
+          "The archive service took away the damaged boxes.",
+          "They took them away for drying."
+        ],
+        "note": "Bring back describes the return direction. Take away points away from the reference place.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "take-back",
+    "word": "take back",
+    "senses": [
+      {
+        "id": "retracting",
+        "label": "Retracting",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "s",
+        "form": "take + object + back / take back + noun",
+        "definition": "Withdraw a statement, accusation or promise already made.",
+        "examples": [
+          "I take back my criticism of the timetable.",
+          "When the figures appeared, I took it back."
+        ],
+        "note": "Take the parcel back returns an object. With a remark as object, the act is verbal.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "take-off",
+    "word": "take off",
+    "senses": [
+      {
+        "id": "leaving-the-ground",
+        "label": "Leaving the ground",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "take off (no direct object)",
+        "definition": "Leave the ground at the beginning of a flight.",
+        "examples": [
+          "The last flight took off at nine.",
+          "The helicopter took off from the recreation ground."
+        ],
+        "note": "Take the coat off removes clothing. The aircraft reading needs no direct object.",
+        "lesson": "dependent-prepositions"
+      },
+      {
+        "id": "removing-clothing",
+        "label": "Removing clothing",
+        "groups": [
+          "People and care"
+        ],
+        "placement": "s",
+        "form": "take + object + off / take off + noun",
+        "definition": "Remove an item of clothing or something being worn.",
+        "examples": [
+          "Please take off your gloves for the fingerprint scan.",
+          "He took them off at the desk."
+        ],
+        "note": "Take off as a plane does has no object. The placement of the pronoun identifies this transitive reading.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "take-on",
+    "word": "take on",
+    "senses": [
+      {
+        "id": "accepting-responsibility",
+        "label": "Accepting responsibility",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "take + object + on / take on + noun",
+        "definition": "Accept work, responsibility or a commitment.",
+        "examples": [
+          "Our branch took on the evening deliveries.",
+          "We took them on for a trial month."
+        ],
+        "note": "Take over can replace another responsible party. Take on does not require a predecessor.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "take-out",
+    "word": "take out",
+    "senses": [
+      {
+        "id": "obtaining-an-agreement",
+        "label": "Obtaining an agreement",
+        "groups": [
+          "Money and quantities"
+        ],
+        "placement": "s",
+        "form": "take + object + out / take out + noun",
+        "definition": "Arrange a loan, policy or subscription with a provider.",
+        "examples": [
+          "The group took out insurance for the event.",
+          "They took it out before signing the hire agreement."
+        ],
+        "note": "Take money out of an account means withdraw it. The insurance reading establishes a contract.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "take-over",
+    "word": "take over",
+    "senses": [
+      {
+        "id": "assuming-control",
+        "label": "Assuming control",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "s",
+        "form": "take + object + over / take over + noun",
+        "definition": "Assume control of a role, service or organisation.",
+        "examples": [
+          "The co-operative took over the bakery.",
+          "It took it over after the owner retired."
+        ],
+        "note": "Take on work accepts a burden. Take over highlights a change in control.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "take-up",
+    "word": "take up",
+    "senses": [
+      {
+        "id": "starting-an-activity",
+        "label": "Starting an activity",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "s",
+        "form": "take + object + up / take up + noun",
+        "definition": "Begin a regular activity, hobby or role.",
+        "examples": [
+          "My neighbour took up rowing last spring.",
+          "She took it up after moving near the river."
+        ],
+        "note": "Take up space means occupy it. An activity such as rowing supplies the begin reading.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "turn-down",
+    "word": "turn down",
+    "senses": [
+      {
+        "id": "refusing",
+        "label": "Refusing",
+        "groups": [
+          "Plans and decisions"
+        ],
+        "placement": "s",
+        "form": "turn + object + down / turn down + noun",
+        "definition": "Decline an invitation, request, offer or applicant.",
+        "examples": [
+          "The lender turned down the application.",
+          "It turned it down because the figures were incomplete."
+        ],
+        "note": "Put off a decision leaves it pending. Turning down the request gives a negative decision.",
+        "related": [
+          "multi/put-off",
+          "multi/call-off"
+        ],
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "turn-on",
+    "word": "turn on",
+    "senses": [
+      {
+        "id": "starting-a-device",
+        "label": "Starting a device",
+        "groups": [
+          "Equipment and tasks"
+        ],
+        "placement": "s",
+        "form": "turn + object + on / turn on + noun",
+        "definition": "Operate a control to start equipment or a supply.",
+        "examples": [
+          "Turn on the extractor before painting.",
+          "I turned it on as soon as the room filled with steam."
+        ],
+        "note": "Turn up the fan increases its setting. Turning it on changes its operating state.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "turn-out",
+    "word": "turn out",
+    "senses": [
+      {
+        "id": "proving-to-be",
+        "label": "Proving to be",
+        "groups": [
+          "Work and investigation"
+        ],
+        "placement": "i",
+        "form": "turn out + to-infinitive / it turns out that + clause",
+        "definition": "Describe what later becomes apparent, often unexpectedly.",
+        "examples": [
+          "The mark turned out to be a printing error.",
+          "It turns out that the supplier had already paid."
+        ],
+        "note": "Seem reports an appearance or judgement. Turn out foregrounds what discovery eventually established.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "turn-up",
+    "word": "turn up",
+    "senses": [
+      {
+        "id": "arriving-unexpectedly-or-as-expected",
+        "label": "Arriving unexpectedly or as expected",
+        "groups": [
+          "Travel and movement"
+        ],
+        "placement": "i",
+        "form": "turn up (no direct object)",
+        "definition": "Arrive or appear, often when timing or uncertainty matters.",
+        "examples": [
+          "The replacement driver turned up at midnight.",
+          "The missing receipts turned up in the old filing cabinet."
+        ],
+        "note": "Turn the radio up is a different, separable construction for increasing its setting.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "work-out",
+    "word": "work out",
+    "senses": [
+      {
+        "id": "solving",
+        "label": "Solving",
+        "groups": [
+          "Problems and solutions"
+        ],
+        "placement": "s",
+        "form": "work + object + out / work out + noun",
+        "definition": "Reach a solution by reasoning or calculation.",
+        "examples": [
+          "The students worked out the total cost.",
+          "They worked it out using the figures on the invoice."
+        ],
+        "note": "Find out the cost could mean ask the supplier. Work it out typically involves calculation or inference.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "write-down",
+    "word": "write down",
+    "senses": [
+      {
+        "id": "recording-in-writing",
+        "label": "Recording in writing",
+        "groups": [
+          "Communication"
+        ],
+        "placement": "s",
+        "form": "write + object + down / write down + noun",
+        "definition": "Record words or facts in writing so that they can be recovered later.",
+        "examples": [
+          "Please write down the meter reading.",
+          "I wrote it down beside yesterday's figure."
+        ],
+        "note": "Write up the results turns notes into a developed account. Write down can be a short record.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  }
+]

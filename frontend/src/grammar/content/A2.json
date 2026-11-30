@@ -1,0 +1,604 @@
+[
+  {
+    "id": "past-simple",
+    "title": "Past simple and irregular verbs",
+    "family": "Time",
+    "aliases": [
+      "past tense",
+      "did",
+      "went",
+      "finished time"
+    ],
+    "intro": "Use the past simple to place an event or state inside a time the speaker treats as finished. The time may be clear from the story even when no date appears in the sentence.",
+    "form": "Affirmative past form · did/didn't + base verb · was/were for be",
+    "pairs": [
+      {
+        "first": "I saw the exhibition last week.",
+        "second": "I see the exhibition every year.",
+        "comment": "Saw selects a finished visit. See describes the repeated habit."
+      },
+      {
+        "first": "Did the parcel arrive?",
+        "second": "Was the parcel damaged?",
+        "comment": "Did supports the verb arrive. Was already carries tense and can move on its own."
+      },
+      {
+        "first": "We bought the tickets online.",
+        "second": "We didn't buy the tickets online.",
+        "comment": "Bought marks the affirmative past. After didn't the base form returns, even with irregular verbs."
+      }
+    ],
+    "detail": "Learn an irregular verb as a small family such as write, wrote, written. The past participle becomes essential in the [[perfect-experience#form~present perfect]]. A finished-time expression such as yesterday normally selects the past simple.",
+    "diagram": {
+      "steps": [
+        "Yesterday",
+        "Event inside yesterday",
+        "Today"
+      ],
+      "caption": "Close the time frame before choosing the past form."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/past-simple-i-worked"
+    }
+  },
+  {
+    "id": "past-continuous",
+    "title": "Past continuous and interruptions",
+    "family": "Time",
+    "aliases": [
+      "was doing",
+      "were doing",
+      "background action"
+    ],
+    "intro": "The past continuous places the viewer inside an activity at a past reference time. A second event can occur during it. The grammar itself does not say that the first activity stopped.",
+    "form": "Was/were + verb‑ing · while + background clause",
+    "pairs": [
+      {
+        "first": "When I arrived, Ruth cooked dinner.",
+        "second": "When I arrived, Ruth was cooking dinner.",
+        "comment": "The simple form naturally suggests a sequence. The continuous places my arrival inside the cooking."
+      },
+      {
+        "first": "I was reading while Mo was driving.",
+        "second": "I read the sign while Mo was driving.",
+        "comment": "Two activities can overlap, or a single completed act can sit inside a longer activity."
+      },
+      {
+        "first": "Were you working at eight?",
+        "second": "Did you work yesterday?",
+        "comment": "The first zooms in on a particular moment. The second asks about work in a whole period."
+      }
+    ],
+    "detail": "Do not choose the tense mechanically from while or when. Decide which event supplies the background and which moves the story forward. See [[narrative-viewpoint#comparison~narrative viewpoint]].",
+    "diagram": {
+      "steps": [
+        "Activity begins",
+        "Arrival inside activity",
+        "Later"
+      ],
+      "caption": "Picture one event as a line and the other as a point on it."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/past-continuous-or-past-simple"
+    }
+  },
+  {
+    "id": "future-choices",
+    "title": "Predictions, plans and arrangements",
+    "family": "Time",
+    "aliases": [
+      "will",
+      "going to",
+      "present continuous for future"
+    ],
+    "intro": "English offers several ways to look forward. A decision announced now, a pre-existing intention and an arrangement with another person often invite different forms. Context can make more than one choice natural.",
+    "form": "Will + base verb · be going to + base verb · be + verb‑ing + future time",
+    "pairs": [
+      {
+        "first": "I'll ring the plumber.",
+        "second": "I'm going to ring the plumber.",
+        "comment": "The first can offer an immediate solution. The second presents the call as an intention already in mind."
+      },
+      {
+        "first": "We're meeting Jo at six.",
+        "second": "We might meet Jo at six.",
+        "comment": "The continuous presents the arrangement as settled. Might makes the meeting an open possibility."
+      },
+      {
+        "first": "That shelf is going to fall.",
+        "second": "I think the shelf will hold.",
+        "comment": "Visible signs favour the first prediction. The second presents a judgement. Both speakers are looking into the future."
+      }
+    ],
+    "detail": "A timetable often takes the [[present-simple#comparison~present simple]]. A personal arrangement can be real without being irrevocable. Avoid treating every future form as a different numerical degree of certainty.",
+    "diagram": {
+      "steps": [
+        "Decision now",
+        "I'll call",
+        "Offer"
+      ],
+      "caption": "Imagine when the speaker formed the intention and what has already been arranged."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/future-be-going-to-i-am-going-to-work"
+    }
+  },
+  {
+    "id": "perfect-experience",
+    "title": "Present perfect for experience and results",
+    "family": "Time",
+    "aliases": [
+      "have done",
+      "ever never",
+      "present perfect simple"
+    ],
+    "intro": "Look back from now over an open period. Experience questions ask whether something has happened within a person's life so far. Result readings bring a present consequence into the conversation.",
+    "form": "Have/has + past participle · Have you ever + past participle?",
+    "pairs": [
+      {
+        "first": "Have you visited Bath?",
+        "second": "When did you visit Bath?",
+        "comment": "The first opens an experience question. The second requests a time for a particular completed visit."
+      },
+      {
+        "first": "I've lost my pass.",
+        "second": "I lost my old pass in 2019.",
+        "comment": "The first readily explains trouble getting in today. The second dates a past event without claiming its consequence still holds."
+      },
+      {
+        "first": "Lee has gone to York.",
+        "second": "Lee has been to York.",
+        "comment": "Gone commonly suggests Lee is away now. Been to presents the visit as an experience with a return."
+      }
+    ],
+    "detail": "In British English just, already and yet often accompany this form. They do not transform a clearly finished time into an open one. Compare [[perfect-or-past#comparison~finished and unfinished periods]].",
+    "diagram": {
+      "steps": [
+        "Earlier experience",
+        "Open period",
+        "Now"
+      ],
+      "caption": "Ask which present question the earlier event answers."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/present-perfect-simple-i-have-worked"
+    }
+  },
+  {
+    "id": "comparison-degree",
+    "title": "Comparatives, superlatives and degree",
+    "family": "Modifiers",
+    "aliases": [
+      "more most",
+      "as as",
+      "than",
+      "too enough"
+    ],
+    "intro": "A comparative relates two values or alternatives. A superlative identifies an extreme within a set. Degree expressions say how far up a scale something lies and whether a threshold has been reached.",
+    "form": "Shorter than · more reliable than · the least expensive · as tall as",
+    "pairs": [
+      {
+        "first": "The north route is shorter.",
+        "second": "The north route is the shortest of the three.",
+        "comment": "The comparative needs a comparison supplied by context. The superlative requires a relevant set."
+      },
+      {
+        "first": "This case is light enough to carry.",
+        "second": "This case is too light to hold the door open.",
+        "comment": "Lightness meets the first requirement and exceeds a useful limit in the second."
+      },
+      {
+        "first": "The revised estimate is slightly lower.",
+        "second": "The revised estimate is much lower.",
+        "comment": "Slightly and much describe the size of the difference. Very normally modifies the basic adjective, as in very low."
+      }
+    ],
+    "detail": "Irregular forms include good, better and best. A longer word may take more while short adjectives often take -er. The reference point matters in complex comparisons. See [[balanced-comparisons#comparison~comparing like with like]].",
+    "diagram": {
+      "steps": [
+        "Value A",
+        "Difference",
+        "Value B"
+      ],
+      "caption": "Name the reference point before describing the gap."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/comparison-adjectives-bigger-biggest-more-interesting"
+    }
+  },
+  {
+    "id": "quantity",
+    "title": "Much, many, some and any",
+    "family": "Nouns",
+    "aliases": [
+      "a little a few",
+      "fewer less",
+      "quantity",
+      "indefinite pronoun"
+    ],
+    "intro": "Quantifiers describe number or amount. Their choice depends partly on countability and partly on the speaker's expectations. A small positive amount can sound more encouraging than the same amount framed as insufficient.",
+    "form": "Many/few + plural count noun · much/little + mass noun · some/any + either kind",
+    "pairs": [
+      {
+        "first": "We have a few seats.",
+        "second": "We have few seats.",
+        "comment": "A few offers some availability. Few draws attention to scarcity."
+      },
+      {
+        "first": "Did you get any replies?",
+        "second": "Would you like some tea?",
+        "comment": "Any suits an open enquiry. Some fits an offer where the speaker envisages supplying tea."
+      },
+      {
+        "first": "Someone left a message.",
+        "second": "I didn't hear anything.",
+        "comment": "Compound indefinites refer to an unspecified person or thing. Anything naturally falls within the negative in the second sentence."
+      }
+    ],
+    "detail": "A lot of works with both count and mass nouns. In formal writing fewer generally counts separate items, while less measures amounts. See [[countability#comparison~countability]] before choosing either one.",
+    "diagram": {
+      "steps": [
+        "Count the items",
+        "Many or few",
+        "Measure the amount with much or little"
+      ],
+      "caption": "A few and a little present a small amount as available."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/determiners-many-much-or-a-lot-of"
+    }
+  },
+  {
+    "id": "everyday-articles",
+    "title": "Articles in everyday expressions",
+    "family": "Nouns",
+    "aliases": [
+      "meals transport",
+      "a job",
+      "by train",
+      "go to bed"
+    ],
+    "intro": "Certain everyday noun phrases conventionally take a bare noun. Means of transport, routine meals and some familiar activities are common examples. A description that identifies a particular object can change the article.",
+    "form": "By + means of transport · have + meal · be + a/an + profession",
+    "pairs": [
+      {
+        "first": "I came by bus.",
+        "second": "I left my bag on the bus.",
+        "comment": "By bus identifies the means of travel. On the bus refers to the particular vehicle."
+      },
+      {
+        "first": "Lunch is at one.",
+        "second": "The lunch they served was excellent.",
+        "comment": "The regular meal needs no article. The relative clause helps identify a particular lunch."
+      },
+      {
+        "first": "Marta is an engineer.",
+        "second": "Engineering is her profession.",
+        "comment": "The occupation label is a singular count noun. The field names a general activity."
+      }
+    ],
+    "detail": "Learn the phrase and a contrasting situation together. “Go to bed” concerns the routine of sleeping, whereas “sit on the bed” locates furniture. Continue to [[institutional-articles#comparison~institutional uses]] for school, hospital and prison.",
+    "diagram": {
+      "steps": [
+        "Routine or means",
+        "By train",
+        "A particular vehicle takes an article"
+      ],
+      "caption": "Try changing a routine into a reference to one object."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/a-an-and-the"
+    }
+  },
+  {
+    "id": "obligation",
+    "title": "Obligation, advice and permission",
+    "family": "Modality",
+    "aliases": [
+      "must have to should",
+      "mustn't",
+      "don't have to",
+      "may can"
+    ],
+    "intro": "A modal helps a speaker require, permit or recommend an action. To interpret a negative, first decide whether the obligation disappears or the action itself is forbidden.",
+    "form": "Must/should/can + base verb · have to + base verb",
+    "pairs": [
+      {
+        "first": "You mustn't enter this room.",
+        "second": "You don't have to enter this room.",
+        "comment": "The first forbids entry. The second allows you to stay outside and leaves entry open."
+      },
+      {
+        "first": "You should keep the receipt.",
+        "second": "You must keep the receipt.",
+        "comment": "Advice becomes a requirement. The surrounding situation determines who has authority to impose it."
+      },
+      {
+        "first": "Can I leave early today?",
+        "second": "Do I have to stay until six?",
+        "comment": "One asks for permission to leave. The other asks whether an obligation to stay exists."
+      }
+    ],
+    "detail": "Had to normally supplies past obligation. Must can also express an inference rather than a rule, as in “She must be at home”. Compare [[past-modals#comparison~modal deduction]].",
+    "diagram": {
+      "steps": [
+        "Required",
+        "Optional",
+        "Forbidden"
+      ],
+      "caption": "Place the action on a permission scale before choosing a negative."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/must"
+    }
+  },
+  {
+    "id": "frequency",
+    "title": "Adverbs of frequency and manner",
+    "family": "Modifiers",
+    "aliases": [
+      "always usually never",
+      "hardly ever",
+      "adjective or adverb"
+    ],
+    "intro": "Frequency adverbs say how often an event occurs. Manner adverbs describe how it is done. Their position affects what readers naturally take them to modify.",
+    "form": "Usually + lexical verb · be + usually · verb + object + manner adverb",
+    "pairs": [
+      {
+        "first": "Nia usually walks to work.",
+        "second": "Nia is usually early.",
+        "comment": "Frequency normally precedes the main lexical verb and follows the finite form of be."
+      },
+      {
+        "first": "He answered the question carefully.",
+        "second": "He gave a careful answer.",
+        "comment": "Carefully modifies the answering. Careful describes the noun answer."
+      },
+      {
+        "first": "She works hard.",
+        "second": "She hardly works.",
+        "comment": "Hard describes effort and has the same form as the adjective. Hardly means almost never or almost not at all here."
+      }
+    ],
+    "detail": "Some adverbs comment on a whole clause. “Fortunately, nobody was hurt” gives the speaker's evaluation. Read [[focus-position#comparison~adverb placement]] when a small movement changes the claim.",
+    "diagram": {
+      "steps": [
+        "How often?",
+        "Place near the verb",
+        "How? Describe the action"
+      ],
+      "caption": "Test an adverb by asking which question it answers."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/adverbs-and-adverb-phrases-position"
+    },
+    "notes": [
+      "Already and still can alter an expectation about timing. “The guests are already here” locates arrival earlier than expected. “The guests are still here” keeps their presence going beyond an anticipated boundary."
+    ]
+  },
+  {
+    "id": "basic-linking",
+    "title": "Joining ideas with and, but, because and so",
+    "family": "Clauses",
+    "aliases": [
+      "coordination",
+      "reason result",
+      "conjunction",
+      "although"
+    ],
+    "intro": "A connecting word tells readers how to relate two ideas. Because introduces the reason, so introduces a result, and but signals an unexpected contrast. The order of information can change even when the events stay the same.",
+    "form": "Result + because + reason · reason, so + result · although + clause, main clause",
+    "pairs": [
+      {
+        "first": "I took a taxi because the buses had stopped.",
+        "second": "The buses had stopped, so I took a taxi.",
+        "comment": "Both describe one decision. The first explains a decision already mentioned. The second builds towards its consequence."
+      },
+      {
+        "first": "The room was small but bright.",
+        "second": "The room was small and bright.",
+        "comment": "But presents brightness as a counterweight to smallness. And simply adds a property."
+      },
+      {
+        "first": "Although it rained, we left on time.",
+        "second": "It rained, but we left on time.",
+        "comment": "A dependent although-clause and a coordinated but-clause offer two ways to set up the contrast."
+      }
+    ],
+    "detail": "In standard edited English, combining although and but for the same connection usually duplicates the link. For more precise distinctions between causes and concessions, follow [[concession#comparison~concession and contrast]].",
+    "diagram": {
+      "steps": [
+        "Reason",
+        "Because answers why",
+        "So introduces what followed"
+      ],
+      "caption": "Turn the arrow around when changing because to so."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/conjunctions-causes-reasons-results-and-purpose"
+    }
+  },
+  {
+    "id": "basic-condition",
+    "title": "If, when and basic conditions",
+    "family": "Clauses",
+    "aliases": [
+      "zero conditional",
+      "first conditional",
+      "if when"
+    ],
+    "intro": "An if-clause opens a condition. A when-clause normally treats the event as expected or established. In future time clauses the present form often carries the forward reference.",
+    "form": "If/when + present simple, main clause · if + present, will/can/imperative",
+    "pairs": [
+      {
+        "first": "If Dana calls, take a message.",
+        "second": "When Dana calls, take a message.",
+        "comment": "If leaves the call open. When suggests the speaker expects it."
+      },
+      {
+        "first": "If you heat ice, it melts.",
+        "second": "If you heat this block, it will melt.",
+        "comment": "One summarises a regular relationship. The other predicts the outcome on an occasion."
+      },
+      {
+        "first": "I'll send the notes when I arrive.",
+        "second": "I don't know when I'll arrive.",
+        "comment": "The first when-clause sets the time for sending. The second is an embedded question about arrival time."
+      }
+    ],
+    "detail": "Place a comma after an introductory condition, especially when it is long. Keeping the same event open or treating it as remote leads to different forms in [[hypotheticals#comparison~hypothetical conditions]].",
+    "diagram": {
+      "steps": [
+        "Condition holds",
+        "Consequence follows",
+        "Speaker chooses how open it is"
+      ],
+      "caption": "Decide whether when quietly presupposes too much."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/conditionals-if"
+    }
+  },
+  {
+    "id": "purpose-patterns",
+    "title": "Infinitives of purpose and simple verb patterns",
+    "family": "Verbs",
+    "aliases": [
+      "to infinitive",
+      "for ing",
+      "want to",
+      "enjoy ing"
+    ],
+    "intro": "An infinitive can explain why someone acts. It can also be a complement selected by a verb such as want. In both cases the form contains to, but it answers a different question.",
+    "form": "Action + to + purpose · want + to-infinitive · enjoy + -ing",
+    "pairs": [
+      {
+        "first": "I called to confirm the address.",
+        "second": "I wanted to confirm the address.",
+        "comment": "To confirm explains the purpose of the call. After wanted it supplies the content of the desire."
+      },
+      {
+        "first": "I enjoy cycling to work.",
+        "second": "I hope to cycle to work.",
+        "comment": "The first reports enjoyment of an activity. The second anticipates an outcome. Learn the complement together with the first verb."
+      },
+      {
+        "first": "This pen is for marking glass.",
+        "second": "I bought this pen to mark glass.",
+        "comment": "For plus -ing can describe an object's function. The infinitive gives the buyer's purpose."
+      }
+    ],
+    "detail": "A purpose phrase normally shares its understood subject with the main action. Use a finite clause if someone else is to act, as in “I left a note so Maya could find us”. See [[complement-change#comparison~verbs whose patterns change meaning]].",
+    "diagram": {
+      "steps": [
+        "Action",
+        "Why was it done?",
+        "Purpose"
+      ],
+      "caption": "Separate the reason for acting from what a verb needs to complete its meaning."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/infinitives-with-and-without-to"
+    },
+    "notes": [
+      "For a negative purpose, “We left early so as not to miss the train” explicitly connects the decision with avoidance. For another participant, “We left the key so that Jo could get in” supplies the missing subject."
+    ]
+  },
+  {
+    "id": "prepositions",
+    "title": "Place, movement and time prepositions",
+    "family": "Modifiers",
+    "aliases": [
+      "in at on into onto",
+      "across through",
+      "since for"
+    ],
+    "intro": "Prepositions package a relationship between an item and a landmark. A speaker can view a place as a point, a surface or an enclosure. Movement can add a destination or a path through that space.",
+    "form": "At + point · on + surface · in + space · into/onto + destination",
+    "pairs": [
+      {
+        "first": "We walked in the garden.",
+        "second": "We walked into the garden.",
+        "comment": "In places the walking inside the garden. Into describes crossing the boundary."
+      },
+      {
+        "first": "The path runs across the field.",
+        "second": "The path runs through the wood.",
+        "comment": "Across highlights traversal of a surface or opening. Through treats the wood as a surrounding space."
+      },
+      {
+        "first": "The form is on my desk.",
+        "second": "The form is in my desk.",
+        "comment": "One suggests the surface. The other suggests an interior space such as a drawer."
+      }
+    ],
+    "detail": "For refers to a span of time and since identifies its starting point. Particular verbs also select prepositions that cannot be predicted from a picture alone. See [[dependent-prepositions#form~dependent prepositions]].",
+    "diagram": {
+      "steps": [
+        "Outside",
+        "Across a boundary",
+        "Inside"
+      ],
+      "caption": "Sketch the boundary when deciding between in and into."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/at-in-and-to-movement"
+    }
+  },
+  {
+    "id": "possessive-patterns",
+    "title": "Possession, apostrophes and of-phrases",
+    "family": "Nouns",
+    "aliases": [
+      "possessive s",
+      "genitive",
+      "whose",
+      "its it's"
+    ],
+    "intro": "Possession in grammar includes ownership, association and part–whole relationships. The apostrophe marks a possessive noun phrase. Possessive pronouns have their own spellings.",
+    "form": "Singular owner + 's · regular plural owner + apostrophe · noun + of + noun",
+    "pairs": [
+      {
+        "first": "The student's notes are online.",
+        "second": "The students' notes are online.",
+        "comment": "The first points to one student. The second points to several. Notes stays plural in both."
+      },
+      {
+        "first": "The children's room is upstairs.",
+        "second": "The teachers' room is downstairs.",
+        "comment": "Children is already a plural ending without s, so it takes 's. Teachers is a regular plural."
+      },
+      {
+        "first": "It's lost its lid.",
+        "second": "Whose lid is this?",
+        "comment": "It's expands to it has here. Its marks possession. Whose asks about the link to an owner."
+      }
+    ],
+    "detail": "Time expressions can also use the possessive in “a week's notice” and “two weeks' notice”. For long descriptions, an of-phrase can keep the possessor readable. See [[noun-phrases#comparison~complex noun phrases]].",
+    "diagram": {
+      "steps": [
+        "Identify the owner",
+        "Make its plural if needed",
+        "Mark possession"
+      ],
+      "caption": "Count owners independently of the things owned."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/possession-john-s-car-a-friend-of-mine"
+    }
+  }
+]

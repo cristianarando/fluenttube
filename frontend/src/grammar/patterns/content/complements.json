@@ -1,0 +1,434 @@
+[
+  {
+    "id": "remember",
+    "word": "remember",
+    "senses": [
+      {
+        "id": "recollecting-an-event",
+        "aliases": ["remember doing", "remember + -ing"],
+        "label": "Recollecting an event",
+        "groups": [
+          "Verb + -ing"
+        ],
+        "form": "remember + -ing",
+        "definition": "An earlier event is recalled. The subject normally performed or experienced it.",
+        "examples": [
+          "I remember locking the gate after lunch.",
+          "She remembers meeting the witness at the hearing."
+        ],
+        "note": "Remember to lock the gate gives a task still outstanding at the time of remembering.",
+        "lesson": "complement-change"
+      },
+      {
+        "id": "remembering-a-task",
+        "aliases": ["remember to", "remember to do"],
+        "label": "Remembering a task",
+        "groups": [
+          "Verb + to-infinitive"
+        ],
+        "form": "remember + to-infinitive",
+        "definition": "Keep an intended action in mind and, in a positive past report, carry it out.",
+        "examples": [
+          "Remember to attach the receipt.",
+          "I remembered to lock the gate before leaving."
+        ],
+        "note": "I remember locking it supplies a memory of the event. I remembered to lock it reports success in remembering the obligation.",
+        "lesson": "complement-change"
+      }
+    ]
+  },
+  {
+    "id": "stop",
+    "word": "stop",
+    "senses": [
+      {
+        "id": "ending-an-activity",
+        "aliases": ["stop doing", "stop + -ing"],
+        "label": "Ending an activity",
+        "groups": [
+          "Verb + -ing"
+        ],
+        "form": "stop + -ing",
+        "definition": "Bring the activity named by the -ing clause to an end.",
+        "examples": [
+          "We stopped checking bags at midnight.",
+          "He stopped writing when the lights failed."
+        ],
+        "note": "The activity after stop is the one that ceases. Stop to write would interrupt something else.",
+        "lesson": "complement-change"
+      },
+      {
+        "id": "pausing-for-a-purpose",
+        "aliases": ["stop to", "stop to do"],
+        "label": "Pausing for a purpose",
+        "groups": [
+          "Verb + to-infinitive"
+        ],
+        "form": "stop + to-infinitive",
+        "definition": "Interrupt another activity so that the subject can perform the action named by the infinitive.",
+        "examples": [
+          "We stopped to check the brake light.",
+          "She stopped to write the address down."
+        ],
+        "note": "Restore the hidden first activity: we stopped driving in order to check. The checking itself now begins.",
+        "lesson": "complement-change"
+      }
+    ]
+  },
+  {
+    "id": "try",
+    "word": "try",
+    "senses": [
+      {
+        "id": "testing-a-method",
+        "aliases": ["try doing", "try + -ing"],
+        "label": "Testing a method",
+        "groups": [
+          "Verb + -ing"
+        ],
+        "form": "try + -ing",
+        "definition": "Use an action as an experiment or possible solution.",
+        "examples": [
+          "Try restarting the router before calling support.",
+          "I tried moving the lamp, but the glare remained."
+        ],
+        "note": "The action is presented as a method tested. Try to restart it focuses on an attempt that might fail.",
+        "lesson": "complement-change"
+      },
+      {
+        "id": "attempting-an-action",
+        "aliases": ["try to", "try to do"],
+        "label": "Attempting an action",
+        "groups": [
+          "Verb + to-infinitive"
+        ],
+        "form": "try + to-infinitive",
+        "definition": "Make an effort to do something. Success remains open unless the context supplies it.",
+        "examples": [
+          "I tried to restart the unit, but the switch was jammed.",
+          "She tried to contact the driver twice."
+        ],
+        "note": "Try contacting the driver suggests a method for solving another problem.",
+        "lesson": "complement-change"
+      }
+    ]
+  },
+  {
+    "id": "regret",
+    "word": "regret",
+    "senses": [
+      {
+        "id": "looking-back-critically",
+        "aliases": ["regret doing", "regret + -ing"],
+        "label": "Looking back critically",
+        "groups": [
+          "Verb + -ing"
+        ],
+        "form": "regret + -ing / having + participle",
+        "definition": "Look back on an action with dissatisfaction or remorse.",
+        "examples": [
+          "I regret sending the draft too early.",
+          "They regret having dismissed the complaint."
+        ],
+        "note": "The disclosure or decision is already past. Regret to inform conventionally introduces the act of communicating bad news now.",
+        "lesson": "complement-change"
+      },
+      {
+        "id": "delivering-unwelcome-news",
+        "aliases": ["regret to", "regret to do"],
+        "label": "Delivering unwelcome news",
+        "groups": [
+          "Verb + to-infinitive"
+        ],
+        "form": "regret + to inform/say/announce",
+        "definition": "A formal opening for something the speaker is about to communicate.",
+        "examples": [
+          "We regret to inform you that the venue has closed.",
+          "I regret to say that the payment has not arrived."
+        ],
+        "note": "This expresses regret about making the announcement. It need not mean the speaker caused the underlying event.",
+        "lesson": "complement-change"
+      }
+    ]
+  },
+  {
+    "id": "mean",
+    "word": "mean",
+    "senses": [
+      {
+        "id": "entailing-a-consequence",
+        "aliases": ["mean doing", "mean + -ing"],
+        "label": "Entailing a consequence",
+        "groups": [
+          "Verb + -ing"
+        ],
+        "form": "mean + -ing",
+        "definition": "An action or situation entails another activity as a practical consequence.",
+        "examples": [
+          "Accepting the role means travelling twice a week.",
+          "Closing the gate will mean redirecting all deliveries."
+        ],
+        "note": "The subject is the situation with consequences. Mean to travel instead describes someone's intention.",
+        "lesson": "complement-change"
+      },
+      {
+        "id": "intending",
+        "aliases": ["mean to", "mean to do"],
+        "label": "Intending",
+        "groups": [
+          "Verb + to-infinitive"
+        ],
+        "form": "mean + to-infinitive",
+        "definition": "Report a person's intention. The action need not have been completed.",
+        "examples": [
+          "I meant to send the minutes yesterday.",
+          "She didn't mean to interrupt the witness."
+        ],
+        "note": "Meant sending would describe a consequence. Meant to send identifies an intended action.",
+        "lesson": "complement-change"
+      }
+    ]
+  },
+  {
+    "id": "go-on",
+    "word": "go on",
+    "senses": [
+      {
+        "id": "continuing-the-same-activity",
+        "aliases": ["go on doing", "go on + -ing"],
+        "label": "Continuing the same activity",
+        "groups": [
+          "Verb + -ing"
+        ],
+        "form": "go on + -ing",
+        "definition": "The activity after go on is already under way and continues.",
+        "examples": [
+          "The speaker went on explaining the figures.",
+          "The boys went on playing after sunset."
+        ],
+        "note": "Go on to explain the figures normally introduces a new stage after an earlier activity.",
+        "lesson": "complement-change"
+      },
+      {
+        "id": "moving-to-the-next-stage",
+        "aliases": ["go on to", "go on to do"],
+        "label": "Moving to the next stage",
+        "groups": [
+          "Verb + to-infinitive"
+        ],
+        "form": "go on + to-infinitive",
+        "definition": "After a first stage, the subject performs a different or subsequent action.",
+        "examples": [
+          "She outlined the problem and went on to propose a solution.",
+          "He qualified as a nurse and went on to run the ward."
+        ],
+        "note": "The infinitive reports a later development. With -ing the current activity is sustained.",
+        "lesson": "complement-change"
+      }
+    ]
+  },
+  {
+    "id": "suggest",
+    "word": "suggest",
+    "senses": [
+      {
+        "id": "proposing-an-activity",
+        "label": "Proposing an activity",
+        "groups": [
+          "Verb + -ing"
+        ],
+        "form": "suggest + -ing",
+        "definition": "Offer an action for consideration. The person who will act may be inferred from context.",
+        "examples": [
+          "Maya suggested checking the second sample.",
+          "We suggested meeting at the side entrance."
+        ],
+        "note": "Suggest checking leaves the checker open. Advise the clerk to check explicitly identifies the actor.",
+        "lesson": "complement-change"
+      },
+      {
+        "id": "naming-the-intended-actor",
+        "label": "Naming the intended actor",
+        "groups": [
+          "That-clause"
+        ],
+        "form": "suggest that + subject + plain verb / should + verb",
+        "definition": "Use a clause to state who should act. British usage admits both a plain mandative verb and should.",
+        "examples": [
+          "We suggest that the clerk check the totals.",
+          "The adviser suggested that we should postpone the launch."
+        ],
+        "note": "Suggest that the figures are wrong can instead express an inference. A recommendation concerns what ought to happen.",
+        "lesson": "mandative"
+      }
+    ]
+  },
+  {
+    "id": "advise",
+    "word": "advise",
+    "senses": [
+      {
+        "id": "directing-advice-to-someone",
+        "label": "Directing advice to someone",
+        "groups": [
+          "Object + infinitive"
+        ],
+        "form": "advise + person + to-infinitive",
+        "definition": "Give advice and identify who is expected to perform the following action.",
+        "examples": [
+          "The nurse advised me to rest.",
+          "The surveyor advised the owners to replace the beam."
+        ],
+        "note": "Suggest the owners to replace is unsuitable here. Suggest that the owners replace is a natural alternative.",
+        "lesson": "verb-complements"
+      }
+    ]
+  },
+  {
+    "id": "enjoy",
+    "word": "enjoy",
+    "senses": [
+      {
+        "id": "taking-pleasure-in-an-activity",
+        "label": "Taking pleasure in an activity",
+        "groups": [
+          "Verb + -ing"
+        ],
+        "form": "enjoy + -ing",
+        "definition": "Name the activity that provides enjoyment.",
+        "examples": [
+          "I enjoy teaching the evening class.",
+          "She enjoys travelling by train."
+        ],
+        "note": "Want to teach refers to a desire or intention. Enjoy teaching evaluates the experience.",
+        "lesson": "complement-change"
+      }
+    ]
+  },
+  {
+    "id": "avoid",
+    "word": "avoid",
+    "senses": [
+      {
+        "id": "preventing-or-steering-clear",
+        "label": "Preventing or steering clear",
+        "groups": [
+          "Verb + -ing"
+        ],
+        "form": "avoid + -ing",
+        "definition": "Name an action that someone deliberately refrains from or succeeds in escaping.",
+        "examples": [
+          "We avoided driving through the centre.",
+          "The new layout avoids making visitors queue outside."
+        ],
+        "note": "Avoid to drive is not the standard complement here. Decide to drive uses a different governing verb.",
+        "lesson": "complement-change"
+      }
+    ]
+  },
+  {
+    "id": "agree",
+    "word": "agree",
+    "senses": [
+      {
+        "id": "making-a-commitment",
+        "label": "Making a commitment",
+        "groups": [
+          "Verb + to-infinitive"
+        ],
+        "form": "agree + to-infinitive",
+        "definition": "The subject undertakes to perform the action expressed by the infinitive.",
+        "examples": [
+          "The contractor agreed to replace the lock.",
+          "Both sides agreed to meet again in June."
+        ],
+        "note": "Agree with a proposal expresses assent. Agree to carry out the proposal commits the subject to action.",
+        "lesson": "complement-change"
+      }
+    ]
+  },
+  {
+    "id": "let",
+    "word": "let",
+    "senses": [
+      {
+        "id": "permission-with-an-actor",
+        "label": "Permission with an actor",
+        "groups": [
+          "Bare infinitive"
+        ],
+        "form": "let + object + base verb",
+        "definition": "Allow the person or thing after let to perform an action. The following verb is bare.",
+        "examples": [
+          "The guard let us enter early.",
+          "Please let the paint dry overnight."
+        ],
+        "note": "Allow us to enter uses to. In a passive, use we were allowed to enter.",
+        "lesson": "verb-complements"
+      }
+    ]
+  },
+  {
+    "id": "make",
+    "word": "make",
+    "senses": [
+      {
+        "id": "causing-someone-to-act",
+        "label": "Causing someone to act",
+        "groups": [
+          "Bare infinitive"
+        ],
+        "form": "make + object + base verb",
+        "definition": "Represent an action or circumstance as causing the second participant to act.",
+        "examples": [
+          "The fault made the pump stop.",
+          "The clerk made us sign both copies."
+        ],
+        "note": "The active takes a bare verb. The corresponding passive restores to in we were made to sign both copies.",
+        "lesson": "verb-complements"
+      }
+    ]
+  },
+  {
+    "id": "allow",
+    "word": "allow",
+    "senses": [
+      {
+        "id": "authorising-an-action",
+        "label": "Authorising an action",
+        "groups": [
+          "Object + infinitive"
+        ],
+        "form": "allow + person + to-infinitive",
+        "definition": "Give a named participant permission or opportunity to act.",
+        "examples": [
+          "The licence allows traders to open on Sundays.",
+          "The new route allows us to reach the depot earlier."
+        ],
+        "note": "Let us reach uses a bare verb. Allow parking takes an -ing complement without a named actor.",
+        "lesson": "verb-complements"
+      }
+    ]
+  },
+  {
+    "id": "insist",
+    "word": "insist",
+    "senses": [
+      {
+        "id": "demand-or-assertion",
+        "label": "Demand or assertion",
+        "groups": [
+          "That-clause"
+        ],
+        "form": "insist that + clause",
+        "definition": "Insist can report a demand about what should happen or an emphatic claim about what happened.",
+        "examples": [
+          "The chair insisted that the clerk be present.",
+          "The witness insisted that the clerk had been present."
+        ],
+        "note": "The first prescribes attendance. The second asserts it as a past fact. In British English should be present also signals the demand.",
+        "lesson": "mandative"
+      }
+    ]
+  }
+]

@@ -1,0 +1,887 @@
+[
+  {
+    "id": "negative-inversion",
+    "title": "Negative and restrictive inversion",
+    "family": "Clauses",
+    "aliases": [
+      "negative inversion",
+      "rarely",
+      "seldom",
+      "little did",
+      "not until",
+      "only after"
+    ],
+    "intro": "Putting a negative or restrictive expression first can give it prominence and trigger auxiliary–subject inversion. The resulting rhythm is marked. It suits a carefully framed observation, a report or an emphatic public statement.",
+    "form": "Negative/restrictive adverbial + auxiliary + subject + remainder · use do/does/did when needed",
+    "pairs": [
+      {
+        "first": "We rarely see such a clear result.",
+        "second": "Rarely do we see such a clear result.",
+        "comment": "The frequency claim is broadly the same. Fronting rarely prepares the listener for an exceptional case. Do carries present tense while see keeps its base form."
+      },
+      {
+        "first": "Only after the sample cooled did the crack appear.",
+        "second": "Only the second sample developed a crack.",
+        "comment": "The first fronts a restrictive time adverbial and inverts the main clause. The second restricts the subject itself. The ordinary subject-first order remains appropriate."
+      },
+      {
+        "first": "“Not until the second audit did we discover the discrepancy.”",
+        "second": "“We discovered the discrepancy during the second audit.”",
+        "comment": "The first explicitly rules out earlier discovery and suits an account of a delayed finding. The second dates the discovery and is usually easier to process in a short update."
+      }
+    ],
+    "detail": "In “Only when the figures were checked did the pattern emerge”, when the figures were checked keeps ordinary order. The inversion belongs to the main clause. For the difference between only modifying a participant and modifying an event, see [[focus-position#comparison~focus and placement]].",
+    "diagram": {
+      "steps": [
+        "Only after the check",
+        "Did + subject",
+        "Base verb"
+      ],
+      "caption": "Mark the end of the fronted phrase before choosing which clause to invert."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/inversion"
+    },
+    "notes": [
+      "Choose an existing auxiliary before adding do. “Never had the panel received two identical bids” places the experience before an earlier past reference point. “Never has the panel received two identical bids” looks back from now.",
+      "Hardly and no sooner describe a rapid succession of events. Compare “Hardly had the clerk sat down when the alarm rang” with “No sooner had the clerk sat down than the alarm rang”. Preserve the order of events when rewriting.",
+      "A worked reformulation. “We understood the scale of the loss only after the second count” becomes “Only after the second count did we understand the scale of the loss”. Did carries the past marker, and the later discovery remains the focus."
+    ]
+  },
+  {
+    "id": "conditional-inversion",
+    "title": "Conditional inversion with had, were and should",
+    "family": "Modality",
+    "aliases": [
+      "had I known",
+      "were it to",
+      "should you require",
+      "inverted conditional"
+    ],
+    "intro": "Formal conditional clauses can omit if and begin with had, were or should. The chosen auxiliary carries meaning as well as form. This construction is particularly useful in correspondence, policy and concise hypothetical reasoning.",
+    "form": "Had + subject + participle · were + subject + to-infinitive · should + subject + base verb",
+    "pairs": [
+      {
+        "first": "Had we received the notice, we would have appealed.",
+        "second": "If we had received the notice, we would have appealed.",
+        "comment": "The inverted version fits a formal account. Both locate an unrealised condition in the past."
+      },
+      {
+        "first": "Should you require a receipt, please contact reception.",
+        "second": "Were you to require a receipt, we could issue one.",
+        "comment": "Should offers a service in an open contingency. Were to makes the situation sound more hypothetical and can feel unnecessarily elaborate for routine help."
+      },
+      {
+        "first": "“Were the supplier to withdraw, the council would reopen the tender.”",
+        "second": "“Had the supplier withdrawn, the council would have reopened the tender.”",
+        "comment": "The first considers a possible future disruption. The second revisits an earlier alternative. Inversion alone tells us little unless we also read the verb forms."
+      }
+    ],
+    "detail": "A negative follows the subject in “Had we not intervened”. The uncontracted version suits formal writing. Check the times of both clauses against [[mixed-conditionals#comparison~mixed conditionals]] before transforming a sentence.",
+    "diagram": {
+      "steps": [
+        "Choose the conditional meaning",
+        "Select had, were or should",
+        "Put it before the subject"
+      ],
+      "caption": "Restore if to check whether the transformation preserves time and stance."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/conditionals-other-expressions-unless-should-as-long-as"
+    },
+    "notes": [
+      "Worked transformation. “If the council had listened, the closure might have been avoided” becomes “Had the council listened, the closure might have been avoided”. Keep might: changing it to would would turn a possible outcome into a much stronger claim."
+    ]
+  },
+  {
+    "id": "clefts",
+    "title": "It-clefts and pseudo-clefts",
+    "family": "Discourse",
+    "aliases": [
+      "cleft sentence",
+      "what clause",
+      "it was who",
+      "what I need",
+      "pseudo-cleft"
+    ],
+    "intro": "A cleft divides one message into a background proposition and a focused part. It is especially useful for correcting an earlier assumption. A pseudo-cleft can delay the answer until the listener knows which question it resolves.",
+    "form": "It + be + focus + that/who … · What + clause + be + focus",
+    "pairs": [
+      {
+        "first": "Nina approved the budget on Monday.",
+        "second": "It was Nina who approved the budget on Monday.",
+        "comment": "The second foregrounds the approver and treats the existence of an approval as already relevant. A neutral report may need only the first."
+      },
+      {
+        "first": "It was the budget that Nina approved.",
+        "second": "What Nina approved was the budget.",
+        "comment": "Both identify the object. The pseudo-cleft first opens a slot for an answer and then fills it, often useful in deliberate correction."
+      },
+      {
+        "first": "“Did the panel ask for more staff?”",
+        "second": "“What it asked for was more time.”",
+        "comment": "The reply accepts that a request was made and corrects its content. It would be an awkward opening if nobody had yet heard of the panel or its request."
+      }
+    ],
+    "detail": "Do not confuse a cleft with ordinary dummy it in “It is likely that the vote will pass”. Likely evaluates a proposition. It does not select one component as the focus. Compare [[marked-order#context~how emphasis works across a passage]].",
+    "diagram": {
+      "steps": [
+        "Background question",
+        "Focus slot",
+        "Corrective answer"
+      ],
+      "caption": "Supply the question the cleft seems designed to answer."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/cleft-sentences-it-was-in-june-we-got-married"
+    },
+    "notes": [
+      "A pseudo-cleft can focus an action too. “What the panel did was postpone the vote” identifies the action; it need not mean the panel opposed the motion."
+    ]
+  },
+  {
+    "id": "fronting",
+    "title": "Fronting, topicalisation and end focus",
+    "family": "Discourse",
+    "aliases": [
+      "object fronting",
+      "topic",
+      "theme",
+      "end focus",
+      "end weight"
+    ],
+    "intro": "English often places familiar material early and consequential or new material late. Fronting moves a constituent into the initial position to establish a topic or contrast. Fronting alone does not require inversion.",
+    "form": "Topic first + clause with a recoverable gap · given information + new focus",
+    "pairs": [
+      {
+        "first": "I can explain the figures.",
+        "second": "The figures I can explain.",
+        "comment": "In the second, the figures are singled out, perhaps against a method the speaker cannot explain. It invites a contrast that the neutral order need not imply."
+      },
+      {
+        "first": "On the left stood a damaged cabinet.",
+        "second": "On the left it stood.",
+        "comment": "A locative opening can precede verb and a full new noun phrase in descriptive prose. With a light pronoun the ordinary subject-before-verb order is natural."
+      },
+      {
+        "first": "“The budget is settled. The timetable we still need to discuss.”",
+        "second": "“We still need to discuss the timetable.”",
+        "comment": "The first passage contrasts two agenda items. In the second the final noun delivers the outstanding item as news. Choose according to what the audience already knows."
+      }
+    ],
+    "detail": "Fronting a long object can strain the reader's memory. Read the sentence after restoring neutral order and identify what the rearrangement achieves. See [[end-weight#comparison~end weight and information flow]].",
+    "diagram": {
+      "steps": [
+        "Known topic",
+        "Remaining clause",
+        "New or contrastive focus"
+      ],
+      "caption": "Put the current conversation to the left of the sentence on paper."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/fronting"
+    }
+  },
+  {
+    "id": "mandative",
+    "title": "Mandative clauses and British should",
+    "family": "Modality",
+    "aliases": [
+      "mandative subjunctive",
+      "suggest that",
+      "insist that",
+      "should",
+      "be submitted"
+    ],
+    "intro": "A mandative clause presents an action or state as required, recommended or desired. English can use a plain verb form, including be, or a construction with should. British English uses both. A factual reading of the same reporting verb may require a different analysis.",
+    "form": "Recommend/require/insist that + subject + plain verb · that + subject + should + base verb",
+    "pairs": [
+      {
+        "first": "The board recommends that the chair declare an interest.",
+        "second": "The board recommends that the chair should declare an interest.",
+        "comment": "Both express a recommendation. Declare stays plain even with the singular chair. Should here carries the recommendation, rather than a probability estimate."
+      },
+      {
+        "first": "She insisted that he leave at once.",
+        "second": "She insisted that he had left at noon.",
+        "comment": "The first reports a demand. The second reports a firm claim about an event. Treating all clauses after insist as mandative would alter the account."
+      },
+      {
+        "first": "“The policy requires that each invoice be checked twice.”",
+        "second": "“The auditor confirmed that each invoice was checked twice.”",
+        "comment": "The policy prescribes a procedure. The confirmation claims performance. The policy alone supplies no evidence that staff complied."
+      }
+    ],
+    "detail": "In “It is essential that no copy be retained”, the negative applies to retention. For an explicit assignment to a named individual, compare [[reporting-patterns#context~instruct someone to act]] and specify who is responsible.",
+    "diagram": {
+      "steps": [
+        "Recommendation or rule",
+        "Action envisaged",
+        "Plain verb or should"
+      ],
+      "caption": "Ask whether the speaker is prescribing an event or claiming it occurred."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/verb-patterns-verb-that-clause"
+    },
+    "notes": [
+      "In a British report “They insisted that the guard was present” often reports an assertion about attendance. If the point was a requirement for future attendance, “They insisted that the guard should be present” makes that interpretation clear."
+    ]
+  },
+  {
+    "id": "indirectness",
+    "title": "Modal distance in requests and enquiries",
+    "family": "Modality",
+    "aliases": [
+      "politeness",
+      "would you mind",
+      "I was wondering",
+      "could you"
+    ],
+    "intro": "Distance in time or modality can soften a present request. It lets the listener interpret the request as a possibility and respond without directly refusing a command. Relationship, urgency and phrasing still influence how the request lands.",
+    "form": "Could/would + subject + verb · I was wondering if … · would you mind + -ing",
+    "pairs": [
+      {
+        "first": "Can you move the meeting?",
+        "second": "Could you move the meeting?",
+        "comment": "Both commonly request action. Could often gives the recipient more room to negotiate. It need not ask about past ability."
+      },
+      {
+        "first": "Would you mind opening the window?",
+        "second": "Would you mind if I opened the window?",
+        "comment": "The first asks the listener to act. The second seeks permission for the speaker to act. Similar politeness conceals a change of participant."
+      },
+      {
+        "first": "“I was hoping we could review the deadline.”",
+        "second": "“Certainly. Which part of the schedule is worrying you?”",
+        "comment": "The past progressive introduces a present concern as something already under consideration. The response treats it as an invitation to discuss the plan."
+      }
+    ],
+    "detail": "Indirect wording can be forceful in context. “Would you kindly stop interrupting?” may express irritation. Compare [[authority#context~obligation and authority]] before selecting language for a manager, client or colleague.",
+    "diagram": {
+      "steps": [
+        "Desired action",
+        "Who should act?",
+        "How much choice is presented?"
+      ],
+      "caption": "Decide the participant before softening the request."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/politeness"
+    }
+  },
+  {
+    "id": "nonfinite-perfect",
+    "title": "Perfect and passive infinitives and -ing clauses",
+    "family": "Verbs",
+    "aliases": [
+      "to have been",
+      "having been",
+      "perfect infinitive",
+      "passive gerund"
+    ],
+    "intro": "A non-finite verb does not carry independent tense. Its time is interpreted relative to a finite verb or another reference point. Perfect have marks anteriority and passive be changes which participant is foregrounded. These operations can combine.",
+    "form": "To be examined · to have examined · to have been examined · having been examined",
+    "pairs": [
+      {
+        "first": "The parts appear to be tested daily.",
+        "second": "The parts appear to have been tested yesterday.",
+        "comment": "The first describes a recurring procedure. The second presents earlier testing as the subject of a current inference."
+      },
+      {
+        "first": "He resented interrupting the discussion.",
+        "second": "He resented being interrupted during the discussion.",
+        "comment": "He interrupts someone in the first sentence. In the second he experiences someone else’s interruption. The -ing form appears in both constructions, while passive being changes the participant."
+      },
+      {
+        "first": "“The witness claims to have been warned before the inspection.”",
+        "second": "“The inspector recalls warning her after it.”",
+        "comment": "The accounts conflict about time. The perfect passive preserves the witness as recipient while placing the alleged warning earlier than the claim."
+      }
+    ],
+    "detail": "Perfect and passive mark different dimensions. Locate the underlying actor and affected participant before adding time. See [[reporting-passives#comparison~is said to have done]] for a common reporting environment.",
+    "diagram": {
+      "steps": [
+        "Who undergoes it?",
+        "Is it earlier?",
+        "Choose passive and perfect separately"
+      ],
+      "caption": "Expand the non-finite phrase into a full clause to check both decisions."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/perfect-infinitive-with-to-to-have-worked"
+    }
+  },
+  {
+    "id": "absolute-clauses",
+    "title": "Absolute constructions and explicit subjects",
+    "family": "Clauses",
+    "aliases": [
+      "absolute clause",
+      "weather permitting",
+      "with clauses",
+      "supplementive clause"
+    ],
+    "intro": "An absolute construction can give a compressed clause a subject of its own. It supplies background, cause or an accompanying circumstance. The precise connection may be left to inference, making expansion valuable in technical writing.",
+    "form": "Noun phrase + participle, main clause · with + noun phrase + complement",
+    "pairs": [
+      {
+        "first": "Weather permitting, the survey will begin tomorrow.",
+        "second": "If the weather permits, the survey will begin tomorrow.",
+        "comment": "Weather is the understood controller of permitting and is explicitly present. The full conditional spells out the relationship."
+      },
+      {
+        "first": "The gates having closed, we took the footpath.",
+        "second": "Having closed the gates, we took the footpath.",
+        "comment": "In the first the gates are the subject of the absolute. The second normally means that we closed them. Compressing the wrong way changes agency."
+      },
+      {
+        "first": "“With one witness still abroad, the hearing was postponed.”",
+        "second": "“Because one witness was still abroad, the hearing was postponed.”",
+        "comment": "The first offers an accompanying circumstance that suggests a reason. The second explicitly commits the writer to that causal link."
+      }
+    ],
+    "detail": "Absolute clauses suit concise formal or narrative prose. In a procedure, replace a potentially ambiguous absolute with if, after or because when the relation affects what someone should do. Compare [[participles#comparison~shared subjects]].",
+    "diagram": {
+      "steps": [
+        "Name the background participant",
+        "Give its state",
+        "Add the main event"
+      ],
+      "caption": "Check that each clause can answer “Who or what?”"
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/clauses-finite-and-non-finite"
+    }
+  },
+  {
+    "id": "noun-phrases",
+    "title": "Complex noun phrases and apposition",
+    "family": "Nouns",
+    "aliases": [
+      "head noun",
+      "postmodifier",
+      "premodifier",
+      "appositive",
+      "noun stack",
+      "apposition"
+    ],
+    "intro": "A noun phrase can contain several layers of description. Its head controls agreement and identifies the kind of thing being named. Apposition puts a second noun phrase alongside the first to identify, rename or explain it.",
+    "form": "Determiner + premodifiers + head + postmodifiers · noun phrase, appositive noun phrase, …",
+    "pairs": [
+      {
+        "first": "The review of the two contracts is complete.",
+        "second": "The two contracts under review are incomplete.",
+        "comment": "The first subject names one review. The second names two contracts. Finding the head prevents both an agreement error and a mistaken interpretation."
+      },
+      {
+        "first": "My colleague Amina led the meeting.",
+        "second": "Amina, our lead engineer, chaired the meeting.",
+        "comment": "The integrated name identifies which colleague. The supplementary appositive offers a role as background information about an already named person."
+      },
+      {
+        "first": "“The council approved a temporary school transport subsidy.”",
+        "second": "“The council approved a temporary subsidy for school transport.”",
+        "comment": "The second moves the head subsidy closer to its determiner and clarifies that the subsidy is temporary. A long stack may leave the attachment uncertain."
+      }
+    ],
+    "detail": "Unpack a phrase into an event and its participants before compressing it. A long noun phrase does not automatically make an argument more precise. See [[dense-prose#comparison~editing dense prose]].",
+    "diagram": {
+      "steps": [
+        "Which thing?",
+        "Find the head",
+        "Attach each description"
+      ],
+      "caption": "Draw branches from the head to the words that describe it."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/noun-phrases-order"
+    }
+  },
+  {
+    "id": "nominalisation",
+    "title": "Nominalisation in reports and academic prose",
+    "family": "Discourse",
+    "aliases": [
+      "nominalization",
+      "nominalisation",
+      "turning verbs into nouns"
+    ],
+    "intro": "Nominalisation presents a process or quality as a noun. It can gather a previous claim into a compact topic, allowing an argument to advance. It can also bury the actor, time or level of certainty if those are not restored elsewhere.",
+    "form": "Someone assessed the site → the assessment of the site · something declined → the decline",
+    "pairs": [
+      {
+        "first": "The panel rejected the bid.",
+        "second": "The rejection of the bid surprised the council.",
+        "comment": "The second packages a previously established action so a new consequence can be discussed. The panel disappears unless the context supplies it."
+      },
+      {
+        "first": "Costs may rise.",
+        "second": "A rise in costs is possible.",
+        "comment": "The nominalisation can preserve uncertainty when possible is retained. “The rise in costs” would tend to treat the rise as given."
+      },
+      {
+        "first": "“Three suppliers withdrew after the deadline changed.”",
+        "second": "“Their withdrawal left the panel with a single compliant bid.”",
+        "comment": "Their keeps the actors identifiable, and withdrawal carries the first event forward as the topic of the next sentence."
+      }
+    ],
+    "detail": "To edit a bureaucratic sentence, recover a verb for each action noun. Then decide which events deserve participants and dates and which are already shared background. See [[agency#comparison~responsibility in reports]].",
+    "diagram": {
+      "steps": [
+        "Event in a clause",
+        "Name the event",
+        "Say something new about it"
+      ],
+      "caption": "Retain the actor when the next decision depends on responsibility."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/nouns-forming-nouns-from-other-words"
+    }
+  },
+  {
+    "id": "evidential-stance",
+    "title": "Reporting distance and evidential stance",
+    "family": "Modality",
+    "aliases": [
+      "hedging",
+      "evidence",
+      "appear seem suggest indicate",
+      "attribution"
+    ],
+    "intro": "A report should distinguish the observation, its source and the interpretation drawn from it. Evidential expressions such as apparently, is reported to and the data suggest assign different levels and kinds of commitment.",
+    "form": "Source + reports that … · evidence + suggests … · entity + appears to …",
+    "pairs": [
+      {
+        "first": "The valve failed at noon.",
+        "second": "The operator reported that the valve failed at noon.",
+        "comment": "The first directly asserts a failure. The second directly asserts a report. The author can later question the report without contradicting the second statement."
+      },
+      {
+        "first": "The readings are consistent with a leak.",
+        "second": "The readings demonstrate a leak.",
+        "comment": "Compatibility leaves alternative explanations open. Demonstrate commits the writer to much stronger evidential support."
+      },
+      {
+        "first": "“Staff reported a chemical smell near the door. No sample was taken.”",
+        "second": "“The incident log therefore records a reported smell and leaves its source open.”",
+        "comment": "The second sentence attributes the observation and states the evidential limit. Calling it a confirmed leak would go beyond the first account."
+      }
+    ],
+    "detail": "Adding several hedges can make a claim hard to interpret. Choose one that locates the uncertainty precisely. Compare [[modal-calibration#comparison~possibility, necessity and confidence]].",
+    "diagram": {
+      "steps": [
+        "Observation",
+        "Source",
+        "Inference"
+      ],
+      "caption": "Underline the proposition the writer personally commits to."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/hedges-just"
+    }
+  },
+  {
+    "id": "ellipsis",
+    "title": "Ellipsis and substitution",
+    "family": "Discourse",
+    "aliases": [
+      "so do I",
+      "do so",
+      "one ones",
+      "omitted words",
+      "substitution"
+    ],
+    "intro": "Ellipsis leaves recoverable words unspoken. Substitution uses a shorter expression such as one or do so in their place. Both can keep known material out of the way, provided the listener can reconstruct the right action or object.",
+    "form": "Auxiliary + omitted verb phrase · do so + recoverable action · one/ones + countable referent",
+    "pairs": [
+      {
+        "first": "Mina can attend and Jo can too.",
+        "second": "Mina can attend and Jo might.",
+        "comment": "The omitted verb is the same. The retained auxiliary changes the commitment about Jo."
+      },
+      {
+        "first": "I need a blue folder, not a green one.",
+        "second": "I need blue ink, not green ink.",
+        "comment": "One can stand for a singular count noun. Mass ink does not ordinarily yield a colour contrast with one in this sense."
+      },
+      {
+        "first": "“The board asked the auditor to publish the figures, and she did so.”",
+        "second": "“The board asked the auditor to publish the figures, and she did.”",
+        "comment": "Both recover publish the figures. Did so can sound more explicit or formal, while did is ordinary in conversation. Neither requires repeating the full phrase."
+      }
+    ],
+    "detail": "When two earlier actions compete, spell out the intended one. In “Sue asked Jo to call after writing, and Pat did too”, the recovery may be unclear. See [[spoken-ellipsis#comparison~ellipsis in conversation]].",
+    "diagram": {
+      "steps": [
+        "Shared wording",
+        "Keep the changing element",
+        "Recover the missing words"
+      ],
+      "caption": "Restore the full phrase to check meaning and agreement."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/substitution"
+    }
+  },
+  {
+    "id": "parallelism",
+    "title": "Parallel structure and coordination",
+    "family": "Clauses",
+    "aliases": [
+      "parallelism",
+      "both and",
+      "not only but also",
+      "either or"
+    ],
+    "intro": "Parallel structures tell readers which items should be processed as equivalent alternatives or steps. Correlative pairs such as both … and and either … or work best when each marker appears immediately before the material it actually coordinates.",
+    "form": "Both + X + and + Y · either + X + or + Y · coordinate units with comparable grammatical jobs",
+    "pairs": [
+      {
+        "first": "The job involves drafting letters and checking invoices.",
+        "second": "The job involves the drafting of letters and the checking of invoices.",
+        "comment": "Both coordinate comparable units. The second is heavier and might suit a formal description, while the first is concise."
+      },
+      {
+        "first": "We can either postpone the vote or cancel the meeting.",
+        "second": "We can postpone either the vote or the meeting.",
+        "comment": "The first offers two actions. The second offers two objects of the same action. Marker position changes the decision being offered."
+      },
+      {
+        "first": "“The scheme aims to reduce waste, cut costs and improve access.”",
+        "second": "“The scheme cuts costs and waste, but access improves only at weekends.”",
+        "comment": "Parallel aims make a list easy to scan. Separate clauses in the second allow different claims and circumstances without implying identical effects."
+      }
+    ],
+    "detail": "Parallelism is a guide to interpretation, not a demand for surface symmetry in every sentence. Break the pattern deliberately when the last claim has a different logical status. Follow [[attachment#comparison~structural ambiguity]] when a modifier might apply to only one item.",
+    "diagram": {
+      "steps": [
+        "Marker",
+        "First unit",
+        "Matching second unit"
+      ],
+      "caption": "Place brackets around what either and or actually coordinate."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/not-only-but-also"
+    },
+    "notes": [
+      "In “not only did the clinic open earlier, but it also added weekend appointments”, fronting affects the first coordinated clause. In “the clinic not only opened earlier but also added weekend appointments”, ordinary word order remains."
+    ]
+  },
+  {
+    "id": "concessive-patterns",
+    "title": "Advanced concessive patterns",
+    "family": "Clauses",
+    "aliases": [
+      "much as",
+      "however adjective",
+      "try as",
+      "notwithstanding"
+    ],
+    "intro": "A concession can grant a point while limiting the conclusion a reader may draw from it. Different constructions grant a fact, a degree or a whole range of hypothetical cases. Choose one whose force matches the evidence.",
+    "form": "Much as + clause · however + adjective/adverb + clause · adjective + though + subject + be",
+    "pairs": [
+      {
+        "first": "Much as I admire the design, I cannot recommend it.",
+        "second": "Because I admire the design, I can recommend it.",
+        "comment": "The first grants admiration but blocks an expected endorsement. The second uses admiration as its supporting reason."
+      },
+      {
+        "first": "However carefully we measure, some uncertainty remains.",
+        "second": "However, we measure the parts carefully.",
+        "comment": "The first means any degree of care still leaves uncertainty. The second uses however as a linking adverb. The comma helps signal the difference."
+      },
+      {
+        "first": "“Costly though the repairs are, the building can reopen in stages.”",
+        "second": "“Even if costs rise further, the first floor can still reopen in June.”",
+        "comment": "The first grants an actual assessment of cost. The second explores a possible worsening. Only the latter leaves the increase unestablished."
+      }
+    ],
+    "detail": "Concessive fronting in “Difficult though it was” keeps ordinary subject and verb order after though. Compare [[negative-inversion#comparison~restrictive fronting]] before inserting an auxiliary.",
+    "diagram": {
+      "steps": [
+        "Grant the point",
+        "Block the expected inference",
+        "State the surviving claim"
+      ],
+      "caption": "Ask which conclusion your listener might otherwise draw."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/although-or-though"
+    }
+  },
+  {
+    "id": "cohesion",
+    "title": "Cohesion, logical links and paragraph grammar",
+    "family": "Discourse",
+    "aliases": [
+      "moreover however therefore",
+      "cohesive devices",
+      "linking adverbs"
+    ],
+    "intro": "Cohesion comes from grammatical links a reader can follow. These include reference, repeated structures, substitution and the order of information. A linking adverb helps only when it names a relationship the evidence supports.",
+    "form": "Known topic + new information · refer back precisely · use a connector for the actual relation",
+    "pairs": [
+      {
+        "first": "Demand fell. Consequently, fewer shifts were needed.",
+        "second": "Demand fell. Meanwhile, the factory replaced its roof.",
+        "comment": "Consequently claims a causal result. Meanwhile supplies a time relation without asserting that demand caused the repair."
+      },
+      {
+        "first": "The survey excluded tenants. This limits its reach.",
+        "second": "The survey excluded tenants. This exclusion limits its reach.",
+        "comment": "Both can be clear in short text. The summarising noun becomes more valuable when several propositions intervene."
+      },
+      {
+        "first": "“The pilot reduced waiting times in one clinic. The sample was small.”",
+        "second": "“Although the finding is encouraging, the sample limits how widely it can be applied.”",
+        "comment": "The third sentence links back to the finding and the sample, distinguishes encouragement from generalisability, and makes the limitation explicit."
+      }
+    ],
+    "detail": "A parade of connectors cannot rescue a paragraph whose underlying claims do not connect. Try removing them and read the remaining sequence for continuity. Compare [[reference-chains#context~reference across paragraphs]].",
+    "diagram": {
+      "steps": [
+        "Given idea",
+        "New finding",
+        "Next sentence takes it up"
+      ],
+      "caption": "Track the nouns and pronouns before choosing a linking adverb."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/discourse-markers-so-right-okay"
+    }
+  },
+  {
+    "id": "future-in-past",
+    "title": "Future viewed from the past",
+    "family": "Time",
+    "aliases": [
+      "was going to",
+      "was to have",
+      "would later",
+      "future in the past"
+    ],
+    "intro": "A past reference point can have its own future. Was going to describes an intention or prediction held then. Would can report a later event from that earlier viewpoint. The construction alone may leave actual fulfilment undecided.",
+    "form": "Was going to + verb · would + verb · was to have + participle",
+    "pairs": [
+      {
+        "first": "In May we thought the bridge would open in June.",
+        "second": "In May we thought the bridge had opened in April.",
+        "comment": "Both report a May belief. The first looks forward within it. The second looks back."
+      },
+      {
+        "first": "We were going to invite Kim, and eventually we did.",
+        "second": "We were going to invite Kim, but the venue closed.",
+        "comment": "The intention is compatible with fulfilment or abandonment. The later clause determines which happened."
+      },
+      {
+        "first": "“The inquiry was to have finished in March. By April only one witness had appeared.”",
+        "second": "“The final report would eventually appear in August.”",
+        "comment": "Was to have finished presents a past planned completion which the context shows was missed. Would eventually looks ahead from the narrative point with hindsight."
+      }
+    ],
+    "detail": "For a polite enquiry, “I was going to ask” can introduce a current question. For future arrangements viewed from now, compare [[future-choices#comparison~plans and arrangements]].",
+    "diagram": {
+      "steps": [
+        "Plan formed then",
+        "Projected event",
+        "What later happened?"
+      ],
+      "caption": "Draw a second “now” inside the past account."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/future-in-the-past"
+    }
+  },
+  {
+    "id": "comparison-clauses",
+    "title": "Comparative clauses and degree",
+    "family": "Modifiers",
+    "aliases": [
+      "the more the more",
+      "as if",
+      "comparative ellipsis",
+      "no more than"
+    ],
+    "intro": "A comparative clause can leave predictable words unexpressed. Degree words, a negative or a change of subject may alter what is being measured. In analysis and proposals, the comparison must identify a meaningful benchmark.",
+    "form": "More/less + adjective + than + clause · the + comparative … the + comparative …",
+    "pairs": [
+      {
+        "first": "The review took longer than I expected.",
+        "second": "The review took longer than I did.",
+        "comment": "Expected supplies an expectation about duration. Did invites recovery of a different predicate, such as took to review it myself. The first does not compare two people's speeds."
+      },
+      {
+        "first": "No more than ten people attended.",
+        "second": "No fewer than ten people attended.",
+        "comment": "The first presents ten as an upper bound. The second presents it as a lower bound and can signal surprise at the size."
+      },
+      {
+        "first": "“The longer the queue grew, the more enquiries staff received.”",
+        "second": "“The queue grew because staff stopped answering enquiries.”",
+        "comment": "The paired comparative describes a relationship between changes. The causal rewrite adds a specific mechanism that the first sentence does not establish."
+      }
+    ],
+    "detail": "“As if she knew” may express distance from the impression, while “as if she knows” can keep the possibility more open. Tense, comparison and stance may all matter. Compare [[comparison-data#comparison~quantitative comparisons]].",
+    "diagram": {
+      "steps": [
+        "Name the scale",
+        "Restore the missing clause",
+        "Check the benchmark"
+      ],
+      "caption": "Two rising lines alone do not identify a cause."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/comparison-clauses-bigger-than-we-had-imagined"
+    }
+  },
+  {
+    "id": "boundaries",
+    "title": "Clause boundaries and punctuation",
+    "family": "Clauses",
+    "aliases": [
+      "comma splice",
+      "semicolon",
+      "colon",
+      "supplementary clause",
+      "parenthesis"
+    ],
+    "intro": "Punctuation helps a reader distinguish independent claims, integrated modifiers and supplementary comments. It can also signal how closely a writer wants adjacent claims to be read together. The relation between clauses still has to make sense in words.",
+    "form": "Independent clause + full stop + independent clause · main clause, supplementary clause, continuation",
+    "pairs": [
+      {
+        "first": "The sample was small. The effect was large.",
+        "second": "Although the sample was small, the effect was large.",
+        "comment": "The first juxtaposes two observations. The second explicitly makes the size of the effect surprising relative to the sample."
+      },
+      {
+        "first": "The contractors who were insured started work.",
+        "second": "The contractors, who were insured, started work.",
+        "comment": "Commas change the boundaries of the modifier and potentially the size of the group described."
+      },
+      {
+        "first": "“The launch was postponed. However, the rehearsal went ahead.”",
+        "second": "“The launch was postponed, but the rehearsal went ahead.”",
+        "comment": "However comments on a relation between complete claims. But can coordinate the clauses directly. A comma alone before however is a weak boundary in edited prose."
+      }
+    ],
+    "detail": "Read the material between paired commas separately. Then read the main clause across it and check that the subject and verb still agree. See [[relative-basics#comparison~supplementary relatives]].",
+    "diagram": {
+      "steps": [
+        "Find finite clauses",
+        "Identify their relation",
+        "Mark the boundary"
+      ],
+      "caption": "A pause while speaking is an imperfect guide to a written comma."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/punctuation"
+    }
+  },
+  {
+    "id": "report-register",
+    "title": "Grammar in reports, proposals and meetings",
+    "family": "Discourse",
+    "aliases": [
+      "professional register",
+      "report",
+      "proposal",
+      "recommendation",
+      "meeting minutes"
+    ],
+    "intro": "A report records evidence, a proposal seeks a decision and minutes distinguish discussion from agreed action. Similar subject matter calls for different grammatical choices according to purpose and audience.",
+    "form": "Observation in past or present perfect · recommendation with should or recommend that · decision attributed to its maker",
+    "pairs": [
+      {
+        "first": "The committee discussed replacing the lift.",
+        "second": "The committee agreed to replace the lift.",
+        "comment": "Discussion creates no commitment to act. The infinitive after agreed records a decision. Confusing these can give a contractor false authority."
+      },
+      {
+        "first": "We recommend a second inspection.",
+        "second": "A second inspection is recommended.",
+        "comment": "The active version accepts ownership. The passive can suit a heading that already identifies the report's authors or a paragraph about the inspection."
+      },
+      {
+        "first": "“Two samples failed the final test. We therefore recommend a limited recall.”",
+        "second": "“The board approved a limited recall and assigned the notices to procurement.”",
+        "comment": "The first passage connects evidence with advice. The second records an actual decision and implementation responsibility. A professional reader should be able to distinguish all three."
+      }
+    ],
+    "detail": "For Cambridge writing, match grammar to the intended reader and communicative purpose. A direct active clause may be the clearest formal choice. Compare [[agency#context~naming responsibility]] and [[authority#comparison~rules and recommendations]].",
+    "diagram": {
+      "steps": [
+        "Evidence observed",
+        "Recommendation offered",
+        "Decision recorded"
+      ],
+      "caption": "Choose the verb that records the institutional act that actually occurred."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/formal-and-informal-language"
+    }
+  },
+  {
+    "id": "embedded-clauses",
+    "title": "That, whether and embedded questions",
+    "family": "Clauses",
+    "aliases": [
+      "content clause",
+      "interrogative clause",
+      "whether or not",
+      "fact that"
+    ],
+    "intro": "A content clause can present a proposition or an unresolved question. That introduces a declarative proposition. Whether introduces alternatives. Certain nouns, adjectives and verbs select one type more readily than the other.",
+    "form": "Know that + proposition · ask whether + alternatives · question word + subject + verb",
+    "pairs": [
+      {
+        "first": "The board established that the alarm worked.",
+        "second": "The board examined whether the alarm worked.",
+        "comment": "The first reports a conclusion. The second identifies the issue investigated and leaves the result open."
+      },
+      {
+        "first": "We discussed whether to proceed.",
+        "second": "We decided to proceed.",
+        "comment": "The first keeps two courses of action under consideration. The second settles the matter. If to proceed is generally unsuitable after discussed."
+      },
+      {
+        "first": "“The question is who approved the transfer.”",
+        "second": "“We know who approved it. The question now is whether approval was valid.”",
+        "comment": "The second passage separates identification of a person from assessment of their authority. Embedded questions keep subject–verb order appropriate to their internal structure."
+      }
+    ],
+    "detail": "Compare “the claim that she withdrew” with “the claim that she withdrew yesterday was false”. In both, the clause can specify the content of claim. A relative clause instead leaves a gap, as in “the claim that she withdrew from the file”. See [[relative-basics#form~relative clauses]].",
+    "diagram": {
+      "steps": [
+        "Proposition or question?",
+        "Select the introducer",
+        "Keep the internal clause order"
+      ],
+      "caption": "State what is settled and what remains to be established."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/reported-speech-indirect-speech"
+    }
+  }
+]

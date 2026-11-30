@@ -1,0 +1,424 @@
+[
+  {
+    "id": "although",
+    "word": "although",
+    "senses": [
+      {
+        "id": "unexpected-outcome",
+        "label": "Unexpected outcome",
+        "groups": [
+          "Concession"
+        ],
+        "form": "although + finite clause",
+        "definition": "Present a fact that might lead readers to expect a different result, then state what actually follows.",
+        "examples": [
+          "Although demand fell, the clinic kept both sites open.",
+          "The timetable worked well, although the first train was crowded."
+        ],
+        "note": "Despite takes a noun phrase or -ing form. However connects a separate assertion. Avoid adding but to the same although connection.",
+        "related": [
+          "connectors/despite",
+          "connectors/however",
+          "connectors/even-though"
+        ],
+        "lesson": "concession"
+      }
+    ]
+  },
+  {
+    "id": "despite",
+    "word": "despite",
+    "senses": [
+      {
+        "id": "concession-with-a-noun-phrase",
+        "label": "Concession with a noun phrase",
+        "groups": [
+          "Concession"
+        ],
+        "form": "despite + noun phrase / -ing",
+        "definition": "Acknowledge an obstacle or counterexpectation in a compact phrase. The main clause supplies the surprising outcome.",
+        "examples": [
+          "Despite the shortage, all orders were filled.",
+          "Despite leaving early, we missed the connection."
+        ],
+        "note": "In spite of has a similar meaning and includes of. Despite generally goes directly before its complement. Despite the fact that can introduce a full clause.",
+        "lesson": "concession"
+      }
+    ]
+  },
+  {
+    "id": "in-spite-of",
+    "word": "in spite of",
+    "senses": [
+      {
+        "id": "concession-with-of",
+        "label": "Concession with of",
+        "groups": [
+          "Concession"
+        ],
+        "form": "in spite of + noun phrase / -ing",
+        "definition": "Set an obstacle against an outcome that still occurs.",
+        "examples": [
+          "In spite of the rain, the gates opened at noon.",
+          "She completed the route in spite of feeling unwell."
+        ],
+        "note": "Compare despite the rain. Although it rained supplies a subject and a finite verb.",
+        "lesson": "concession"
+      }
+    ]
+  },
+  {
+    "id": "however",
+    "word": "however",
+    "senses": [
+      {
+        "id": "connecting-a-contrasting-claim",
+        "label": "Connecting a contrasting claim",
+        "groups": [
+          "Contrast"
+        ],
+        "form": "sentence boundary + however, + independent clause",
+        "definition": "Signal that the next claim qualifies or runs against the preceding one. Its position can vary within the second sentence.",
+        "examples": [
+          "Demand rose. However, the clinic retained its old hours.",
+          "The afternoon session, however, remained empty."
+        ],
+        "note": "Although introduces a dependent clause. A comma alone before however usually leaves a comma splice between independent clauses in edited prose.",
+        "related": [
+          "connectors/although",
+          "connectors/whereas"
+        ],
+        "lesson": "concession"
+      },
+      {
+        "id": "any-degree",
+        "label": "Any degree",
+        "groups": [
+          "Concession"
+        ],
+        "form": "however + adjective/adverb + clause",
+        "definition": "Say that even a high degree of a property does not change the outcome.",
+        "examples": [
+          "However carefully we check, a small risk remains.",
+          "The deadline stands, however inconvenient it is."
+        ],
+        "note": "Here however directly modifies carefully or inconvenient. The logic resembles no matter how carefully, rather than a contrast between two separate statements.",
+        "lesson": "concession"
+      }
+    ]
+  },
+  {
+    "id": "whereas",
+    "word": "whereas",
+    "senses": [
+      {
+        "id": "comparing-two-facts",
+        "label": "Comparing two facts",
+        "groups": [
+          "Contrast"
+        ],
+        "form": "clause + whereas + clause",
+        "definition": "Set two observations alongside each other to emphasise a difference. Neither observation has to be surprising.",
+        "examples": [
+          "The first site serves adults, whereas the second treats children.",
+          "Whereas rent stayed flat, energy costs rose sharply."
+        ],
+        "note": "Although grants an obstacle or counterexpectation. Whereas can simply mark different trends in a report.",
+        "lesson": "concession"
+      }
+    ]
+  },
+  {
+    "id": "while",
+    "word": "while",
+    "senses": [
+      {
+        "id": "simultaneous-events",
+        "label": "Simultaneous events",
+        "groups": [
+          "Sequence"
+        ],
+        "form": "while + finite clause",
+        "definition": "Use one event as the time frame within which another happens.",
+        "examples": [
+          "I checked the seal while Jo recorded the readings.",
+          "While we waited, two more taxis arrived."
+        ],
+        "note": "During the inspection uses a noun phrase. While we inspected supplies its own subject and verb.",
+        "visual": "while",
+        "related": [
+          "prepositions/during"
+        ],
+        "lesson": "cohesion"
+      },
+      {
+        "id": "contrast-or-qualification",
+        "label": "Contrast or qualification",
+        "groups": [
+          "Contrast",
+          "Concession"
+        ],
+        "form": "while + clause, main clause",
+        "definition": "Contrast two facts or acknowledge a point before limiting its consequences. Context guides the interpretation.",
+        "examples": [
+          "While the route is shorter, it is also steeper.",
+          "Sales rose in Leeds while returns fell in York."
+        ],
+        "note": "If timing and contrast could both fit, choose whereas for a clear comparison or although for a clear concession.",
+        "lesson": "concession"
+      }
+    ]
+  },
+  {
+    "id": "because",
+    "word": "because",
+    "senses": [
+      {
+        "id": "giving-a-reason",
+        "label": "Giving a reason",
+        "groups": [
+          "Cause"
+        ],
+        "form": "because + finite clause",
+        "definition": "Introduce the explanation for a decision, event or claim. The subordinate clause states what caused or motivated it.",
+        "examples": [
+          "We delayed the walk because the footbridge was flooded.",
+          "Because the receipt is missing, the claim needs another check."
+        ],
+        "note": "Because of the flooding names the cause with a noun phrase. So the walk was delayed starts from a cause already given.",
+        "lesson": "cohesion"
+      }
+    ]
+  },
+  {
+    "id": "because-of",
+    "word": "because of",
+    "senses": [
+      {
+        "id": "naming-a-cause",
+        "label": "Naming a cause",
+        "groups": [
+          "Cause"
+        ],
+        "form": "because of + noun phrase",
+        "definition": "Identify the cause using a noun or noun phrase rather than a finite clause.",
+        "examples": [
+          "The flight was cancelled because of fog.",
+          "We changed rooms because of the faulty extractor."
+        ],
+        "note": "Because the extractor failed gives the cause as a clause. Because of the extractor alone may leave its role unclear.",
+        "lesson": "cohesion"
+      }
+    ]
+  },
+  {
+    "id": "therefore",
+    "word": "therefore",
+    "senses": [
+      {
+        "id": "drawing-a-conclusion",
+        "label": "Drawing a conclusion",
+        "groups": [
+          "Result"
+        ],
+        "form": "previous proposition. Therefore, + clause",
+        "definition": "Present a conclusion or consequence as following from earlier information. Readers need a defensible link between the claims.",
+        "examples": [
+          "Only one bid met the deadline. The panel therefore reopened the tender.",
+          "The sums use different baselines. Therefore, a direct comparison would mislead."
+        ],
+        "note": "Meanwhile marks time without claiming a logical consequence. Therefore cannot by itself establish causation from a coincidence.",
+        "lesson": "basic-linking"
+      }
+    ]
+  },
+  {
+    "id": "as-a-result",
+    "word": "as a result",
+    "senses": [
+      {
+        "id": "reporting-a-consequence",
+        "label": "Reporting a consequence",
+        "groups": [
+          "Result"
+        ],
+        "form": "cause. As a result, + clause",
+        "definition": "Bring forward a consequence of a preceding event. Adding of gives a noun phrase for the cause.",
+        "examples": [
+          "The bridge flooded. As a result, the buses were diverted.",
+          "Several roofs were damaged as a result of the storm."
+        ],
+        "note": "As a result introduces the outcome. Because of introduces the cause.",
+        "lesson": "basic-linking"
+      }
+    ]
+  },
+  {
+    "id": "moreover",
+    "word": "moreover",
+    "senses": [
+      {
+        "id": "supporting-an-argument",
+        "label": "Supporting an argument",
+        "groups": [
+          "Addition"
+        ],
+        "form": "claim. Moreover, + supporting claim",
+        "definition": "Add a consideration that strengthens the line of argument. It fits sustained formal writing.",
+        "examples": [
+          "The archive is accessible. Moreover, its catalogue is public.",
+          "The route is shorter and, moreover, avoids the steep descent."
+        ],
+        "note": "Meanwhile would express timing. Moreover asks readers to treat the added fact as further support.",
+        "lesson": "cohesion"
+      }
+    ]
+  },
+  {
+    "id": "in-addition",
+    "word": "in addition",
+    "senses": [
+      {
+        "id": "adding-information",
+        "label": "Adding information",
+        "groups": [
+          "Addition"
+        ],
+        "form": "in addition, + clause / in addition to + noun phrase",
+        "definition": "Introduce another relevant point or an extra item in a set.",
+        "examples": [
+          "The hall has step-free access. In addition, a hearing loop is available.",
+          "In addition to repairing the roof, the team replaced the guttering."
+        ],
+        "note": "In addition to takes a noun or -ing form. Moreover is an adverb and cannot take that noun complement.",
+        "lesson": "cohesion"
+      }
+    ]
+  },
+  {
+    "id": "meanwhile",
+    "word": "meanwhile",
+    "senses": [
+      {
+        "id": "parallel-developments",
+        "label": "Parallel developments",
+        "groups": [
+          "Sequence"
+        ],
+        "form": "meanwhile, + independent clause",
+        "definition": "Shift attention to an event during the same broad period, often involving different participants.",
+        "examples": [
+          "The board debated the proposal. Meanwhile, the crew secured the site.",
+          "The train waited outside York. Meanwhile, buses took stranded passengers south."
+        ],
+        "note": "Therefore would claim a consequence. Meanwhile leaves the causal relationship open.",
+        "lesson": "cohesion"
+      }
+    ]
+  },
+  {
+    "id": "then",
+    "word": "then",
+    "senses": [
+      {
+        "id": "next-event-or-inferred-result",
+        "label": "Next event or inferred result",
+        "groups": [
+          "Sequence"
+        ],
+        "form": "clause, then + clause / if …, then …",
+        "definition": "Place events in sequence, or explicitly mark a consequent in a conditional.",
+        "examples": [
+          "Check the reading, then reset the instrument.",
+          "If every return is valid, then the total is too low."
+        ],
+        "note": "Next can order instructions. Therefore usually marks inference; mere sequence is insufficient evidence of a cause.",
+        "lesson": "cohesion"
+      }
+    ]
+  },
+  {
+    "id": "for-example",
+    "word": "for example",
+    "senses": [
+      {
+        "id": "illustrating-a-general-claim",
+        "label": "Illustrating a general claim",
+        "groups": [
+          "Example"
+        ],
+        "form": "general claim. For example, + illustrative case",
+        "definition": "Supply an instance the reader can recognise as belonging to the general class.",
+        "examples": [
+          "Some items need refrigeration. For example, keep opened vials below the stated limit.",
+          "Several routes, for example the coastal service, run only in summer."
+        ],
+        "note": "Namely normally identifies the particular items intended. For example leaves room for other instances.",
+        "lesson": "cohesion"
+      }
+    ]
+  },
+  {
+    "id": "in-other-words",
+    "word": "in other words",
+    "senses": [
+      {
+        "id": "restating-a-point",
+        "label": "Restating a point",
+        "groups": [
+          "Reformulation"
+        ],
+        "form": "claim. In other words, + restatement",
+        "definition": "Rephrase an idea to make its implications clearer. The second version must preserve the relevant commitments.",
+        "examples": [
+          "The extension is discretionary. In other words, the panel can refuse it.",
+          "Only registered users can enter. In other words, registration is necessary."
+        ],
+        "note": "For example supplies an instance. A restatement that turns a necessary condition into a guarantee changes the rule.",
+        "lesson": "cohesion"
+      }
+    ]
+  },
+  {
+    "id": "even-if",
+    "word": "even if",
+    "senses": [
+      {
+        "id": "granting-a-possibility",
+        "label": "Granting a possibility",
+        "groups": [
+          "Concession"
+        ],
+        "form": "even if + conditional clause",
+        "definition": "Say that a consequence holds under an extreme or adverse possibility whose truth need not be established.",
+        "examples": [
+          "Even if the grant is refused, the pilot will run.",
+          "We'd keep the appointment even if the venue changed."
+        ],
+        "note": "Even though presents the obstacle as a fact. Even if leaves it as a condition.",
+        "lesson": "concession"
+      }
+    ]
+  },
+  {
+    "id": "even-though",
+    "word": "even though",
+    "senses": [
+      {
+        "id": "granting-a-fact",
+        "label": "Granting a fact",
+        "groups": [
+          "Concession"
+        ],
+        "form": "even though + finite clause",
+        "definition": "Mark a known circumstance as a strong counterexpectation to the main outcome.",
+        "examples": [
+          "Even though the grant was refused, the pilot ran.",
+          "The sample remained cold even though the fridge failed."
+        ],
+        "note": "Switching to even if removes the commitment that the refusal or failure actually occurred.",
+        "lesson": "concession"
+      }
+    ]
+  }
+]

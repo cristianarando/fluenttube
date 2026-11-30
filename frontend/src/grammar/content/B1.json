@@ -1,0 +1,690 @@
+[
+  {
+    "id": "perfect-or-past",
+    "title": "Present perfect or past simple?",
+    "family": "Time",
+    "aliases": [
+      "unfinished time",
+      "this morning",
+      "present relevance"
+    ],
+    "intro": "The speaker chooses a time frame. The past simple anchors an event in a finished past context. The present perfect surveys an interval up to now or presents a current result. Today's date alone does not settle the choice.",
+    "form": "Have/has + participle for a link to now · past form for a finished viewpoint",
+    "pairs": [
+      {
+        "first": "I've answered five calls this morning.",
+        "second": "I answered five calls this morning.",
+        "comment": "The first treats the relevant morning as open. The second can close the morning or a finished work period within it."
+      },
+      {
+        "first": "Has Priya replied yet?",
+        "second": "Did Priya reply during the meeting?",
+        "comment": "Yet leaves the opportunity open. During the meeting locates the response in a bounded occasion."
+      },
+      {
+        "first": "We've moved offices.",
+        "second": "We moved on Monday.",
+        "comment": "The announcement introduces a new situation. The follow-up shifts to dating the event."
+      }
+    ],
+    "detail": "A present result can follow a past simple sentence too. “I broke my wrist yesterday” can explain a cast that is visible now. The finished date still favours the simple past. Compare [[perfect-experience#comparison~experience and result]].",
+    "diagram": {
+      "steps": [
+        "Finished occasion",
+        "Past event",
+        "Present viewpoint"
+      ],
+      "caption": "Decide whether the speaker is dating an event or taking stock."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/past-simple-or-present-perfect"
+    }
+  },
+  {
+    "id": "perfect-continuous",
+    "title": "Present perfect simple and continuous",
+    "family": "Time",
+    "aliases": [
+      "have been doing",
+      "result or activity",
+      "duration"
+    ],
+    "intro": "Both constructions look back from now. A simple perfect often counts results or reports a state. A continuous perfect highlights an activity's course or its recent traces. The activity can have just stopped.",
+    "form": "Have/has + participle · have/has + been + verb‑ing",
+    "pairs": [
+      {
+        "first": "I've written three letters.",
+        "second": "I've been writing letters.",
+        "comment": "The first counts completed products. The second accounts for how the writer spent the time and leaves the number open."
+      },
+      {
+        "first": "It has been raining.",
+        "second": "It has rained twice today.",
+        "comment": "Wet paths can motivate the continuous even after the rain stops. Twice selects separated events."
+      },
+      {
+        "first": "I've lived here since April.",
+        "second": "I've been living here since April.",
+        "comment": "Both can describe a situation extending to now. The second makes the unfolding period more prominent."
+      }
+    ],
+    "detail": "With [[stative-dynamic#comparison~a state meaning]], “I've known her for years” is the ordinary choice. A duration expression alone cannot decide between the two perfect forms.",
+    "diagram": {
+      "steps": [
+        "Earlier activity",
+        "Traces or duration",
+        "Present viewpoint"
+      ],
+      "caption": "Count results with the simple form and picture the ongoing work with the continuous."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/present-perfect-simple-or-present-perfect-continuous"
+    }
+  },
+  {
+    "id": "time-boundaries",
+    "title": "For, since, ago, by and until",
+    "family": "Time",
+    "aliases": [
+      "duration",
+      "deadline",
+      "starting point",
+      "by until"
+    ],
+    "intro": "Time expressions can measure a span, locate a starting point or set a boundary. By sets a latest relevant time for an outcome. Until describes a situation extending up to a boundary.",
+    "form": "For + length · since + starting point · time + ago · by/until + boundary",
+    "pairs": [
+      {
+        "first": "We've rented the flat for six months.",
+        "second": "We've rented the flat since March.",
+        "comment": "Six months measures. March supplies an anchor. Both can describe the same tenancy."
+      },
+      {
+        "first": "Send the form by Friday.",
+        "second": "Keep the form until Friday.",
+        "comment": "Sending can happen earlier. Keeping should extend to the specified point."
+      },
+      {
+        "first": "She left two hours ago.",
+        "second": "She had left two hours before the meeting.",
+        "comment": "Ago normally measures backwards from speech time. Before can use a different reference point."
+      }
+    ],
+    "detail": "A negative changes the message in “She didn't leave until Friday”. Friday is the earliest time the departure occurred. Relate this to [[negation-scope#comparison~what the negative covers]].",
+    "diagram": {
+      "steps": [
+        "Start",
+        "Measured span",
+        "Boundary"
+      ],
+      "caption": "Ask whether the number is a length, an appointment or a deadline."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/time"
+    }
+  },
+  {
+    "id": "past-perfect",
+    "title": "Past perfect and earlier events",
+    "family": "Time",
+    "aliases": [
+      "had done",
+      "before the past",
+      "by the time",
+      "past perfect continuous",
+      "had been doing",
+      "past perfect progressive"
+    ],
+    "intro": "The past perfect makes an earlier event visible from a later past reference point. It is useful when telling events in a different order from the order in which they occurred.",
+    "form": "Had + past participle · past reference point supplied by the context",
+    "pairs": [
+      {
+        "first": "When I arrived, the train left.",
+        "second": "When I arrived, the train had left.",
+        "comment": "The first normally places departure at or just after arrival. The second means I missed it."
+      },
+      {
+        "first": "She recognised the tune.",
+        "second": "She had heard it at school.",
+        "comment": "The second sentence steps backwards to explain recognition. Hear is earlier in the story even though its sentence comes later."
+      },
+      {
+        "first": "After we checked the locks, we left.",
+        "second": "After we had checked the locks, we left.",
+        "comment": "After already gives the order. The perfect makes completion before departure especially explicit."
+      }
+    ],
+    "detail": "Once an earlier scene is established, writers often use the simple past to develop it. A past perfect on every verb can obscure which time is the current narrative point. See [[narrative-viewpoint#context~narrative perspective]].",
+    "diagram": {
+      "steps": [
+        "Train departs",
+        "I arrive",
+        "I tell the story"
+      ],
+      "caption": "Read backwards from the past viewpoint to the earlier event."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/past-perfect-simple-or-past-simple"
+    },
+    "notes": [
+      "The past perfect continuous makes duration visible from an earlier viewpoint. “The stairs were wet because the cleaners had been washing them” explains traces of recent activity. “The cleaners had washed the stairs” more readily presents a completed job."
+    ]
+  },
+  {
+    "id": "past-habits",
+    "title": "Used to, would and be used to",
+    "family": "Time",
+    "aliases": [
+      "accustomed to",
+      "past habits",
+      "get used to"
+    ],
+    "intro": "Used to recalls a past state or repeated activity and often implies a contrast with the present. Habitual would works particularly well for repeated actions once the earlier setting is clear.",
+    "form": "Used to + base verb · would + base verb · be/get used to + noun or -ing",
+    "pairs": [
+      {
+        "first": "We used to live above a shop.",
+        "second": "Every Friday we would count the takings.",
+        "comment": "The first supplies a past living arrangement. The second builds a recurring event within it."
+      },
+      {
+        "first": "I'm used to starting early.",
+        "second": "I used to start early.",
+        "comment": "The first expresses present familiarity with the routine. The second locates the routine in the past."
+      },
+      {
+        "first": "Did you use to drive here?",
+        "second": "Are you getting used to driving here?",
+        "comment": "After did, use is the conventional written form. Getting used to describes the process of becoming comfortable."
+      }
+    ],
+    "detail": "Would has other meanings including willingness, prediction and remoteness. Give habitual would a clear past frame such as “when I was small”. For its hypothetical use see [[hypotheticals#form~conditional would]].",
+    "diagram": {
+      "steps": [
+        "Old routine",
+        "Repeated occasions",
+        "Looking back now"
+      ],
+      "caption": "After accustomed-to meaning, test whether a noun could follow to."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/used-to"
+    }
+  },
+  {
+    "id": "future-time-clauses",
+    "title": "Future time clauses",
+    "family": "Time",
+    "aliases": [
+      "when I arrive",
+      "as soon as",
+      "by the time",
+      "once"
+    ],
+    "intro": "When one clause sets the time for a future action, English ordinarily uses a present form in that subordinate clause. The main clause or wider context supplies the future reference.",
+    "form": "When/once/as soon as + present, future main clause",
+    "pairs": [
+      {
+        "first": "I'll call when the train arrives.",
+        "second": "I'll find out when the train will arrive.",
+        "comment": "The first when-clause schedules a call. The second contains the question whose answer the speaker wants."
+      },
+      {
+        "first": "We can leave once we have signed.",
+        "second": "We can leave while they are signing.",
+        "comment": "The perfect marks signing as complete before departure. While permits overlap."
+      },
+      {
+        "first": "By the time you finish, I'll be home.",
+        "second": "Until you finish, I'll stay here.",
+        "comment": "One looks at the situation at a future point. The other promises continuity up to it."
+      }
+    ],
+    "detail": "Time clauses can stand first or last. In a long written sentence the introductory clause often takes a comma. Compare [[future-perfect#comparison~the future perfect]] for projecting a completed outcome.",
+    "diagram": {
+      "steps": [
+        "First event",
+        "Time boundary",
+        "Main event"
+      ],
+      "caption": "Decide whether when supplies a time or introduces the content of a question."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/conjunctions-time"
+    }
+  },
+  {
+    "id": "hypotheticals",
+    "title": "Open and remote conditions",
+    "family": "Modality",
+    "aliases": [
+      "first second third conditional",
+      "if I were",
+      "would have"
+    ],
+    "intro": "Conditionals let the speaker choose how to present a possibility. A past form can mark distance from reality even when the imagined event belongs to the present or future. The result clause gives the consequence.",
+    "form": "If + present, will/can · if + past, would/could · if + had + participle, would have + participle",
+    "pairs": [
+      {
+        "first": "If the bid succeeds, we'll recruit.",
+        "second": "If the bid succeeded, we'd recruit.",
+        "comment": "Both look ahead. The second invites a more remote scenario. Neither sentence supplies a numerical probability."
+      },
+      {
+        "first": "If I were the editor, I'd cut the ending.",
+        "second": "If I was rude yesterday, I apologise.",
+        "comment": "Were signals an imagined identity. Was can refer to an open question about what actually happened."
+      },
+      {
+        "first": "If we'd left at six, we'd have caught it.",
+        "second": "If we leave at six, we can catch it.",
+        "comment": "The first revisits an unrealised past. The second concerns an action still available."
+      }
+    ],
+    "detail": "Ask separately when the condition and consequence belong. This prepares the ground for [[mixed-conditionals#comparison~mixed conditionals]], where the two times differ.",
+    "diagram": {
+      "steps": [
+        "Condition",
+        "Imagined world",
+        "Consequence"
+      ],
+      "caption": "Put each event on a timeline before choosing the verb forms."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/conditionals"
+    }
+  },
+  {
+    "id": "relative-basics",
+    "title": "Defining and supplementary relatives",
+    "family": "Clauses",
+    "aliases": [
+      "relative clause",
+      "defining non-defining",
+      "who which that",
+      "antecedent of a relative"
+    ],
+    "intro": "A defining clause narrows the group referred to by a noun. A supplementary clause adds a separate comment about a referent the reader can already identify. Punctuation helps distinguish the two in writing.",
+    "form": "Noun + who/which/that + clause · identifiable noun, who/which + clause, …",
+    "pairs": [
+      {
+        "first": "The nurses who worked nights received a bonus.",
+        "second": "The nurses, who worked nights, received a bonus.",
+        "comment": "The first selects the night workers. The second presents night work as true of the whole group already under discussion."
+      },
+      {
+        "first": "The file I sent was wrong.",
+        "second": "The file that arrived was wrong.",
+        "comment": "The object relative can be left out of the first sentence. The subject relative in the second must be expressed."
+      },
+      {
+        "first": "Our neighbour, who is a vet, helped.",
+        "second": "We called a neighbour who is a vet.",
+        "comment": "The first adds biographical information. The second helps identify a suitable person to call."
+      }
+    ],
+    "detail": "That is generally excluded from supplementary relatives in standard written English. For formal placement of prepositions see [[relative-prepositions#comparison~the colleague to whom I wrote]].",
+    "diagram": {
+      "steps": [
+        "Identify the person",
+        "Add information",
+        "Check whether removing it changes the group"
+      ],
+      "caption": "Removing a defining clause can change whom a claim covers."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/relative-clauses-defining-and-non-defining"
+    }
+  },
+  {
+    "id": "reported-questions",
+    "title": "Reported statements and indirect questions",
+    "family": "Clauses",
+    "aliases": [
+      "reported speech",
+      "indirect question",
+      "asked whether",
+      "indirect speech"
+    ],
+    "intro": "Reporting gives someone the content of another utterance from a new viewpoint. An embedded question keeps its question meaning while using ordinary clause order. The reporting clause determines whether the whole sentence asks a question.",
+    "form": "Say + clause · tell + recipient + clause · ask + if/whether/wh-word + subject + verb",
+    "pairs": [
+      {
+        "first": "Where does Sal work?",
+        "second": "Do you know where Sal works?",
+        "comment": "In the embedded clause Sal precedes works. Only the outer question has inversion."
+      },
+      {
+        "first": "Jo said the lift was broken.",
+        "second": "Jo told me the lift was broken.",
+        "comment": "Tell normally needs a recipient in this reporting pattern. Say can introduce the content directly."
+      },
+      {
+        "first": "Is the gate locked?",
+        "second": "They asked whether the gate was locked.",
+        "comment": "Whether introduces the content of a yes/no question. The whole second sentence reports an event and ends with a full stop."
+      }
+    ],
+    "detail": "Pronouns, place and time expressions may need updating when the reporting situation changes. Past reporting often permits backshift. See [[reporting-viewpoint#comparison~backshift and continuing truth]].",
+    "diagram": {
+      "steps": [
+        "Original question",
+        "Reporting frame",
+        "Subject before verb"
+      ],
+      "caption": "Remove direct-question inversion inside the reporting frame."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/reported-speech-indirect-speech"
+    }
+  },
+  {
+    "id": "passive-basics",
+    "title": "Active and passive voice",
+    "family": "Verbs",
+    "aliases": [
+      "be plus past participle",
+      "agent",
+      "by phrase"
+    ],
+    "intro": "A passive allows the affected person or thing to become the grammatical subject. This can keep a familiar topic first or leave an unknown agent unexpressed. The event still involves the participants required by the verb.",
+    "form": "Affected subject + be in the required tense + past participle (+ by + agent)",
+    "pairs": [
+      {
+        "first": "A contractor repaired the roof.",
+        "second": "The roof was repaired by a contractor.",
+        "comment": "The event stays the same. The starting point changes from the contractor to the roof."
+      },
+      {
+        "first": "The keys were found this morning.",
+        "second": "The keys have been found.",
+        "comment": "The first dates the discovery. The second brings the result into the present conversation."
+      },
+      {
+        "first": "The door was closed by the porter.",
+        "second": "The door was closed all afternoon.",
+        "comment": "The by-phrase favours an event reading. The duration can favour a state description."
+      }
+    ],
+    "detail": "An intransitive verb such as arrive normally has no object available for promotion. “The parcel arrived” already describes what happened. See [[agency#context~agency and responsibility]] for the effects of omitting an agent in a report.",
+    "diagram": {
+      "steps": [
+        "Agent acts on item",
+        "Item becomes subject",
+        "Agent can be expressed later"
+      ],
+      "caption": "Keep the event constant and move the camera."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/passive-forms"
+    }
+  },
+  {
+    "id": "verb-complements",
+    "title": "Verbs followed by -ing or an infinitive",
+    "family": "Verbs",
+    "aliases": [
+      "gerund",
+      "infinitive",
+      "verb complement",
+      "bare infinitive"
+    ],
+    "intro": "A verb's complement is the expression that completes its meaning. English verbs differ in which complements they license. Learn a useful phrase with each verb and pay attention to who performs the second action.",
+    "form": "Enjoy + -ing · agree + to-infinitive · ask + person + to-infinitive",
+    "pairs": [
+      {
+        "first": "We postponed opening the hall.",
+        "second": "We agreed to open the hall.",
+        "comment": "Postpone treats the opening as an event that can be deferred. Agree introduces a commitment."
+      },
+      {
+        "first": "I persuaded him to apply.",
+        "second": "I suggested that he apply.",
+        "comment": "Persuade takes a person plus infinitive. Suggest can introduce a finite clause with its own subject."
+      },
+      {
+        "first": "They let me leave.",
+        "second": "They allowed me to leave.",
+        "comment": "Let takes a bare infinitive in this active construction. Allow takes to with the same broad meaning."
+      }
+    ],
+    "detail": "The presence of to does not always signal an infinitive. In “look forward to hearing from you”, to is a preposition. For pairs such as stop doing and stop to do, see [[complement-change#comparison~meaning-changing complements]].",
+    "diagram": {
+      "steps": [
+        "First verb",
+        "Expected complement",
+        "Who performs it?"
+      ],
+      "caption": "Keep the second verb inside the pattern you learn."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/verb-patterns-verb-infinitive-or-verb-ing"
+    }
+  },
+  {
+    "id": "dependent-prepositions",
+    "title": "Dependent prepositions and multi-word verbs",
+    "family": "Verbs",
+    "aliases": [
+      "phrasal verb",
+      "particle",
+      "rely on",
+      "look forward to",
+      "separable"
+    ],
+    "intro": "Some verbs select a particular preposition. A particle in a phrasal verb may instead move around an object. The difference becomes clear when the object is a pronoun.",
+    "form": "Rely on + noun · turn + noun + off / turn off + noun · turn it off",
+    "pairs": [
+      {
+        "first": "We looked after the guests.",
+        "second": "We looked them up.",
+        "comment": "After keeps its object after it. Up in look up permits the pronoun to appear between verb and particle."
+      },
+      {
+        "first": "I applied for the role.",
+        "second": "I applied to the council.",
+        "comment": "The preposition distinguishes the opportunity sought from the body receiving the application."
+      },
+      {
+        "first": "We called off the meeting.",
+        "second": "We called the meeting off.",
+        "comment": "Both positions are natural with this noun phrase. With it, “called it off” is the ordinary order."
+      }
+    ],
+    "detail": "Record a whole pattern with its participants, for example “provide someone with something”. A dictionary entry for the verb alone may contain several constructions. Compare [[verb-complements#form~complement patterns]].",
+    "diagram": {
+      "steps": [
+        "Verb",
+        "Particle or preposition?",
+        "Try a pronoun"
+      ],
+      "caption": "Pronoun position reveals a difference hidden by a full noun phrase."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/prepositions-and-particles"
+    }
+  },
+  {
+    "id": "question-tags",
+    "title": "Question tags and responses",
+    "family": "Clauses",
+    "aliases": [
+      "isn't it",
+      "won't you",
+      "question tag",
+      "so do I"
+    ],
+    "intro": "A tag attaches a short question to an assertion. It can request confirmation or invite agreement. The auxiliary, pronoun and intonation together shape how certain or challenging the speaker sounds.",
+    "form": "Positive clause + negative tag · negative clause + positive tag",
+    "pairs": [
+      {
+        "first": "You sent the invoice, didn't you?",
+        "second": "You didn't send the invoice, did you?",
+        "comment": "The first leans towards confirmation of sending. The second starts from an expectation that it was not sent."
+      },
+      {
+        "first": "Nobody objected, did they?",
+        "second": "Someone objected, didn't they?",
+        "comment": "Nobody supplies negative meaning. Singular they avoids guessing the person's gender."
+      },
+      {
+        "first": "I'm early, aren't I?",
+        "second": "Let's ask reception, shall we?",
+        "comment": "These are conventional British patterns worth learning as units. The second invites joint action."
+      }
+    ],
+    "detail": "“I didn't agree.” “Neither did I.” repeats the auxiliary to align with a negative statement. In spontaneous conversation pitch and relationship affect whether a tag sounds supportive or insistent.",
+    "diagram": {
+      "steps": [
+        "Statement",
+        "Match its auxiliary",
+        "Check the polarity"
+      ],
+      "caption": "Match tense and person before deciding what response the tag invites."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/tags"
+    }
+  },
+  {
+    "id": "agreement",
+    "title": "Subject–verb agreement",
+    "family": "Nouns",
+    "aliases": [
+      "concord",
+      "singular plural agreement",
+      "collective noun",
+      "each"
+    ],
+    "intro": "The head of a subject phrase normally controls verb agreement. A nearer noun inside a prepositional phrase can distract the writer. British English also permits notional agreement with some collective nouns.",
+    "form": "Head noun + agreeing finite verb · each of + plural noun + singular verb",
+    "pairs": [
+      {
+        "first": "The list of changes is ready.",
+        "second": "The changes on the list are ready.",
+        "comment": "The head changes from list to changes. Ignore the phrase beginning with of or on when checking agreement."
+      },
+      {
+        "first": "The committee has published its report.",
+        "second": "The committee are arguing among themselves.",
+        "comment": "The first treats a group as a unit. The second emphasises its members, a familiar British choice."
+      },
+      {
+        "first": "Each of the proposals needs a sponsor.",
+        "second": "Both proposals need a sponsor.",
+        "comment": "Each selects an individual member. Both selects two together."
+      }
+    ],
+    "detail": "Match later pronouns to the way the group is construed. In dense subjects, locate the head before adding modifiers. See [[noun-phrases#form~complex noun phrases]].",
+    "diagram": {
+      "steps": [
+        "Whole subject",
+        "Head noun",
+        "Finite verb"
+      ],
+      "caption": "Bracket extra description so that the controller remains visible."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/subject-verb-agreement"
+    }
+  },
+  {
+    "id": "balanced-comparisons",
+    "title": "Comparing like with like",
+    "family": "Modifiers",
+    "aliases": [
+      "than that of",
+      "twice as",
+      "as much as",
+      "comparison class"
+    ],
+    "intro": "Comparisons need an identifiable property and a comparable reference point. English often leaves repeated material understood, but the missing words must allow the intended reading.",
+    "form": "As + adjective + as · twice as many + plural noun + as · the cost of A compared with that of B",
+    "pairs": [
+      {
+        "first": "Our rent is higher than theirs.",
+        "second": "Our rent is higher than their income.",
+        "comment": "The first compares two rents. The second compares different amounts deliberately. The intended comparison depends on the restored noun."
+      },
+      {
+        "first": "Twice as many people attended on Friday as on Monday.",
+        "second": "Two more people attended on Friday than on Monday.",
+        "comment": "One describes a ratio. The other describes an absolute difference."
+      },
+      {
+        "first": "The new route is ten minutes shorter.",
+        "second": "The new route is ten miles shorter.",
+        "comment": "The adjective can compare duration or distance. The unit makes the claim precise."
+      }
+    ],
+    "detail": "In a report, match the measure, period and group. “The average salary here exceeds that in Hull” uses that to stand for salary. See [[comparison-data#context~reporting comparisons in data]].",
+    "diagram": {
+      "steps": [
+        "Measure",
+        "First group",
+        "Matching second group"
+      ],
+      "caption": "Say the omitted noun aloud to check the comparison."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/comparison-clauses-bigger-than-we-had-imagined"
+    }
+  },
+  {
+    "id": "linking-time",
+    "title": "Sequencing and coordinating clauses",
+    "family": "Clauses",
+    "aliases": [
+      "before after while",
+      "as soon as",
+      "coordinating conjunction"
+    ],
+    "intro": "A time connector can order events or show overlap. Coordination leaves more of that relationship to inference. Writers choose a connector to control which relation the reader must supply.",
+    "form": "Before/after/while + finite clause · main clause + and then + main clause",
+    "pairs": [
+      {
+        "first": "We filed the minutes before the chair left.",
+        "second": "We filed the minutes after the chair left.",
+        "comment": "One word reverses the order. Both past simple verbs remain possible."
+      },
+      {
+        "first": "While Mo counted the tickets, I opened the doors.",
+        "second": "Mo counted the tickets and I opened the doors.",
+        "comment": "While explicitly overlaps the activities. And can report them in sequence or simply group them."
+      },
+      {
+        "first": "As soon as we heard the alarm, we left.",
+        "second": "We left because we heard the alarm.",
+        "comment": "The first highlights prompt timing. The second states a reason, even though in this context both relations may hold."
+      }
+    ],
+    "detail": "Before leaving normally takes its understood subject from the main clause. Keep that subject identifiable when shortening a time clause. See [[participles#comparison~participial clauses]].",
+    "diagram": {
+      "steps": [
+        "Event A",
+        "Earlier, overlapping or later?",
+        "Event B"
+      ],
+      "caption": "Draw two points or two lines before picking the connector."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/conjunctions-time"
+    }
+  }
+]

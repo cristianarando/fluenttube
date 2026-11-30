@@ -1,0 +1,528 @@
+[
+  {
+    "id": "clause-basics",
+    "title": "Subjects, verbs and objects",
+    "family": "Clauses",
+    "aliases": [
+      "subject",
+      "predicate",
+      "object",
+      "SVO",
+      "adverbial",
+      "complement"
+    ],
+    "intro": "A clause lets you say something about a subject. Find the verb first, then ask who or what the sentence is about. Some verbs describe an action that reaches another participant. Others can form a complete message without an object.",
+    "form": "Subject + verb (+ object) (+ information about place or time)",
+    "pairs": [
+      {
+        "first": "The courier arrived.",
+        "second": "The courier delivered the parcel.",
+        "comment": "Arrive can stand on its own. Deliver names a different event with something that is delivered."
+      },
+      {
+        "first": "Mina called Jo.",
+        "second": "Jo called Mina.",
+        "comment": "Both are grammatical. Exchanging the two names reverses who made the call."
+      },
+      {
+        "first": "The team met upstairs.",
+        "second": "The team met the supplier upstairs.",
+        "comment": "Upstairs tells you where. The supplier tells you whom the team met. This distinction matters when you decide which information a verb needs."
+      }
+    ],
+    "detail": "An adverbial adds a circumstance such as time or place. After some verbs a location is essential to the intended meaning. “She put the file on my desk” needs a destination. After be, a description can identify the subject itself. See [[be-have-do#form~be as a linking verb]].",
+    "diagram": {
+      "steps": [
+        "Who or what?",
+        "What happened?",
+        "To whom or where?"
+      ],
+      "caption": "Trace the participants before you add the circumstances."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/clauses"
+    }
+  },
+  {
+    "id": "be-have-do",
+    "title": "Be, have and do",
+    "family": "Verbs",
+    "aliases": [
+      "am is are",
+      "auxiliary",
+      "have got",
+      "do support"
+    ],
+    "intro": "These three verbs can carry the main meaning of a clause or help another verb. Their job determines where the negative goes and whether a question needs an extra word.",
+    "form": "Be + description · have + noun · do + activity · auxiliary + main verb",
+    "pairs": [
+      {
+        "first": "The files are ready.",
+        "second": "Are the files ready?",
+        "comment": "Be itself moves before the subject. Adding do would give the statement two competing question patterns."
+      },
+      {
+        "first": "We have a spare key.",
+        "second": "Do we have a spare key?",
+        "comment": "Here have means possession. In everyday British English “Have we got a spare key?” is another natural choice."
+      },
+      {
+        "first": "Maya does the accounts.",
+        "second": "Does Maya do the accounts?",
+        "comment": "The first does names the activity. In the question, does carries the tense and the main verb returns to do."
+      }
+    ],
+    "detail": "Compare “She is calm” with “She is waiting”. Calm describes her. Waiting names an activity and is helps form its continuous aspect. In “She has left”, has helps build the [[perfect-experience#form~present perfect]].",
+    "diagram": {
+      "steps": [
+        "Description",
+        "Be ready",
+        "Are you ready?"
+      ],
+      "caption": "Move be itself when asking about a description."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/be"
+    }
+  },
+  {
+    "id": "pronouns",
+    "title": "Personal, possessive and reflexive pronouns",
+    "family": "Nouns",
+    "aliases": [
+      "I me mine",
+      "subject pronoun",
+      "object pronoun",
+      "myself",
+      "possessive"
+    ],
+    "intro": "Pronouns let the reader follow people and things without repeating their names. Choose the form according to its job. A possessive before a noun and a possessive standing on its own occupy different slots.",
+    "form": "She called him · her ticket · the ticket is hers · she introduced herself",
+    "pairs": [
+      {
+        "first": "They invited us.",
+        "second": "We invited them.",
+        "comment": "The invitation changes direction. They and we are subjects, while us and them receive the action."
+      },
+      {
+        "first": "Is that your coat?",
+        "second": "Is that coat yours?",
+        "comment": "Your introduces the noun. Yours stands on its own, with no apostrophe."
+      },
+      {
+        "first": "Nora introduced her.",
+        "second": "Nora introduced herself.",
+        "comment": "Her normally points to someone else. Herself sends the reader back to Nora within the clause."
+      }
+    ],
+    "detail": "Use object forms after prepositions, as in “between you and me”. Singular they is useful when a person's gender is unknown or when it is their pronoun. The verb takes the familiar plural-shaped agreement in “They are here”.",
+    "diagram": {
+      "steps": [
+        "Speaker",
+        "Action",
+        "Receiver"
+      ],
+      "caption": "Identify who acts and who receives before choosing I or me."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/pronouns_2"
+    }
+  },
+  {
+    "id": "countability",
+    "title": "Singular, plural and countability",
+    "family": "Nouns",
+    "aliases": [
+      "countable",
+      "uncountable",
+      "mass noun",
+      "irregular plural"
+    ],
+    "intro": "English packages some meanings as separate items and others as amounts. This is a property of the meaning in context. It can differ from the way another language groups the same things.",
+    "form": "One chair / two chairs · some furniture · a piece of furniture",
+    "pairs": [
+      {
+        "first": "We need two desks.",
+        "second": "We need some furniture.",
+        "comment": "Desks can be counted directly. Furniture groups items together and normally takes a singular verb."
+      },
+      {
+        "first": "I bought a paper.",
+        "second": "I bought some paper.",
+        "comment": "A paper can mean a newspaper. Some paper describes the material, measured or divided as needed."
+      },
+      {
+        "first": "The children need advice.",
+        "second": "Each child needs a piece of advice.",
+        "comment": "Children is an irregular plural. A piece gives the mass noun advice a countable unit."
+      }
+    ],
+    "detail": "Learn the noun with a phrase such as “a useful tip” or “some useful advice”. When a meaning changes, check its [[articles#comparison~article]] again. Adding -s to information or equipment is generally inappropriate in standard British English.",
+    "diagram": {
+      "steps": [
+        "Item",
+        "One desk",
+        "Several desks"
+      ],
+      "caption": "Count the objects inside the category. The category label may behave differently."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/nouns-countable-and-uncountable"
+    }
+  },
+  {
+    "id": "articles",
+    "title": "Articles and reference",
+    "family": "Nouns",
+    "aliases": [
+      "a an the",
+      "definite article",
+      "indefinite article",
+      "zero article",
+      "definiteness"
+    ],
+    "intro": "An article tells your listener how to identify a noun. Use a or an to introduce one member of a class. The definite article points to something the listener can identify through the situation, an earlier mention or a following description.",
+    "form": "A/an + singular count noun · the + identifiable noun · bare plural or mass noun for a general class",
+    "pairs": [
+      {
+        "first": "I opened a report.",
+        "second": "The report contained three maps.",
+        "comment": "The first sentence introduces an item. At the second mention, the reader can identify which report you mean."
+      },
+      {
+        "first": "A nurse called me.",
+        "second": "The nurse called me.",
+        "comment": "Both can introduce a nurse for the first time in a conversation. The second assumes we can identify the nurse, perhaps because an appointment has just been discussed."
+      },
+      {
+        "first": "Maps help walkers.",
+        "second": "The maps helped the walkers.",
+        "comment": "The first talks about two classes in general. The second invites us to identify particular maps and a particular group of walkers."
+      }
+    ],
+    "detail": "Choose a or an by the next sound. “An hour” begins with a vowel sound and “a university” begins with a consonant sound. A possessive already identifies the noun in “my report”. For places with a conventional purpose, compare [[institutional-articles#comparison~at school and at the school]].",
+    "diagram": {
+      "steps": [
+        "A report",
+        "Shared reference",
+        "The report"
+      ],
+      "caption": "Test whether the listener could reasonably answer “Which one?”"
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/a-an-and-the"
+    },
+    "notes": [
+      "A first mention can still be definite. In “Can you close the door?”, both people can identify the door from the room they are in. Looking for an earlier sentence would give the wrong explanation.",
+      "A/an can introduce one member without identifying which one, even when the speaker knows exactly who it is. “I spoke to a solicitor” leaves the solicitor unidentified for the listener.",
+      "For generic reference, compare [[article-perspective#comparison~an individual member and a whole species]]. For routine activities, compare [[everyday-articles#comparison~by bus and on the bus]]."
+    ]
+  },
+  {
+    "id": "demonstratives",
+    "title": "This, that, these and those",
+    "family": "Nouns",
+    "aliases": [
+      "demonstratives",
+      "this one",
+      "those ones"
+    ],
+    "intro": "Demonstratives point the listener towards a referent. Distance may be physical, emotional or a matter of where an idea sits in the conversation. Match singular and plural before deciding how near the referent feels.",
+    "form": "This/that + singular noun · these/those + plural noun",
+    "pairs": [
+      {
+        "first": "This seat is free.",
+        "second": "Those seats are reserved.",
+        "comment": "The first seat is presented as close. The plural those directs attention to a more distant group."
+      },
+      {
+        "first": "That was a useful meeting.",
+        "second": "This is a useful meeting.",
+        "comment": "A speaker looking back often chooses that. This can place both participants inside the current event."
+      },
+      {
+        "first": "I prefer this design.",
+        "second": "I prefer this one.",
+        "comment": "One replaces a countable noun that both people can recover. This can also stand alone when pointing is enough."
+      }
+    ],
+    "detail": "A whole preceding idea can be the referent. “The delivery is late. That worries me.” In professional writing, use a summarising noun when the intended idea could be unclear. See [[reference-chains#comparison~this delay and this decision]].",
+    "diagram": {
+      "steps": [
+        "Speaker",
+        "This, near me",
+        "That, further away"
+      ],
+      "caption": "Imagine where the speaker places the object or idea."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/this-that-these-those"
+    }
+  },
+  {
+    "id": "present-simple",
+    "title": "Present simple",
+    "family": "Time",
+    "aliases": [
+      "habits",
+      "schedules",
+      "third person s",
+      "frequency"
+    ],
+    "intro": "Use the present simple for habits, recurring events, stable situations and generalisations. It can describe what is true now even if the event itself is happening at a different moment.",
+    "form": "I/we/you/they + base verb · he/she/it + verb-s · does + base verb",
+    "pairs": [
+      {
+        "first": "Ravi opens the shop at nine.",
+        "second": "Ravi is opening the shop now.",
+        "comment": "The simple form gives the routine. The continuous takes an inside view of today's event."
+      },
+      {
+        "first": "The last train leaves at ten.",
+        "second": "The last train left at ten.",
+        "comment": "A published time can take the present even when departure is still in the future. The past reports an occasion."
+      },
+      {
+        "first": "Does the clinic close early?",
+        "second": "The clinic doesn't close early.",
+        "comment": "Does carries third-person agreement. The main verb stays in its base form in both sentences."
+      }
+    ],
+    "detail": "Frequency adverbs usually precede a lexical verb and follow be. Compare “She often travels” and “She is often away”. Read [[present-continuous#comparison~present continuous]] for temporary arrangements that interrupt a routine.",
+    "diagram": {
+      "steps": [
+        "Monday",
+        "Wednesday",
+        "Friday"
+      ],
+      "caption": "Repeated points suggest a routine even when no event is happening at speech time."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/present-simple-i-work"
+    },
+    "notes": [
+      "Third-person spelling. Add -es after endings such as -sh in washes. A consonant before final y gives carries. In plays, the vowel before y allows the y to remain."
+    ]
+  },
+  {
+    "id": "present-continuous",
+    "title": "Present continuous",
+    "family": "Time",
+    "aliases": [
+      "progressive",
+      "am is are ing",
+      "temporary activity",
+      "present progressive"
+    ],
+    "intro": "The continuous presents an activity from inside its development. The activity can be underway at the moment of speech or belong to a temporary period around it.",
+    "form": "Am/is/are + verb‑ing · move am/is/are before the subject in a question",
+    "pairs": [
+      {
+        "first": "I work in Leeds.",
+        "second": "I am working in Leeds this month.",
+        "comment": "The first sounds like a stable arrangement. The second invites the listener to imagine a bounded period."
+      },
+      {
+        "first": "Is Sam cooking?",
+        "second": "Does Sam cook?",
+        "comment": "One asks about the activity underway. The other asks about a habit or ability in practice."
+      },
+      {
+        "first": "The river is rising.",
+        "second": "The river rises after heavy rain.",
+        "comment": "A changing situation is easy to present as a process. The second sentence describes a regular relationship."
+      }
+    ],
+    "detail": "Drop a final silent e in writing and making. The -ing ending alone cannot carry a present-tense clause. Some meanings are difficult to view as processes. Follow [[stative-dynamic#comparison~states and activities]] for think, see and have.",
+    "diagram": {
+      "steps": [
+        "Beginning",
+        "Inside the activity",
+        "End out of view"
+      ],
+      "caption": "The speaker selects an internal view. The activity need not finish now."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/present-continuous-i-am-working"
+    }
+  },
+  {
+    "id": "basic-negatives",
+    "title": "Negatives with be, do and can",
+    "family": "Clauses",
+    "aliases": [
+      "not",
+      "don't",
+      "doesn't",
+      "can't",
+      "negation"
+    ],
+    "intro": "Place not after the first auxiliary. If a present or past simple clause contains an ordinary lexical verb and lacks an auxiliary, add do. This gives the negative a place and carries tense.",
+    "form": "Subject + auxiliary + not + remainder · do/does + not + base verb",
+    "pairs": [
+      {
+        "first": "This door isn't locked.",
+        "second": "This door doesn't lock.",
+        "comment": "The first describes its current state. The second can report a fault in its mechanism."
+      },
+      {
+        "first": "Ella doesn't drive.",
+        "second": "Ella can't drive.",
+        "comment": "A negative habit leaves ability open. Can't explicitly raises ability or permission."
+      },
+      {
+        "first": "We do not accept cash.",
+        "second": "We don't accept cash.",
+        "comment": "Both express the same policy. The full form suits a formal notice and can also carry spoken emphasis."
+      }
+    ],
+    "detail": "Keep only one tense-bearing element in “He didn't leave”. Never and nobody already contribute negative meaning. To see how changing the position of a negative alters a claim, read [[negation-scope#comparison~scope of negation]].",
+    "diagram": {
+      "steps": [
+        "Find the auxiliary",
+        "Add not",
+        "Keep the main verb in its required form"
+      ],
+      "caption": "In “doesn't work”, the -s belongs to does."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/forming-negative-statements-questions-and-imperatives"
+    }
+  },
+  {
+    "id": "basic-questions",
+    "title": "Yes/no questions and wh- questions",
+    "family": "Clauses",
+    "aliases": [
+      "who what where why",
+      "do questions",
+      "question word order"
+    ],
+    "intro": "An English question often moves the first auxiliary before the subject. A wh- word identifies the missing piece of information. When the missing piece is itself the subject, the ordinary affirmative pattern usually remains.",
+    "form": "Where + does + subject + base verb? · Who + past verb?",
+    "pairs": [
+      {
+        "first": "Who called Nina?",
+        "second": "Who did Nina call?",
+        "comment": "In the first question the unknown person made the call. In the second, Nina made it."
+      },
+      {
+        "first": "Is the office open?",
+        "second": "When does the office open?",
+        "comment": "Is asks about its state. Does supplies the auxiliary for the lexical verb open."
+      },
+      {
+        "first": "Which train leaves first?",
+        "second": "Which train should we take?",
+        "comment": "Which train is the subject of leaves but the object of take. The second question has a separate subject, we."
+      }
+    ],
+    "detail": "A short answer repeats the appropriate auxiliary in “Yes, it does”. A question inside another sentence follows a different order. Compare [[reported-questions#comparison~Do you know where the office is?]].",
+    "diagram": {
+      "steps": [
+        "Unknown participant",
+        "Subject or object?",
+        "Choose the order"
+      ],
+      "caption": "Find the gap before moving words."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions"
+    }
+  },
+  {
+    "id": "existence",
+    "title": "There is, there are and it is",
+    "family": "Clauses",
+    "aliases": [
+      "existential there",
+      "dummy subject",
+      "there is there are"
+    ],
+    "intro": "Existential there introduces something into a scene. The following noun carries the new information. Once listeners know what you are discussing, it or a personal pronoun can describe that referent.",
+    "form": "There + be + noun phrase (+ location) · it + be + description",
+    "pairs": [
+      {
+        "first": "There is a leak in the roof.",
+        "second": "It is above the stairs.",
+        "comment": "First the speaker introduces a leak. It then points back to the known leak."
+      },
+      {
+        "first": "There are two chairs outside.",
+        "second": "The two chairs are outside.",
+        "comment": "The first announces the presence of chairs. The second locates chairs already identified."
+      },
+      {
+        "first": "Is there a charge?",
+        "second": "Is it expensive?",
+        "comment": "The first asks whether a fee exists. The second assumes an identifiable service or item and asks about cost."
+      }
+    ],
+    "detail": "In conversation you may hear there's before a list or plural. In an edited report use plural agreement in “There are several delays”. Dummy it also appears in weather and time expressions, as in “It's late”.",
+    "diagram": {
+      "steps": [
+        "Scene",
+        "Introduce a new thing",
+        "Refer back to it"
+      ],
+      "caption": "Imagine pointing at the scene before naming anything in it."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/dummy-subjects"
+    }
+  },
+  {
+    "id": "describing-location",
+    "title": "Describing things, places and times",
+    "family": "Modifiers",
+    "aliases": [
+      "adjective position",
+      "at on in",
+      "word order",
+      "preposition"
+    ],
+    "intro": "An adjective can come before its noun or after a linking verb. A prepositional phrase can then locate the item or the event. Organising these pieces helps a listener identify what you mean.",
+    "form": "Adjective + noun · noun + be + adjective · at + time / on + day / in + month",
+    "pairs": [
+      {
+        "first": "We booked a quiet room.",
+        "second": "The room is quiet.",
+        "comment": "The first description helps identify a kind of room. The second makes quietness the main claim."
+      },
+      {
+        "first": "Meet me at the station.",
+        "second": "Meet me in the station.",
+        "comment": "At treats the station as a meeting point. In specifies the inside of the building."
+      },
+      {
+        "first": "The class starts on Monday.",
+        "second": "The class starts at nine in September.",
+        "comment": "On introduces a day, at a clock time and in a month. In the second sentence both phrases describe the same start."
+      }
+    ],
+    "detail": "Adjectives stay unchanged before plural nouns in “two quiet rooms”. For more detailed movement and location choices, see [[prepositions#comparison~position and destination]].",
+    "diagram": {
+      "steps": [
+        "Which thing?",
+        "Where?",
+        "When?"
+      ],
+      "caption": "Put the description beside the thing and keep the time phrase together."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/at-on-and-in-place"
+    }
+  }
+]

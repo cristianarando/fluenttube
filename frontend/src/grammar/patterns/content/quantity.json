@@ -1,0 +1,436 @@
+[
+  {
+    "id": "each",
+    "word": "each",
+    "senses": [
+      {
+        "id": "members-individually",
+        "label": "Members individually",
+        "groups": [
+          "Distribution"
+        ],
+        "form": "each + singular count noun / each of + plural group",
+        "definition": "Distribute a claim across individual members, often attending to separate acts or items.",
+        "examples": [
+          "Each visitor signed a declaration.",
+          "Each of the invoices needs a reference."
+        ],
+        "note": "Every fits a whole class seen systematically. Each of is standard; use every one of when you need that construction with every.",
+        "visual": "each",
+        "related": [
+          "quantity/every"
+        ],
+        "lesson": "quantifier-scope"
+      }
+    ]
+  },
+  {
+    "id": "every",
+    "word": "every",
+    "senses": [
+      {
+        "id": "whole-class-through-its-members",
+        "label": "Whole class through its members",
+        "groups": [
+          "Distribution"
+        ],
+        "form": "every + singular count noun",
+        "definition": "Present a claim as applying throughout a group or routine. Singular agreement follows the noun.",
+        "examples": [
+          "Every ward has a night nurse.",
+          "The bridge closes every second Sunday."
+        ],
+        "note": "Each focuses readily on separate participants. Every other Sunday means alternate Sundays, rather than all Sundays except one.",
+        "lesson": "quantifier-scope"
+      }
+    ]
+  },
+  {
+    "id": "both",
+    "word": "both",
+    "senses": [
+      {
+        "id": "two-together",
+        "label": "Two together",
+        "groups": [
+          "A pair"
+        ],
+        "form": "both + plural noun / both of + pronoun",
+        "definition": "Include the two members of a pair in a positive claim.",
+        "examples": [
+          "Both doors were locked.",
+          "We inspected both of them before leaving."
+        ],
+        "note": "Not both ruled out the plan leaves open the possibility that one did. Neither ruled it out excludes both from doing so.",
+        "visual": "both",
+        "related": [
+          "quantity/either",
+          "quantity/neither"
+        ],
+        "lesson": "quantifier-scope"
+      }
+    ]
+  },
+  {
+    "id": "either",
+    "word": "either",
+    "senses": [
+      {
+        "id": "one-or-the-other",
+        "label": "One or the other",
+        "groups": [
+          "A pair"
+        ],
+        "form": "either + singular noun / either of + pair",
+        "definition": "Treat each of two options as available, or one as enough for the current purpose.",
+        "examples": [
+          "Either entrance leads to reception.",
+          "You may use either of the two desks."
+        ],
+        "note": "Both desks are reserved includes the pair together. Either desk is suitable offers a choice.",
+        "visual": "either",
+        "related": [
+          "quantity/both",
+          "quantity/neither"
+        ],
+        "lesson": "quantifier-scope"
+      }
+    ]
+  },
+  {
+    "id": "neither",
+    "word": "neither",
+    "senses": [
+      {
+        "id": "excluding-both",
+        "label": "Excluding both",
+        "groups": [
+          "A pair"
+        ],
+        "form": "neither + singular noun / neither of + pair",
+        "definition": "Deny the property for each member of a pair.",
+        "examples": [
+          "Neither entrance is open after six.",
+          "Neither of the keys fitted the new lock."
+        ],
+        "note": "Not both keys fitted allows that one did. Neither fitted rules that out as well.",
+        "visual": "neither",
+        "related": [
+          "quantity/either",
+          "quantity/none"
+        ],
+        "lesson": "quantifier-scope"
+      }
+    ]
+  },
+  {
+    "id": "few",
+    "word": "few",
+    "senses": [
+      {
+        "id": "scarcity-in-countable-items",
+        "label": "Scarcity in countable items",
+        "groups": [
+          "Number and amount"
+        ],
+        "form": "few + plural count noun",
+        "definition": "Represent the number as small in the speaker's context, often suggesting insufficiency.",
+        "examples": [
+          "Few applicants met the residency rule.",
+          "We received few replies before the deadline."
+        ],
+        "note": "A few applicants met it highlights a small positive number. Few on its own can sound discouraging in a recruitment report.",
+        "related": [
+          "quantity/a-few",
+          "quantity/little"
+        ],
+        "lesson": "quantity"
+      }
+    ]
+  },
+  {
+    "id": "a-few",
+    "word": "a few",
+    "senses": [
+      {
+        "id": "a-small-available-number",
+        "label": "A small available number",
+        "groups": [
+          "Number and amount"
+        ],
+        "form": "a few + plural count noun",
+        "definition": "Introduce a small number of discrete items positively as available or present.",
+        "examples": [
+          "We have a few spare chairs.",
+          "A few delegates stayed to help."
+        ],
+        "note": "Few chairs highlights scarcity. A little applies to an amount of something treated as mass.",
+        "related": [
+          "quantity/few",
+          "quantity/a-little"
+        ],
+        "lesson": "quantity"
+      }
+    ]
+  },
+  {
+    "id": "little",
+    "word": "little",
+    "senses": [
+      {
+        "id": "scarcity-in-an-amount",
+        "label": "Scarcity in an amount",
+        "groups": [
+          "Number and amount"
+        ],
+        "form": "little + mass noun",
+        "definition": "Present an amount as limited in the relevant circumstances.",
+        "examples": [
+          "There is little time before the vote.",
+          "The panel found little evidence of leakage."
+        ],
+        "note": "A little time suggests some usable time remains. Little evidence is compatible with a small amount and should not be reported as no evidence.",
+        "lesson": "quantity"
+      }
+    ]
+  },
+  {
+    "id": "a-little",
+    "word": "a little",
+    "senses": [
+      {
+        "id": "a-small-available-amount",
+        "label": "A small available amount",
+        "groups": [
+          "Number and amount"
+        ],
+        "form": "a little + mass noun",
+        "definition": "Present a modest but existing amount of a substance, time or other mass concept.",
+        "examples": [
+          "A little patience helped settle the dispute.",
+          "There is a little milk left in the jug."
+        ],
+        "note": "A few bottles counts containers. A little milk measures the contents without counting separate units.",
+        "lesson": "quantity"
+      }
+    ]
+  },
+  {
+    "id": "most",
+    "word": "most",
+    "senses": [
+      {
+        "id": "majority-in-general",
+        "label": "Majority in general",
+        "groups": [
+          "Groups and scope"
+        ],
+        "form": "most + bare plural or mass noun",
+        "definition": "Make a claim about the greater part of a class described in general terms.",
+        "examples": [
+          "Most buses stop outside the library.",
+          "Most evidence in this review comes from interviews."
+        ],
+        "note": "Most of the buses narrows the reference to an identifiable set. Almost all makes a stronger claim than most.",
+        "lesson": "quantifier-scope"
+      }
+    ]
+  },
+  {
+    "id": "most-of",
+    "word": "most of",
+    "senses": [
+      {
+        "id": "majority-of-an-identified-set",
+        "label": "Majority of an identified set",
+        "groups": [
+          "Groups and scope"
+        ],
+        "form": "most of + determiner + noun / most of + pronoun",
+        "definition": "Select a majority from a known set or amount.",
+        "examples": [
+          "Most of the volunteers stayed until six.",
+          "I checked most of it before lunch."
+        ],
+        "note": "Most volunteers is a generalisation. With a pronoun, use most of them; most them lacks the needed preposition.",
+        "lesson": "quantifier-scope"
+      }
+    ]
+  },
+  {
+    "id": "all",
+    "word": "all",
+    "senses": [
+      {
+        "id": "universal-coverage",
+        "label": "Universal coverage",
+        "groups": [
+          "Groups and scope"
+        ],
+        "form": "all + plural or mass noun / all of + pronoun",
+        "definition": "Say the claim covers the entire relevant set or quantity. Context sets its boundaries.",
+        "examples": [
+          "All the samples passed the first check.",
+          "We returned all of them to the store."
+        ],
+        "note": "Not all samples passed rules out universal success. It does not tell you that none passed.",
+        "lesson": "quantifier-scope"
+      }
+    ]
+  },
+  {
+    "id": "not-all",
+    "word": "not all",
+    "senses": [
+      {
+        "id": "denying-universal-coverage",
+        "label": "Denying universal coverage",
+        "groups": [
+          "Groups and scope"
+        ],
+        "form": "not all + plural noun + verb",
+        "definition": "Deny that a property holds throughout the group. At least one counterexample is required.",
+        "examples": [
+          "Not all the doors were locked.",
+          "Not all applicants provided a referee."
+        ],
+        "note": "None of the doors were locked is stronger. Not all can be true even if every door was unlocked, though conversation often suggests a mixed result.",
+        "visual": "not-all",
+        "related": [
+          "quantity/none"
+        ],
+        "lesson": "quantifier-scope"
+      }
+    ]
+  },
+  {
+    "id": "none",
+    "word": "none",
+    "senses": [
+      {
+        "id": "zero-members",
+        "label": "Zero members",
+        "groups": [
+          "Groups and scope"
+        ],
+        "form": "none of + identified group / none alone",
+        "definition": "Exclude every member from having the property in question.",
+        "examples": [
+          "None of the lights came on.",
+          "We checked the envelopes, but none contained a cheque."
+        ],
+        "note": "No seats were free uses no directly before the noun. None of the seats were free identifies a specific group.",
+        "visual": "none",
+        "related": [
+          "quantity/not-all"
+        ],
+        "lesson": "quantifier-scope"
+      }
+    ]
+  },
+  {
+    "id": "another",
+    "word": "another",
+    "senses": [
+      {
+        "id": "one-more-or-a-different-one",
+        "label": "One more or a different one",
+        "groups": [
+          "Reference and choice"
+        ],
+        "form": "another + singular count noun",
+        "definition": "Introduce one additional item or a single alternative of the same general kind.",
+        "examples": [
+          "We need another chair by the door.",
+          "Try another route if the bridge is closed."
+        ],
+        "note": "The other chair identifies an already distinguishable alternative. Another chair can introduce a new one.",
+        "lesson": "articles"
+      }
+    ]
+  },
+  {
+    "id": "other",
+    "word": "other",
+    "senses": [
+      {
+        "id": "additional-or-contrasting-members",
+        "label": "Additional or contrasting members",
+        "groups": [
+          "Reference and choice"
+        ],
+        "form": "other + plural or mass noun / determiner + other + noun",
+        "definition": "Refer to alternatives beyond the items already in focus.",
+        "examples": [
+          "Other clinics publish the figures monthly.",
+          "We need some other information before approving the bid."
+        ],
+        "note": "Others stands alone for plural items. Another normally introduces one countable item.",
+        "lesson": "articles"
+      }
+    ]
+  },
+  {
+    "id": "the-other",
+    "word": "the other",
+    "senses": [
+      {
+        "id": "identifiable-remainder",
+        "label": "Identifiable remainder",
+        "groups": [
+          "Reference and choice"
+        ],
+        "form": "the other + singular or plural noun",
+        "definition": "Point to a remaining option or set the reader can identify from the context.",
+        "examples": [
+          "One key opens the gate; the other key opens the shed.",
+          "Two delegates stayed. The other delegates went home."
+        ],
+        "note": "Other delegates introduces an open group. The other delegates indicates the identifiable remainder.",
+        "lesson": "articles"
+      }
+    ]
+  },
+  {
+    "id": "much",
+    "word": "much",
+    "senses": [
+      {
+        "id": "mass-quantity",
+        "label": "Mass quantity",
+        "groups": [
+          "Number and amount"
+        ],
+        "form": "much + mass noun / much of + identified amount",
+        "definition": "Measure a large mass quantity, especially in questions and negatives in everyday English.",
+        "examples": [
+          "How much paint is left?",
+          "We didn't find much evidence of wear."
+        ],
+        "note": "Many counts separate items. A lot of is often more conversational in affirmative statements.",
+        "lesson": "quantity"
+      }
+    ]
+  },
+  {
+    "id": "many",
+    "word": "many",
+    "senses": [
+      {
+        "id": "countable-quantity",
+        "label": "Countable quantity",
+        "groups": [
+          "Number and amount"
+        ],
+        "form": "many + plural count noun",
+        "definition": "Present a large number of separate people, objects or occurrences.",
+        "examples": [
+          "How many copies do we need?",
+          "Many complaints concerned the evening service."
+        ],
+        "note": "Much concerns an amount. Many pieces of advice counts separate pieces while advice remains a mass noun.",
+        "lesson": "quantity"
+      }
+    ]
+  }
+]

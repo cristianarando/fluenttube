@@ -1,0 +1,671 @@
+[
+  {
+    "id": "must",
+    "word": "must",
+    "senses": [
+      {
+        "id": "requirement",
+        "label": "Requirement",
+        "groups": [
+          "Obligation"
+        ],
+        "form": "must + base verb",
+        "definition": "The speaker or an authority treats the action as compulsory. The source of the rule may be stated elsewhere.",
+        "examples": [
+          "Visitors must sign in at reception.",
+          "Staff must keep the fire exit clear."
+        ],
+        "note": "Mustn’t forbids an action. Don’t have to leaves it optional. For a past requirement, use had to.",
+        "related": [
+          "modals/have-to",
+          "modals/need"
+        ],
+        "lesson": "obligation"
+      },
+      {
+        "id": "prohibition",
+        "label": "Prohibition",
+        "groups": [
+          "Obligation"
+        ],
+        "form": "must not / mustn’t + base verb",
+        "definition": "The speaker rules an action out. The negative applies to the action itself.",
+        "examples": [
+          "You mustn’t reset the meter while the red light is on.",
+          "Visitors must not enter the archive without a pass."
+        ],
+        "note": "You don’t have to reset it leaves the choice open. You mustn’t reset it removes that choice.",
+        "aliases": [
+          "mustn't",
+          "must not"
+        ],
+        "related": [
+          "modals/have-to#no-obligation"
+        ],
+        "lesson": "obligation"
+      },
+      {
+        "id": "present-deduction",
+        "label": "Present deduction",
+        "groups": [
+          "Deduction"
+        ],
+        "form": "must + base verb / must be + -ing",
+        "definition": "Evidence leads the speaker to a confident conclusion about the present.",
+        "examples": [
+          "Her coat is still here. She must be in the building.",
+          "The lights keep moving. Someone must be working upstairs."
+        ],
+        "note": "Can't be rules the conclusion out. Mustn't usually introduces a prohibition instead.",
+        "aliases": [
+          "must be",
+          "must be doing"
+        ],
+        "related": [
+          "modals/can#ruling-out-an-explanation",
+          "modals/might"
+        ],
+        "lesson": "modal-calibration"
+      },
+      {
+        "id": "past-deduction",
+        "label": "Past deduction",
+        "groups": [
+          "Deduction"
+        ],
+        "form": "must have + past participle",
+        "definition": "The evidence is available now, but the inferred event happened earlier.",
+        "examples": [
+          "The crew must have left before dawn: the yard was empty at six.",
+          "Someone must have moved the folder since yesterday."
+        ],
+        "note": "“They had to leave” reports a necessity. “They must have left” tells the listener what you infer from the empty yard. The crew could have left entirely by choice.",
+        "aliases": [
+          "must have",
+          "must have done"
+        ],
+        "related": [
+          "modals/have-to",
+          "modals/can#ruling-out-an-explanation",
+          "modals/could#past-possibility-or-opportunity"
+        ],
+        "lesson": "past-modals"
+      },
+      {
+        "id": "emphatic-recommendation",
+        "label": "Emphatic recommendation",
+        "groups": [
+          "Advice"
+        ],
+        "form": "you must + base verb",
+        "definition": "The speaker expresses enthusiasm or strongly urges an action. The relationship determines how much choice the listener hears.",
+        "examples": [
+          "You must see the coast path in spring.",
+          "You must try Asha’s lemon cake while you’re here."
+        ],
+        "note": "A friend's invitation can sound warm. A manager saying the same words about a safety briefing may be issuing a requirement.",
+        "related": [
+          "modals/should"
+        ],
+        "lesson": "obligation"
+      }
+    ]
+  },
+  {
+    "id": "can",
+    "word": "can",
+    "senses": [
+      {
+        "id": "ability-and-opportunity",
+        "label": "Ability and opportunity",
+        "groups": [
+          "Ability"
+        ],
+        "form": "can + base verb",
+        "definition": "Someone has the skill, time or practical means to do something.",
+        "examples": [
+          "Our receptionist can sign in British Sign Language.",
+          "We can deliver tomorrow if the road reopens."
+        ],
+        "note": "Could describes general past ability. Managed to makes success on a particular occasion explicit.",
+        "lesson": "obligation"
+      },
+      {
+        "id": "asking-or-giving-permission",
+        "label": "Asking or giving permission",
+        "groups": [
+          "Permission"
+        ],
+        "form": "can + subject + base verb?",
+        "definition": "Ask whether an action is permitted. In a reply, can grants permission.",
+        "examples": [
+          "Can I leave my bike here?",
+          "You can use the side entrance after six."
+        ],
+        "note": "May I is more formal. Could I softens the request without placing it in the past.",
+        "lesson": "obligation"
+      },
+      {
+        "id": "general-possibility",
+        "label": "General possibility",
+        "groups": [
+          "Possibility"
+        ],
+        "form": "can + base verb",
+        "definition": "A situation sometimes occurs or has the capacity to occur.",
+        "examples": [
+          "These corridors can get slippery in winter.",
+          "Interviews can run over by half an hour."
+        ],
+        "note": "For a specific uncertain event this evening, may or might is usually more natural.",
+        "lesson": "modal-calibration"
+      },
+      {
+        "id": "ruling-out-an-explanation",
+        "label": "Ruling out an explanation",
+        "groups": ["Deduction"],
+        "form": "can’t be + description / can’t have + past participle",
+        "definition": "Use the evidence to rule out a possible explanation. With have and a past participle, you are drawing a conclusion now about an earlier event.",
+        "examples": [
+          "That can’t be our train. Ours has eight carriages and this one has four.",
+          "Ruth can’t have posted the original. It’s still here in my hand."
+        ],
+        "note": "Compare “She can’t have a key” with “She can’t have taken the key”. In the first sentence, have means possess. In the second, have places taking the key in the past.",
+        "aliases": ["can't be", "cannot be", "can't have", "cannot have"],
+        "related": ["modals/must#present-deduction", "modals/must#past-deduction"],
+        "lesson": "past-modals"
+      }
+    ]
+  },
+  {
+    "id": "could",
+    "word": "could",
+    "senses": [
+      {
+        "id": "general-past-ability",
+        "label": "General past ability",
+        "groups": [
+          "Ability"
+        ],
+        "form": "could + base verb",
+        "definition": "Describe a skill or a capacity that held during an earlier period.",
+        "examples": [
+          "At fifteen I could repair a puncture.",
+          "Before the extension we could seat forty guests."
+        ],
+        "note": "For an actual difficult success use managed to or was able to. Could hear is natural for perception on a single occasion.",
+        "lesson": "obligation"
+      },
+      {
+        "id": "tentative-option",
+        "label": "Tentative option",
+        "groups": [
+          "Requests",
+          "Possibility"
+        ],
+        "form": "could + base verb",
+        "definition": "Present an option or make a request less direct. The time may be present or future.",
+        "examples": [
+          "We could delay the launch by a day.",
+          "Could you send the original receipt?"
+        ],
+        "note": "Can you is often more direct. In a proposal, could offers a course of action without committing the team to it.",
+        "lesson": "indirectness"
+      },
+      {
+        "id": "past-possibility-or-opportunity",
+        "label": "Past possibility or opportunity",
+        "groups": [
+          "Deduction"
+        ],
+        "form": "could have + past participle",
+        "definition": "Consider a possible past event or an opportunity available then. Context supplies whether it was taken.",
+        "examples": [
+          "She could have rung while the line was busy.",
+          "You could have used my desk, but you chose the library."
+        ],
+        "note": "The first leaves the call open. The second explicitly identifies an unused opportunity.",
+        "lesson": "past-modals"
+      }
+    ]
+  },
+  {
+    "id": "may",
+    "word": "may",
+    "senses": [
+      {
+        "id": "open-possibility",
+        "label": "Open possibility",
+        "groups": [
+          "Possibility"
+        ],
+        "form": "may + base verb",
+        "definition": "Present a proposition as possible. A perfect complement moves the possibility into the past.",
+        "examples": [
+          "The last bus may be full.",
+          "The figures may have changed since the briefing."
+        ],
+        "note": "May not can mean perhaps not. In a rule it can mean permission is withheld.",
+        "lesson": "modal-calibration"
+      },
+      {
+        "id": "formal-permission",
+        "label": "Formal permission",
+        "groups": [
+          "Permission"
+        ],
+        "form": "may + base verb",
+        "definition": "An authorised person grants discretion or asks for it in formal language.",
+        "examples": [
+          "May I quote that paragraph?",
+          "The panel may request further evidence."
+        ],
+        "note": "The panel must request it removes discretion. May in a forecast, by contrast, identifies uncertainty.",
+        "lesson": "obligation"
+      }
+    ]
+  },
+  {
+    "id": "might",
+    "word": "might",
+    "senses": [
+      {
+        "id": "tentative-assessment",
+        "label": "Tentative assessment",
+        "groups": [
+          "Possibility"
+        ],
+        "form": "might + base verb / might have + participle",
+        "definition": "Keep a possibility open while withholding commitment. With have, the event under discussion precedes the assessment.",
+        "examples": [
+          "The route might reopen before lunch.",
+          "The driver might have missed the diversion."
+        ],
+        "note": "May and might overlap. Neither supplies a fixed percentage of likelihood.",
+        "lesson": "modal-calibration"
+      },
+      {
+        "id": "tactful-suggestion",
+        "label": "Tactful suggestion",
+        "groups": [
+          "Advice"
+        ],
+        "form": "might want to + base verb",
+        "definition": "Offer advice while leaving the decision with the listener.",
+        "examples": [
+          "You might want to check the last column.",
+          "We might try the smaller sample first."
+        ],
+        "note": "In a performance review a mild form can carry considerable weight because of who is speaking.",
+        "lesson": "obligation"
+      }
+    ]
+  },
+  {
+    "id": "shall",
+    "word": "shall",
+    "senses": [
+      {
+        "id": "offer-or-joint-proposal",
+        "label": "Offer or joint proposal",
+        "groups": [
+          "Offers"
+        ],
+        "form": "shall I / shall we + base verb?",
+        "definition": "In British English a question with shall often invites a decision about the speaker's or group's next action.",
+        "examples": [
+          "Shall I fetch another chair?",
+          "Shall we leave the figures until tomorrow?"
+        ],
+        "note": "Will you fetch a chair asks the listener to act. Shall I offers to do it yourself.",
+        "lesson": "obligation"
+      },
+      {
+        "id": "formal-stipulation",
+        "label": "Formal stipulation",
+        "groups": [
+          "Obligation"
+        ],
+        "form": "subject + shall + base verb",
+        "definition": "Some formal documents use shall to impose a duty. Identify the responsible party from the text.",
+        "examples": [
+          "The tenant shall notify the landlord in writing.",
+          "The secretary shall circulate the minutes within five days."
+        ],
+        "note": "In ordinary instructions must often makes the obligation easier to identify. In legal editing verify the intended force before changing it.",
+        "lesson": "obligation"
+      }
+    ]
+  },
+  {
+    "id": "should",
+    "word": "should",
+    "senses": [
+      {
+        "id": "advice-or-expectation",
+        "label": "Advice or expectation",
+        "groups": [
+          "Advice",
+          "Prediction"
+        ],
+        "form": "should + base verb",
+        "definition": "Context determines whether the speaker recommends an action or predicts the expected outcome.",
+        "examples": [
+          "You should keep a copy of the receipt.",
+          "The refund should arrive by Friday."
+        ],
+        "note": "The first concerns conduct. The second estimates what will happen and does not impose a duty on the refund.",
+        "lesson": "obligation"
+      },
+      {
+        "id": "retrospective-judgement",
+        "label": "Retrospective judgement",
+        "groups": [
+          "Advice",
+          "Deduction"
+        ],
+        "form": "should have + past participle",
+        "definition": "Assess what was desirable or expected before now.",
+        "examples": [
+          "I should have checked the postcode before posting it.",
+          "The samples should have reached the lab by now."
+        ],
+        "note": "The first expresses regret. The second can express expectation while leaving actual arrival uncertain.",
+        "lesson": "obligation"
+      }
+    ]
+  },
+  {
+    "id": "will",
+    "word": "will",
+    "senses": [
+      {
+        "id": "prediction-and-characteristic-behaviour",
+        "label": "Prediction and characteristic behaviour",
+        "groups": [
+          "Prediction",
+          "Habit"
+        ],
+        "form": "will + base verb",
+        "definition": "Predict an outcome or describe a characteristic tendency. Repeated contexts can shift the reading from a forecast to a habit.",
+        "examples": [
+          "The hall will fill up quickly this evening.",
+          "On quiet afternoons she'll sit at the window for hours."
+        ],
+        "note": "In the second example, will describes typical behaviour even though the sentence does not name a future date.",
+        "lesson": "future-choices"
+      },
+      {
+        "id": "decision-or-willingness",
+        "label": "Decision or willingness",
+        "groups": [
+          "Offers"
+        ],
+        "form": "will + base verb",
+        "definition": "Make an offer, volunteer, or express willingness at the moment of speaking.",
+        "examples": [
+          "I'll carry the boxes upstairs.",
+          "Will you hold the door while I do that?"
+        ],
+        "note": "Won't may express refusal or failure to function, as in The lift won't start.",
+        "lesson": "obligation"
+      }
+    ]
+  },
+  {
+    "id": "would",
+    "word": "would",
+    "senses": [
+      {
+        "id": "imagined-consequence",
+        "label": "Imagined consequence",
+        "groups": [
+          "Hypothesis"
+        ],
+        "form": "would + base verb / would have + participle",
+        "definition": "State a consequence within an imagined situation. The condition may be explicit or already shared.",
+        "examples": [
+          "With a second driver we would reach York tonight.",
+          "We would have finished yesterday if the lift had worked."
+        ],
+        "note": "Could leaves the outcome as a possibility. Would normally represents it as the expected result within the scenario.",
+        "lesson": "hypotheticals"
+      },
+      {
+        "id": "polite-request",
+        "label": "Polite request",
+        "groups": [
+          "Requests"
+        ],
+        "form": "would you + base verb?",
+        "definition": "Invite someone to do something. The distance suggested by would makes room for the listener to decline.",
+        "examples": [
+          "Would you check my booking, please?",
+          "Would you mind the desk while I take this call?"
+        ],
+        "note": "Would you mind checking my booking? is another request. Mind takes an -ing form when an action follows it.",
+        "related": [
+          "modals/could#tentative-option"
+        ],
+        "lesson": "indirectness"
+      },
+      {
+        "id": "past-habit",
+        "label": "Repeated past action",
+        "groups": [
+          "Habit"
+        ],
+        "form": "past time frame + would + base verb",
+        "definition": "Recall a characteristic action that happened repeatedly during an established period in the past.",
+        "examples": [
+          "Every winter my aunt would mend the nets.",
+          "In those days the driver would leave our parcels at the shop."
+        ],
+        "note": "Used to own a shop can introduce a former state. In isolation, would own a shop more readily suggests a hypothetical situation.",
+        "related": [
+          "modals/used-to"
+        ],
+        "lesson": "past-habits"
+      }
+    ]
+  },
+  {
+    "id": "ought-to",
+    "word": "ought to",
+    "senses": [
+      {
+        "id": "advice-and-expectation",
+        "label": "Advice and expectation",
+        "groups": [
+          "Advice"
+        ],
+        "form": "ought to + base verb",
+        "definition": "Assess what is desirable or reasonably expected. Perfect have permits retrospective judgement.",
+        "examples": [
+          "We ought to tell the neighbours about the work.",
+          "The transfer ought to have cleared by now."
+        ],
+        "note": "Ought takes to. Should carries much the same meanings and goes directly before the base verb.",
+        "lesson": "obligation"
+      }
+    ]
+  },
+  {
+    "id": "need",
+    "word": "need",
+    "senses": [
+      {
+        "id": "absence-of-necessity",
+        "label": "Absence of necessity",
+        "groups": [
+          "Obligation"
+        ],
+        "form": "needn’t + base verb",
+        "definition": "Say that someone can leave the action undone. Modal need is especially common in British English in negatives and questions.",
+        "examples": [
+          "You needn't bring a printed ticket.",
+          "You needn’t reply until the committee meets."
+        ],
+        "note": "Didn't need to print one leaves open whether you actually printed it. Lexical need takes to after an inflected form, as in she needs to register.",
+        "lesson": "obligation",
+        "aliases": [
+          "needn't",
+          "need not"
+        ]
+      },
+      {
+        "id": "unnecessary-past-action",
+        "label": "An unnecessary past action",
+        "groups": [
+          "Obligation"
+        ],
+        "form": "needn’t have + past participle",
+        "definition": "Look back at something that actually happened and say it was unnecessary.",
+        "examples": [
+          "We needn’t have waited in the rain. The porter had a key.",
+          "Jo needn’t have bought a return ticket. I drove her home."
+        ],
+        "note": "We didn’t need to wait describes the absence of a requirement. Whether we waited remains open until the context settles it.",
+        "aliases": [
+          "needn't have",
+          "need not have"
+        ],
+        "related": [
+          "modals/have-to#no-obligation",
+          "modals/should#retrospective-judgement"
+        ],
+        "lesson": "past-modals"
+      }
+    ]
+  },
+  {
+    "id": "dare",
+    "word": "dare",
+    "senses": [
+      {
+        "id": "challenge-and-courage",
+        "label": "Challenge and courage",
+        "groups": [
+          "Courage and challenge"
+        ],
+        "form": "dare (to) + verb / dare not + base verb",
+        "definition": "Dare can behave as a lexical verb or in a modal-like pattern, especially in negatives and challenges.",
+        "examples": [
+          "He didn't dare to contradict the witness.",
+          "How dare you publish that private letter?"
+        ],
+        "note": "She dares to ask has third-person agreement. Modal-like dare in How dare she ask? takes neither -s nor to.",
+        "lesson": "obligation"
+      }
+    ]
+  },
+  {
+    "id": "used-to",
+    "word": "used to",
+    "senses": [
+      {
+        "id": "former-habit-or-state",
+        "label": "Former habit or state",
+        "groups": [
+          "Habit"
+        ],
+        "form": "used to + base verb",
+        "definition": "Present an earlier routine or situation against a changed present background.",
+        "examples": [
+          "We used to rent the shop next door.",
+          "She used to take the first train every Monday."
+        ],
+        "note": "Be used to taking the train describes familiarity. Used to take locates the habit in the past.",
+        "lesson": "past-habits"
+      }
+    ]
+  },
+  {
+    "id": "have-to",
+    "word": "have to",
+    "senses": [
+      {
+        "id": "practical-or-imposed-necessity",
+        "label": "Practical or imposed necessity",
+        "groups": [
+          "Obligation"
+        ],
+        "form": "have/has/had to + base verb",
+        "definition": "Describe a requirement imposed by circumstances or rules. It can be marked directly for tense.",
+        "examples": [
+          "We have to submit the claim online.",
+          "The crew had to leave before dawn to catch the tide."
+        ],
+        "note": "Don't have to removes the necessity. Mustn't prohibits the action.",
+        "lesson": "obligation"
+      },
+      {
+        "id": "no-obligation",
+        "label": "No obligation",
+        "groups": [
+          "Obligation"
+        ],
+        "form": "do not / does not / did not + have to + base verb",
+        "definition": "There is no requirement to act. In the past, the context tells you whether the person did it anyway.",
+        "examples": [
+          "Members don’t have to book, but we recommend it.",
+          "I didn’t have to attend the hearing. I went to support Jo."
+        ],
+        "note": "They mustn’t attend bars them from going. They don’t have to attend allows them to stay away.",
+        "aliases": [
+          "don't have to",
+          "doesn't have to",
+          "didn't have to",
+          "do not have to"
+        ],
+        "related": [
+          "modals/must#prohibition",
+          "modals/need"
+        ],
+        "lesson": "obligation"
+      }
+    ]
+  },
+  {
+    "id": "be-able-to",
+    "word": "be able to",
+    "senses": [
+      {
+        "id": "ability-across-tenses",
+        "label": "Ability across tenses",
+        "groups": [
+          "Ability"
+        ],
+        "form": "be able to + base verb",
+        "definition": "Express capability where can cannot combine with another auxiliary, or describe success in a specific past situation.",
+        "examples": [
+          "After the repair we will be able to reopen.",
+          "Despite the fog, the pilot was able to land safely."
+        ],
+        "note": "General past ability readily takes could. Was able to in the second example supports an accomplished reading.",
+        "lesson": "obligation"
+      }
+    ]
+  },
+  {
+    "id": "be-allowed-to",
+    "word": "be allowed to",
+    "senses": [
+      {
+        "id": "permission-across-tenses",
+        "label": "Permission across tenses",
+        "groups": [
+          "Permission"
+        ],
+        "form": "be allowed to + base verb",
+        "definition": "Report permission given by a rule or another person. Tense belongs to be.",
+        "examples": [
+          "From Monday staff will be allowed to work remotely.",
+          "We weren't allowed to take pictures in the gallery."
+        ],
+        "note": "Being able describes capacity. A camera may work perfectly where its owner is not allowed to use it.",
+        "lesson": "obligation"
+      }
+    ]
+  }
+]

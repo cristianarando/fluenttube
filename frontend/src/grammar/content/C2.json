@@ -1,0 +1,805 @@
+[
+  {
+    "id": "negation-scope",
+    "title": "The scope of negation",
+    "family": "Discourse",
+    "aliases": [
+      "scope of negation",
+      "not all",
+      "agree not to",
+      "negative raising",
+      "negative scope"
+    ],
+    "intro": "A negative operates over part of a proposition. Moving it from a reporting or decision verb into its complement can change what an organisation is recorded as having done. Determine exactly which proposition the speaker denies before paraphrasing it.",
+    "form": "Did not [agree to act] · agreed [not to act] · not [every member agreed]",
+    "pairs": [
+      {
+        "first": "The board didn't agree to publish the findings.",
+        "second": "The board agreed not to publish the findings.",
+        "comment": "The first excludes an agreement to publish. Members could have deferred the decision, disagreed or explicitly voted against publication. The second specifically records an agreement to withhold the findings."
+      },
+      {
+        "first": "Not every member supported the motion.",
+        "second": "Every member opposed the motion.",
+        "comment": "The first requires at least one non-supporter and is compatible with widespread support or abstention. The second ascribes opposition to every member. Even non-support and opposition differ."
+      },
+      {
+        "first": "“The chair reported that the panel had not voted to release the file.”",
+        "second": "“The draft minutes say the panel voted to withhold it.”",
+        "comment": "The minutes introduce a positive act of decision. Ask for the motion and voting record before accepting the rewrite. In the absence of a vote, the narrower formulation preserves the chair's evidence."
+      }
+    ],
+    "detail": "With verbs such as think, “I don't think it will pass” is often understood as a cautious negative prediction. It can still convey a different degree of commitment from “I'm certain it won't pass”. Examine [[focus-position#comparison~focus placement]] when only and not occur together.",
+    "diagram": {
+      "steps": [
+        "No agreement [to publish]",
+        "Decision remains open",
+        "Agreement [to withhold] requires evidence"
+      ],
+      "caption": "Put brackets around what not denies. Then describe a situation in which one sentence is true and the other false."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/negation-of-think-believe-suppose-hope"
+    },
+    "notes": [
+      "A record of silence and a record of refusal support different inferences. “No member agreed to release the report” allows silence or absence. “Every member refused to release it” represents each person as actively rejecting release.",
+      "A revealing counterexample is an adjourned meeting. If the board deferred the question without voting, the first sentence about publication is true, while the second is false. One such case is enough to disprove equivalence.",
+      "Speech can use stress to signal a narrower correction, as in “They didn’t agree to publish it TODAY”. In edited minutes, put the correction into words when the intended time matters."
+    ]
+  },
+  {
+    "id": "focus-position",
+    "title": "Focus, only and competing readings",
+    "family": "Discourse",
+    "aliases": [
+      "only even also",
+      "focus adverb",
+      "even if",
+      "scope of only"
+    ],
+    "intro": "A focus-sensitive expression evokes alternatives. Only excludes some of them, even marks an alternative as unexpectedly included, and also adds one. Position provides clues, but spoken stress and the surrounding question can select a focus within the same string.",
+    "form": "Only + focused constituent · subject + only + verb phrase · even + unexpected alternative",
+    "pairs": [
+      {
+        "first": "Only Maya reviewed the estimate.",
+        "second": "Maya reviewed only the estimate.",
+        "comment": "The first excludes other reviewers in the relevant group. The second excludes other items from Maya's review. Neither sentence tells us how thoroughly she worked."
+      },
+      {
+        "first": "Even the trainee spotted the flaw.",
+        "second": "The trainee even spotted the flaw.",
+        "comment": "The first marks the trainee as an unexpected observer. The second can mark detection as an unexpected addition to what the trainee did. It need not express surprise at the person."
+      },
+      {
+        "first": "“The inspector only checked the west wing.”",
+        "second": "“For clarity, the minutes specify that she checked the west wing alone and carried out no repairs there.”",
+        "comment": "The original can prompt questions about the place or the limited nature of the action. The expansion makes both restrictions explicit, which is justified only if both are supported by evidence."
+      }
+    ],
+    "detail": "In speech a stressed word can help resolve the intended alternatives. In a contract readers have no access to the original intonation. Place the restriction by its intended constituent and paraphrase it. See [[negation-scope#context~scope in decision records]].",
+    "diagram": {
+      "steps": [
+        "Possible reviewers",
+        "Possible actions",
+        "Possible objects"
+      ],
+      "caption": "Ask which alternatives only is intended to eliminate."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/word-order-only"
+    }
+  },
+  {
+    "id": "attachment",
+    "title": "Structural ambiguity and attachment",
+    "family": "Clauses",
+    "aliases": [
+      "ambiguous modifier",
+      "attachment",
+      "with a telescope",
+      "relative antecedent"
+    ],
+    "intro": "A modifier may attach to more than one phrase. The competing interpretations can both be grammatical. A technical writer must decide who performed an action, which item bears a property and how far a restriction extends.",
+    "form": "Main phrase + modifier with competing hosts → place the modifier beside its intended host or expand it into a clause",
+    "pairs": [
+      {
+        "first": "The inspector photographed the worker with a drone.",
+        "second": "Using a drone, the inspector photographed the worker.",
+        "comment": "The first can describe the equipment used or a worker accompanied by a drone. The rewrite selects the instrument reading. For the other, identify “the worker who was carrying a drone”."
+      },
+      {
+        "first": "We need a copy of the contract signed on Tuesday.",
+        "second": "We need a signed copy of the contract that both directors approved on Tuesday.",
+        "comment": "In the first, readers may wonder whether the signing identifies the contract or describes the copy required. The second separates the status of the copy from the event identifying the contract, while changing the claim from signing to approval."
+      },
+      {
+        "first": "“Managers will interview applicants with interpreters.”",
+        "second": "“Applicants who need interpreters will be interviewed with a qualified interpreter present.”",
+        "comment": "The revision specifies a qualifying group and a procedure. Neither requirement follows automatically from the original. Confirm the policy before choosing the clearer wording."
+      }
+    ],
+    "detail": "Read the ambiguous phrase with two different bracketings and write a factual paraphrase of each. Grammatical repair sometimes requires an operational decision that the editor has no authority to make. Compare [[dense-prose#context~unpacking compressed instructions]].",
+    "diagram": {
+      "steps": [
+        "Candidate host A",
+        "Shared modifier",
+        "Candidate host B"
+      ],
+      "caption": "Move the modifier to each candidate in turn and listen for a change in truth conditions."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/noun-phrases-dependent-words"
+    }
+  },
+  {
+    "id": "modal-calibration",
+    "title": "Probability, necessity and strength of evidence",
+    "family": "Modality",
+    "aliases": [
+      "epistemic",
+      "deontic",
+      "may well",
+      "cannot rule out",
+      "must necessarily"
+    ],
+    "intro": "The same modal can evaluate evidence or impose a rule. Even within an evidential reading, possibility, probability and practical certainty are different commitments. A careful reformulation preserves who is entitled to conclude what from which facts.",
+    "form": "May/might + proposition · must + inferred conclusion · evidence cannot rule out + possibility",
+    "pairs": [
+      {
+        "first": "The seal must have failed.",
+        "second": "The seal may have failed.",
+        "comment": "The first treats failure as a compelling explanation. The second admits it as a possibility. Neither sentence alone establishes that someone observed a failure."
+      },
+      {
+        "first": "The unit must be isolated before testing.",
+        "second": "The unit must be isolated already, judging by the indicator.",
+        "comment": "The first usually imposes a safety requirement. The second draws an inference from a visible sign. The same surface construction has different consequences for a technician."
+      },
+      {
+        "first": "“The measurements are compatible with contamination, but the control was missing.”",
+        "second": "“The report can acknowledge contamination as a possibility. Calling it the most likely cause would require comparative evidence.”",
+        "comment": "Compatibility does not rank competing explanations. This distinction matters when turning cautious academic language into a shorter executive summary."
+      }
+    ],
+    "detail": "“May well” often signals that a possibility is worth taking seriously. It supplies no fixed probability. Preserve the source of the judgement and compare [[evidential-stance#context~attribution and inference]] when condensing a passage.",
+    "diagram": {
+      "steps": [
+        "What is possible?",
+        "What evidence favours it?",
+        "What can be asserted?"
+      ],
+      "caption": "Ask what additional evidence a stronger modal would require."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/modality-meanings-and-uses"
+    }
+  },
+  {
+    "id": "counterfactual-time",
+    "title": "Counterfactual time across an argument",
+    "family": "Modality",
+    "aliases": [
+      "unreal past",
+      "but for",
+      "otherwise",
+      "would have been",
+      "counterfactual"
+    ],
+    "intro": "A counterfactual argument maintains two histories, the actual sequence and an alternative one. Context can keep an earlier condition active across several sentences even after the if-clause disappears. Each consequent still needs its own time and level of certainty.",
+    "form": "But for + condition / had + subject + participle … · otherwise + alternative consequence",
+    "pairs": [
+      {
+        "first": "Without the extension, we would have missed yesterday's deadline.",
+        "second": "Without the extension, we would now be in breach.",
+        "comment": "One consequence is a missed past event. The other is a current legal position. The same actual extension can avert both."
+      },
+      {
+        "first": "Had we checked the valve, we might have found the leak.",
+        "second": "Had we checked the valve, we would have found the leak.",
+        "comment": "The counterfactual inspection is shared. Might leaves detection uncertain. Would asserts a stronger connection that technical evidence must support."
+      },
+      {
+        "first": "“The engineer intervened at noon. Otherwise the chamber might have flooded overnight.”",
+        "second": "“In that event, today's inspection would have been impossible.”",
+        "comment": "In that event refers to the imagined flood. The impossibility is conditional on flooding and need not imply that flooding itself was certain."
+      }
+    ],
+    "detail": "Do not infer actual negligence from a hypothetical alone. “Even if we had acted sooner, the damage might still have occurred” explicitly leaves competing histories available. Review [[mixed-conditionals#comparison~condition and result times]].",
+    "diagram": {
+      "steps": [
+        "Actual intervention",
+        "Imagined absence",
+        "Consequences at different dates"
+      ],
+      "caption": "Keep two timelines and mark which claims depend on each other."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/conditionals-if"
+    },
+    "notes": [
+      "Beware of reading hindsight as foresight. “They could have cancelled” describes an available option under a particular reading. “They knew they could cancel” adds knowledge that the first account need not establish."
+    ]
+  },
+  {
+    "id": "marked-order",
+    "title": "Marked order and rhetorical effect",
+    "family": "Discourse",
+    "aliases": [
+      "rhetorical inversion",
+      "rhetorical focus",
+      "anticipatory emphasis",
+      "literary inversion"
+    ],
+    "intro": "Marked word order earns its place when readers can recognise the alternative order and understand why a constituent has been moved. It can dramatise a discovery, correct a mistaken allocation of blame or place a heavy new idea where readers can absorb it.",
+    "form": "Neutral clause → identify the assumed question → front, cleft or postpone the relevant constituent",
+    "pairs": [
+      {
+        "first": "A second signature was missing.",
+        "second": "Missing, too, was a second signature.",
+        "comment": "The second works after an earlier omission and builds a parallel series. In isolation, too leaves the reader searching for a missing connection."
+      },
+      {
+        "first": "We object to the timetable, not the inspection.",
+        "second": "It is the timetable that we object to.",
+        "comment": "The first makes both alternatives explicit. The cleft fits a context where the listener already suspects opposition to the inspection and needs a targeted correction."
+      },
+      {
+        "first": "“Beyond the locked gate stood a row of empty ambulances.”",
+        "second": "“A row of empty ambulances stood beyond the locked gate.”",
+        "comment": "The first leads the reader through a place before revealing what occupies it. The second starts with the vehicles and locates them. Both may work in narrative, while a dispatch note might favour immediate identification."
+      }
+    ],
+    "detail": "Before adding inversion to an exam essay, identify the preceding sentence that motivates it. A string of marked openings can obscure the argument. See [[negative-inversion#form~negative inversion]] and [[clefts#comparison~cleft focus]] for the underlying constructions.",
+    "diagram": {
+      "steps": [
+        "What is already in view?",
+        "What is being corrected or revealed?",
+        "Give that material prominence"
+      ],
+      "caption": "Read the preceding sentence aloud before choosing the order."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/word-order-and-focus_2"
+    }
+  },
+  {
+    "id": "passage-time",
+    "title": "Tense and aspect across a passage",
+    "family": "Time",
+    "aliases": [
+      "narrative now",
+      "historic present",
+      "tense consistency",
+      "reported chronology"
+    ],
+    "intro": "Consistency of tense means a recoverable relationship between viewpoints. A report may legitimately move from a past event to a present implication or from a witness's past expectation to the writer's later knowledge. The reader needs a signal for each move.",
+    "form": "Past event → time inside the account → writer's present assessment",
+    "pairs": [
+      {
+        "first": "The valve failed twice in May. It now operates normally.",
+        "second": "The valve has failed twice since May. It is under review.",
+        "comment": "The first closes the fault history at a stated past period and describes recovery. The second counts failures across a period extending to the present review."
+      },
+      {
+        "first": "In 2018 the company expected demand to fall. Demand would later double.",
+        "second": "In 2018 the company expected demand to fall. Demand had already doubled.",
+        "comment": "The second sentence can look forward with hindsight or backward from 2018. These alternatives support quite different evaluations of the earlier forecast."
+      },
+      {
+        "first": "“The crew were inspecting the bridge when the alarm sounded. They had completed only the west span.”",
+        "second": "“The remaining spans are still closed, and the authority will publish an update tomorrow.”",
+        "comment": "The first pair establishes background, interruption and prior completion. Still and tomorrow make the change to the reporting present explicit in the second pair."
+      }
+    ],
+    "detail": "The historic present can add immediacy to narrative, but an unmarked shift in an incident log may confuse the date of an observation. Distinguish a deliberate change of viewpoint from accidental tense drift. See [[future-in-past#context~looking forward inside a past narrative]].",
+    "diagram": {
+      "steps": [
+        "Story time",
+        "Report time",
+        "Consequence now"
+      ],
+      "caption": "Mark each paragraph's “now” and attach every perfect form to a reference point."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/future-in-the-past"
+    }
+  },
+  {
+    "id": "end-weight",
+    "title": "End weight and the flow of information",
+    "family": "Discourse",
+    "aliases": [
+      "extraposition",
+      "dummy it",
+      "end weight",
+      "given new",
+      "heavy subject"
+    ],
+    "intro": "English readers often benefit from a short, identifiable subject followed by heavier new information. Extraposition uses introductory it to delay a clause. The choice can shift emphasis, affect tone and help link one sentence to the next.",
+    "form": "That + long clause + evaluation · it + evaluation + that-clause · known topic first + heavy phrase later",
+    "pairs": [
+      {
+        "first": "That both suppliers withdrew within hours was unexpected.",
+        "second": "It was unexpected that both suppliers withdrew within hours.",
+        "comment": "The first takes the withdrawals as the topic to evaluate. The second delivers the evaluation early and postpones the more elaborate content."
+      },
+      {
+        "first": "The delay created a problem that nobody had anticipated.",
+        "second": "What nobody had anticipated was the cost of the delay.",
+        "comment": "The first introduces a new problem while continuing the topic of delay. The second builds a focus slot and identifies cost as the unexpected dimension."
+      },
+      {
+        "first": "“Both suppliers withdrew on Friday. That they did so within minutes of each other deserves investigation.”",
+        "second": "“It remains unclear whether the two withdrawals were connected.”",
+        "comment": "The fronted clause picks up a known event and narrows attention to timing. Extraposition then introduces an unresolved question without hiding the degree of uncertainty."
+      }
+    ],
+    "detail": "Avoid moving material merely because it is long. A technical phrase repeated from a heading can be cognitively light for that audience. See [[fronting#context~fronting and end focus]] for the relationship between sentence design and context.",
+    "diagram": {
+      "steps": [
+        "Shared event",
+        "Short evaluation",
+        "Heavy or newly specified detail"
+      ],
+      "caption": "Judge weight by familiarity as well as word count."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/dummy-subjects"
+    }
+  },
+  {
+    "id": "agency",
+    "title": "Agency, responsibility and passive choices",
+    "family": "Discourse",
+    "aliases": [
+      "agentless passive",
+      "responsibility",
+      "institutional voice",
+      "by phrase"
+    ],
+    "intro": "Active and passive clauses distribute attention differently. Suppressing an agent can be appropriate when the process matters or the actor is genuinely unknown. It can mislead when a decision turns on who initiated, authorised or performed the action.",
+    "form": "Actor + action + affected entity · affected entity + passive (+ by actor) · event noun (+ actor)",
+    "pairs": [
+      {
+        "first": "The contractor removed the barrier.",
+        "second": "The barrier was removed before inspection.",
+        "comment": "The passive preserves the removal and adds timing, yet drops the contractor's identity. It would be inadequate if the incident report must establish responsibility."
+      },
+      {
+        "first": "We regret that your payment was delayed.",
+        "second": "We delayed your payment while we verified the account details.",
+        "comment": "The first acknowledges a consequence. The second identifies the responsible organisation and explains the procedure. Neither wording by itself establishes a legal admission."
+      },
+      {
+        "first": "“The test records three changes to the safety setting. No operator ID was logged.”",
+        "second": "“The setting was changed three times. The records do not establish who changed it.”",
+        "comment": "An agentless passive accurately represents the evidential gap. Naming a likely individual in the active voice would introduce a claim unsupported by the records."
+      }
+    ],
+    "detail": "To review minutes, mark who proposed, who approved and who acted. A single noun such as implementation can merge all three roles. See [[nominalisation#comparison~nominalisation]] and [[report-register#context~decisions in minutes]].",
+    "diagram": {
+      "steps": [
+        "Actor",
+        "Authorising decision",
+        "Affected party"
+      ],
+      "caption": "Decide which participant a reader needs in order to act responsibly."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/passives-with-and-without-an-agent"
+    }
+  },
+  {
+    "id": "dense-prose",
+    "title": "Unpacking dense noun phrases",
+    "family": "Nouns",
+    "aliases": [
+      "noun stack",
+      "prepositional attachment",
+      "nominal style",
+      "technical prose"
+    ],
+    "intro": "A technical noun phrase can package several relationships without stating any of them explicitly. Readers must infer whether one noun names an agent, a purpose, a location, a material or a standard. Expansion can reveal competing readings that fluent readers had silently resolved in different ways.",
+    "form": "Find the head → expand each modifier into a clause or prepositional phrase → restore the order of events",
+    "pairs": [
+      {
+        "first": "The council issued a school transport safety review.",
+        "second": "The council issued a review of safety on school transport.",
+        "comment": "The expansion identifies review as the document and safety as its subject. If the review concerned the safety programme rather than transport itself, a different expansion is needed."
+      },
+      {
+        "first": "The revised supplier inspection schedule was circulated.",
+        "second": "The schedule for inspecting suppliers was revised and circulated.",
+        "comment": "The second chooses the inspection-of-suppliers reading. The original could also refer to a schedule supplied by an inspector or to inspections carried out by suppliers."
+      },
+      {
+        "first": "“Approve the emergency pump replacement order.”",
+        "second": "“Approve the order to replace the emergency pump.”",
+        "comment": "This chooses emergency pump as a unit. If the pump is ordinary but the order urgent, write “Approve the urgent order for a replacement pump.” The urgency attaches to a different operational decision."
+      }
+    ],
+    "detail": "Keep established technical terms such as heat pump intact when unpacking. An expansion should protect the domain concept while exposing the relationships around it. Compare [[attachment#comparison~modifier attachment]].",
+    "diagram": {
+      "steps": [
+        "Head noun",
+        "Technical unit",
+        "Relationship between units"
+      ],
+      "caption": "Ask “who does what to what?” before putting the nouns back together."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/noun-phrases-order"
+    }
+  },
+  {
+    "id": "reference-chains",
+    "title": "Reference across sentences and paragraphs",
+    "family": "Discourse",
+    "aliases": [
+      "antecedent",
+      "anaphora",
+      "this finding",
+      "former latter",
+      "demonstrative reference"
+    ],
+    "intro": "Pronouns, determiners and summarising nouns carry a reader from one claim to the next. A reference can point to an entity, an event, an entire proposition or an inference. Ambiguity grows when several candidates share number or fit the same description.",
+    "form": "Pronoun + recoverable antecedent · this/that + summarising noun · repeat a key term to reset the reference",
+    "pairs": [
+      {
+        "first": "The council rejected the appeal after the hearing. This surprised residents.",
+        "second": "The council rejected the appeal after the hearing. This timing surprised residents.",
+        "comment": "Bare this can refer to the rejection or the whole event. Timing chooses one aspect. A summary noun interprets the preceding statement as well as pointing back to it."
+      },
+      {
+        "first": "The regulator told the supplier that it had missed the deadline.",
+        "second": "According to the regulator, the supplier had missed the deadline.",
+        "comment": "The second removes an ambiguous it but also shifts from a report of communication to an attribution. If the act of notification matters, retain it explicitly."
+      },
+      {
+        "first": "“The pilot reduced waiting times, although three clinics withdrew before June.”",
+        "second": "“Those withdrawals limit the comparison. The reduction remains relevant to the participating clinics.”",
+        "comment": "Repeating the two concepts keeps a caveat attached to the right finding. A single “this limits its value” would leave readers resolving two references at once."
+      }
+    ],
+    "detail": "“The former” and “the latter” work only if the alternatives are easily retrievable. In a long paragraph, repeating a short noun often reduces effort. Follow [[cohesion#context~paragraph cohesion]] for the surrounding argument.",
+    "diagram": {
+      "steps": [
+        "Antecedent A",
+        "Intervening idea B",
+        "Name the intended referent"
+      ],
+      "caption": "Replace this with this plus a precise noun and check what you have asserted."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/it-this-and-that-in-paragraphs"
+    }
+  },
+  {
+    "id": "spoken-ellipsis",
+    "title": "Spoken ellipsis, headers and tails",
+    "family": "Discourse",
+    "aliases": [
+      "left dislocation",
+      "right dislocation",
+      "conversational grammar",
+      "tails",
+      "headers"
+    ],
+    "intro": "Spontaneous speakers organise information while monitoring a listener's attention. They may introduce a topic before building the clause, add a clarifying noun at the end or leave predictable opening words unspoken. These patterns can be effective in conversation and too dependent on shared context for a formal record.",
+    "form": "Topic, pronoun + clause · clause + clarifying tail · recoverable initial material omitted",
+    "pairs": [
+      {
+        "first": "That new timetable, I still can't make sense of it.",
+        "second": "I still can't make sense of the new timetable.",
+        "comment": "The header offers a topic before the speaker commits to the rest of the sentence. The neutral version folds the topic back into the object slot."
+      },
+      {
+        "first": "It's a tricky one, that last clause.",
+        "second": "That last clause is tricky.",
+        "comment": "The tail identifies or reconfirms the referent after the evaluation. In writing the subject usually needs identifying earlier."
+      },
+      {
+        "first": "“Coming to the briefing?” “Might do. Depends when the train gets in.”",
+        "second": "“Maya said that her attendance would depend on the train's arrival time.”",
+        "comment": "The exchange relies on recoverable subjects and auxiliaries. The minutes reconstruct the proposition and its condition. They should retain the speaker's uncertainty."
+      }
+    ],
+    "detail": "Spoken informality is compatible with precision when participants share the referents. In an IELTS interview, a genuinely conversational response can be appropriate. In a written account, restore the material a new reader needs. See [[ellipsis#comparison~substitution and ellipsis]].",
+    "diagram": {
+      "steps": [
+        "Shared context",
+        "Economical utterance",
+        "Listener recovers the gap"
+      ],
+      "caption": "Add the omitted words for an absent reader and check that the meaning survives."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/headers-and-tails"
+    }
+  },
+  {
+    "id": "authority",
+    "title": "Rules, discretion and sources of obligation",
+    "family": "Modality",
+    "aliases": [
+      "deontic",
+      "shall may must",
+      "permission",
+      "recommendation",
+      "discretion"
+    ],
+    "intro": "Professional instructions distinguish duty, permission, advice and organisational control. A modal can also be read as a prediction or description if the source of authority is unclear. Name the person who can decide and the action that is regulated.",
+    "form": "Must + duty · may + discretion · should + recommendation · is required to + obligation",
+    "pairs": [
+      {
+        "first": "The panel may request further evidence.",
+        "second": "The panel must request further evidence.",
+        "comment": "The first allows the panel to choose. The second removes that discretion. Replacing one with the other changes the policy."
+      },
+      {
+        "first": "Applicants need not attend in person.",
+        "second": "Applicants must not attend in person.",
+        "comment": "Removing a requirement leaves in-person attendance possible unless another rule forbids it. A prohibition excludes it. This difference matters in accessibility guidance."
+      },
+      {
+        "first": "“The technician should notify reception if an alarm sounds.”",
+        "second": "“The procedure requires the technician to notify reception whenever an alarm sounds.”",
+        "comment": "The revision strengthens advice into an obligation and clarifies the trigger. Use it only if the authorised procedure actually imposes that duty."
+      }
+    ],
+    "detail": "Shall has specialised uses in some drafting traditions and other uses in ordinary British English. An editor should confirm the intended policy before modernising it. For everyday contrasts, revisit [[obligation#comparison~recommendation and prohibition]].",
+    "diagram": {
+      "steps": [
+        "Who has authority?",
+        "Who has discretion?",
+        "What precisely is required?"
+      ],
+      "caption": "Reverse the modal and test whether someone would lose an option."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/modality-meanings-and-uses"
+    }
+  },
+  {
+    "id": "register-variation",
+    "title": "Formal, conversational and literary grammar",
+    "family": "Discourse",
+    "aliases": [
+      "register",
+      "genre",
+      "literary style",
+      "conversational style",
+      "formality"
+    ],
+    "intro": "Register is a relationship between linguistic choices, audience and purpose. A passive, contraction or inversion has no fixed quality score. The same writer can use different structures to make a report auditable, reassure a colleague or control when a reader discovers a detail.",
+    "form": "Choose the reader's task → preserve the claim → adjust information order, attribution and explicitness",
+    "pairs": [
+      {
+        "first": "We haven't ruled out a fault in the sensor.",
+        "second": "A sensor fault remains a possible explanation.",
+        "comment": "The second foregrounds the technical possibility. The first also identifies who is evaluating it. Both can be appropriate in a professional exchange."
+      },
+      {
+        "first": "Beside the harbour stood a single unlit house.",
+        "second": "A single unlit house stood beside the harbour.",
+        "comment": "The first delays the discovery to the end of the clause. The second identifies the object first. Literary framing can guide attention without changing the scene."
+      },
+      {
+        "first": "“Could you let me know when the report is ready?”",
+        "second": "“Please notify the panel when the report is ready for publication.”",
+        "comment": "The second names the audience and narrows the relevant stage to publication readiness. Those details change the instruction as well as its tone. Check the brief before calling the two equivalent."
+      }
+    ],
+    "detail": "For a Cambridge proposal, make the recommendation and its basis easy to locate. For an IELTS spoken answer, choose a structure that lets a listener follow your meaning on first hearing. See [[report-register#context~professional purposes]] for a comparison of genres.",
+    "diagram": {
+      "steps": [
+        "Audience",
+        "Decision or experience the reader needs",
+        "Grammatical choice"
+      ],
+      "caption": "Judge the sentence by what its reader can do with it."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/formal-and-informal-language"
+    },
+    "notes": [
+      "Cambridge writing. In a proposal addressed to a committee, “We recommend retaining the evening service” immediately identifies the requested decision. “Might it not be desirable to consider retention?” adds distance and may make the recommendation harder to act on."
+    ]
+  },
+  {
+    "id": "equivalence",
+    "title": "Reformulating without changing the claim",
+    "family": "Discourse",
+    "aliases": [
+      "Cambridge transformation",
+      "paraphrase",
+      "entailment",
+      "key word transformations"
+    ],
+    "intro": "Two sentences can sound almost interchangeable while committing their speakers to different facts. When reformulating, preserve participants, time, polarity, modality, quantities and any presupposition needed for the new form. A polished paraphrase can still be substantively wrong.",
+    "form": "Original proposition → expand implied material → compare its commitments with the reformulation",
+    "pairs": [
+      {
+        "first": "The last time I spoke to Jo was in May.",
+        "second": "I haven't spoken to Jo since May.",
+        "comment": "Both typically locate the end of contact around May. The first explicitly establishes a conversation in May. If that event matters, retain it rather than relying entirely on the implication."
+      },
+      {
+        "first": "We were under no obligation to register.",
+        "second": "We needn't have registered.",
+        "comment": "Only the second normally presents registration as having taken place. “We didn't have to register” preserves the original uncertainty about what we actually did."
+      },
+      {
+        "first": "“They postponed the launch because the permit was late.”",
+        "second": "“Had the permit arrived on time, the launch would have gone ahead.”",
+        "comment": "The second asserts a stronger counterfactual. The first gives a reason for delay but does not exclude another obstacle that would have caused postponement anyway."
+      }
+    ],
+    "detail": "For Cambridge Reading and Use of English, a worked transformation should explain why the chosen complement, tense or modal preserves meaning. For professional editing, use a counterexample: imagine a situation in which one sentence is true and the other false. Compare [[past-necessity#comparison~needn't have]].",
+    "diagram": {
+      "steps": [
+        "Participants and time",
+        "Polarity and modality",
+        "Test a counterexample"
+      ],
+      "caption": "A matching topic and a familiar synonym are insufficient evidence of equivalence."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/need"
+    },
+    "notes": [
+      "Cambridge example. “The team started checking the figures at nine and is still doing so” supports “The team has been checking the figures since nine”. “The team has checked the figures” would more readily report a result and drop the claim of continued activity."
+    ]
+  },
+  {
+    "id": "article-perspective",
+    "title": "Generic reference and changing perspective",
+    "family": "Nouns",
+    "aliases": [
+      "generic reference",
+      "generic the",
+      "zero article",
+      "a tiger",
+      "the tiger"
+    ],
+    "intro": "English can generalise through a bare plural, a representative singular or a conventional definite singular. These construals are not freely interchangeable. Some predicates describe individual members while others concern an entire species, invention or institution.",
+    "form": "Bare plural for a class · a/an + representative member · the + conventional kind or identifiable group",
+    "pairs": [
+      {
+        "first": "Owls hunt at night.",
+        "second": "An owl can turn its head a long way.",
+        "comment": "The first offers a generalisation over the class. The second uses one representative member to illustrate an individual capacity. Neither requires every owl to behave identically at all times."
+      },
+      {
+        "first": "The dodo is extinct.",
+        "second": "A dodo is extinct.",
+        "comment": "Extinction applies naturally to a species. The representative indefinite is awkward for this reading because an individual bird can die without the species becoming extinct. The definite denotes the kind."
+      },
+      {
+        "first": "“The committee compared two large towns. Housing in both was expensive.”",
+        "second": "“The housing near the station was especially expensive.”",
+        "comment": "Bare housing discusses a broad category within an established setting. The identifies a delimited part of it. The switch narrows the evidence and the claim."
+      }
+    ],
+    "detail": "A definite plural can single out a group known to both parties, whereas a bare plural may still have contextually limited scope. In a survey report, specify the population when it matters. See [[articles#comparison~articles and shared reference]].",
+    "diagram": {
+      "steps": [
+        "Individual member",
+        "Representative example",
+        "Whole kind"
+      ],
+      "caption": "Test whether the predicate makes sense of one member or only of the class."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/a-an-and-the"
+    }
+  },
+  {
+    "id": "conditional-limits",
+    "title": "Conditions, exceptions and necessary limits",
+    "family": "Modality",
+    "aliases": [
+      "only if",
+      "unless",
+      "provided that",
+      "necessary sufficient",
+      "in case"
+    ],
+    "intro": "Conditions can state a sufficient trigger, a necessary condition or an exception to a general rule. The distinctions are decisive in procedures and eligibility statements. Reversing the direction of the implication can quietly promise an entitlement that the original never offered.",
+    "form": "If P, Q · Q only if P · unless P, Q · take action in case P",
+    "pairs": [
+      {
+        "first": "If the director signs, the payment is released.",
+        "second": "The payment is released only if the director signs.",
+        "comment": "The first presents a signature as sufficient in the stated procedure. The second requires a signature but allows further conditions. It does not guarantee release upon signature."
+      },
+      {
+        "first": "Take a spare key in case the door locks.",
+        "second": "Take a spare key if the door locks.",
+        "comment": "In case motivates a precaution before the possible event. If makes the action conditional on the event. For a locked door, the timing can change the usefulness of the instruction."
+      },
+      {
+        "first": "“Unless the licence is renewed, the service must stop.”",
+        "second": "“Renewal removes this particular obstacle. It does not by itself establish that the service may continue under every other rule.”",
+        "comment": "The second passage makes explicit what the exception leaves open. A rewrite promising uninterrupted service after renewal would overstate the policy."
+      }
+    ],
+    "detail": "Only if at the front can also trigger [[negative-inversion#comparison~restrictive inversion]], as in “Only if both directors sign may payment be released”. The direction of the necessary condition survives the word-order change.",
+    "diagram": {
+      "steps": [
+        "Payment released",
+        "Signature must exist",
+        "Other checks can still apply"
+      ],
+      "caption": "Draw an arrow and test it in reverse before treating the converse as a promise."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/conditionals-other-expressions-unless-should-as-long-as"
+    }
+  },
+  {
+    "id": "editing-precision",
+    "title": "Editing for precision across genres",
+    "family": "Discourse",
+    "aliases": [
+      "editorial precision",
+      "IELTS writing",
+      "Cambridge proficiency",
+      "clarity",
+      "concision"
+    ],
+    "intro": "Editing grammar at an advanced level means protecting meaning while changing how efficiently readers recover it. First identify what the writer knows, what remains open and what the audience must decide. Then choose the structure that makes those boundaries visible.",
+    "form": "Identify the intended claim → isolate one grammatical change → test the revised passage in context",
+    "pairs": [
+      {
+        "first": "Fewer than half of respondents objected.",
+        "second": "Most respondents supported the proposal.",
+        "comment": "The second sounds concise but treats silence or neutrality as support. A faithful rewrite retains opposition as the measured response unless affirmative support was recorded."
+      },
+      {
+        "first": "We anticipate that the scheme will reduce delays.",
+        "second": "The scheme will reduce delays.",
+        "comment": "Removing the reporting clause strengthens a forecast into a direct prediction in the author's voice. If the forecast belongs to a third party, preserve attribution explicitly."
+      },
+      {
+        "first": "“Four clinics returned figures. Three reported shorter waits, and one reported no change.”",
+        "second": "“Waiting times fell in three of the four reporting clinics.”",
+        "comment": "This shorter sentence keeps the denominator and restriction to reporting clinics. It cannot establish that the rollout caused the reductions or that non-reporting clinics improved."
+      }
+    ],
+    "detail": "In an IELTS discussion, check that concessions and causal claims match the evidence you present. In Cambridge professional genres, check whether a reader can distinguish observation, recommendation and decision. Compare [[comparison-data#context~data claims]], [[evidential-stance#comparison~evidential strength]] and [[equivalence#context~reformulation]].",
+    "diagram": {
+      "steps": [
+        "Evidence",
+        "Defensible claim",
+        "Reader's decision"
+      ],
+      "caption": "After editing, list what a reader is now entitled to conclude and compare it with the original."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/detached-impersonal-style"
+    },
+    "notes": [
+      "IELTS Academic example. “Sales rose after the price cut” reports a sequence. “Sales rose because prices were cut” adds causation. For a chart showing dates and sales alone, the first relationship is defensible.",
+      "Speaking example. “I used to commute, but I work from home now” marks the change explicitly. A longer answer can then explain its effect. Extra embedded clauses will only help if the listener can still follow where the time frame changes."
+    ]
+  }
+]

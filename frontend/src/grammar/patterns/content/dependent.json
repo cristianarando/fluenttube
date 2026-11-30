@@ -1,0 +1,383 @@
+[
+  {
+    "id": "apply",
+    "word": "apply",
+    "senses": [
+      {
+        "id": "recipient-and-opportunity",
+        "aliases": ["apply to", "apply for"],
+        "label": "Recipient and opportunity",
+        "groups": [
+          "Verbs"
+        ],
+        "form": "apply to + organisation + for + opportunity",
+        "definition": "Name the body receiving an application with to and the position, grant or benefit sought with for.",
+        "examples": [
+          "We applied to the council for a repair grant.",
+          "She applied for the night shift at the museum."
+        ],
+        "note": "Apply the coating to the panel is a different construction. The coating is a direct object instead of something being requested.",
+        "visual": "apply",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "rely-on",
+    "word": "rely on",
+    "senses": [
+      {
+        "id": "dependence",
+        "label": "Dependence",
+        "groups": [
+          "Verbs"
+        ],
+        "form": "rely on + person or thing (+ to-infinitive)",
+        "definition": "Identify the support or assumption needed for something else to work.",
+        "examples": [
+          "We rely on the caretaker to open the hall.",
+          "The forecast relies on last year's figures."
+        ],
+        "note": "Depend on is close. Rely can be followed by upon in formal prose; the object remains after the preposition.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "agree-with",
+    "word": "agree with",
+    "senses": [
+      {
+        "id": "sharing-a-view",
+        "label": "Sharing a view",
+        "groups": [
+          "Verbs"
+        ],
+        "form": "agree with + person or view",
+        "definition": "Identify someone whose view you share or the view itself.",
+        "examples": [
+          "I agree with the auditor on this point.",
+          "The chair agreed with the proposal in principle."
+        ],
+        "note": "Agree to a change accepts it. Agree on a date often identifies what participants jointly settle.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "agree-on",
+    "word": "agree on",
+    "senses": [
+      {
+        "id": "reaching-agreement-about-a-matter",
+        "label": "Reaching agreement about a matter",
+        "groups": [
+          "Verbs"
+        ],
+        "form": "agree on + issue or decision",
+        "definition": "State what people have settled together or are of one mind about.",
+        "examples": [
+          "The partners agreed on a price.",
+          "We agreed on the timetable before hiring the van."
+        ],
+        "note": "Agree with Jo identifies the person whose view is shared. Agree to pay identifies a commitment to act.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "apologise",
+    "word": "apologise",
+    "senses": [
+      {
+        "id": "person-and-reason",
+        "label": "Person and reason",
+        "groups": [
+          "Verbs"
+        ],
+        "aliases": ["apologise to", "apologise for"],
+        "form": "apologise to + person + for + noun or -ing",
+        "definition": "Use to for the recipient of an apology and for to specify what prompted it.",
+        "examples": [
+          "We apologised to the residents for the noise.",
+          "I apologised for sending the old timetable."
+        ],
+        "note": "Thank someone for something takes the person directly. Apologise normally keeps to before the recipient.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "provide",
+    "word": "provide",
+    "senses": [
+      {
+        "id": "recipient-and-resource",
+        "label": "Recipient and resource",
+        "groups": [
+          "Verbs"
+        ],
+        "form": "provide + person + with + resource / provide + resource + for + person",
+        "definition": "Two patterns present the same transfer with different starting points.",
+        "examples": [
+          "The trust provided the walkers with maps.",
+          "The trust provided maps for the walkers."
+        ],
+        "note": "Supply the walkers with maps works similarly. Avoid placing with before the recipient in this pattern.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "accuse-of",
+    "word": "accuse of",
+    "senses": [
+      {
+        "id": "alleged-conduct",
+        "label": "Alleged conduct",
+        "groups": [
+          "Verbs"
+        ],
+        "form": "accuse + person + of + noun or -ing",
+        "definition": "Identify the target and content of an accusation without asserting that it is true.",
+        "examples": [
+          "The passenger accused the operator of overcharging.",
+          "The report accuses two firms of concealing costs."
+        ],
+        "note": "Blame the delay on the operator assigns a cause. Accuse the operator of delaying the service reports an allegation.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "prevent-from",
+    "word": "prevent from",
+    "senses": [
+      {
+        "id": "blocked-action",
+        "label": "Blocked action",
+        "groups": [
+          "Verbs"
+        ],
+        "form": "prevent + person or thing + from + -ing",
+        "definition": "Identify the participant unable to perform the subsequent action.",
+        "examples": [
+          "The locked gate prevented us from entering.",
+          "A cover prevents dust from reaching the lens."
+        ],
+        "note": "Stop us from entering is close. Allow us to enter uses a to-infinitive and reverses the practical outcome.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "responsible",
+    "word": "responsible",
+    "senses": [
+      {
+        "id": "duty-or-accountability",
+        "label": "Duty or accountability",
+        "groups": [
+          "Adjectives"
+        ],
+        "form": "responsible for + work / responsible to + authority",
+        "definition": "For identifies the matter in someone's charge. To identifies the person or body to whom they answer.",
+        "examples": [
+          "The treasurer is responsible for the training budget.",
+          "She is responsible to the board for its use."
+        ],
+        "note": "Responsible for the leak can instead attribute a cause. In professional prose distinguish duty, accountability and blame.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "interested-in",
+    "word": "interested in",
+    "senses": [
+      {
+        "id": "interest-in-a-subject-or-activity",
+        "label": "Interest in a subject or activity",
+        "groups": [
+          "Adjectives"
+        ],
+        "form": "interested in + noun or -ing",
+        "definition": "Name something that attracts curiosity or participation.",
+        "examples": [
+          "The trustees are interested in restoring the archive.",
+          "I am interested in its early maps."
+        ],
+        "note": "Interested to hear the result often expresses a reaction to a specific piece of news. Interested in hearing more expresses an ongoing wish.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "good-at",
+    "word": "good at",
+    "senses": [
+      {
+        "id": "skill",
+        "label": "Skill",
+        "groups": [
+          "Adjectives"
+        ],
+        "form": "good at + task or -ing",
+        "definition": "Describe a person's ability in a particular activity.",
+        "examples": [
+          "Jo is good at spotting duplicate invoices.",
+          "The apprentices are good at working in pairs."
+        ],
+        "note": "Good for morale describes a beneficial effect. Good to visitors describes kind behaviour towards them.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "aware-of",
+    "word": "aware of",
+    "senses": [
+      {
+        "id": "knowledge-or-recognition",
+        "label": "Knowledge or recognition",
+        "groups": [
+          "Adjectives"
+        ],
+        "form": "aware of + noun / aware that + clause",
+        "definition": "State the matter that someone recognises or knows about.",
+        "examples": [
+          "The team was aware of the leak.",
+          "We were aware that the roof needed repairs."
+        ],
+        "note": "Beware of warns someone about a risk. Be aware of describes knowledge and does not establish action.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "similar-to",
+    "word": "similar to",
+    "senses": [
+      {
+        "id": "resemblance",
+        "label": "Resemblance",
+        "groups": [
+          "Adjectives"
+        ],
+        "form": "similar to + comparison point",
+        "definition": "Identify the person or thing used as the benchmark for resemblance.",
+        "examples": [
+          "The new seal is similar to the original.",
+          "This route is similar to the one we tested in May."
+        ],
+        "note": "The same as asserts identity in the relevant respect. Similar to leaves room for differences.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "objection-to",
+    "word": "objection to",
+    "senses": [
+      {
+        "id": "target-of-opposition",
+        "label": "Target of opposition",
+        "groups": [
+          "Nouns"
+        ],
+        "form": "objection to + noun or -ing",
+        "definition": "Name the proposal or action somebody opposes. To is a preposition here.",
+        "examples": [
+          "The panel raised an objection to the fee.",
+          "Our objection to moving the gate concerns access."
+        ],
+        "note": "An intention to move uses an infinitive. In an objection to moving, moving names the object of opposition.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "reason-for",
+    "word": "reason for",
+    "senses": [
+      {
+        "id": "thing-to-be-explained",
+        "label": "Thing to be explained",
+        "groups": [
+          "Nouns"
+        ],
+        "form": "reason for + noun or -ing / reason to + verb",
+        "definition": "For names the event requiring an explanation. An infinitive can supply grounds for an action or belief.",
+        "examples": [
+          "Nobody gave a reason for cancelling the visit.",
+          "We have reason to believe the figures are incomplete."
+        ],
+        "note": "A reason for the delay explains an event. A reason to delay gives grounds for choosing that action.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "effect-on",
+    "word": "effect on",
+    "senses": [
+      {
+        "id": "affected-participant",
+        "label": "Affected participant",
+        "groups": [
+          "Nouns"
+        ],
+        "form": "effect of + cause + on + affected thing",
+        "definition": "Use of for the proposed cause and on for what experiences its impact.",
+        "examples": [
+          "We measured the effect of lighting on sleep.",
+          "The closure had little effect on weekend bookings."
+        ],
+        "note": "Affect is normally a verb taking a direct object. The lighting affected sleep expresses the relationship without on.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "access-to",
+    "word": "access to",
+    "senses": [
+      {
+        "id": "resource-available",
+        "label": "Resource available",
+        "groups": [
+          "Nouns"
+        ],
+        "form": "access to + resource or place",
+        "definition": "Identify the place, information or service someone has the ability or permission to use.",
+        "examples": [
+          "The grant gives residents access to the archive.",
+          "Access to the upper floor is limited during repairs."
+        ],
+        "note": "As a verb, access the archive takes a direct object. As a noun, access to the archive keeps to.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  },
+  {
+    "id": "in-favour-of",
+    "word": "in favour of",
+    "senses": [
+      {
+        "id": "supporting-a-proposal",
+        "label": "Supporting a proposal",
+        "groups": [
+          "Prepositional phrases"
+        ],
+        "form": "in favour of + noun or -ing",
+        "definition": "State a preference or position on a proposed course of action.",
+        "examples": [
+          "Four members voted in favour of the change.",
+          "The owners are in favour of extending the lease."
+        ],
+        "note": "In favour with a person can mean enjoying their approval. In favour of a proposal identifies what you support.",
+        "lesson": "dependent-prepositions"
+      }
+    ]
+  }
+]

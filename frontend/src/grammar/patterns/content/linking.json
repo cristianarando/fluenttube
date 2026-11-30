@@ -1,0 +1,359 @@
+[
+  {
+    "id": "look",
+    "word": "look",
+    "senses": [
+      {
+        "id": "visual-impression",
+        "label": "Visual impression",
+        "groups": [
+          "Appearance"
+        ],
+        "form": "subject + look + adjective",
+        "definition": "Report how the subject appears to an observer. The adjective describes the subject.",
+        "examples": [
+          "The inspector looked tired after the night shift.",
+          "The figures look promising so far."
+        ],
+        "note": "She looked carefully at the seal describes how she inspected it. Carefully modifies the action; tired describes her.",
+        "related": [
+          "multi/look-at",
+          "linking/seem"
+        ],
+        "visual": "look",
+        "lesson": "stative-dynamic"
+      },
+      {
+        "id": "resemblance-or-apparent-situation",
+        "aliases": ["look like", "look as if"],
+        "label": "Resemblance or apparent situation",
+        "groups": [
+          "Appearance"
+        ],
+        "form": "look like + noun / look as if + clause",
+        "definition": "Use a noun phrase for resemblance or a clause to describe what appears to be happening.",
+        "examples": [
+          "The mark looks like rust.",
+          "It looks as if the seal has slipped."
+        ],
+        "note": "Looks rusty uses an adjective directly. Looks like rusty lacks the noun phrase normally required after like here.",
+        "lesson": "stative-dynamic"
+      }
+    ]
+  },
+  {
+    "id": "be",
+    "word": "be",
+    "senses": [
+      {
+        "id": "identity-or-property",
+        "label": "Identity or property",
+        "groups": [
+          "State"
+        ],
+        "form": "be + noun phrase / adjective",
+        "definition": "Identify a subject or ascribe a property to it. The complement describes or identifies the same participant.",
+        "examples": [
+          "Jo is the auditor.",
+          "The final figures are provisional."
+        ],
+        "note": "In Jo is auditing the file, is supports an ongoing action. In Jo is the auditor it links Jo and her role.",
+        "lesson": "stative-dynamic"
+      }
+    ]
+  },
+  {
+    "id": "remain",
+    "word": "remain",
+    "senses": [
+      {
+        "id": "continuing-state",
+        "label": "Continuing state",
+        "groups": [
+          "State"
+        ],
+        "form": "remain + adjective / noun phrase",
+        "definition": "A property continues despite the passage of time or a reason to expect change.",
+        "examples": [
+          "The route remains open during repairs.",
+          "Cost remains our main concern."
+        ],
+        "note": "Become open would describe a transition. Remain open highlights continuity.",
+        "lesson": "stative-dynamic"
+      }
+    ]
+  },
+  {
+    "id": "stay",
+    "word": "stay",
+    "senses": [
+      {
+        "id": "maintaining-a-condition",
+        "label": "Maintaining a condition",
+        "groups": [
+          "State"
+        ],
+        "form": "stay + adjective",
+        "definition": "A state continues, sometimes because someone deliberately maintains it.",
+        "examples": [
+          "The ward stayed quiet throughout the inspection.",
+          "Please stay seated until the vehicle stops."
+        ],
+        "note": "Stay at the hotel uses a location. Stay calm describes the subject's continuing state.",
+        "lesson": "stative-dynamic"
+      }
+    ]
+  },
+  {
+    "id": "seem",
+    "word": "seem",
+    "senses": [
+      {
+        "id": "judgement-from-evidence",
+        "label": "Judgement from evidence",
+        "groups": [
+          "Appearance"
+        ],
+        "form": "seem + adjective / to-infinitive",
+        "definition": "Present an assessment as the speaker's impression, leaving room for revision.",
+        "examples": [
+          "The route seems safe in daylight.",
+          "The contractor seems to have checked the figures."
+        ],
+        "note": "Look often suggests visible evidence. Seem can rest on a report or an inference.",
+        "lesson": "stative-dynamic"
+      }
+    ]
+  },
+  {
+    "id": "appear",
+    "word": "appear",
+    "senses": [
+      {
+        "id": "qualified-assessment",
+        "label": "Qualified assessment",
+        "groups": [
+          "Appearance"
+        ],
+        "form": "appear + adjective / to-infinitive",
+        "definition": "Report what the available evidence suggests. Common in formal reports separating an assessment from a finding.",
+        "examples": [
+          "The seal appears intact.",
+          "Two signatures appear to be missing."
+        ],
+        "note": "The witness appeared at noon reports arrival or attendance. Appeared tired links the witness to a description.",
+        "lesson": "stative-dynamic"
+      }
+    ]
+  },
+  {
+    "id": "sound",
+    "word": "sound",
+    "senses": [
+      {
+        "id": "impression-from-hearing-or-description",
+        "label": "Impression from hearing or description",
+        "groups": [
+          "Perception"
+        ],
+        "form": "sound + adjective / sound like + noun",
+        "definition": "Describe the impression an utterance, plan or noise gives the listener.",
+        "examples": [
+          "The pump sounds rough on startup.",
+          "Your proposed timetable sounds practical."
+        ],
+        "note": "The guard sounded the alarm takes an object and describes an action. It sounds loud describes the noise.",
+        "lesson": "stative-dynamic"
+      }
+    ]
+  },
+  {
+    "id": "feel",
+    "word": "feel",
+    "senses": [
+      {
+        "id": "sensation-or-personal-state",
+        "label": "Sensation or personal state",
+        "groups": [
+          "Perception"
+        ],
+        "form": "feel + adjective",
+        "definition": "Describe the subject's physical or emotional state, or how something seems to the touch.",
+        "examples": [
+          "The handle feels loose.",
+          "I feel uneasy about signing it today."
+        ],
+        "note": "She felt the handle carefully describes deliberate examination. Loose describes what the handle is like.",
+        "lesson": "stative-dynamic"
+      }
+    ]
+  },
+  {
+    "id": "smell",
+    "word": "smell",
+    "senses": [
+      {
+        "id": "odour-as-a-property",
+        "label": "Odour as a property",
+        "groups": [
+          "Perception"
+        ],
+        "form": "smell + adjective / smell of + noun",
+        "definition": "Attribute an odour to the subject. A noun after of identifies the substance suggested by the smell.",
+        "examples": [
+          "The cupboard smells damp.",
+          "The scarf smells of woodsmoke."
+        ],
+        "note": "The inspector smelled the sample describes an act of perception. In the sample smells sour, the sample has the property.",
+        "lesson": "stative-dynamic"
+      }
+    ]
+  },
+  {
+    "id": "taste",
+    "word": "taste",
+    "senses": [
+      {
+        "id": "flavour-as-a-property",
+        "label": "Flavour as a property",
+        "groups": [
+          "Perception"
+        ],
+        "form": "taste + adjective / taste of + noun",
+        "definition": "Describe a flavour by linking it to the item being tasted.",
+        "examples": [
+          "The soup tastes bitter.",
+          "This tea tastes of mint."
+        ],
+        "note": "The chef tasted the soup before service has an object. Bitter describes the soup, while cautiously would describe the chef's action.",
+        "lesson": "stative-dynamic"
+      }
+    ]
+  },
+  {
+    "id": "become",
+    "word": "become",
+    "senses": [
+      {
+        "id": "entering-a-state-or-role",
+        "label": "Entering a state or role",
+        "groups": [
+          "Change"
+        ],
+        "form": "become + adjective / noun phrase",
+        "definition": "Mark a change in quality, status or identity. The resulting complement can be a full role description.",
+        "examples": [
+          "She became the lead editor in March.",
+          "The pattern became clear after the second count."
+        ],
+        "note": "Get clear can have other readings. Become the editor works where get the editor typically means fetch that person.",
+        "lesson": "stative-dynamic"
+      }
+    ]
+  },
+  {
+    "id": "get",
+    "word": "get",
+    "senses": [
+      {
+        "id": "change-of-condition",
+        "label": "Change of condition",
+        "groups": [
+          "Change"
+        ],
+        "form": "get + adjective",
+        "definition": "Commonly describes movement into a state, especially in conversational English.",
+        "examples": [
+          "The room got cold after sunset.",
+          "The delay is getting expensive."
+        ],
+        "note": "Get the room ready introduces an object that is brought into a state. The room gets cold has the room as subject.",
+        "lesson": "stative-dynamic"
+      }
+    ]
+  },
+  {
+    "id": "grow",
+    "word": "grow",
+    "senses": [
+      {
+        "id": "gradual-development",
+        "label": "Gradual development",
+        "groups": [
+          "Change"
+        ],
+        "form": "grow + adjective",
+        "definition": "Present a quality as developing over time. It works particularly well with adjectives such as impatient, anxious or quiet.",
+        "examples": [
+          "The crowd grew impatient at the barrier.",
+          "We grew suspicious as the totals diverged."
+        ],
+        "note": "Become impatient can describe the change without the same gradual framing. Grow tomatoes takes a separate object.",
+        "lesson": "stative-dynamic"
+      }
+    ]
+  },
+  {
+    "id": "go",
+    "word": "go",
+    "senses": [
+      {
+        "id": "conventional-change-of-state",
+        "label": "Conventional change of state",
+        "groups": [
+          "Change"
+        ],
+        "form": "go + adjective",
+        "definition": "Some familiar combinations describe a change, often a deterioration or departure from the normal state.",
+        "examples": [
+          "The milk went sour overnight.",
+          "The hall went quiet when the chair stood up."
+        ],
+        "note": "Go wrong is conventional. Become wrong is rarely a natural account of a plan failing.",
+        "lesson": "stative-dynamic"
+      }
+    ]
+  },
+  {
+    "id": "turn",
+    "word": "turn",
+    "senses": [
+      {
+        "id": "change-in-quality-or-colour",
+        "label": "Change in quality or colour",
+        "groups": [
+          "Change"
+        ],
+        "form": "turn + adjective",
+        "definition": "Present a noticeable transition, especially a change of colour or a change such as hostile or cold.",
+        "examples": [
+          "The leaves turned red in October.",
+          "The discussion turned hostile after the vote."
+        ],
+        "note": "Turn the dial uses turn as an action verb. The dial turned red links the dial to a new colour.",
+        "lesson": "stative-dynamic"
+      }
+    ]
+  },
+  {
+    "id": "fall",
+    "word": "fall",
+    "senses": [
+      {
+        "id": "entering-a-conventional-state",
+        "label": "Entering a conventional state",
+        "groups": [
+          "Change"
+        ],
+        "form": "fall + asleep / silent / ill",
+        "definition": "A restricted group of adjectives describes entry into a state, often as something that happens to the subject.",
+        "examples": [
+          "The room fell silent as the verdict was read.",
+          "Two stewards fell ill during the journey."
+        ],
+        "note": "Stay silent maintains the state. Fall silent marks its onset. Learn the whole pairing because fall does not combine freely with every adjective.",
+        "lesson": "stative-dynamic"
+      }
+    ]
+  }
+]
