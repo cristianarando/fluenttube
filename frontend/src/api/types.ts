@@ -13,6 +13,7 @@ export interface SpeechHealthDTO {
 }
 
 export interface TutorHealthDTO {
+  state?: string;
   enabled: boolean;
   provider: string | null;
 }
@@ -53,6 +54,8 @@ export interface SegmentDTO {
 }
 
 export interface VideoSummaryDTO {
+  resume_position?: number | null;
+  has_thumbnail?: boolean;
   id: number;
   source_key: string;
   source_type?: 'local' | 'unavailable';
@@ -78,6 +81,7 @@ export interface JobErrorDTO {
 }
 
 export interface JobDTO {
+  title?: string | null;
   id: string;
   kind: JobKind;
   status: JobStatus;
@@ -116,6 +120,7 @@ export interface SessionCreateDTO {
 }
 
 export interface SessionResponseDTO {
+  previous_reference_text?: string | null;
   id: string;
   segment_id: number;
   hinted_display_indices: number[];
@@ -213,20 +218,11 @@ export interface ShadowingResultDTO {
   inference_time_ms?: number;
 }
 
-export interface ShadowingAttemptDTO {
-  evaluation_version?: string;
-  prosody?: ProsodyResult | null;
-
+export interface ShadowingAttemptDTO extends ShadowingResultDTO {
   id: number;
-  segment_id: number;
   job_id: string;
-  status: 'scored' | 'unscorable';
-  recognized_text: string;
-  word_match_score?: number | null;
-  timing_similarity_score?: number | null;
-  overall_score?: number | null;
-  alignment: ShadowingDisplayTokenAssessment[];
-  warning_codes: string[];
+  reference_text?: string;
+  current_transcript?: boolean;
   created_at: string;
 }
 
@@ -317,6 +313,8 @@ export interface VocabularyExplainResponseDTO {
 
 
 export interface AcousticFeatures {
+  energy_rms?: number[];
+  activity_window?: {start_seconds:number; end_seconds:number} | null;
   clipped_ratio?: number;
   rms_dbfs?: number;
   status: string;

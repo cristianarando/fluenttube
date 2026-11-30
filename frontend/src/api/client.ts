@@ -97,6 +97,20 @@ export const apiClient = {
     body.append('video_file', file);
     return request<IngestResponseDTO>('/videos/upload', { method: 'POST', body });
   },
+  downloadBackup: async (drafts:string|null, preferences:string|null) => {
+    const response = await fetch(API_BASE_URL+'/backup', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({drafts,preferences})});
+    if (!response.ok) {
+      const failure = await response.json().catch(()=>null);
+      throw new Error(failure?.error?.message || 'Could not create backup.');
+    }
+    return response.blob();
+  },
+  getThumbnailUrl: (id: number) => API_BASE_URL + '/videos/' + id + '/thumbnail',
+  getMistakes: (id: number) => request<{segment_ids: number[]}>('/videos/' + id + '/mistakes'),
+  correctTranscript: (id: number, previous_text: string, text: string) => request<VideoDetailDTO>('/segments/' + id + '/transcript', {
+    method: 'PATCH', body: JSON.stringify({previous_text, text}),
+  }),
+  discardImport: (id: string) => request<{discarded: boolean}>('/jobs/' + id, {method: 'DELETE'}),
   getVideoMediaUrl: (videoId: number): string => `${API_BASE_URL}/videos/${videoId}/media?playback=2`,
   getReferenceAudioUrl: (segmentId: number): string => `${API_BASE_URL}/segments/${segmentId}/reference-audio`,
   getHealth: (): Promise<HealthResponse> => request<HealthResponse>('/health'),
@@ -113,7 +127,7 @@ export const apiClient = {
       method: 'PATCH',
       body: JSON.stringify({ last_segment_id: lastSegmentId }),
     }),
-  createSession: (segmentId: number, data?: { client_request_id?: string }): Promise<import('./types').SessionResponseDTO> =>
+  createSession: (segmentId: number, data?: { client_request_id?: string; resume?: boolean }): Promise<import('./types').SessionResponseDTO> =>
     request<import('./types').SessionResponseDTO>(`/segments/${segmentId}/sessions`, {
       method: 'POST',
       body: JSON.stringify(data || {}),

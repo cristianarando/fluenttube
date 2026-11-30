@@ -121,3 +121,6 @@ app.include_router(british_router)
 
 from backend.app.routers.phonetics import router as phonetics_router
 app.include_router(phonetics_router, prefix="/api")
+
+from backend.app.routers.backups import router as backup_router
+app.include_router(backup_router, prefix="/api")
