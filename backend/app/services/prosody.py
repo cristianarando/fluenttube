@@ -1,7 +1,7 @@
 """Descriptive, experimental CPU analysis. No pronunciation score is inferred."""
 import numpy as np
 
-VERSION = "median-semitones-1"
+VERSION = "median-semitones-energy-2"
 
 
 def analyze_audio(path):
@@ -26,11 +26,17 @@ def analyze_audio(path):
     threshold = max(.003, float(np.max(rms)) * .1)
     active = np.flatnonzero(rms > threshold)
     pauses = []
+    activity = None
     if active.size:
+        activity = {"start_seconds": round(float(active[0]) * .02, 3),
+                    "end_seconds": round(float(active[-1] + 1) * .02, 3)}
         for left, right in zip(active[:-1], active[1:]):
             if right-left >= 8:
                 pauses.append({"start_seconds": round((int(left)+1)*.02, 3),
                                "end_seconds": round(int(right)*.02, 3)})
+    # At most 240 equal time bins, including trailing silence and the final partial frame.
+    bins = np.array_split(samples, min(240, max(1, int(duration / .008))))
+    envelope = [round(float(np.sqrt(np.mean(chunk**2))), 5) for chunk in bins]
     usable = np.count_nonzero(voiced) >= 20 and clipping < .01 and active.size >= 10
     return {
         "status": "estimated" if usable else "unscorable", "duration_seconds": round(duration, 3),
@@ -39,7 +45,7 @@ def analyze_audio(path):
         "pitch_times_seconds": [round(float(t), 4) for t in pitch.xs()],
         "pitch_semitones": [round(float(x), 4) if np.isfinite(x) else None for x in contour],
         "pitch_range_semitones": round(float(np.percentile(contour[voiced], 90)-np.percentile(contour[voiced], 10)), 3) if usable else None,
-        "pauses": pauses, "activity_method": "relative_energy_v1",
+        "activity_window": activity, "energy_rms": envelope, "pauses": pauses, "activity_method": "relative_energy_v1",
         "warning_codes": ([] if usable else ["INSUFFICIENT_ACOUSTIC_SIGNAL"])
             + ["SINGLE_SPEAKER_AND_NOISE_QUALITY_UNVERIFIED", "EXPERIMENTAL_PITCH_TRACKING"],
     }

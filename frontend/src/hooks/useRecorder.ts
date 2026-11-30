@@ -256,6 +256,7 @@ export function useRecorder(options: UseRecorderOptions = {}): UseRecorderReturn
     chunksRef.current = [];
 
     setState('requesting_permission');
+    setIsRecordingStore(true);
 
     let stream: MediaStream;
     try {

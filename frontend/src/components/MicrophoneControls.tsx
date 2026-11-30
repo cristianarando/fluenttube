@@ -1,17 +1,56 @@
+import { useEffect, useId, useRef } from 'react';
+import { ChevronDown, Mic, RefreshCw } from 'lucide-react';
 import type { UseRecorderReturn } from '../hooks/useRecorder';
-import { RefreshCw } from 'lucide-react';
 
-export function MicrophoneControls({recorder,compact=false}:{recorder:UseRecorderReturn;compact?:boolean}) {
-  const busy = ['recording','stopping','requesting_permission'].includes(recorder.state);
-  return <div className={compact ? 'microphone-compact rounded border border-border p-2 text-xs' : 'space-y-2 rounded border border-border p-3 text-sm'}>
-    <label className="block">Microphone
-      <select className="block w-full bg-surface p-2 mt-1" value={recorder.deviceId || ''} disabled={busy} onChange={e=>recorder.setDeviceId(e.target.value)}>
-        <option value="">System default</option>
-        {(recorder.devices || []).map((d,i)=><option key={d.deviceId} value={d.deviceId}>{d.label || 'Microphone '+(i+1)}</option>)}
-      </select></label>
-    <button className="quiet-button" title="Refresh microphones" aria-label="Refresh microphones" disabled={busy} onClick={()=>void recorder.refreshDevices()}>{compact ? <RefreshCw size={14}/> : 'Refresh microphones'}</button>
-    {!compact && <p className="text-xs text-text-muted">{recorder.activeMicrophone ? 'Last active input: '+recorder.activeMicrophone : 'Allow microphone access when recording to see device names.'}</p>}
-    {recorder.isRecording && <><label className="block">Input level <meter aria-label="Microphone input level" min="0" max="1" value={recorder.inputLevel || 0} className="w-full"/></label>
-      <p role="status">Recording · {recorder.durationSeconds.toFixed(1)} s · {(recorder.inputLevel || 0) > .02 ? 'Signal detected' : 'Low input level: speak closer to the microphone or check your selected input.'}</p></>}
+export function MicrophoneControls({ recorder }: { recorder: UseRecorderReturn }) {
+  const menu = useRef<HTMLDetailsElement>(null);
+  const trigger = useRef<HTMLElement>(null);
+  const name = useId();
+  const busy = ['recording', 'requesting_permission', 'stopping'].includes(recorder.state);
+  const devices = (recorder.devices ?? []).filter(device => device.deviceId && device.deviceId !== 'default');
+  const selected = devices.find(device => device.deviceId === recorder.deviceId);
+  const label = (recorder.isRecording && recorder.activeMicrophone) || selected?.label || (recorder.deviceId && recorder.deviceId !== 'default' ? 'Saved microphone' : 'System default');
+  useEffect(() => {
+    if (busy && menu.current) menu.current.open = false;
+    function outside(event: PointerEvent) {
+      if (menu.current?.open && !menu.current.contains(event.target as Node)) menu.current.open = false;
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key !== 'Escape' || !menu.current?.open) return;
+      event.preventDefault();
+      menu.current.open = false;
+      trigger.current?.focus();
+    }
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', escape);
+    return () => {
+      document.removeEventListener('pointerdown', outside);
+      document.removeEventListener('keydown', escape);
+    };
+  }, [busy]);
+
+  return <div className="mic-control">
+    <details ref={menu} onBlur={event => {
+      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget as Node)) event.currentTarget.open = false;
+    }}>
+      <summary ref={trigger} aria-label={'Choose microphone, ' + label} title={'Microphone · ' + label}
+        onClick={event => { if (busy) event.preventDefault(); }} aria-disabled={busy}>
+        <Mic size={15}/><span>{label}</span><ChevronDown size={13}/>
+      </summary>
+      <div className="mic-menu">
+        <fieldset disabled={busy}><legend>Microphone input</legend>
+          {[{ deviceId: '', label: 'System default' }, ...devices].map((device, i) =>
+            <label key={device.deviceId}><input type="radio" name={name} checked={(recorder.deviceId === 'default' ? '' : recorder.deviceId || '') === device.deviceId}
+              onChange={() => { recorder.setDeviceId(device.deviceId); if (menu.current) menu.current.open = false; trigger.current?.focus(); }}/>
+              {device.label || 'Microphone ' + i}</label>)}
+        </fieldset>
+        <button type="button" className="quiet-button" disabled={busy} onClick={() => void recorder.refreshDevices()}>
+          <RefreshCw size={14}/> Refresh microphones
+        </button>
+        {!devices.length && <p>Device names appear after microphone access is allowed.</p>}
+      </div>
+    </details>
+    {recorder.isRecording && <label className="mic-level">Input level <meter aria-label="Microphone input level" min={0} max={1} value={recorder.inputLevel || 0}/>
+      <span>{recorder.durationSeconds.toFixed(1)} s</span></label>}
   </div>;
 }

@@ -1,7 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { request, phoneticsAudioUrl } from '../api/client';
 
-interface Unit { id: string; title: string; example: string; instruction: string; focus: string; completed: boolean }
+import { ChoiceGroup } from './ChoiceGroup';
+import { AudioClip } from './AudioClip';
+
+interface Unit { id: string; title: string; example: string; instruction: string; focus: string; completed: boolean; takes?: string[] }
 interface Question { id: string; prompt: string; options: { id: string; label: string }[] }
 
 function UnitPractice({ unit, onComplete }: { unit: Unit; onComplete: () => void }) {
@@ -31,8 +34,7 @@ function UnitPractice({ unit, onComplete }: { unit: Unit; onComplete: () => void
   return <article className="space-y-3 mt-3 rounded-panel bg-surface p-4">
     <h3 className="text-xl">{unit.id} · {unit.title}</h3><p>{unit.instruction}</p>
     <blockquote lang="en" className="border-l-2 border-accent pl-3 text-lg">{unit.example}</blockquote>
-    <audio aria-label="Unit example" controls preload="none" src={phoneticsAudioUrl('/audio/'+unit.id)} onError={() => setError('Audio unavailable. You can continue with the reading and activity.')} />
-    <p className="text-sm text-text-muted">Synthetic voice for lexical reference. Practise the shifts in intention, rhythm or variety described in the prompt.</p>
+    {unit.takes?.length ? <div className="grid sm:grid-cols-2 gap-3">{unit.takes.map((label,i)=><AudioClip key={i} label={label} src={phoneticsAudioUrl('/course/'+unit.id+'/takes/'+i)}/>)}</div> : <AudioClip label="Unit example" src={phoneticsAudioUrl('/audio/'+unit.id)}/>}
     <button className="secondary-button" disabled={busy} onClick={begin}>{question ? 'Repeat activity' : 'Check understanding'}</button>
     {question && <><p>{question.prompt}</p><div className="flex flex-wrap gap-2">{question.options.map(opt => <button key={opt.id} className="secondary-button" disabled={busy || !!feedback} onClick={() => choose(opt.id)}>{opt.label}</button>)}</div></>}
     {feedback && <p role="status">{feedback}</p>}{error && <p role="alert">{error}</p>}
@@ -42,21 +44,32 @@ function UnitPractice({ unit, onComplete }: { unit: Unit; onComplete: () => void
 export function PhoneticsCourse() {
   const [units,setUnits] = useState<Unit[]>([]);
   const [index,setIndex] = useState(0);
+  const [block,setBlock] = useState('A');
+  const indexMenu = useRef<HTMLDetailsElement>(null);
   const [error,setError] = useState(false);
   const [retry,setRetry] = useState(0);
   useEffect(() => {
     let active = true;
     setError(false);
-    request<Unit[]>('/phonetics/course').then(rows => { if (active) setUnits(rows); }).catch(() => { if (active) setError(true); });
+    request<Unit[]>('/phonetics/course').then(rows => { if (active) {setUnits(rows); setIndex(Math.max(0, rows.findIndex(row=>!row.completed)));} }).catch(() => { if (active) setError(true); });
     return () => { active=false; };
   },[retry]);
   const unit = units[index];
   if (error) return <button onClick={() => setRetry(n => n+1)}>Retry loading course</button>;
   if (!unit) return <p role="status">Loading units…</p>;
-  return <div className="py-3"><label>Course unit <select className="bg-surface p-2 max-w-full" value={index} onChange={e => setIndex(Number(e.target.value))}>
-    {units.map((u,i) => <option key={u.id} value={i}>{u.completed ? '✓ ' : ''}{u.id} · {u.title}</option>)}</select></label>
-    <p className="text-xs mt-2">{units.filter(u => u.completed).length} of {units.length} units completed</p>
+  return <div className="course-workspace">
+    <header className="course-toolbar"><details ref={indexMenu}
+      onToggle={e=>{if(e.currentTarget.open)setBlock(unit.id[0]);}}
+      onKeyDown={event=>{if(event.key==='Escape' && indexMenu.current?.open){event.preventDefault();indexMenu.current.open=false;indexMenu.current.querySelector('summary')?.focus();}}}>
+      <summary>Course index · {unit.id}</summary>
+      <div className="course-index-menu"><ChoiceGroup label="Course block" value={block} onChange={setBlock}
+        options={['Sound pairs','Stress and focus','Rhythm and phrasing','Connected speech and variation'].map((label,i)=>({value:'ABCD'[i],label}))}/>
+        <div className="course-items">{units.map((u,i)=>u.id.startsWith(block) && <button className="quiet-button" key={u.id} aria-pressed={i===index}
+          onClick={()=>{setIndex(i);if(indexMenu.current){indexMenu.current.open=false;indexMenu.current.querySelector('summary')?.focus();}}}>
+          {u.completed ? '✓ ' : ''}{u.id} · {u.title}</button>)}</div></div>
+    </details><small>{units.filter(u => u.completed).length} of {units.length} units completed</small>
+    <nav aria-label="Course units"><button className="quiet-button" disabled={index===0} onClick={()=>setIndex(index-1)}>Previous</button>
+      <button className="secondary-button" disabled={index===units.length-1} onClick={()=>setIndex(index+1)}>Next unit</button></nav></header>
     <UnitPractice key={unit.id} unit={unit} onComplete={() => setUnits(rows => rows.map(u => u.id===unit.id ? {...u,completed:true} : u))}/>
-    <div className="flex justify-between mt-3"><button className="quiet-button" disabled={index===0} onClick={() => setIndex(index-1)}>Previous</button>
-      <button className="quiet-button" disabled={index===units.length-1} onClick={() => setIndex(index+1)}>Next unit</button></div></div>;
+  </div>;
 }

@@ -48,3 +48,10 @@ it('opens a lesson, listens to an opaque quiz, answers and returns', async () =>
   fireEvent.click(screen.getByRole('button', { name: 'Return to study' }));
   expect(close).toHaveBeenCalled();
 });
+
+it('links dictionary conventions to a lesson and explains the unstressed happy vowel', async () => {
+  render(<PhoneticsLab onClose={vi.fn()} reading={{word:'happy',ipa:'/hæpi/'}}/>);
+  fireEvent.click(await screen.findByRole('button',{name:'i'}));
+  expect(await screen.findByText(/final unstressed vowel in happy/)).toBeVisible();
+  expect(screen.getByLabelText('Happy vowel example')).toHaveAttribute('src','/api/phonetics/examples/happy');
+});

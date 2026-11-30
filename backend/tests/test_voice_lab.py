@@ -26,7 +26,7 @@ def test_voice_comparison_real_audio_and_cleanup(tmp_path, monkeypatch):
     async def example(word):
         assert word == "sheep"
         return ref
-    monkeypatch.setattr(phonetics, "get_or_create_british_audio", example)
+    monkeypatch.setattr(phonetics, "word_audio", example)
     client = TestClient(app)
     for silent in (False, True):
         response = client.post("/api/phonetics/voice/fleece", files={"audio_file":("voice.wav",wav_bytes(silent),"audio/wav")})

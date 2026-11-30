@@ -16,12 +16,12 @@ describe('British sentence practice guide', () => {
     expect(await screen.findByText(/Words in brackets/)).toBeInTheDocument();
     expect(screen.getByLabelText('Sentence pronunciation')).toHaveTextContent('riːd [MissingName]');
     expect(screen.getByLabelText('Sentence pronunciation')).not.toHaveTextContent('|');
-    expect(screen.queryByRole('combobox')).toBeNull();
+    expect(screen.queryByRole('group', {name:'Pronunciation choices'})).toBeNull();
     const trigger = screen.getByRole('button', { name: 'Choose pronunciation for read' });
     fireEvent.click(trigger);
-    fireEvent.change(screen.getByRole('combobox'), { target: { value: '1' } });
+    fireEvent.click(screen.getByRole('button', {name:'/red/'}));
     expect(screen.getByLabelText('Sentence pronunciation')).toHaveTextContent('red [MissingName]');
-    expect(screen.queryByRole('combobox')).toBeNull();
+    expect(screen.queryByRole('group', {name:'Pronunciation choices'})).toBeNull();
     expect(trigger).toHaveFocus();
   });
 
@@ -41,13 +41,13 @@ it('keeps selections separate between sentences and closes choices with Escape',
   vi.spyOn(apiClient, 'getSentenceIpa').mockImplementation(async segmentId => ({ segment_id: segmentId, words: [{ text: 'read', readings: ['/riːd/', '/red/'] }] }));
   const view = renderWithQueryClient(<SentenceIpa segmentId={1} text="read" />);
   fireEvent.click(await screen.findByRole('button', { name: 'Choose pronunciation for read' }));
-  fireEvent.change(screen.getByRole('combobox'), { target: { value: '1' } });
+  fireEvent.click(screen.getByRole('button', {name:'/red/'}));
   view.rerender(<SentenceIpa segmentId={2} text="read" />);
   await screen.findByRole('button', { name: 'Choose pronunciation for read' });
   expect(screen.getByLabelText('Sentence pronunciation')).toHaveTextContent('riːd');
   fireEvent.click(screen.getByRole('button', { name: 'Choose pronunciation for read' }));
   fireEvent.keyDown(document, { key: 'Escape' });
-  expect(screen.queryByRole('combobox')).toBeNull();
+  expect(screen.queryByRole('group', {name:'Pronunciation choices'})).toBeNull();
   view.rerender(<SentenceIpa segmentId={1} text="read" />);
   expect(await screen.findByLabelText('Sentence pronunciation')).toHaveTextContent('red');
 });

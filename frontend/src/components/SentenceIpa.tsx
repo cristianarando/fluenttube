@@ -8,7 +8,7 @@ export function SentenceIpa({ segmentId, text }: { segmentId: number; text: stri
   const [opened, setOpened] = useState<{ sentenceKey: string; index: number } | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
-  const selectRef = useRef<HTMLSelectElement>(null);
+  const choiceRef = useRef<HTMLButtonElement>(null);
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['sentence-ipa', segmentId, text],
     queryFn: () => apiClient.getSentenceIpa(segmentId),
@@ -22,7 +22,7 @@ export function SentenceIpa({ segmentId, text }: { segmentId: number; text: stri
 
   useEffect(() => {
     if (activeIndex == null) return;
-    selectRef.current?.focus();
+    choiceRef.current?.focus();
     const outside = (event: PointerEvent) => {
       if (event.target instanceof Node && !rootRef.current?.contains(event.target)) setOpened(null);
     };
@@ -61,15 +61,15 @@ export function SentenceIpa({ segmentId, text }: { segmentId: number; text: stri
         })}/
       </p>
       {activeWord && activeIndex != null && <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-surface p-2" role="group" aria-label="Pronunciation choices">
-        <label htmlFor={`ipa-variant-${segmentId}`} className="text-xs text-text-secondary">Pronunciation for “{activeWord.text}”</label>
-        <select ref={selectRef} id={`ipa-variant-${segmentId}`} className="bg-background text-accent border border-border rounded px-2 py-1 font-mono" value={selected[activeIndex] ?? 0}
-          onChange={event => {
-            const choice = Number(event.target.value);
-            setChoices(previous => ({ ...previous, [sentenceKey]: { ...previous[sentenceKey], [activeIndex]: choice } }));
-            close();
-          }}>
-          {activeWord.readings.map((ipa, index) => <option key={index} value={index}>{ipa}</option>)}
-        </select>
+        <span className="text-xs text-text-secondary">Pronunciation for “{activeWord.text}”</span>
+        {activeWord.readings.map((ipa, index) => {
+          const chosen = index === (selected[activeIndex] ?? 0);
+          return <button key={ipa} type="button" className="secondary-button !min-h-0 px-2 py-1 font-mono"
+            ref={chosen ? choiceRef : undefined} aria-pressed={chosen} onClick={() => {
+              setChoices(previous => ({ ...previous, [sentenceKey]: { ...previous[sentenceKey], [activeIndex]: index } }));
+              close();
+            }}>{ipa}</button>;
+        })}
         <button type="button" onClick={close} className="quiet-button text-xs">Done</button>
       </div>}
       {data.words.some(word => !word.readings.length) && <p className="text-xs text-text-secondary">Words in brackets have no available IPA.</p>}

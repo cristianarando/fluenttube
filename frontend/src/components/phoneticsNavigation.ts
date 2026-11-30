@@ -16,3 +16,16 @@ export function splitReading(ipa: string, inventory: string[]) {
   }
   return tokens;
 }
+
+export const readingNotes: Record<string, {lesson?: string; note: string}> = {
+  'ɹ': {lesson:'r', note:'The dictionary writes the English approximant as ɹ. The course uses broad /r/.'},
+  'ɛ': {lesson:'dress', note:'This dictionary writes the DRESS vowel as ɛ. The course chart uses e.'},
+  'ɛə': {lesson:'square', note:'The dictionary uses ɛə for a traditional SQUARE reading. The chart uses eə.'},
+  'ɐ': {lesson:'strut', note:'A central open vowel. Compare the STRUT guide for the course convention.'},
+  'i': {note:'The final unstressed vowel in happy is close and front. Keep it light as you say the last syllable.'},
+  'ɔ': {note:'An open-mid back rounded vowel. This reading has no length mark.'},
+  'ɑ': {note:'An open back unrounded vowel. This reading has no length mark.'},
+  '̃': {note:'The tilde marks nasalisation of the preceding vowel.'},
+  'x': {note:'A voiceless velar fricative, heard in some pronunciations of loch.'},
+  'ɬ': {note:'A voiceless lateral fricative found in Welsh names and loanwords.'},
+};
