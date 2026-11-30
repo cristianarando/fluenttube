@@ -40,6 +40,7 @@ class SpeechHealthDTO(BaseModel):
     last_error: Optional[str] = None
 
 class TutorHealthDTO(BaseModel):
+    state: str = "disabled"
     enabled: bool = False
     provider: Optional[str] = None
 
@@ -78,6 +79,8 @@ class VideoSummaryDTO(BaseModel):
     channel: Optional[str] = None
     duration_seconds: float
     transcription_source: str
+    resume_position: Optional[int] = None
+    has_thumbnail: bool = False
     segment_count: int = 0
     completed_count: int = 0
     last_segment_id: Optional[int] = None
@@ -106,6 +109,7 @@ class JobErrorDTO(BaseModel):
     details: Dict[str, Any] = Field(default_factory=dict)
 
 class JobDTO(BaseModel):
+    title: Optional[str] = None
     id: str
     kind: str = Field(description="local_ingest | shadowing")
     status: str = Field(description="queued | running | succeeded | failed")
@@ -129,10 +133,18 @@ class IngestResponseDTO(BaseModel):
 # Practice & Dictation DTOs (Section 5.3, 5.4)
 # -----------------------------------------------------------------------------
 
+class TranscriptCorrection(BaseModel):
+    previous_text: str
+    text: str = Field(min_length=1, max_length=2000)
+
+
 class SessionCreateDTO(BaseModel):
+    resume: bool = False
     client_request_id: Optional[str] = Field(default_factory=lambda: str(uuid.uuid4()))
 
 class SessionResponseDTO(BaseModel):
+    previous_reference_text: Optional[str] = None
+    hinted_prefixes: Dict[int, str] = Field(default_factory=dict)
     id: str
     segment_id: int
     hinted_display_indices: List[int] = Field(default_factory=list)
@@ -188,6 +200,18 @@ class ShadowingEvaluateResponseDTO(BaseModel):
     status: str = "queued"
 
 class ShadowingAttemptDTO(BaseModel):
+    reference_text: Optional[str] = None
+    current_transcript: bool = True
+    insertions: List[dict] = Field(default_factory=list)
+    spoken_duration: Optional[float] = None
+    reference_duration: Optional[float] = None
+    timing_basis: Optional[str] = None
+    scoring_version: Optional[str] = None
+    model_name: Optional[str] = None
+    device: Optional[str] = None
+    compute_type: Optional[str] = None
+    duration_seconds: Optional[float] = None
+    inference_time_ms: Optional[float] = None
     evaluation_version: str = "1"
     prosody: Optional[dict] = None
     id: int

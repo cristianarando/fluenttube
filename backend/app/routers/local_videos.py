@@ -1,4 +1,5 @@
 import uuid
+from pathlib import Path
 from fastapi import APIRouter, Depends, File, UploadFile
 from fastapi.responses import FileResponse
 from starlette.concurrency import run_in_threadpool
@@ -9,7 +10,8 @@ from backend.app.models import LocalVideoMedia
 from backend.app.schemas import IngestResponseDTO
 from backend.app.services.audio_service import safe_cleanup
 from backend.app.services.jobs import job_runner
-from backend.app.services.local_video import prepare_local_upload, local_media_path, local_playback_path
+from backend.app.services.local_video import prepare_local_upload, local_playback_path
+from backend.app.services.media_files import MediaFiles, local_media_path
 
 router = APIRouter(tags=["local videos"])
 
@@ -41,3 +43,11 @@ def get_local_video(video_id: int, session: Session = Depends(get_session)):
     )
     response.chunk_size = 1024 * 1024
     return response
+
+
+@router.get("/videos/{video_id}/thumbnail")
+def thumbnail(video_id: int, session: Session = Depends(get_session)):
+    media = session.get(LocalVideoMedia, video_id)
+    if media is None:
+        raise AppException(code="RESOURCE_NOT_FOUND", message="No preview is available.", status_code=404)
+    return FileResponse(local_media_path(str(MediaFiles(Path(media.file_relative_path)).thumbnail)), media_type="image/jpeg")

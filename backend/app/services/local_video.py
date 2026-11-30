@@ -10,7 +10,8 @@ from typing import Callable
 from fastapi import UploadFile
 from starlette.concurrency import run_in_threadpool
 from sqlmodel import Session, select
-from backend.app.config import BACKEND_DIR, settings
+from backend.app.config import settings
+from backend.app.services.media_files import MediaFiles, local_media_path, media_root
 from backend.app.database import engine as default_engine
 from backend.app.errors import AppException
 from backend.app.models import Video, Segment, LocalVideoMedia
@@ -21,19 +22,6 @@ from backend.app.services.whisper_engine import whisper_engine
 ALLOWED_EXTENSIONS = {".mp4", ".webm"}
 TRANSCRIPTION_CHUNK_SECONDS = 300
 _playback_lock = threading.Lock()
-
-
-def media_root() -> Path:
-    root = Path(settings.MEDIA_ROOT)
-    return (root if root.is_absolute() else BACKEND_DIR / root).resolve()
-
-
-def local_media_path(relative: str) -> Path:
-    root = media_root()
-    path = (root / relative).resolve()
-    if not path.is_relative_to(root) or not path.is_file():
-        raise AppException(code="LOCAL_MEDIA_NOT_FOUND", message="The local video file is no longer available. Import it again.", status_code=404)
-    return path
 
 
 def _mp4_needs_preparation(path: Path) -> bool:
@@ -66,7 +54,7 @@ def local_playback_path(source: Path) -> Path:
     """Cache a regular, indexed MP4 for fragmented files or trailing metadata."""
     if source.suffix.lower() != ".mp4" or not _mp4_needs_preparation(source):
         return source
-    cached = source.with_suffix(".playback.mp4")
+    cached = MediaFiles(source).playback
     with _playback_lock:
         if cached.is_file() and cached.stat().st_size > 0 and cached.stat().st_mtime_ns >= source.stat().st_mtime_ns:
             return cached
@@ -137,8 +125,8 @@ def extract_audio_chunk(source: Path, output: Path, start: float, duration: floa
 
 def transcribe_local_video(path: Path, duration: float, update_progress: Callable) -> list[SegmentDraft]:
     """Save each completed five-minute part atomically, then resume at the next part."""
-    checkpoint_path = path.with_suffix(".transcript.json")
-    scratch = path.with_suffix(".chunk.wav")
+    checkpoint_path = MediaFiles(path).checkpoint
+    scratch = MediaFiles(path).chunk
     total_parts = max(1, math.ceil(duration / TRANSCRIPTION_CHUNK_SECONDS))
     signature = {"size": path.stat().st_size, "mtime_ns": path.stat().st_mtime_ns, "duration": duration, "chunk_seconds": TRANSCRIPTION_CHUNK_SECONDS}
     next_part = 0
@@ -182,6 +170,20 @@ def transcribe_local_video(path: Path, duration: float, update_progress: Callabl
     return segments
 
 
+def create_thumbnail(source, duration):
+    frame = MediaFiles(source).thumbnail
+    temporary = frame.with_suffix(".pending.jpg")
+    try:
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(min(duration / 3, 5)),
+                        "-i", str(source), "-frames:v", "1", "-vf", "scale=240:-2", str(temporary)],
+                       capture_output=True, timeout=12, check=True)
+        temporary.replace(frame)
+    except (OSError, subprocess.SubprocessError):
+        pass
+    finally:
+        safe_cleanup(temporary)
+
+
 def handle_local_ingest_job(job_id: str, payload: dict, update_progress: Callable, engine=None) -> dict:
     active_engine = engine or default_engine
     # A process can stop after the video commit but before its job is marked complete.
@@ -193,6 +195,7 @@ def handle_local_ingest_job(job_id: str, payload: dict, update_progress: Callabl
     segments = transcribe_local_video(path, payload["duration"], update_progress)
     if not segments:
         raise AppException(code="SEGMENTATION_EMPTY", message="No English speech was found. Try a video with clear spoken English.", status_code=422)
+    create_thumbnail(path, payload["duration"])
     update_progress("saving", 0.95)
     with Session(active_engine) as session:
         video = Video(source_key=payload["source_key"], title=payload["title"], channel="Local video", duration_seconds=payload["duration"], transcription_source="local_asr", audio_relative_path=payload["file_relative_path"])
@@ -206,5 +209,5 @@ def handle_local_ingest_job(job_id: str, payload: dict, update_progress: Callabl
                 reference_speech_seconds=(item.reference_words[-1]["end"] - item.reference_words[0]["start"]) if item.reference_words else None))
         session.commit()
         result = {"video_id": video.id, "segment_count": len(segments), "transcription_source": "local_asr"}
-    safe_cleanup(path.with_suffix(".transcript.json"))
+    safe_cleanup(MediaFiles(path).checkpoint)
     return result

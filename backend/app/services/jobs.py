@@ -3,18 +3,15 @@ import json
 import logging
 import queue
 import threading
-from datetime import datetime, timezone
 from typing import Any, Callable, Dict, Optional, Tuple
 from sqlmodel import Session, select
 from backend.app.config import settings
 from backend.app.database import engine as default_engine
 from backend.app.errors import AppException
-from backend.app.models import Job
+from backend.app.models import Job, utc_now
+from backend.app.services.media_files import MediaFiles, local_media_path, media_root
 
 logger = logging.getLogger(__name__)
-
-def utc_now() -> datetime:
-    return datetime.now(timezone.utc)
 
 def compute_payload_hash(payload: Dict[str, Any]) -> str:
     """Compute deterministic SHA-256 hash of a JSON-serializable dictionary."""
@@ -87,7 +84,6 @@ class JobRunner:
             for job in interrupted_jobs:
                 if job.kind == "local_ingest" and job.kind in self._handlers and not self.queue.full():
                     try:
-                        from backend.app.services.local_video import local_media_path
                         local_media_path(json.loads(job.payload_json)["file_relative_path"])
                         job.status = "queued"
                         job.stage = "recovering"
@@ -119,9 +115,27 @@ class JobRunner:
                     f"Recovered {len(interrupted_jobs)} interrupted jobs from prior execution."
                 )
 
+    def discard_local_import(self, job_id):
+        from backend.app.models import LocalVideoMedia
+        with self._lock, Session(self.engine) as session:
+            job = session.get(Job, job_id)
+            if not job:
+                raise AppException(code="RESOURCE_NOT_FOUND", message="Import not found.", status_code=404)
+            if job.kind != "local_ingest" or job.status != "failed":
+                raise AppException(code="IMPORT_BUSY", message="Only a failed import can be discarded.", status_code=409)
+            relative = json.loads(job.payload_json)["file_relative_path"]
+            root = (media_root() / "local").resolve()
+            source = (media_root() / relative).resolve()
+            owned = session.exec(select(LocalVideoMedia).where(LocalVideoMedia.file_relative_path == relative)).first()
+            if owned or source.parent != root or source.suffix.lower() not in {".mp4", ".webm"}:
+                raise AppException(code="IMPORT_IN_USE", message="This file belongs to the library.", status_code=409)
+            for path in MediaFiles(source).owned():
+                path.unlink(missing_ok=True)
+            session.delete(job)
+            session.commit()
+
     def resume_local_job(self, job_id: str) -> Job:
         """Resume a saved local file once."""
-        from backend.app.services.local_video import local_media_path
         with self._lock:
             with Session(self.engine) as session:
                 job = session.get(Job, job_id)
@@ -129,6 +143,8 @@ class JobRunner:
                     raise AppException(code="RESOURCE_NOT_FOUND", message="This import was not found.", status_code=404)
                 if job.kind != "local_ingest":
                     raise AppException(code="JOB_NOT_RESUMABLE", message="Only imports from saved local files can be continued this way.", status_code=409)
+                if job.error_code == "SEGMENTATION_EMPTY":
+                    raise AppException(code="JOB_NOT_RESUMABLE", message="Choose a video with clear English speech.", status_code=409)
                 if job.status in {"queued", "running", "succeeded"}:
                     return job
                 try:

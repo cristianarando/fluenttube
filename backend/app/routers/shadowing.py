@@ -11,7 +11,7 @@ from starlette.concurrency import run_in_threadpool
 from sqlmodel import Session, col, func, select
 from backend.app.database import get_session
 from backend.app.errors import AppException
-from backend.app.models import Job, Segment, ShadowingAttempt, LocalVideoMedia
+from backend.app.models import Job, Segment, ShadowingAttempt, LocalVideoMedia, TranscriptRevision
 from backend.app.schemas import (
     ShadowingAttemptDTO,
     ShadowingAttemptListDTO,
@@ -90,6 +90,8 @@ async def evaluate_shadowing(
             details={"segment_id": segment_id},
         )
 
+    reference_text = segment.text
+
     # 4. Stream upload and transcode to 16 kHz mono WAV
     job_uuid = str(uuid.uuid4())
     temp_dir = ensure_temp_dir()
@@ -128,6 +130,7 @@ async def evaluate_shadowing(
     try:
         payload = {
             "segment_id": segment_id,
+            "reference_text": reference_text,
             "wav_path": str(wav_path),
             "duration_seconds": duration,
             "evaluation_version": evaluation_version,
@@ -178,7 +181,7 @@ def list_shadowing_attempts(
     ).one()
 
     attempts = session.exec(
-        select(ShadowingAttempt)
+        select(ShadowingAttempt, Job.result_json).join(Job, Job.id == ShadowingAttempt.job_id)
         .where(ShadowingAttempt.segment_id == id)
         .order_by(col(ShadowingAttempt.created_at).desc(), col(ShadowingAttempt.id).desc())
         .offset(offset)
@@ -186,7 +189,13 @@ def list_shadowing_attempts(
     ).all()
 
     items = []
-    for att in attempts:
+    revisions = session.exec(select(TranscriptRevision).where(TranscriptRevision.segment_id == id).order_by(TranscriptRevision.created_at)).all()
+    for att, result_json in attempts:
+        revision = next((row for row in revisions if att.created_at < row.created_at), None)
+        saved = json.loads(result_json or "{}")
+        extra = {key: saved[key] for key in ("insertions", "spoken_duration", "reference_duration", "timing_basis",
+                 "duration_seconds", "inference_time_ms") if key in saved}
+
         alignment = []
         warning_codes = []
         try:
@@ -202,6 +211,9 @@ def list_shadowing_attempts(
 
         items.append(
             ShadowingAttemptDTO(
+                **extra,
+                reference_text=revision.previous_text if revision else segment.text, current_transcript=revision is None,
+                model_name=att.model_name, scoring_version=att.scoring_version, device=att.device, compute_type=att.compute_type,
                 evaluation_version=att.evaluation_version or "1",
                 prosody=json.loads(att.prosody_json) if att.prosody_json else None,
                 id=att.id,

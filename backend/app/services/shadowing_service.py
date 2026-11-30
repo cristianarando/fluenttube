@@ -46,6 +46,9 @@ def handle_shadowing_job(
             if not segment:
                 raise ValueError(f"Segment with id {segment_id} does not exist.")
             reference_text = segment.text
+            if payload.get("reference_text", reference_text) != reference_text:
+                from backend.app.errors import AppException
+                raise AppException(code="TRANSCRIPT_CHANGED", message="The sentence changed. Record a new take.", status_code=409)
             reference_speech_seconds = segment.reference_speech_seconds
             segment_window_seconds = max(0.0, segment.end_seconds - segment.start_seconds)
             timing_quality = segment.timing_quality
@@ -94,46 +97,25 @@ def handle_shadowing_job(
                 select(ShadowingAttempt).where(ShadowingAttempt.job_id == job_id)
             ).first()
 
+            values = {
+                "evaluation_version": evaluation_version,
+                "prosody_json": json.dumps(prosody, allow_nan=False) if prosody else None,
+                "status": assessment["status"], "recognized_text": transcription["text"],
+                "word_match_score": assessment["word_match_score"],
+                "timing_similarity_score": assessment["timing_similarity_score"],
+                "overall_score": assessment["overall_score"],
+                "alignment_json": json.dumps(assessment["alignment"]),
+                "model_name": transcription["model_name"], "device": transcription["device"],
+                "compute_type": transcription["compute_type"], "scoring_version": assessment["scoring_version"],
+                "warning_codes_json": json.dumps(assessment["warning_codes"]),
+            }
+            attempt = existing_attempt or ShadowingAttempt(job_id=job_id, segment_id=segment_id, **values)
             if existing_attempt:
-                existing_attempt.evaluation_version = evaluation_version
-                existing_attempt.prosody_json = json.dumps(prosody, allow_nan=False) if prosody else None
-                existing_attempt.status = assessment["status"]
-                existing_attempt.recognized_text = transcription["text"]
-                existing_attempt.word_match_score = assessment["word_match_score"]
-                existing_attempt.timing_similarity_score = assessment["timing_similarity_score"]
-                existing_attempt.overall_score = assessment["overall_score"]
-                existing_attempt.alignment_json = json.dumps(assessment["alignment"])
-                existing_attempt.model_name = transcription["model_name"]
-                existing_attempt.device = transcription["device"]
-                existing_attempt.compute_type = transcription["compute_type"]
-                existing_attempt.scoring_version = assessment["scoring_version"]
-                existing_attempt.warning_codes_json = json.dumps(assessment["warning_codes"])
-                session.add(existing_attempt)
-                session.commit()
-                session.refresh(existing_attempt)
-                attempt_id = existing_attempt.id
-            else:
-                attempt = ShadowingAttempt(
-                    evaluation_version=evaluation_version,
-                    prosody_json=json.dumps(prosody, allow_nan=False) if prosody else None,
-                    job_id=job_id,
-                    segment_id=segment_id,
-                    status=assessment["status"],
-                    recognized_text=transcription["text"],
-                    word_match_score=assessment["word_match_score"],
-                    timing_similarity_score=assessment["timing_similarity_score"],
-                    overall_score=assessment["overall_score"],
-                    alignment_json = json.dumps(assessment["alignment"]),
-                    model_name=transcription["model_name"],
-                    device=transcription["device"],
-                    compute_type=transcription["compute_type"],
-                    scoring_version=assessment["scoring_version"],
-                    warning_codes_json=json.dumps(assessment["warning_codes"]),
-                )
-                session.add(attempt)
-                session.flush()
-                attempt_id = attempt.id
-                session.commit()
+                attempt.sqlmodel_update(values)
+            session.add(attempt)
+            session.flush()
+            attempt_id = attempt.id
+            session.commit()
 
         update_progress("completed", 1.0)
 

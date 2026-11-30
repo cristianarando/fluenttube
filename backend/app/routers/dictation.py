@@ -1,15 +1,15 @@
 import hashlib
 import json
 import uuid
-from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, Depends, Response, status
 from sqlmodel import Session, select
+from sqlalchemy import text
 
 try:
     from backend.app.database import get_session
     from backend.app.errors import AppException
-    from backend.app.models import DictationAttempt, PracticeSession, Segment
+    from backend.app.models import DictationAttempt, PracticeSession, Segment, TranscriptRevision, utc_now
     from backend.app.schemas import (
         AlignmentOpDTO,
         CheckRequestDTO,
@@ -24,7 +24,7 @@ try:
 except ImportError:
     from app.database import get_session
     from app.errors import AppException
-    from app.models import DictationAttempt, PracticeSession, Segment
+    from app.models import DictationAttempt, PracticeSession, Segment, TranscriptRevision, utc_now
     from app.schemas import (
         AlignmentOpDTO,
         CheckRequestDTO,
@@ -41,16 +41,23 @@ except ImportError:
 router = APIRouter(tags=["dictation"])
 
 
-def utc_now() -> datetime:
-    return datetime.now(timezone.utc)
+def current_session(db, session_id):
+    row = db.get(PracticeSession, session_id)
+    if row and db.exec(select(TranscriptRevision.id).where(TranscriptRevision.segment_id == row.segment_id,
+                                                           TranscriptRevision.created_at > row.created_at)).first():
+        raise AppException(code="TRANSCRIPT_CHANGED", message="The transcript has changed. Start a fresh attempt.", status_code=409)
+    return row
+
+
+def saved_hints(row):
+    raw = json.loads(row.hinted_display_indices_json or "[]")
+    if isinstance(raw, list):  # Libraries created before letter-by-letter hints.
+        return raw, {}
+    return sorted(int(index) for index in raw), {int(index): prefix for index, prefix in raw.items()}
 
 
 def _format_session_response(session_obj: PracticeSession) -> SessionResponseDTO:
-    try:
-        hinted = json.loads(session_obj.hinted_display_indices_json or "[]")
-    except Exception:
-        hinted = []
-
+    hinted, prefixes = saved_hints(session_obj)
     last_res = None
     if session_obj.last_result_json:
         try:
@@ -62,6 +69,7 @@ def _format_session_response(session_obj: PracticeSession) -> SessionResponseDTO
         id=session_obj.id,
         segment_id=session_obj.segment_id,
         hinted_display_indices=hinted,
+        hinted_prefixes=prefixes,
         answer_revealed=session_obj.answer_revealed,
         last_input=session_obj.last_input,
         last_result=last_res,
@@ -79,6 +87,7 @@ def create_practice_session(
     response: Response,
     db: Session = Depends(get_session),
 ) -> SessionResponseDTO:
+    db.execute(text("BEGIN IMMEDIATE"))
     # 1. Verify segment exists
     segment = db.get(Segment, id)
     if not segment:
@@ -108,6 +117,15 @@ def create_practice_session(
                 status_code=status.HTTP_409_CONFLICT,
                 retryable=False,
             )
+
+    if payload.resume:
+        from backend.app.models import TranscriptRevision
+        latest = db.exec(select(PracticeSession).where(PracticeSession.segment_id == id)
+                         .order_by(PracticeSession.created_at.desc()).limit(1)).first()
+        if latest and not db.exec(select(TranscriptRevision.id).where(
+                TranscriptRevision.segment_id == id, TranscriptRevision.created_at > latest.created_at)).first():
+            response.status_code = 200
+            return _format_session_response(latest)
 
     # 3. Create fresh practice session
     new_session = PracticeSession(
@@ -145,7 +163,14 @@ def get_practice_session(
             status_code=status.HTTP_404_NOT_FOUND,
             retryable=False,
         )
-    return _format_session_response(session_obj)
+    from backend.app.models import TranscriptRevision
+    revision = db.exec(select(TranscriptRevision).where(
+        TranscriptRevision.segment_id == session_obj.segment_id, TranscriptRevision.created_at > session_obj.created_at
+    ).order_by(TranscriptRevision.created_at).limit(1)).first()
+    result = _format_session_response(session_obj)
+    if revision:
+        result.previous_reference_text = revision.previous_text
+    return result
 
 
 @router.post(
@@ -157,7 +182,8 @@ def get_hint(
     payload: HintRequestDTO,
     db: Session = Depends(get_session),
 ) -> HintResponseDTO:
-    session_obj = db.get(PracticeSession, id)
+    db.execute(text("BEGIN IMMEDIATE"))
+    session_obj = current_session(db, id)
     if not session_obj:
         raise AppException(
             code="RESOURCE_NOT_FOUND",
@@ -189,21 +215,20 @@ def get_hint(
     target_display_token = target_norm.display_tokens[payload.display_token_index]
     hint_letter = target_display_token.text[0] if target_display_token.text else ""
 
-    try:
-        hinted_indices: List[int] = json.loads(session_obj.hinted_display_indices_json or "[]")
-    except Exception:
-        hinted_indices = []
-
-    if payload.display_token_index not in hinted_indices:
-        hinted_indices.append(payload.display_token_index)
-        hinted_indices.sort()
-        session_obj.hinted_display_indices_json = json.dumps(hinted_indices)
+    indices, prefixes = saved_hints(session_obj)
+    for index in indices:
+        prefixes.setdefault(index, target_norm.display_tokens[index].text[:1])
+    index = payload.display_token_index
+    prefix = target_display_token.text[:payload.letter_count]
+    if len(prefix) > len(prefixes.get(index, "")):
+        prefixes[index] = prefix
+        session_obj.hinted_display_indices_json = json.dumps(prefixes)
         db.add(session_obj)
         db.commit()
-        db.refresh(session_obj)
+    hinted_indices = sorted(prefixes)
 
     return HintResponseDTO(
-        hint_prefix=target_display_token.text[:payload.letter_count],
+        hint_prefix=prefixes.get(index, prefix),
         display_token_index=payload.display_token_index,
         hint_letter=hint_letter,
         hinted_display_indices=hinted_indices,
@@ -218,7 +243,8 @@ def reveal_answer(
     id: str,
     db: Session = Depends(get_session),
 ) -> RevealResponseDTO:
-    session_obj = db.get(PracticeSession, id)
+    db.execute(text("BEGIN IMMEDIATE"))
+    session_obj = current_session(db, id)
     if not session_obj:
         raise AppException(
             code="RESOURCE_NOT_FOUND",
@@ -272,7 +298,8 @@ def check_dictation(
         )
 
     # 2. Get session & segment
-    session_obj = db.get(PracticeSession, id)
+    db.execute(text("BEGIN IMMEDIATE"))
+    session_obj = current_session(db, id)
     if not session_obj:
         raise AppException(
             code="RESOURCE_NOT_FOUND",
@@ -376,7 +403,7 @@ def check_dictation(
 
     # 5. Check hints and completion invariants
     try:
-        hinted_indices = json.loads(session_obj.hinted_display_indices_json or "[]")
+        hinted_indices, _ = saved_hints(session_obj)
     except Exception:
         hinted_indices = []
 

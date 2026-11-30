@@ -258,3 +258,12 @@ class PhoneticsReview(SQLModel, table=True):
     selected_id: str
     correct: bool
     created_at: datetime = Field(default_factory=utc_now)
+
+
+class TranscriptRevision(SQLModel, table=True):
+    """The reference text used by attempts made before this correction."""
+    __tablename__ = "transcript_revision"
+    id: Optional[int] = Field(default=None, primary_key=True)
+    segment_id: int = Field(foreign_key="segment.id", ondelete="CASCADE", index=True)
+    previous_text: str
+    created_at: datetime = Field(default_factory=utc_now, nullable=False)

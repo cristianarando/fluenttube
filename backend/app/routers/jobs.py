@@ -3,7 +3,8 @@ from fastapi import APIRouter
 from backend.app.errors import AppException
 from backend.app.schemas import JobDTO, JobErrorDTO
 from backend.app.services.jobs import job_runner
-from sqlmodel import Session, select, or_, and_
+from backend.app.services.media_files import local_media_path
+from sqlmodel import Session, select
 from backend.app.models import Job
 
 router = APIRouter(prefix="/jobs", tags=["jobs"])
@@ -21,6 +22,19 @@ def get_job_by_id(job_id: str) -> JobDTO:
             details={"job_id": job_id},
         )
 
+    return job_details(job)
+
+
+def has_saved_source(payload):
+    try:
+        local_media_path(payload["file_relative_path"])
+        return True
+    except (AppException, ValueError, TypeError, KeyError):
+        return False
+
+
+def job_details(job):
+    payload = json.loads(job.payload_json) if job.kind == "local_ingest" else {}
     result_data = None
     if job.result_json:
         try:
@@ -29,24 +43,22 @@ def get_job_by_id(job_id: str) -> JobDTO:
             result_data = None
 
     error_data = None
-    if job.error_code:
+    if job.error_code or job.status == "failed":
         # Expose only whether the saved local file can be resumed.
         details = {}
         if job.kind == "local_ingest":
-            try:
-                from backend.app.services.local_video import local_media_path
-                local_media_path(json.loads(job.payload_json)["file_relative_path"])
-                details["can_resume"] = True
-            except (AppException, ValueError, TypeError, KeyError):
-                details["can_resume"] = False
+            saved = has_saved_source(payload)
+            details["can_resume"] = saved and job.error_code != "SEGMENTATION_EMPTY"
+            details["can_discard"] = saved
         error_data = JobErrorDTO(
-            code=job.error_code,
+            code=job.error_code or "IMPORT_FAILED",
             message=job.error_message or "Job execution failed.",
             retryable=job.error_code in ("JOB_INTERRUPTED",),
             details=details,
         )
 
     return JobDTO(
+        title=payload.get("title"),
         id=job.id,
         kind=job.kind,
         status=job.status,
@@ -69,8 +81,12 @@ def resume_local_import(job_id: str) -> JobDTO:
 @router.get("/recoverable/local", response_model=list[JobDTO])
 def get_recoverable_local_imports() -> list[JobDTO]:
     with Session(job_runner.engine) as session:
-        jobs = session.exec(select(Job).where(Job.kind == "local_ingest", or_(
-            Job.status.in_(["queued", "running"]),
-            and_(Job.status == "failed", Job.error_code == "JOB_INTERRUPTED"),
-        )).order_by(Job.created_at.desc()).limit(8)).all()
-    return [get_job_by_id(job.id) for job in jobs]
+        jobs = session.exec(select(Job).where(Job.kind == "local_ingest",
+                            Job.status.in_(["queued", "running", "failed"])).order_by(Job.created_at.desc())).all()
+        return [job_details(job) for job in jobs if has_saved_source(json.loads(job.payload_json))]
+
+
+@router.delete("/{job_id}")
+def discard_import(job_id: str):
+    job_runner.discard_local_import(job_id)
+    return {"discarded": True}
