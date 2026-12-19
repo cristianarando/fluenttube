@@ -26,7 +26,7 @@ interface Catalog {
 interface Review { lesson_id: string; attempts: number; correct: number; due: boolean; due_at: string }
 interface Challenge { prompt?: string; id: string; options: { id: string; ipa: string }[] }
 
-export function PhoneticsLab({ onClose, reading }: { onClose: () => void; reading?: WordReading }) {
+export function PhoneticsLab({ onClose, reading, returnLabel = 'Return to study' }: { onClose: () => void; reading?: WordReading; returnLabel?: string }) {
   const [catalog, setCatalog] = useState<Catalog | null>(null);
   const [reviews, setReviews] = useState<Review[]>([]);
   const [selected, setSelected] = useState('kit');
@@ -130,7 +130,7 @@ export function PhoneticsLab({ onClose, reading }: { onClose: () => void; readin
         <nav aria-label="Lab activities"><ChoiceGroup label="Lab activity" value={activity}
           options={[{value:'lesson',label:'Sound lesson'},{value:'browse',label:'Browse sounds'},{value:'course',label:'Guided course'}]} disabled={busyRecording}
           onChange={setActivity}/></nav>
-        <button className="secondary-button" disabled={busyRecording} onClick={onClose}>Return to study</button></header>
+        <button className="secondary-button" disabled={busyRecording} onClick={onClose}>{returnLabel}</button></header>
       {error && <div role="alert"><p>{error}</p><button className="quiet-button" onClick={() => setRetry(value => value + 1)}>Retry loading</button></div>}
       {!catalog && !error && <p role="status">Loading lessons…</p>}
       {catalog && reading && activity==='lesson' && <section className="reading-bridge" aria-label="Sounds in the dictionary reading">
@@ -141,16 +141,80 @@ export function PhoneticsLab({ onClose, reading }: { onClose: () => void; readin
       })}</div>{symbolNote && <div role="status" className="reading-note">{symbolNote}{symbolNote.startsWith('i ·') && <AudioClip label="Happy vowel example" src={phoneticsAudioUrl('/examples/happy')}/>}</div>}</section>}
       {activity==='course' && <PhoneticsCourse/>}
       {activity==='browse' && <div className="sound-browser">
-      <aside>{catalog && <PhoneticsReference disabled={busyRecording} onPractice={selectLesson}/>}
-      <nav aria-label="Review queue" className="rounded-panel border border-border p-4"><h2 className="font-semibold">Review today</h2>
-        <p className="text-xs text-text-muted">Perception practice · {reviews.filter(row => row.attempts > 0).length} sounds practised</p>
-        <div className="flex flex-wrap gap-2 mt-2">{reviews.filter(row => row.due && row.attempts > 0).map(row => <button disabled={busyRecording} key={row.lesson_id} className="secondary-button" onClick={() => selectLesson(row.lesson_id)}>
-          /{catalog?.lessons.find(item => item.id === row.lesson_id)?.ipa}/ · {row.attempts ? 'Due' : 'New'}</button>)}
-          {reviews.length > 0 && !reviews.some(row => row.due && row.attempts > 0) && <p>No scheduled reviews due. Choose a symbol below to practise.</p>}</div></nav></aside>
-      <section className="sound-index"><label className="block">Search IPA or example<input ref={chartSearch} className="block w-full bg-surface border border-border rounded p-2 mt-1" value={search} onChange={event => setSearch(event.target.value)} /></label>
-      {['Vowels', 'Diphthongs', 'Consonants', 'Stress & symbols'].map(category => <div key={category}><h2 className="font-semibold mb-2">{category}</h2><div className="flex flex-wrap gap-2">
-        {catalog?.catalog.filter(item => item.category === category && `${item.ipa} ${catalog.lessons.find(row => row.id === item.lesson_id)?.word || ''}`.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase())).map(item =>
-          <button key={item.ipa} disabled={!item.lesson_id || busyRecording} aria-pressed={item.lesson_id === selected} className="secondary-button disabled:opacity-40" title={item.lesson_id ? 'Open lesson' : 'Reference symbol; lesson not yet authored'} onClick={() => item.lesson_id && selectLesson(item.lesson_id)}>{item.ipa}</button>)}</div></div>)}
+      <aside>
+        <nav aria-label="Review queue" className="rounded-panel border border-border bg-surface p-4 space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-semibold text-sm">Review today</h2>
+            <span className="text-[11px] font-mono text-accent">{reviews.filter(row => row.attempts > 0).length} practised</span>
+          </div>
+          <p className="text-xs text-text-muted">Perception practice from your listening exercises.</p>
+          <div className="flex flex-wrap gap-2 pt-1">
+            {reviews.filter(row => row.due && row.attempts > 0).map(row => (
+              <button disabled={busyRecording} key={row.lesson_id} className="secondary-button" onClick={() => selectLesson(row.lesson_id)}>
+                /{catalog?.lessons.find(item => item.id === row.lesson_id)?.ipa}/ · Due
+              </button>
+            ))}
+            {reviews.length > 0 && !reviews.some(row => row.due && row.attempts > 0) && (
+              <p className="text-xs text-text-secondary">No scheduled reviews due. Choose a symbol to practise.</p>
+            )}
+          </div>
+        </nav>
+        {catalog && <PhoneticsReference disabled={busyRecording} onPractice={selectLesson}/>}
+      </aside>
+      <section className="sound-index">
+        <div className="sound-search-row">
+          <label className="block text-xs font-semibold text-text-secondary" htmlFor="phonetics-sound-search">Search IPA or example</label>
+          <div className="relative mt-1">
+            <input
+              id="phonetics-sound-search"
+              ref={chartSearch}
+              placeholder="Filter by symbol or keyword (e.g. iː, sheep)"
+              className="block w-full bg-background border border-border rounded-control px-3 py-2 pr-8 text-sm text-text-primary"
+              value={search}
+              onChange={event => setSearch(event.target.value)}
+            />
+            {search && (
+              <button
+                type="button"
+                aria-label="Clear sound search"
+                onClick={() => { setSearch(''); chartSearch.current?.focus(); }}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-text-secondary hover:text-white text-xs px-1"
+              >
+                ×
+              </button>
+            )}
+          </div>
+        </div>
+        {['Vowels', 'Diphthongs', 'Consonants', 'Stress & symbols'].map(category => {
+          const matching = catalog?.catalog.filter(item =>
+            item.category === category &&
+            `${item.ipa} ${catalog.lessons.find(row => row.id === item.lesson_id)?.word || ''}`.toLocaleLowerCase().includes(search.trim().toLocaleLowerCase())
+          ) ?? [];
+          return (
+            <div key={category}>
+              <h2 className="font-semibold text-sm mb-2">{category}</h2>
+              <div className="flex flex-wrap gap-2">
+                {matching.map(item => {
+                  const keyword = catalog?.lessons.find(row => row.id === item.lesson_id)?.word;
+                  return (
+                    <button
+                      type="button"
+                      key={item.ipa}
+                      disabled={!item.lesson_id || busyRecording}
+                      aria-pressed={item.lesson_id === selected}
+                      className="secondary-button sound-tile disabled:opacity-40"
+                      title={item.lesson_id ? `Open lesson: /${item.ipa}/ (${keyword ?? ''})` : 'Reference symbol; lesson not yet authored'}
+                      onClick={() => item.lesson_id && selectLesson(item.lesson_id)}
+                    >
+                      <span className="sound-tile-ipa">{item.ipa}</span>
+                      {keyword && <small className="sound-tile-word">{keyword}</small>}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          );
+        })}
       </section></div>}
       {activity==='lesson' && lesson && <article key={selected} aria-label={'Lesson '+lesson.ipa} className="lab-lesson" data-panel={panel}>
         <header className="lesson-heading"><div><small>{lesson.name}</small><h2 ref={lessonHeading} tabIndex={-1}>{lesson.diagram.kind === 'notation' ? lesson.ipa : '/' + lesson.ipa + '/'} · {lesson.word}</h2></div>
@@ -165,16 +229,20 @@ export function PhoneticsLab({ onClose, reading }: { onClose: () => void; readin
           {contrastFor(selected) && <section className="lesson-panel contrast-panel"><ContrastPractice lessonId={selected} recorder={recorder}/></section>}
           <section className="lesson-panel practice-panel">
           <VoiceComparison recorder={recorder} lessonId={selected} word={lesson.word}/>
-          <details className="border border-border rounded p-3"><summary className="cursor-pointer">Optional ear training · {lesson.ipa} / {catalog?.lessons.find(l=>l.id===lesson.contrast_id)?.ipa}</summary>
-          <h3 className="text-xl mt-3">{notationQuiz ? 'Read the notation' : 'Can you hear the contrast?'}</h3><p>{notationQuiz ? 'Choose the symbol that matches the description.' : 'Listen once, then choose the sound you heard.'}</p>
-          <button disabled={pending || busyRecording} className="primary-button" onClick={startQuiz}>{challenge ? 'New exercise' : notationQuiz ? 'Start notation exercise' : 'Start listening exercise'}</button>
-          {challenge && <div className="space-y-3">{challenge.prompt ? <p>{challenge.prompt}</p> : <AudioClip quiz disabled={busyRecording} label="Mystery word" src={phoneticsAudioUrl('/quizzes/'+challenge.id+'/audio')} onEnded={() => setHeard(true)}/>}
-            <div className="flex gap-3">{challenge.options.map(option => <button key={option.id} disabled={(!heard && !challenge.prompt) || pending || Boolean(answer)} className="secondary-button" onClick={() => submitAnswer(option.id)}>/{option.ipa}/</button>)}</div>
-            {!heard && !challenge.prompt && <p className="text-xs text-text-muted">Listen to the full clip to unlock the choices.</p>}
-            {answer && <p role="status">{answer.correct ? 'Correct.' : challenge.prompt ? 'Check the highlighted notation.' : 'Listen again.'} {challenge.prompt ? 'Symbol' : 'You heard'} {answer.answer_ipa} in “{answer.word}”. Saved for review.</p>}
-          </div>}
-          {reviews.filter(row => row.lesson_id === selected && row.attempts > 0).map(row => <p key={row.lesson_id} className="text-sm">{row.correct}/{row.attempts} listening answers correct. Next review {new Date(row.due_at).toLocaleDateString()}.</p>)}
-          </details>
+          <div className="ear-training border border-border rounded-panel p-3.5 space-y-2.5 bg-background/40">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-text-secondary">
+              Optional ear training · {lesson.ipa} / {catalog?.lessons.find(l => l.id === lesson.contrast_id)?.ipa}
+            </h3>
+            <p className="text-sm font-medium text-text-primary">{notationQuiz ? 'Read the notation' : 'Can you hear the contrast?'}</p>
+            <p className="text-xs text-text-secondary">{notationQuiz ? 'Choose the symbol that matches the description.' : 'Listen once, then choose the sound you heard.'}</p>
+            <button type="button" disabled={pending || busyRecording} className="primary-button" onClick={startQuiz}>{challenge ? 'New exercise' : notationQuiz ? 'Start notation exercise' : 'Start listening exercise'}</button>
+            {challenge && <div className="space-y-3 pt-1">{challenge.prompt ? <p className="text-sm">{challenge.prompt}</p> : <AudioClip quiz disabled={busyRecording} label="Mystery word" src={phoneticsAudioUrl('/quizzes/'+challenge.id+'/audio')} onEnded={() => setHeard(true)}/>}
+              <div className="flex gap-2 flex-wrap">{challenge.options.map(option => <button type="button" key={option.id} disabled={(!heard && !challenge.prompt) || pending || Boolean(answer)} className="secondary-button" onClick={() => submitAnswer(option.id)}>/{option.ipa}/</button>)}</div>
+              {!heard && !challenge.prompt && <p className="text-xs text-text-muted">Listen to the full clip to unlock the choices.</p>}
+              {answer && <p role="status" className="text-sm text-text-primary">{answer.correct ? 'Correct.' : challenge.prompt ? 'Check the highlighted notation.' : 'Listen again.'} {challenge.prompt ? 'Symbol' : 'You heard'} {answer.answer_ipa} in “{answer.word}”. Saved for review.</p>}
+            </div>}
+            {reviews.filter(row => row.lesson_id === selected && row.attempts > 0).map(row => <p key={row.lesson_id} className="text-xs text-text-secondary">{row.correct}/{row.attempts} listening answers correct. Next review {new Date(row.due_at).toLocaleDateString()}.</p>)}
+          </div>
           </section>
         </div>
       </article>}

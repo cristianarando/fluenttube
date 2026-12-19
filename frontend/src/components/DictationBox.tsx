@@ -14,9 +14,9 @@ import {
   Keyboard,
   Trash2,
   Mic,
-  MicOff,
   BookOpen,
 } from 'lucide-react';
+import { Switch } from './ui/Switch';
 import { SegmentDTO } from '../api/types';
 import { apiClient } from '../api/client';
 import { useStudyStore } from '../stores/useStudyStore';
@@ -298,28 +298,17 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
         </div>
 
         <div className="flex items-center space-x-2">
-          <label className="auto-advance"><input type="checkbox" checked={autoAdvance} onChange={e=>setAutoAdvance(e.target.checked)}
-            aria-label="Automatically play the next sentence after a correct answer"/> Auto-advance</label>
+          <Switch
+            size="sm"
+            checked={autoAdvance}
+            onChange={setAutoAdvance}
+            label="Auto-advance"
+            ariaLabel="Automatically play the next sentence after a correct answer"
+          />
           {hintMessage && (
             <span className="text-[11px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded animate-pulse">
               {hintMessage}
             </span>
-          )}
-
-          {onToggleShadowing && (
-            <button
-              type="button"
-              onClick={onToggleShadowing}
-              title="Open the speaking activity"
-              aria-label="Open speaking practice"
-              className={`p-1.5 rounded-full transition-all ${
-                isShadowingRecording
-                  ? 'bg-rose-500 text-white animate-pulse shadow-md shadow-rose-500/30'
-                  : 'bg-surface-raised hover:bg-accent/20 text-text-secondary hover:text-white border border-border'
-              }`}
-            >
-              {isShadowingRecording ? <MicOff className="w-3.5 h-3.5 text-white" /> : <Mic className="w-3.5 h-3.5 text-accent" />}
-            </button>
           )}
 
           <button
@@ -366,9 +355,11 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
           <label htmlFor="dictation-input" className="font-semibold text-white">
             Type what you hear:
           </label>
-          <span className="font-mono text-[11px] text-slate-400">
-            {draft.length} / 2000 chars
-          </span>
+          {draft.length > 1500 && (
+            <span className="font-mono text-[11px] text-amber-300">
+              {draft.length} / 2000 chars
+            </span>
+          )}
         </div>
 
         <textarea
@@ -423,109 +414,136 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
         )}
       </div>
 
-      {/* Dictation Action Buttons with Tooltip Reasons */}
+      {/* Contextual Dictation Action Bar */}
       <div className="flex items-center justify-between gap-3 flex-wrap pt-1">
-        <div className="flex items-center space-x-2.5 flex-wrap gap-y-2">
-          {/* Check Button */}
-          <button
-            type="button"
-            onClick={() => handleCheck()}
-            disabled={!draft.trim() || isChecking || isLoadingSession}
-            title={
-              !draft.trim()
-                ? 'Type what you hear before checking'
-                : isLoadingSession
-                ? 'Initializing practice session...'
-                : 'Evaluate dictation accuracy (Ctrl+Enter)'
-            }
-            aria-label="Check sentence"
-            className={isAnswerVisible ? "quiet-button" : "primary-button"}
-          >
-            <Check className="w-3.5 h-3.5" />
-            <span>{isChecking ? 'Checking...' : isLoadingSession ? 'Loading...' : 'Check'}</span>
-          </button>
-
-          {onReplay && <button type="button" className="secondary-button" onClick={onReplay}>Replay</button>}
-          {/* Hint Button */}
-          <button
-            type="button"
-            onClick={() => { void requestHint('letter'); }}
-            disabled={isAnswerVisible || isHinting}
-            title={
-              isAnswerVisible
-                ? 'Hints disabled when answer is already revealed/completed'
-                : 'Reveal another letter of the current word (Alt+H)'
-            }
-            aria-label="Get hint"
-            className="px-3.5 py-2 rounded-control text-xs font-semibold bg-surface-raised border border-border text-text-secondary hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center space-x-1.5"
-          >
-            <Lightbulb className="w-3.5 h-3.5 text-amber-400" />
-            <span>{isHinting ? 'Hinting...' : 'Hint'}</span>
-          </button>
-
-          {/* Reveal Button */}
-          <button
-            type="button"
-            onClick={handleReveal}
-            disabled={isAnswerVisible || isRevealing}
-            title={
-              isAnswerVisible
-                ? 'Sentence is already revealed'
-                : 'Reveal answer and unlock speaking practice'
-            }
-            aria-label="Reveal sentence"
-            className="px-3.5 py-2 rounded-control text-xs font-semibold bg-surface-raised border border-border text-text-secondary hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center space-x-1.5"
-          >
-            <Eye className="w-3.5 h-3.5" />
-            <span>{isRevealing ? 'Revealing...' : 'Reveal answer'}</span>
-          </button>
-
-          {/* Try Again Button (Shown after check or reveal) */}
-          {(isAnswerVisible || isCompleted || isRevealed || (result && !result.is_exact)) && (
+        {isAnswerVisible ? (
+          <>
+            <div className="flex items-center space-x-2.5 flex-wrap gap-y-2">
+              <button
+                type="button"
+                onClick={handleTryAgain}
+                title="Start a fresh practice session for this sentence"
+                aria-label="Try again"
+                className="px-3.5 py-2 rounded-control text-xs font-semibold bg-surface-raised border border-border text-text-secondary hover:text-white transition flex items-center space-x-1.5"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Try again</span>
+              </button>
+              {onReplay && (
+                <button type="button" className="secondary-button py-2 px-3.5 text-xs" onClick={onReplay}>
+                  Replay
+                </button>
+              )}
+              {onToggleShadowing && (
+                <button
+                  type="button"
+                  onClick={onToggleShadowing}
+                  aria-label="Practice speaking"
+                  className={`px-3.5 py-2 rounded-control text-xs font-semibold border transition flex items-center space-x-1.5 ${
+                    isShadowingRecording
+                      ? 'bg-rose-500 text-white border-rose-400 animate-pulse'
+                      : 'bg-surface-raised border-border text-text-primary hover:border-accent hover:text-accent'
+                  }`}
+                >
+                  <Mic className="w-3.5 h-3.5" />
+                  <span>{isShadowingRecording ? 'Recording…' : 'Practice speaking'}</span>
+                </button>
+              )}
+            </div>
+            {(isCompleted || isRevealed) && !isLastSegment && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (advanceTimerRef.current) {
+                    clearTimeout(advanceTimerRef.current);
+                    advanceTimerRef.current = null;
+                  }
+                  onNext?.(true);
+                }}
+                title="Advance to next sentence and play"
+                aria-label="Advance to next"
+                className="px-4 py-2 rounded-control text-xs font-bold bg-emerald-500 text-white hover:bg-emerald-600 transition shadow-lg shadow-emerald-500/20 flex items-center space-x-1.5 ml-auto"
+              >
+                <span>Next sentence</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </>
+        ) : (
+          <div className="flex items-center space-x-2.5 flex-wrap gap-y-2">
+            {/* Check Button */}
             <button
               type="button"
-              onClick={handleTryAgain}
-              title="Start a fresh practice session for this sentence"
-              aria-label="Try again"
-              className="px-3.5 py-2 rounded-control text-xs font-semibold bg-surface-raised border border-border text-text-secondary hover:text-white transition flex items-center space-x-1.5"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>Try again</span>
-            </button>
-          )}
-
-          {/* Clear Draft Button */}
-          <button
-            type="button"
-            onClick={() => setDraft(segment.id, '')}
-            disabled={!draft}
-            title={!draft ? 'Draft is currently empty' : 'Clear draft text'}
-            aria-label="Clear draft"
-            className="px-3 py-2 rounded-control text-xs font-semibold text-text-secondary hover:text-danger border border-border/60 hover:border-danger/40 bg-surface-raised disabled:opacity-30 disabled:cursor-not-allowed transition flex items-center space-x-1"
-          >
-            <Trash2 className="w-3.5 h-3.5" />
-            <span>Clear</span>
-          </button>
-        </div>
-
-        {/* Next Sentence Button */}
-        {(isCompleted || isRevealed) && !isLastSegment && (
-          <button
-            type="button"
-            onClick={() => {
-              if (advanceTimerRef.current) {
-                clearTimeout(advanceTimerRef.current);
-                advanceTimerRef.current = null;
+              onClick={() => handleCheck()}
+              disabled={!draft.trim() || isChecking || isLoadingSession}
+              title={
+                !draft.trim()
+                  ? 'Type what you hear before checking'
+                  : isLoadingSession
+                  ? 'Initializing practice session...'
+                  : 'Evaluate dictation accuracy (Enter)'
               }
-              onNext?.(true);
-            }}
-            title="Advance to next sentence and play"
-            aria-label="Advance to next"
-            className="px-4 py-2 rounded-control text-xs font-bold bg-emerald-500 text-white hover:bg-emerald-600 transition shadow-lg shadow-emerald-500/20 flex items-center space-x-1.5 ml-auto"
-          >
-            <span>Next sentence</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+              aria-label="Check sentence"
+              className="primary-button"
+            >
+              <Check className="w-3.5 h-3.5" />
+              <span>{isChecking ? 'Checking...' : isLoadingSession ? 'Loading...' : 'Check'}</span>
+            </button>
+
+            {onReplay && <button type="button" className="secondary-button py-2 px-3.5 text-xs" onClick={onReplay}>Replay</button>}
+            {/* Hint Button */}
+            <button
+              type="button"
+              onClick={() => { void requestHint('letter'); }}
+              disabled={isHinting}
+              title="Reveal another letter of the current word (Alt+H)"
+              aria-label="Get hint"
+              className="px-3.5 py-2 rounded-control text-xs font-semibold bg-surface-raised border border-border text-text-secondary hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center space-x-1.5"
+            >
+              <Lightbulb className="w-3.5 h-3.5 text-amber-400" />
+              <span>{isHinting ? 'Hinting...' : 'Hint'}</span>
+            </button>
+
+            {/* Reveal Button */}
+            <button
+              type="button"
+              onClick={handleReveal}
+              disabled={isRevealing}
+              title="Reveal answer and unlock speaking practice"
+              aria-label="Reveal sentence"
+              className="px-3.5 py-2 rounded-control text-xs font-semibold bg-surface-raised border border-border text-text-secondary hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center space-x-1.5"
+            >
+              <Eye className="w-3.5 h-3.5" />
+              <span>{isRevealing ? 'Revealing...' : 'Reveal answer'}</span>
+            </button>
+
+            {/* Try Again Button (Shown after failed check) */}
+            {result && !result.is_exact && (
+              <button
+                type="button"
+                onClick={handleTryAgain}
+                title="Start a fresh practice session for this sentence"
+                aria-label="Try again"
+                className="px-3.5 py-2 rounded-control text-xs font-semibold bg-surface-raised border border-border text-text-secondary hover:text-white transition flex items-center space-x-1.5"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Try again</span>
+              </button>
+            )}
+
+            {/* Clear Draft Button */}
+            <button
+              type="button"
+              onClick={() => setDraft(segment.id, '')}
+              disabled={!draft}
+              title={!draft ? 'Draft is currently empty' : 'Clear draft text'}
+              aria-label="Clear draft"
+              className="px-3 py-2 rounded-control text-xs font-semibold text-text-secondary hover:text-danger border border-border/60 hover:border-danger/40 bg-surface-raised disabled:opacity-30 disabled:cursor-not-allowed transition flex items-center space-x-1"
+            >
+              <Trash2 className="w-3.5 h-3.5" />
+              <span>Clear</span>
+            </button>
+          </div>
         )}
       </div>
 

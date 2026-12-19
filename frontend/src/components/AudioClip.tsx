@@ -1,6 +1,7 @@
 import { useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type Ref } from 'react';
 import { Pause, Play, RefreshCw, Repeat2, Volume2, VolumeX } from 'lucide-react';
 import { ChoiceGroup } from './ChoiceGroup';
+import { Popover } from './ui/Popover';
 
 const rates = [{value:'0.75', label:'0.75×'}, {value:'1', label:'1×'}, {value:'1.25', label:'1.25×'}];
 function time(seconds: number) {
@@ -31,6 +32,7 @@ function ClipPlayer({src, label, practice = false, quiz = false, disabled, onEnd
   const [loop, setLoop] = useState(false);
   const [volume, setVolume] = useState(1);
   const [muted, setMuted] = useState(false);
+  const [volumeOpen, setVolumeOpen] = useState(false);
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     const player = media.current;
@@ -68,19 +70,59 @@ function ClipPlayer({src, label, practice = false, quiz = false, disabled, onEnd
         {playing ? <Pause size={16}/> : failed ? <RefreshCw size={16}/> : <Play size={16}/>}
         <span>{label}</span>
       </button>
-      <span className="clip-time">{duration ? time(elapsed) + ' / ' + time(duration) : ''}</span>
-      <button className="clip-icon" type="button" title={muted ? 'Unmute' : 'Mute'} aria-label={(muted ? 'Unmute ' : 'Mute ') + label}
-        onClick={() => { if (!volume && media.current) { media.current.volume = 1; setVolume(1); } setMuted(!muted); }}>
-        {muted ? <VolumeX size={16}/> : <Volume2 size={16}/>}
-      </button>
-      <input className="clip-volume" type="range" min={0} max={1} step={0.05} value={muted ? 0 : volume}
-        aria-label={'Volume for ' + label} onChange={event => {
-          const v = Number(event.target.value); if (media.current) media.current.volume = v;
-          setVolume(v); setMuted(v === 0);
-        }}/>
+      <span className="clip-time">{duration ? time(elapsed) + ' / ' + time(duration) : '—'}</span>
+      <Popover
+        open={volumeOpen}
+        onOpenChange={setVolumeOpen}
+        align="right"
+        ariaLabel={'Volume for ' + label}
+        panelClassName="clip-volume-popover"
+        trigger={(props) => (
+          <button
+            {...props}
+            className="clip-icon"
+            type="button"
+            title={muted ? 'Unmute / volume' : 'Volume'}
+            aria-label={(muted ? 'Unmute ' : 'Mute ') + label}
+            onClick={() => {
+              if (!volume && media.current) {
+                media.current.volume = 1;
+                setVolume(1);
+              }
+              setMuted(!muted);
+            }}
+            onContextMenu={(event) => {
+              event.preventDefault();
+              setVolumeOpen(!volumeOpen);
+            }}
+            onPointerEnter={() => setVolumeOpen(true)}
+          >
+            {muted ? <VolumeX size={16}/> : <Volume2 size={16}/>}
+          </button>
+        )}
+      >
+        <input
+          className="clip-volume"
+          type="range"
+          min={0}
+          max={1}
+          step={0.05}
+          value={muted ? 0 : volume}
+          aria-label={'Volume for ' + label}
+          onChange={event => {
+            const v = Number(event.target.value);
+            if (media.current) media.current.volume = v;
+            setVolume(v);
+            setMuted(v === 0);
+          }}
+        />
+        <span className="text-[10px] font-mono text-text-secondary tabular-nums w-8 text-right">
+          {Math.round((muted ? 0 : volume) * 100)}%
+        </span>
+      </Popover>
     </div>
     {quiz ? <progress className="clip-progress" aria-label={'Progress of ' + label} max={duration || 1} value={elapsed}/> :
-      <input type="range" className="clip-seek" min={0} max={duration || 1} step={0.01} value={Math.min(elapsed, duration)}
+      <input type="range" className="clip-seek" data-unloaded={!duration ? 'true' : undefined} min={0} max={duration || 1} step={0.01} value={Math.min(elapsed, duration)}
         disabled={!duration || disabled} aria-label={'Seek in ' + label} aria-valuetext={time(elapsed)}
         style={{'--played': (duration ? elapsed / duration * 100 : 0) + '%'} as CSSProperties}
         onChange={event => { const t = Number(event.target.value); if (media.current) media.current.currentTime = t; setElapsed(t); }}/>}

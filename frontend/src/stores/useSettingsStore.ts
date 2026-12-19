@@ -31,7 +31,7 @@ function loadStoredPreferences(): UserPreferences {
       if (raw) {
         const saved = JSON.parse(raw);
         return {
-          playbackSpeed: [0.75, 1, 1.25].includes(saved?.playbackSpeed) ? saved.playbackSpeed : DEFAULT_PREFERENCES.playbackSpeed,
+          playbackSpeed: [0.5, 0.75, 1, 1.25, 1.5].includes(saved?.playbackSpeed) ? saved.playbackSpeed : DEFAULT_PREFERENCES.playbackSpeed,
           autoLoop: typeof saved?.autoLoop === 'boolean' ? saved.autoLoop : DEFAULT_PREFERENCES.autoLoop,
           autoAdvance: typeof saved?.autoAdvance === 'boolean' ? saved.autoAdvance : DEFAULT_PREFERENCES.autoAdvance,
           explanationLanguage: 'en',

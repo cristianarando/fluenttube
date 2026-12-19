@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { apiClient } from '../api/client';
 import { OpenWordAtlas } from './phoneticsNavigation';
+import { Tabs } from './ui/Tabs';
 import {
   DictionaryEntryDTO,
   TutorExplanationDTO,
@@ -24,6 +25,8 @@ interface BritishInspectorProps {
   isLoadingTutor: boolean;
   tutorError?: string | null;
   onRequestTutor: () => void;
+  activeTab?: 'word' | 'grammar';
+  onTabChange?: (tab: 'word' | 'grammar') => void;
 }
 
 function MeaningList({ senses }: { senses: NonNullable<DictionaryEntryDTO['senses']> }) {
@@ -45,8 +48,15 @@ export const BritishInspector: React.FC<BritishInspectorProps> = ({
   isLoadingTutor,
   tutorError,
   onRequestTutor,
+  activeTab: controlledTab,
+  onTabChange,
 }) => {
-  const [activeTab, setActiveTab] = useState<'word' | 'grammar'>('word');
+  const [internalTab, setInternalTab] = useState<'word' | 'grammar'>('word');
+  const activeTab = controlledTab ?? internalTab;
+  const setActiveTab = (tab: 'word' | 'grammar') => {
+    setInternalTab(tab);
+    onTabChange?.(tab);
+  };
   const openWordAtlas = React.useContext(OpenWordAtlas);
   const [dictEntry, setDictEntry] = useState<DictionaryEntryDTO | null>(null);
   const [vocabResult, setVocabResult] = useState<VocabularyExplainResponseDTO | null>(null);
@@ -200,34 +210,20 @@ export const BritishInspector: React.FC<BritishInspectorProps> = ({
   const otherSenses = senses.filter(sense => grammaticalCategory(sense.part_of_speech) !== category);
 
   return (
-    <div className="h-full flex flex-col bg-surface border-l border-border select-none">
+    <div className="flex-1 min-h-0 flex flex-col bg-surface select-none">
       {/* Header Tabs */}
-      <div className="flex items-center border-b border-border bg-surface-raised/40 px-3 py-2 text-xs font-semibold">
-        <button
-          type="button"
-          onClick={() => setActiveTab('word')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors ${
-            activeTab === 'word'
-              ? 'bg-accent/20 text-accent font-bold border border-accent/30'
-              : 'text-text-secondary hover:text-white'
-          }`}
-        >
-          <BookOpen className="w-3.5 h-3.5" />
-          <span>Word Inspector</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setActiveTab('grammar')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors ml-2 ${
-            activeTab === 'grammar'
-              ? 'bg-accent/20 text-accent font-bold border border-accent/30'
-              : 'text-text-secondary hover:text-white'
-          }`}
-        >
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Sentence explanation</span>
-        </button>
-      </div>
+      <Tabs<'word' | 'grammar'>
+        label="Inspector sections"
+        value={activeTab}
+        onChange={setActiveTab}
+        className="flex items-center gap-1.5 border-b border-border bg-surface-raised/40 px-3 py-2 text-xs font-semibold"
+        tabClassName="flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-transparent text-text-secondary hover:text-white transition-colors"
+        activeTabClassName="bg-accent/20 text-accent font-bold border-accent/30 hover:text-accent"
+        options={[
+          { value: 'word', label: 'Word Inspector', icon: <BookOpen className="w-3.5 h-3.5" /> },
+          { value: 'grammar', label: 'Sentence explanation', icon: <Sparkles className="w-3.5 h-3.5" /> },
+        ]}
+      />
 
       {/* Main Content Area */}
       <div className="flex-1 overflow-y-auto p-4 space-y-4">
@@ -266,7 +262,7 @@ export const BritishInspector: React.FC<BritishInspectorProps> = ({
                         <p className="text-xs text-text-muted mt-1">British IPA unavailable for this word.</p>
                       )}
                       {openWordAtlas && dictEntry && (dictEntry.phonetic_uk ? [dictEntry.phonetic_uk] : dictEntry.ipa_options || []).map(ipa =>
-                        <button key={ipa} className="quiet-button" onClick={() => openWordAtlas({word: currentTerm || selectedWord, ipa})}>Practise sounds in {ipa}</button>)}
+                        <button key={ipa} className="quiet-button text-left flex-wrap gap-x-1 gap-y-0.5 py-1.5 px-2 -ml-2" onClick={() => openWordAtlas({word: currentTerm || selectedWord, ipa})}><span>Practise sounds in</span><span className="font-mono whitespace-nowrap">{ipa}</span></button>)}
 
                     </div>
                     <button

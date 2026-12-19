@@ -108,7 +108,7 @@ it('opens a spatial contrast and follows its companion reading',async()=>{
 });
 it('offers each matching use when browsing a word by meaning',async()=>{
   render(<GrammarReader onClose={()=>{}}/>);
-  fireEvent.click(screen.getByRole('button',{name:'Words & patterns'}));
+  fireEvent.click(screen.getByRole('tab',{name:'Words & patterns'}));
   fireEvent.click(screen.getByRole('button',{name:'Meaning'}));
   fireEvent.click(within(screen.getByRole('navigation',{name:'Groups'})).getByRole('button',{name:/^Deduction/}));
   const index=within(screen.getByRole('navigation',{name:'Words'}));

@@ -1,4 +1,4 @@
-import { AlertCircle, Clock } from 'lucide-react';
+import { AlertCircle, AlertTriangle, Check, Clock, Minus, X } from 'lucide-react';
 import type { ShadowingResultDTO } from '../api/types';
 
 export function SpeechFeedback({ result }: { result: ShadowingResultDTO | null }) {
@@ -108,28 +108,34 @@ export function SpeechFeedback({ result }: { result: ShadowingResultDTO | null }
                     result.alignment.map((token, idx) => {
                       let badgeClass = 'bg-slate-700/50 text-slate-400 border-slate-600/50';
                       let label = 'Missing';
+                      let StatusIcon = Minus;
                       if (token.status === 'matched') {
                         badgeClass = 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
                         label = 'Recognized';
+                        StatusIcon = Check;
                       } else if (token.status === 'uncertain') {
                         badgeClass = 'bg-amber-500/15 text-amber-400 border-amber-500/30';
                         label = 'Uncertain';
+                        StatusIcon = AlertTriangle;
                       } else if (token.status === 'substituted') {
                         badgeClass = 'bg-rose-500/15 text-rose-400 border-rose-500/30';
                         label = 'Different';
+                        StatusIcon = X;
                       } else if (token.status === 'omitted') {
                         badgeClass = 'bg-slate-700/40 text-slate-400 border-slate-600/40';
                         label = 'Missing';
+                        StatusIcon = Minus;
                       }
 
                       return (
                         <span
                           key={`${token.display_index}-${idx}`}
-                          className={`inline-flex items-center space-x-1.5 px-2.5 py-1 rounded text-xs font-semibold border ${badgeClass}`}
+                          className={`inline-flex items-center gap-1 px-2 py-1 rounded text-xs font-semibold border ${badgeClass}`}
                           title={`${token.text}: ${label}${token.asr_confidence != null ? ` (${Math.round(token.asr_confidence * 100)}% conf)` : ''}`}
                         >
+                          <StatusIcon className="w-3 h-3 shrink-0 opacity-80" aria-hidden="true" />
                           <span>{token.text}</span>
-                          <span className="text-[9px] uppercase font-mono opacity-70">({label})</span>
+                          <span className="sr-only"> ({label})</span>
                         </span>
                       );
                     })}

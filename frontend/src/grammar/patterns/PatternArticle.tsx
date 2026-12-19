@@ -2,6 +2,7 @@ import {BookOpen} from 'lucide-react';
 import {lessonById, wordById, type Destination} from '../navigation';
 import {collections, wordPosition, type Pattern, type PatternIndex, type Placement, type Sense} from './model';
 import {PatternFigure} from './PatternFigure';
+import {Tabs} from '../../components/ui/Tabs';
 
 const placementNotes: Record<Placement,string> = {
   s:'A noun can go on either side of the particle. A short object pronoun goes between the verb and particle.',
@@ -18,9 +19,15 @@ export function PatternArticle({entry, article, sense, visit}:Props) {
   return <article className="grammar-article pattern-article" aria-label={entry.word}>
     <div className="grammar-meta">{collection.title}<span>{sense.groups.join(' · ')}</span></div>
     <h2>{entry.word}</h2>
-    {article.senses.length>1 && <div className="pattern-senses" role="group" aria-label={'Uses of '+entry.word}>
-      {article.senses.map(s=><button key={s.id} aria-pressed={s.id===sense.id} onClick={()=>visit(wordPosition(entry,s.id))}>{s.label}</button>)}
-    </div>}
+    {article.senses.length>1 && <Tabs
+      label={'Uses of '+entry.word}
+      value={sense.id}
+      className="pattern-senses"
+      tabClassName="pattern-sense-tab"
+      activeTabClassName="pattern-sense-active"
+      onChange={id=>visit(wordPosition(entry,id))}
+      options={article.senses.map(s=>({value:s.id,label:s.label}))}
+    />}
     <h3 className={article.senses.length>1?'sr-only':undefined}>{sense.label}</h3>
     <p className="grammar-lead">{sense.definition}</p>
     <div className="grammar-form"><b>Form</b><span>{sense.form}</span></div>

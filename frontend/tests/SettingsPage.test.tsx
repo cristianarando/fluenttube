@@ -23,6 +23,25 @@ describe('SettingsPage Component', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     useSettingsStore.getState().resetPreferences();
+    vi.spyOn(apiClient, 'getStorage').mockResolvedValue({
+      videos_bytes: 0,
+      video_count: 0,
+      playback_copies_bytes: 0,
+      playback_copy_count: 0,
+      temp_files_bytes: 0,
+      temp_file_count: 0,
+      orphan_media_bytes: 0,
+      orphan_media_count: 0,
+      tts_cache_bytes: 0,
+      tts_cache_count: 0,
+      database_bytes: 0,
+      db_backups_bytes: 0,
+      db_backups_count: 0,
+      models_bytes: 0,
+      cached_models: [],
+      total_bytes: 0,
+      reclaimable_bytes: 0,
+    });
   });
 
   it('renders system health diagnostics from backend health API', async () => {
@@ -50,25 +69,33 @@ describe('SettingsPage Component', () => {
     await waitFor(() => {
       expect(screen.getByText(/Local System Diagnostics/i)).toBeInTheDocument();
       expect(screen.getByText(/NVIDIA GeForce RTX 3050 Laptop GPU \(CUDA\)/i)).toBeInTheDocument();
+      expect(screen.getByText(/2800 MB free/i)).toBeInTheDocument();
       expect(screen.getByText(/gemini \(cloud\)/i)).toBeInTheDocument();
       expect(screen.getByText('WAL mode enabled')).toBeInTheDocument();
     });
   });
 
-  it('allows changing playback speed and persists in settings store', () => {
+  it('allows changing playback speed and auto-advance and persists in settings store', () => {
     renderWithClient(<SettingsPage onBackToLibrary={vi.fn()} />);
 
     expect(useSettingsStore.getState().playbackSpeed).toBe(1.0);
+    expect(useSettingsStore.getState().autoAdvance).toBe(false);
 
-    const speed075Btn = screen.getByRole('button', { name: '0.75x' });
-    fireEvent.click(speed075Btn);
+    fireEvent.click(screen.getByRole('radio', { name: '0.5x' }));
+    expect(useSettingsStore.getState().playbackSpeed).toBe(0.5);
 
+    fireEvent.click(screen.getByRole('radio', { name: '0.75x' }));
     expect(useSettingsStore.getState().playbackSpeed).toBe(0.75);
 
-    const speed125Btn = screen.getByRole('button', { name: '1.25x' });
-    fireEvent.click(speed125Btn);
-
+    fireEvent.click(screen.getByRole('radio', { name: '1.25x' }));
     expect(useSettingsStore.getState().playbackSpeed).toBe(1.25);
+
+    fireEvent.click(screen.getByRole('radio', { name: '1.5x' }));
+    expect(useSettingsStore.getState().playbackSpeed).toBe(1.5);
+
+    const autoAdvanceSwitch = screen.getByRole('switch', { name: /Auto-advance after dictation/i });
+    fireEvent.click(autoAdvanceSwitch);
+    expect(useSettingsStore.getState().autoAdvance).toBe(true);
   });
 
   it('shows the fixed sentence explanation format', () => {

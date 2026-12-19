@@ -8,6 +8,8 @@ import {collectionStart, isWord, lessonById, lookup, readPosition, savePosition,
 import {PatternArticle} from './patterns/PatternArticle';
 import {PatternBrowser} from './patterns/PatternBrowser';
 import type {Pattern} from './patterns/model';
+import {Tabs} from '../components/ui/Tabs';
+import {Popover} from '../components/ui/Popover';
 import './grammar.css';
 import './patterns/patterns.css';
 
@@ -25,6 +27,7 @@ export default function GrammarReader({onClose}:{onClose:()=>void}) {
   const [query,setQuery]=useState('');
   const [filter,setFilter]=useState<(BrowseFilter & {collection:string})>();
   const [mobileNav,setMobileNav]=useState(false);
+  const [outlineOpen,setOutlineOpen]=useState(false);
   const dialog=useRef<HTMLElement>(null);
   const input=useRef<HTMLInputElement>(null);
   const mobileButton=useRef<HTMLButtonElement>(null);
@@ -103,10 +106,18 @@ export default function GrammarReader({onClose}:{onClose:()=>void}) {
   const wordSense=active && 'pattern' in active?active.pattern.senses.find(s=>s.id===current.section):undefined;
   return <section ref={dialog} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Grammar reference" className="grammar-workspace">
     <header className="grammar-header"><h1><BookOpen size={21}/>Grammar</h1>
-      <div className="grammar-views" role="group" aria-label="Grammar views">
-        <button aria-pressed={!word} onClick={()=>switchView(false)}>Lessons</button>
-        <button aria-pressed={!!word} onClick={()=>switchView(true)}>Words &amp; patterns</button>
-      </div>
+      <Tabs<'lessons'|'words'>
+        label="Grammar views"
+        value={word?'words':'lessons'}
+        className="grammar-views"
+        tabClassName="grammar-view-tab"
+        activeTabClassName="grammar-view-active"
+        onChange={next=>switchView(next==='words')}
+        options={[
+          {value:'lessons',label:'Lessons'},
+          {value:'words',label:'Words & patterns'},
+        ]}
+      />
       <button ref={mobileButton} className="quiet-button grammar-mobile" aria-expanded={mobileNav}
         onClick={()=>{setMobileNav(!mobileNav);if(!mobileNav)requestAnimationFrame(()=>input.current?.focus());}}>
         <List size={16}/>{mobileNav?'Read topic':'Browse topics'}</button>
@@ -129,16 +140,50 @@ export default function GrammarReader({onClose}:{onClose:()=>void}) {
       </aside>
       <main className="grammar-reading">
         <div className="grammar-tools">{trail.length>0 && <button className="grammar-back" onClick={back} aria-label="Back to previous topic"><ArrowLeft size={15}/>Back</button>}
-          {lesson && <details className="grammar-outline" key={current.id}><summary>On this page <ChevronRight size={14}/></summary>
-            <nav>{(Object.keys(sections) as Section[]).map(section=><button key={section} onClick={e=>{
-              e.currentTarget.closest('details')!.open=false;visit({id:lesson.id,section,offset:0},false);
-            }}>{sections[section]}</button>)}</nav></details>}
+          {lesson && <Popover
+            open={outlineOpen}
+            onOpenChange={setOutlineOpen}
+            align="right"
+            className="grammar-outline-wrap"
+            panelClassName="grammar-outline-popover"
+            ariaLabel="Sections on this page"
+            trigger={(props)=>(
+              <button {...props} type="button" className="grammar-outline-trigger">
+                <span>On this page</span>
+                <ChevronRight size={14}/>
+              </button>
+            )}
+          >
+            <nav aria-label="On this page">{(Object.keys(sections) as Section[]).map(section=><button type="button" key={section}
+              aria-current={current.section===section?'location':undefined}
+              onClick={()=>{setOutlineOpen(false);visit({id:lesson.id,section,offset:0},false);}}>
+              {sections[section]}</button>)}</nav>
+          </Popover>}
         </div>
-        <div className="grammar-scroll" ref={body} tabIndex={-1} onScroll={remember}>
-          {failed?<p role="alert">This entry could not be loaded. <button className="quiet-button" onClick={()=>setRetry(n=>n+1)}>Retry</button></p>
-            :active && 'lesson' in active && lesson?<GrammarArticle entry={lesson} lesson={active.lesson} openWord={visit} follow={(id,section)=>visit({id,section,offset:0})}/>
-            :active && 'pattern' in active && word && wordSense?<PatternArticle entry={word} article={active.pattern} sense={wordSense} visit={visit}/>
-            :<p role="status">Opening entry…</p>}
+        <div className="grammar-reading-body">
+          <div className="grammar-scroll" ref={body} tabIndex={-1} onScroll={remember}>
+            {failed?<p role="alert">This entry could not be loaded. <button className="quiet-button" onClick={()=>setRetry(n=>n+1)}>Retry</button></p>
+              :active && 'lesson' in active && lesson?<GrammarArticle entry={lesson} lesson={active.lesson} openWord={visit} follow={(id,section)=>visit({id,section,offset:0})}/>
+              :active && 'pattern' in active && word && wordSense?<PatternArticle entry={word} article={active.pattern} sense={wordSense} visit={visit}/>
+              :<p role="status">Opening entry…</p>}
+          </div>
+          {lesson && (
+            <aside className="grammar-toc" aria-label="Page outline">
+              <p className="grammar-toc-title">On this page</p>
+              <nav aria-label="Section links">
+                {(Object.keys(sections) as Section[]).map(section => (
+                  <button
+                    key={section}
+                    type="button"
+                    aria-current={current.section === section ? 'location' : undefined}
+                    onClick={() => visit({ id: lesson.id, section, offset: 0 }, false)}
+                  >
+                    {sections[section]}
+                  </button>
+                ))}
+              </nav>
+            </aside>
+          )}
         </div>
       </main>
     </div>

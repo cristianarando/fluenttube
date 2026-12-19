@@ -25,13 +25,14 @@ it('lets a learner inspect the distinct gestures in ship with reduced motion', (
 it('keeps the selected microphone beside Record and restores keyboard focus after changing it', () => {
   const setDeviceId = vi.fn();
   const recorder = {state:'idle',deviceId:'', devices:[{deviceId:'desk',label:'Desktop USB'}],setDeviceId} as unknown as UseRecorderReturn;
-  const {container} = render(<MicrophoneControls recorder={recorder}/>);
+  render(<MicrophoneControls recorder={recorder}/>);
   const trigger = screen.getByLabelText('Choose microphone, System default');
-  expect(container.querySelector('details')).not.toHaveAttribute('open');
+  expect(trigger).toHaveAttribute('aria-expanded', 'false');
   fireEvent.click(trigger);
+  expect(trigger).toHaveAttribute('aria-expanded', 'true');
   fireEvent.click(screen.getByRole('radio',{name:'Desktop USB'}));
   expect(setDeviceId).toHaveBeenCalledWith('desk');
-  expect(container.querySelector('details')).not.toHaveAttribute('open');
+  expect(trigger).toHaveAttribute('aria-expanded', 'false');
   expect(trigger).toHaveFocus();
 });
 

@@ -503,22 +503,9 @@ export const ShadowingStudio: React.FC<ShadowingStudioProps> = ({
                 </div>
               )}
 
-              {/* Action Buttons: Listen original, Record again, Evaluate */}
+              {/* Action Buttons: Record again, Evaluate */}
               <div className="flex items-center justify-between pt-1 gap-2 flex-wrap">
                 <div className="flex items-center space-x-2">
-                  {onListenOriginal && (
-                    <button
-                      type="button"
-                      onClick={onListenOriginal}
-                      title="Listen to original video sentence"
-                      aria-label="Listen to original"
-                      className="px-3.5 py-1.5 rounded-control bg-surface hover:bg-surface-raised border border-border text-text-secondary hover:text-white text-xs font-semibold transition flex items-center space-x-1.5"
-                    >
-                      <Volume2 className="w-3.5 h-3.5 text-accent" />
-                      <span>Original</span>
-                    </button>
-                  )}
-
                   {/* Record Again Button */}
                   <button
                     type="button"
@@ -596,7 +583,18 @@ export const ShadowingStudio: React.FC<ShadowingStudioProps> = ({
             {currentEval.prosody.recording && <Contour features={currentEval.prosody.recording} label="Your recording"/>}
           </div>}
           </div>
-          {(audioUrl || currentEval) && <SpeechFeedback result={currentEval} />}
+          <div className="shadow-feedback-slot space-y-3 min-w-0">
+            {(audioUrl || currentEval) ? (
+              <SpeechFeedback result={currentEval} />
+            ) : (
+              <div className="rounded-control border border-dashed border-border/80 bg-background/40 p-4 space-y-2 text-xs text-text-secondary">
+                <h4 className="font-semibold uppercase tracking-wider text-text-primary text-[11px]">Speaking guide</h4>
+                <p className="leading-relaxed">1. Listen to the original speaker and scan the stress &amp; IPA guide on the left.</p>
+                <p className="leading-relaxed">2. Click <strong className="text-text-primary">Start Recording</strong> and repeat the sentence naturally at a steady pace.</p>
+                <p className="leading-relaxed">3. Evaluate your take to inspect recognized words, timing similarity, and pitch contour.</p>
+              </div>
+            )}
+          </div>
         </div>
       )}
 

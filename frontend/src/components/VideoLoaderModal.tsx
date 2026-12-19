@@ -1,6 +1,7 @@
 import { useDialogFocus } from '../hooks/useDialogFocus';
+import { ConfirmDialog } from './ui/ConfirmDialog';
 import React, { useState, useEffect, useRef } from 'react';
-import { X, Loader2, AlertCircle, CheckCircle2, ArrowRight, RotateCcw, FileVideo } from 'lucide-react';
+import { X, Loader2, AlertCircle, CheckCircle2, ArrowRight, RotateCcw, FileVideo, Upload, Trash2 } from 'lucide-react';
 import { apiClient } from '../api/client';
 import { useJob } from '../hooks/useJob';
 import { useQueryClient } from '@tanstack/react-query';
@@ -40,6 +41,8 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [activeJobId, setActiveJobId] = useState<string | null>(initialJobId);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const isModalOpenRef = useRef(isOpen);
@@ -89,9 +92,11 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
     setSubmitError(null);
     setIsSubmitting(false);
     setSelectedFile(null);
+    setIsDragging(false);
+    setConfirmDiscard(false);
     onClose();
   };
-  useDialogFocus(dialogRef, isOpen, handleClose, inputRef);
+  useDialogFocus(dialogRef, isOpen && !confirmDiscard, handleClose, inputRef);
   useEffect(() => {
     if ((jobError as {statusCode?: number} | null)?.statusCode === 404) {
       if (localStorage.getItem('fluenttube_pending_job_id') === activeJobId) localStorage.removeItem('fluenttube_pending_job_id');
@@ -144,8 +149,22 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
       setSubmitError(error instanceof Error ? error.message : 'The saved import could not be continued.');
     } finally { setIsSubmitting(false); }
   };
-  async function discardImport() {
-    if (!activeJobId || !window.confirm('Discard the saved copy and its transcription progress?')) return;
+  const acceptCandidateFile = (file?: File | null) => {
+    if (!file) {
+      setSelectedFile(null);
+      return;
+    }
+    if (!/\.(mp4|webm)$/i.test(file.name) && !/^video\/(mp4|webm)$/i.test(file.type)) {
+      setSubmitError('Choose an MP4 or WebM video.');
+      return;
+    }
+    setSelectedFile(file);
+    setSubmitError(null);
+  };
+
+  async function confirmDiscardImport() {
+    if (!activeJobId) return;
+    setConfirmDiscard(false);
     setIsSubmitting(true);
     try {
       await apiClient.discardImport(activeJobId);
@@ -153,6 +172,10 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
       await queryClient.invalidateQueries({queryKey: ['imports']});
     } catch (error) { setSubmitError(error instanceof Error ? error.message : 'Could not discard import.'); }
     finally { setIsSubmitting(false); }
+  }
+  function discardImport() {
+    if (!activeJobId) return;
+    setConfirmDiscard(true);
   }
   const failed = job?.status === 'failed';
   const canResumeLocal = failed && job?.kind === 'local_ingest' && job?.error?.details?.can_resume !== false;
@@ -195,7 +218,71 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
         <div className="py-5">
           {!activeJobId ? (
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
-              <div className="rounded-xl border border-dashed border-accent/40 bg-accent/5 p-5 space-y-3"><label htmlFor="local-video-file" className="block font-semibold text-sm">Choose a video file</label><input ref={inputRef} id="local-video-file" type="file" accept=".mp4,.webm,video/mp4,video/webm" disabled={isSubmitting} onChange={event => { setSelectedFile(event.target.files?.[0] ?? null); setSubmitError(null); }} className="block w-full text-sm text-text-secondary file:mr-3 file:rounded-lg file:border-0 file:bg-surface-raised file:px-3 file:py-2 file:text-white" /><p className="text-xs text-text-secondary">MP4 (H.264) or WebM · Up to 250 MB and 60 minutes · English speech</p>{selectedFile && <p className="text-sm text-accent break-words">{selectedFile.name} · {(selectedFile.size / 1024 / 1024).toFixed(1)} MB</p>}<p className="text-xs text-text-secondary">Speech recognition uses a local model. The first run may need to download the model; your video is not sent to an AI provider.</p></div>
+              <div
+                onDragEnter={(event) => { event.preventDefault(); if (!isSubmitting) setIsDragging(true); }}
+                onDragOver={(event) => { event.preventDefault(); if (!isSubmitting) setIsDragging(true); }}
+                onDragLeave={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget as Node)) setIsDragging(false);
+                }}
+                onDrop={(event) => {
+                  event.preventDefault();
+                  setIsDragging(false);
+                  if (isSubmitting) return;
+                  acceptCandidateFile(event.dataTransfer.files?.[0]);
+                }}
+                className={`rounded-xl border border-dashed p-5 space-y-3 transition-colors ${
+                  isDragging
+                    ? 'dropzone-active border-accent bg-accent/15'
+                    : 'border-accent/40 bg-accent/5'
+                }`}
+              >
+                <div className="flex items-start gap-3">
+                  <div className="p-2 rounded-lg bg-accent/10 text-accent shrink-0">
+                    <Upload className="w-4 h-4" />
+                  </div>
+                  <div className="space-y-1 min-w-0 flex-1">
+                    <label htmlFor="local-video-file" className="block font-semibold text-sm cursor-pointer">
+                      Choose a video file
+                    </label>
+                    <p className="text-xs text-text-secondary">
+                      Drag &amp; drop here, or browse. MP4 (H.264) or WebM · Up to 250 MB and 60 minutes · English speech
+                    </p>
+                  </div>
+                </div>
+                <input
+                  ref={inputRef}
+                  id="local-video-file"
+                  type="file"
+                  accept=".mp4,.webm,video/mp4,video/webm"
+                  disabled={isSubmitting}
+                  onChange={event => {
+                    setSelectedFile(event.target.files?.[0] ?? null);
+                    setSubmitError(null);
+                  }}
+                  className="block w-full text-sm text-text-secondary file:mr-3 file:rounded-lg file:border-0 file:bg-surface-raised file:px-3 file:py-2 file:text-white file:font-medium hover:file:bg-border/60 file:cursor-pointer cursor-pointer"
+                />
+                {selectedFile && (
+                  <div className="flex items-center justify-between gap-2 rounded-lg bg-background/80 border border-accent/30 px-3 py-2 text-xs">
+                    <span className="text-accent break-words min-w-0">
+                      {selectedFile.name} · {(selectedFile.size / 1024 / 1024).toFixed(1)} MB
+                    </span>
+                    <button
+                      type="button"
+                      className="quiet-button p-1 text-text-secondary hover:text-danger shrink-0"
+                      aria-label="Remove selected file"
+                      onClick={() => {
+                        setSelectedFile(null);
+                        if (inputRef.current) inputRef.current.value = '';
+                      }}
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                )}
+                <p className="text-xs text-text-secondary">
+                  Speech recognition uses a local model. The first run may need to download the model; your video is not sent to an AI provider.
+                </p>
+              </div>
               {submitError && (
                 <div role="alert" className="flex items-start space-x-2.5 p-3 rounded-xl bg-red-950/40 border border-red-800/50 text-xs text-red-300">
                   <AlertCircle className="w-4 h-4 text-red-400 mt-0.5 shrink-0" />
@@ -328,6 +415,17 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
           )}
         </div>
       </div>
+      <ConfirmDialog
+        open={confirmDiscard}
+        title="Discard this import?"
+        description="The saved video copy and its transcription progress will be permanently removed."
+        confirmLabel="Discard import"
+        cancelLabel="Keep waiting"
+        tone="danger"
+        icon={<Trash2 size={20} />}
+        onCancel={() => setConfirmDiscard(false)}
+        onConfirm={() => void confirmDiscardImport()}
+      />
     </div>
   );
 };

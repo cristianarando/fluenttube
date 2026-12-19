@@ -98,7 +98,7 @@ describe('SegmentList Component', () => {
       />
     );
 
-    const segmentTwoBtn = screen.getByRole('listitem', { name: /Sentence 2/i });
+    const segmentTwoBtn = screen.getByRole('button', { name: /Sentence 2/i });
     fireEvent.click(segmentTwoBtn);
 
     expect(handleSelect).toHaveBeenCalledWith(92);
@@ -393,5 +393,54 @@ describe('StudyPage Workspace Integration', () => {
     expect(await screen.findByText('Review finished.')).toBeVisible();
   });
 
+  it('opens docked Sentence explanation tab on wide desktop when Explain this sentence is clicked', async () => {
+    const origMatchMedia = window.matchMedia;
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query.includes('min-width: 1280px'),
+      media: query,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      onchange: null,
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+    vi.spyOn(apiClient, 'getVideo').mockResolvedValue(mockVideoDetail);
+    vi.spyOn(apiClient, 'explainSegment').mockResolvedValue({
+      segment_id: 502,
+      language: 'en',
+      spanish_translation: 'Paraphrase',
+      contextual_meaning: 'Context note',
+      key_vocabulary: [],
+      connected_speech: [],
+      example: { sentence: 'Example.', explanation: 'Note.' },
+      cached: false,
+      provider: 'gemini',
+      model: 'gemini-2.5-flash',
+    });
+    try {
+      renderWithQueryClient(<StudyPage videoId={5} onBackToLibrary={vi.fn()} />);
+      await screen.findByText('Sentence 2 of 2');
+      act(() => {
+        useStudyStore.getState().updateSegment(502, { revealed: true });
+      });
+      fireEvent.click(screen.getByRole('button', { name: /explain sentence/i }));
+      const inspector = await screen.findByRole('region', { name: 'British Study Inspector' });
+      expect(inspector).toBeInTheDocument();
+      expect(screen.getByRole('tab', { name: /Sentence explanation/i })).toHaveAttribute('aria-selected', 'true');
+      expect(screen.queryByRole('dialog')).toBeNull();
+    } finally {
+      window.matchMedia = origMatchMedia;
+    }
+  });
+
+  it('shows listening speed and loop quick controls on step 1', async () => {
+    vi.spyOn(apiClient, 'getVideo').mockResolvedValue(mockVideoDetail);
+    renderWithQueryClient(<StudyPage videoId={5} onBackToLibrary={vi.fn()} />);
+    await screen.findByText('Sentence 2 of 2');
+    fireEvent.click(screen.getByRole('tab', { name: '1. Listen' }));
+    expect(screen.getByRole('radiogroup', { name: 'Listening speed' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Loop' })).toBeInTheDocument();
+  });
 });
 

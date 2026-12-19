@@ -16,6 +16,14 @@ import { useVideoPlayer } from '../player/useVideoPlayer';
 import { useSegmentPlayback } from '../player/useSegmentPlayback';
 import { useSettingsStore } from '../stores/useSettingsStore';
 import { useEffect } from 'react';
+import { ChoiceGroup } from './ChoiceGroup';
+
+function formatRangeTime(seconds: number): string {
+  if (seconds < 60) return `${seconds.toFixed(1)}s`;
+  const m = Math.floor(seconds / 60);
+  const s = Math.floor(seconds % 60);
+  return `${m}:${String(s).padStart(2, '0')}`;
+}
 
 export interface VideoPlayerRef {
   play: () => void;
@@ -116,6 +124,12 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(({
     nextSegment: nextSegmentBounds,
     initialLoop: effectiveLoop,
   });
+
+  useEffect(() => {
+    if (initialLoop === undefined) {
+      setIsLooping(preferredAutoLoop);
+    }
+  }, [initialLoop, preferredAutoLoop, setIsLooping]);
 
   // Effective playing state: if bounded segment is provided, check segment playing or player state
   const isPlaying =
@@ -234,30 +248,18 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(({
       </div>
 
       {/* Sentence & Player Controls Bar */}
-      <div className="p-3 bg-surface-raised border-t border-border flex items-center justify-between gap-2 flex-wrap">
-        <div className="flex items-center space-x-1.5">
-          {/* Play Button */}
+      <div className="px-2.5 py-2 bg-surface-raised border-t border-border flex items-center justify-between gap-1.5 flex-wrap">
+        <div className="flex items-center gap-1">
+          {/* Play / Pause Toggle Button */}
           <button
             type="button"
-            onClick={handlePlay}
-            disabled={!isReady || !!error || isPlaying}
-            aria-label="Play video"
-            title={isPlaying ? 'Video is currently playing' : 'Play sentence'}
-            className="p-2 rounded-control bg-surface border border-border/80 text-text-secondary hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm"
+            onClick={isPlaying ? handlePause : handlePlay}
+            disabled={!isReady || !!error}
+            aria-label={isPlaying ? 'Pause video' : 'Play video'}
+            title={isPlaying ? 'Pause sentence' : 'Play sentence'}
+            className="p-1.5 rounded-control bg-surface border border-border/80 text-text-secondary hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm"
           >
-            <Play className="w-4 h-4 fill-current" />
-          </button>
-
-          {/* Pause Button */}
-          <button
-            type="button"
-            onClick={handlePause}
-            disabled={!isReady || !!error || !isPlaying}
-            aria-label="Pause video"
-            title={!isPlaying ? 'Video is paused' : 'Pause sentence'}
-            className="p-2 rounded-control bg-surface border border-border/80 text-text-secondary hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm"
-          >
-            <Pause className="w-4 h-4" />
+            {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-current" />}
           </button>
 
           {/* Replay Button */}
@@ -267,7 +269,7 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(({
             disabled={!isReady || !!error}
             aria-label="Replay current sentence"
             title="Replay from sentence start"
-            className="p-2 rounded-control bg-surface border border-border/80 text-text-secondary hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm"
+            className="p-1.5 rounded-control bg-surface border border-border/80 text-text-secondary hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm"
           >
             <RotateCcw className="w-4 h-4" />
           </button>
@@ -284,7 +286,7 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(({
             aria-label="Toggle loop mode"
             aria-pressed={isLooping}
             title={isLooping ? 'Loop mode is ON (repeats sentence)' : 'Loop mode is OFF'}
-            className={`p-2 rounded-control border transition shadow-sm ${
+            className={`p-1.5 rounded-control border transition shadow-sm ${
               isLooping
                 ? 'bg-accent/20 border-accent text-accent font-bold ring-1 ring-accent/30'
                 : 'bg-surface border-border/80 text-text-secondary hover:text-white disabled:opacity-40'
@@ -295,7 +297,7 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(({
         </div>
 
         {/* Timestamp Range & Playback Speed Selector */}
-        <div className="flex items-center space-x-3 text-xs text-text-secondary">
+        <div className="flex items-center gap-2 text-xs text-text-secondary">
           {/* Coarse Timing Notice per Section 9 Rule 7 */}
           {hasCoarseTimingNotice && (
             <span
@@ -306,44 +308,39 @@ export const VideoPlayer = forwardRef<VideoPlayerRef, VideoPlayerProps>(({
             </span>
           )}
 
-          <div className="flex items-center space-x-1 font-mono text-[11px] text-slate-400">
-            <Clock className="w-3.5 h-3.5 text-slate-500" />
+          <div className="flex items-center space-x-1 font-mono text-[11px] text-slate-400 whitespace-nowrap" title={`${startSeconds.toFixed(1)}s${endSeconds != null ? ` - ${endSeconds.toFixed(1)}s` : ''}`}>
+            <Clock className="w-3.5 h-3.5 text-slate-500 shrink-0" />
             <span>
-              {startSeconds.toFixed(1)}s
-              {endSeconds != null ? ` - ${endSeconds.toFixed(1)}s` : ''}
+              {formatRangeTime(startSeconds)}
+              {endSeconds != null ? ` – ${formatRangeTime(endSeconds)}` : ''}
             </span>
           </div>
 
-          {/* Playback Rate Selector */}
-          <div className="flex items-center space-x-1 bg-surface border border-border rounded-control p-1">
-            <Gauge className="w-3 h-3 text-accent ml-1 mr-0.5" />
-            {[0.75, 1.0, 1.25].map((rate) => {
-              const isAvailable = availablePlaybackRates.includes(rate);
-              const isCurrent = Math.abs(playbackRate - rate) < 0.05;
-              return (
-                <button
-                  key={rate}
-                  type="button"
-                  onClick={() => {
-                    setPlaybackRate(rate);
-                    setStoreSpeed(rate);
-                  }}
-                  disabled={!isReady || !!error || !isAvailable}
-                  title={
-                    !isAvailable
-                      ? `Rate ${rate}x not available for this video`
-                      : `Set speed to ${rate}x`
-                  }
-                  className={`px-1.5 py-0.5 rounded text-[11px] font-mono transition ${
-                    isCurrent
-                      ? 'bg-accent text-background font-bold'
-                      : 'text-text-secondary hover:text-white disabled:opacity-30 disabled:cursor-not-allowed'
-                  }`}
-                >
-                  {rate}x
-                </button>
-              );
-            })}
+          {/* Playback Rate Segmented Control */}
+          <div className="flex items-center gap-1">
+            <Gauge className="w-3 h-3 text-accent shrink-0" />
+            <ChoiceGroup
+              size="sm"
+              label="Playback speed"
+              value={String([0.75, 1, 1.25].reduce((prev, curr) => (Math.abs(curr - playbackRate) < Math.abs(prev - playbackRate) ? curr : prev)))}
+              disabled={!isReady || !!error}
+              options={[0.75, 1, 1.25].map((rate) => {
+                const isAvailable = availablePlaybackRates.includes(rate);
+                return {
+                  value: String(rate),
+                  label: `${rate}x`,
+                  disabled: !isAvailable,
+                  title: !isAvailable
+                    ? `Rate ${rate}x not available for this video`
+                    : `Set speed to ${rate}x`,
+                };
+              })}
+              onChange={(value) => {
+                const nextRate = Number(value);
+                setPlaybackRate(nextRate);
+                setStoreSpeed(nextRate);
+              }}
+            />
           </div>
         </div>
       </div>

@@ -1,7 +1,9 @@
+import {useState} from 'react';
 import {ChevronDown, ChevronLeft} from 'lucide-react';
 import words from 'virtual:grammar-pattern-index';
 import {collectionKeys, collectionStart, type BrowseFilter} from '../navigation';
 import {collectionGuide, collections, facetValues, wordPosition, type Collection, type PatternIndex, type WordPosition} from './model';
+import {Popover} from '../../components/ui/Popover';
 
 const dependentEndings:Record<string,string[]> = {
   apply:['to','for'], apologise:['to','for'], provide:['with','for'], responsible:['for','to'], 'effect-on':['of','on'],
@@ -20,6 +22,7 @@ interface Props {
   visit:(pos:WordPosition)=>void; openCollection:(pos:WordPosition)=>void;
 }
 export function PatternBrowser({entry, section, filter, onFilter, visit, openCollection}:Props) {
+  const [collectionsOpen, setCollectionsOpen] = useState(false);
   const collection=entry.collection;
   const tabs:BrowseBy[]=collection==='multi'?['Base verb','Ending','Meaning']:collection==='dependent'?['Words','Preposition','Meaning']:['Words','Meaning'];
   const by=filter?.facet ?? tabs[0];
@@ -36,12 +39,24 @@ export function PatternBrowser({entry, section, filter, onFilter, visit, openCol
     return senses.map(sense=>({entry,sense}));
   });
   return <>
-    <details className="pattern-collections">
-      <summary>{collections[collection].title}<ChevronDown size={16}/></summary>
-      <nav aria-label="Word collections">{collectionKeys.map(key=><button key={key} aria-current={key===collection?'page':undefined}
-        onClick={e=>{e.currentTarget.closest('details')!.open=false;openCollection(collectionStart(key));}}>
-        {collections[key].title}<small>{grouped[key].length}</small></button>)}</nav>
-    </details>
+    <Popover
+      open={collectionsOpen}
+      onOpenChange={setCollectionsOpen}
+      align="left"
+      className="pattern-collections-wrap"
+      panelClassName="pattern-collections-popover"
+      ariaLabel="Word collections"
+      trigger={(props)=>(
+        <button {...props} type="button" className="pattern-collections-trigger">
+          <span>{collections[collection].title}</span>
+          <ChevronDown size={16}/>
+        </button>
+      )}
+    >
+      <nav aria-label="Word collections">{collectionKeys.map(key=><button type="button" key={key} aria-current={key===collection?'page':undefined}
+        onClick={()=>{setCollectionsOpen(false);openCollection(collectionStart(key));}}>
+        <span>{collections[key].title}</span><small>{grouped[key].length}</small></button>)}</nav>
+    </Popover>
     <p className="pattern-guide">{collectionGuide[collection]}</p>
     <div className="grammar-switch" role="group" aria-label="Group entries">{tabs.map(tab=><button key={tab} aria-pressed={by===tab}
       onClick={()=>onFilter({facet:tab,value:''})}>{tab}</button>)}</div>

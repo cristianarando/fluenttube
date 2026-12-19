@@ -55,3 +55,11 @@ it('links dictionary conventions to a lesson and explains the unstressed happy v
   expect(await screen.findByText(/final unstressed vowel in happy/)).toBeVisible();
   expect(screen.getByLabelText('Happy vowel example')).toHaveAttribute('src','/api/phonetics/examples/happy');
 });
+
+it('supports a custom return button label when opened outside study', async () => {
+  const close = vi.fn();
+  render(<PhoneticsLab onClose={close} returnLabel="Return to library" />);
+  await screen.findByText('/ɪ/ · ship');
+  fireEvent.click(screen.getByRole('button', { name: 'Return to library' }));
+  expect(close).toHaveBeenCalled();
+});

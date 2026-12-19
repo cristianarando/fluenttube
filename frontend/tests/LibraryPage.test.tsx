@@ -151,10 +151,10 @@ describe('LibraryPage Component', () => {
     const select = vi.fn();
     renderWithQueryClient(<LibraryPage onSelectVideo={select} />);
     await screen.findByRole('textbox', { name: 'Search videos' });
-    fireEvent.click(screen.getByRole('button', { name: 'Not started' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Not started' }));
     expect(screen.getAllByRole('article')).toHaveLength(1);
     expect(within(screen.getByRole('article')).getByRole('heading')).toHaveTextContent('A new beginning');
-    fireEvent.click(screen.getByRole('button', { name: 'Completed' }));
+    fireEvent.click(screen.getByRole('radio', { name: 'Completed' }));
     fireEvent.click(screen.getByRole('button', { name: 'Review Practice' }));
     expect(select).toHaveBeenCalledWith(13);
   });
@@ -164,7 +164,7 @@ describe('LibraryPage Component', () => {
     const select = vi.fn();
     renderWithQueryClient(<LibraryPage onSelectVideo={select} />);
     await screen.findByRole('textbox', { name: 'Search videos' });
-    fireEvent.change(screen.getByLabelText('Sort videos'), { target: { value: 'shortest' } });
+    fireEvent.click(screen.getByRole('radio', { name: 'Shortest' }));
     expect(within(screen.getAllByRole('article')[0]).getByRole('heading')).toHaveTextContent('A new beginning');
     fireEvent.click(screen.getByRole('button', { name: 'Continue studying' }));
     expect(select).toHaveBeenCalledWith(11);

@@ -5,7 +5,8 @@ import {useDialogFocus} from '../../hooks/useDialogFocus';
 const shortcuts = [
   ['Fill next word hint', 'Tab + Tab'],
   ['Replay current sentence', 'Alt+R'],
-  ['Check dictation', 'Ctrl+Enter'],
+  ['Check dictation', 'Enter / Ctrl+Enter'],
+  ['New line in dictation', 'Shift+Enter'],
   ['Reveal next letter', 'Alt+H'],
   ['Previous / Next sentence', 'Alt+Left / Right'],
 ];

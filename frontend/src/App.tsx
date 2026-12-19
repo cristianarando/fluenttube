@@ -3,12 +3,12 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from './api/queryClient';
 import { LibraryPage } from './pages/LibraryPage';
 import { StudyPage } from './pages/StudyPage';
-import { PhoneticsLab } from './components/PhoneticsLab';
 import { OpenWordAtlas, type WordReading } from './components/phoneticsNavigation';
 import { useStudyStore } from './stores/useStudyStore';
-import { SettingsPage } from './pages/SettingsPage';
 import { OpenGrammar } from './grammar/GrammarButton';
 const GrammarReader = React.lazy(() => import('./grammar/GrammarReader'));
+const PhoneticsLab = React.lazy(() => import('./components/PhoneticsLab').then(m => ({ default: m.PhoneticsLab })));
+const SettingsPage = React.lazy(() => import('./pages/SettingsPage').then(m => ({ default: m.SettingsPage })));
 
 type ViewState =
   | { type: 'library' }
@@ -74,14 +74,21 @@ export const AppContent: React.FC = () => {
     setWorkspace(null);
     requestAnimationFrame(()=>{ if (trigger.current?.isConnected) trigger.current.focus({preventScroll:true}); });
   }
+  const returnLabel =
+    currentView.type === 'library'
+      ? 'Return to library'
+      : currentView.type === 'settings'
+      ? 'Return to settings'
+      : 'Return to study';
+
   return <OpenWordAtlas.Provider value={isRecording ? null : openLab}><OpenGrammar.Provider value={opener=>openReference('grammar',opener)}>
     <div ref={node => { if (node) node.inert = workspace!==null; }}>
     {currentView.type === 'study' ? <StudyPage key={currentView.videoId} suspended={workspace!==null} videoId={currentView.videoId} onBackToLibrary={navigateToLibrary} />
-      : currentView.type === 'settings' ? <SettingsPage onBackToLibrary={navigateToLibrary} />
+      : currentView.type === 'settings' ? <React.Suspense fallback={<p role="status" className="min-h-screen flex items-center justify-center bg-background text-sm text-text-secondary">Opening Settings…</p>}><SettingsPage onBackToLibrary={navigateToLibrary} /></React.Suspense>
       : <LibraryPage onSelectVideo={navigateToStudy} onNavigateToSettings={navigateToSettings} />}
     </div>
-    {workspace==='phonetics' && <PhoneticsLab reading={reading} onClose={closeReference} />}
-    {workspace==='grammar' && <React.Suspense fallback={<p role="status">Opening Grammar…</p>}><GrammarReader onClose={closeReference}/></React.Suspense>}
+    {workspace==='phonetics' && <React.Suspense fallback={<p role="status" className="fixed inset-0 z-50 flex items-center justify-center bg-background text-sm text-text-secondary">Opening Phonetics Lab…</p>}><PhoneticsLab reading={reading} returnLabel={returnLabel} onClose={closeReference} /></React.Suspense>}
+    {workspace==='grammar' && <React.Suspense fallback={<p role="status" className="fixed inset-0 z-50 flex items-center justify-center bg-background text-sm text-text-secondary">Opening Grammar…</p>}><GrammarReader onClose={closeReference}/></React.Suspense>}
   </OpenGrammar.Provider></OpenWordAtlas.Provider>;
 };
 

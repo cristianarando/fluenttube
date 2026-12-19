@@ -31,14 +31,19 @@ describe('Local video playback', () => {
     expect(screen.queryByRole('link')).toBeNull();
   });
 
-  it('changes playback speed and releases the local player on unmount', () => {
+  it('toggles single Play/Pause button and releases the local player on unmount', () => {
     const { container, unmount } = render(<VideoPlayer videoId="local:test" mediaUrl="/api/videos/12/media" />);
     const video = container.querySelector('video')!;
     act(() => fireEvent.loadedMetadata(video));
-    fireEvent.click(screen.getByRole('button', { name: '0.75x' }));
+    expect(screen.queryByRole('button', { name: 'Pause video' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Play video' }));
+    act(() => fireEvent.play(video));
+    expect(screen.getByRole('button', { name: 'Pause video' })).toBeEnabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Pause video' }));
+    expect(video.pause).toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('radio', { name: '0.75x' }));
     expect(video.playbackRate).toBe(0.75);
     unmount();
-    expect(video.pause).toHaveBeenCalled();
     expect(video).not.toHaveAttribute('src');
   });
 });

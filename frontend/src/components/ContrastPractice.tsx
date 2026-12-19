@@ -34,7 +34,7 @@ export function ContrastPractice({lessonId, recorder}: {lessonId:string; recorde
     <p className="text-sm">{pair.cue}</p>
     <audio ref={player} onEnded={()=>setHeard(true)}/>
     <div className="flex flex-wrap gap-2">{pair.words.map(word=><button key={word} className="secondary-button" disabled={recording} onClick={()=>play(word)}>Hear {word}</button>)}
-      <button className="quiet-button" disabled={recording} onClick={()=>play(pair.words[crypto.getRandomValues(new Uint8Array(1))[0]%2],true)}>Blind comparison</button></div>
+      <button className="secondary-button" disabled={recording} onClick={()=>play(pair.words[crypto.getRandomValues(new Uint8Array(1))[0]%2],true)}>Blind comparison</button></div>
     {target && <div>Which word did you hear? {pair.words.map(w=><button key={w} className="secondary-button" disabled={!heard || !!feedback} onClick={()=>setFeedback(w===target?'Correct. You heard '+target+'.':'You heard '+target+'. Listen to both words again.')}>{w}</button>)}</div>}
     {feedback && <p role="status">{feedback}</p>}
     {pair.image==='ship-sheep' && <details><summary>Hear a British speaker</summary>{pair.words.map(w=><AudioClip key={w} label={'a '+w} src={'/phonetics/a-'+w+'.ogg'} disabled={recording}/>)}<small>Judith Franck, Association Shtooka · CC BY 3.0 US · Wikimedia Commons</small></details>}

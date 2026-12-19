@@ -32,6 +32,7 @@ export function DictationWords({tokens, matchedDisplayTokens, wrong, isAnswerVis
             <button
               type="button"
               key={token.index}
+              data-word-chip="true"
               onClick={() => onSelectWord?.(token.text)}
               title={title}
               className={`px-2.5 py-1 rounded border text-xs font-mono font-semibold transition cursor-pointer ${colour} ${hover}`}

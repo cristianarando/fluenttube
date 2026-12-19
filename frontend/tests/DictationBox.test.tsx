@@ -433,4 +433,32 @@ describe('DictationBox Component', () => {
     expect(screen.queryByText('comprehensive')).not.toBeInTheDocument();
     expect(useStudyStore.getState().retryingSegmentId).toBe(101);
   });
+
+  it('hides disabled ghost buttons on completed sentences and exposes Auto-advance switch', () => {
+    useStudyStore.getState().reset();
+    const completedSegment: SegmentDTO = {
+      ...sampleSegment,
+      completed: true,
+      shadowing_unlocked: true,
+    };
+    const onToggleShadowing = vi.fn();
+    renderWithQueryClient(
+      <DictationBox segment={completedSegment} isLastSegment={false} onToggleShadowing={onToggleShadowing} />
+    );
+
+    expect(screen.queryByRole('button', { name: /check sentence/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /get hint/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /reveal sentence/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /clear draft/i })).toBeNull();
+
+    expect(screen.getByRole('button', { name: /try again/i })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /advance to next/i })).toBeEnabled();
+    fireEvent.click(screen.getByRole('button', { name: /practice speaking/i }));
+    expect(onToggleShadowing).toHaveBeenCalledTimes(1);
+
+    const autoAdvance = screen.getByRole('switch', { name: /automatically play the next sentence/i });
+    expect(autoAdvance).toHaveAttribute('aria-checked', 'false');
+    fireEvent.click(autoAdvance);
+    expect(autoAdvance).toHaveAttribute('aria-checked', 'true');
+  });
 });

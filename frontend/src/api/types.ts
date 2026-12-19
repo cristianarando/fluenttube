@@ -339,3 +339,50 @@ export interface SentenceIpaDTO {
   segment_id: number;
   words: { text: string; readings: string[] }[];
 }
+
+export interface CachedModelDTO {
+  name: string;
+  bytes: number;
+  active: boolean;
+}
+
+export interface StorageSummaryDTO {
+  videos_bytes: number;
+  video_count: number;
+  playback_copies_bytes: number;
+  playback_copy_count: number;
+  temp_files_bytes: number;
+  temp_file_count: number;
+  orphan_media_bytes: number;
+  orphan_media_count: number;
+  tts_cache_bytes: number;
+  tts_cache_count: number;
+  database_bytes: number;
+  db_backups_bytes: number;
+  db_backups_count: number;
+  models_bytes: number;
+  cached_models: CachedModelDTO[];
+  total_bytes: number;
+  reclaimable_bytes: number;
+}
+
+export interface StorageOptimizeRequestDTO {
+  compact_playback_copies?: boolean;
+  clean_temp_files?: boolean;
+  clean_orphan_media?: boolean;
+  clean_db_backups?: boolean;
+  clean_tts_cache?: boolean;
+  vacuum_database?: boolean;
+  backfill_thumbnails?: boolean;
+}
+
+export interface StorageOptimizeResponseDTO {
+  bytes_freed: number;
+  compacted_videos: number;
+  removed_temp_files: number;
+  removed_orphan_files: number;
+  removed_db_backups: number;
+  removed_tts_files: number;
+  generated_thumbnails: number;
+  summary: StorageSummaryDTO;
+}

@@ -1,6 +1,7 @@
 import { OpenWordAtlas } from '../components/phoneticsNavigation';
 import { GrammarButton } from '../grammar/GrammarButton';
-import { useDialogFocus } from '../hooks/useDialogFocus';
+import { ChoiceGroup } from '../components/ChoiceGroup';
+import { ConfirmDialog } from '../components/ui/ConfirmDialog';
 import React, { useEffect, useMemo, useState, useRef } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
@@ -13,7 +14,6 @@ import {
   AlertCircle,
   RefreshCw,
   X,
-  MoreHorizontal,
   Trash2,
 } from 'lucide-react';
 import { apiClient } from '../api/client';
@@ -26,12 +26,17 @@ export interface LibraryPageProps {
   onNavigateToSettings?: () => void;
 }
 type Filter = 'all' | 'progress' | 'new' | 'completed';
-const filters: { id: Filter; label: string }[] = [
-  { id: 'all', label: 'All videos' },
-  { id: 'progress', label: 'In progress' },
-  { id: 'new', label: 'Not started' },
-  { id: 'completed', label: 'Completed' },
+const filters: { value: Filter; label: string }[] = [
+  { value: 'all', label: 'All videos' },
+  { value: 'progress', label: 'In progress' },
+  { value: 'new', label: 'Not started' },
+  { value: 'completed', label: 'Completed' },
 ];
+const sortOptions = [
+  { value: 'recent', label: 'Recent' },
+  { value: 'title', label: 'A–Z' },
+  { value: 'shortest', label: 'Shortest' },
+] as const;
 const isComplete = (v: VideoSummaryDTO) =>
   v.segment_count > 0 && v.completed_count >= v.segment_count;
 const formatDuration = (s: number) =>
@@ -51,11 +56,10 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
   const [importVisit, setImportVisit] = useState(0);
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<Filter>('all');
-  const [sort, setSort] = useState('recent');
+  const [sort, setSort] = useState<'recent' | 'title' | 'shortest'>('recent');
   const [videoToRemove, setVideoToRemove] = useState<VideoSummaryDTO | null>(null);
   const [removeError, setRemoveError] = useState('');
   const queryClient = useQueryClient();
-  const removeDialogRef = useRef<HTMLElement>(null);
   const removeVideo = useMutation({
     mutationFn: (id: number) => apiClient.deleteVideo(id),
     onSuccess: async (result) => {
@@ -66,9 +70,6 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
       await queryClient.invalidateQueries({ queryKey: ['videos'] });
     },
     onError: (error) => setRemoveError(error instanceof Error ? error.message : 'We couldn’t remove this video. Try again.'),
-  });
-  useDialogFocus(removeDialogRef, Boolean(videoToRemove), () => {
-    if (!removeVideo.isPending) setVideoToRemove(null);
   });
   const imports = useQuery({queryKey: ['imports'], queryFn: () => apiClient.getLocalImports()});
   const restored = useRef(false);
@@ -153,10 +154,10 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
 
             </span>
           </a>
-          <div className="library-actions flex items-center gap-2 sm:gap-4">{openLab && <button type="button" className="quiet-button" onClick={()=>openLab()}>Phonetics Lab</button>}
-            <GrammarButton/>
+          <div className="library-actions flex items-center gap-1.5 sm:gap-3">{openLab && <button type="button" className="quiet-button min-h-[40px] whitespace-nowrap" onClick={()=>openLab()}>Phonetics Lab</button>}
+            <span className="[&>button]:min-h-[40px] [&>button]:whitespace-nowrap"><GrammarButton/></span>
             <button
-              className="quiet-button"
+              className="quiet-button min-h-[40px] min-w-[40px] justify-center"
               aria-label="Settings"
               onClick={
                 onNavigateToSettings ??
@@ -169,7 +170,7 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
               <span className="hidden sm:inline">Settings</span>
             </button>
             {videos.length > 0 && <button
-              className="primary-button"
+              className="primary-button min-h-[40px]"
               aria-label="Import Video"
               onClick={openImport}
             >
@@ -196,66 +197,61 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
             {job.title || 'Local video'} · {job.status === 'failed' ? 'Needs attention' : 'Processing'}</button>)}
         </section>}
         </aside>
-        <section aria-label="Video library" className="space-y-5">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="text-2xl font-semibold tracking-tight">
-                Your library
-              </h2>
-            </div>
+        <section aria-label="Video library" className="space-y-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-2xl font-semibold tracking-tight">
+              Your library
+            </h2>
             {videos.length > 0 && (
-              <div className="flex flex-wrap gap-3 w-full sm:w-auto">
-                <div className="relative flex-1 sm:w-64">
-                  <Search
-                    size={17}
-                    className="absolute left-3 top-3.5 text-text-secondary"
-                  />
-                  <input
-                    aria-label="Search videos"
-                    placeholder="Search videos or channels"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                    className="search-input pr-9"
-                  />
-                  {search && (
-                    <button
-                      onClick={() => setSearch('')}
-                      aria-label="Clear search"
-                      className="absolute right-3 top-3.5 text-text-secondary"
-                    >
-                      <X size={16} />
-                    </button>
-                  )}
-                </div>
-                <select
-                  aria-label="Sort videos"
-                  value={sort}
-                  onChange={(e) => setSort(e.target.value)}
-                  className="search-input w-auto"
-                >
-                  <option value="recent">Recently opened</option>
-                  <option value="title">Title A–Z</option>
-                  <option value="shortest">Shortest first</option>
-                </select>
-              </div>
+              <span className="text-xs font-mono text-text-secondary">
+                {visibleVideos.length === videos.length
+                  ? `${videos.length} ${videos.length === 1 ? 'video' : 'videos'}`
+                  : `${visibleVideos.length} of ${videos.length} videos`}
+              </span>
             )}
           </div>
           {videos.length > 0 && (
-            <div
-              role="group"
-              aria-label="Filter videos"
-              className="library-filters"
-            >
-              {filters.map((f) => (
-                <button
-                  key={f.id}
-                  aria-pressed={filter === f.id}
-                  onClick={() => setFilter(f.id)}
-                  className={`filter-chip ${filter === f.id ? 'filter-chip-active' : ''}`}
-                >
-                  {f.label}
-                </button>
-              ))}
+            <div className="library-toolbar">
+              <ChoiceGroup
+                label="Filter videos"
+                size="sm"
+                value={filter}
+                options={filters}
+                onChange={setFilter}
+                className="library-filter-group"
+              />
+              <div className="flex flex-wrap items-center gap-2 flex-1 justify-end min-w-[240px]">
+                <div className="relative flex-1 min-w-[180px] max-w-xs">
+                  <Search
+                    size={15}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary pointer-events-none"
+                  />
+                  <input
+                    aria-label="Search videos"
+                    placeholder="Search videos…"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    className="search-input min-h-[36px] py-1.5 pl-9 pr-8"
+                  />
+                  {search && (
+                    <button
+                      type="button"
+                      onClick={() => setSearch('')}
+                      aria-label="Clear search"
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-secondary hover:text-white"
+                    >
+                      <X size={15} />
+                    </button>
+                  )}
+                </div>
+                <ChoiceGroup
+                  label="Sort videos"
+                  size="sm"
+                  value={sort}
+                  options={sortOptions}
+                  onChange={setSort}
+                />
+              </div>
             </div>
           )}
           {isLoading && (
@@ -329,18 +325,32 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
             {!isError && visibleVideos.slice(currentPage*pageSize,(currentPage+1)*pageSize).map(v => {
               const pct = v.segment_count ? Math.round(100 * v.completed_count / v.segment_count) : 0;
               const started = Boolean(v.completed_count || v.last_segment_id);
-              return <article key={v.id} className="library-row">
+              const remaining = Math.max(0, v.segment_count - v.completed_count);
+              const isUpNext = resume?.id === v.id;
+              return <article key={v.id} className={`library-row${isUpNext ? ' border-accent/40' : ''}`}>
                 {v.has_thumbnail && <img loading="lazy" className="library-thumb" alt="" src={apiClient.getThumbnailUrl(v.id)} />}
-                <div className="min-w-0 flex-1"><h3 className="font-semibold truncate" title={v.title}>{v.title}</h3>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <h3 className="font-semibold truncate" title={v.title}>{v.title}</h3>
+                    {isUpNext && <span className="shrink-0 rounded-full border border-accent/40 bg-accent/10 px-2 py-0.5 text-[10px] font-semibold text-accent">Up next</span>}
+                  </div>
                   <p className="text-xs text-text-secondary flex flex-wrap gap-x-3 gap-y-1">
                     {v.channel && <span>{v.channel}</span>}<span>{formatDuration(v.duration_seconds)}</span>
                     <span>{v.completed_count} / {v.segment_count} sentences</span>
-                    {v.source_type === 'unavailable' && <span>Media unavailable</span>}</p></div>
-                <div className="row-progress" role="progressbar" aria-label={v.title + ' progress'} aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-                  <span>{pct}%</span><progress max={100} value={pct}/></div>
+                    {started && remaining > 0 && <span className="text-text-muted">{remaining} left</span>}
+                    {v.source_type === 'unavailable' && <span className="text-amber-300">Media unavailable</span>}</p></div>
+                <div className="row-progress">
+                  <span>{pct}%</span><progress aria-label={v.title + ' progress'} max={100} value={pct}/></div>
                 <button className="secondary-button row-action" onClick={() => onSelectVideo(v.id)}><Play size={14}/>{isComplete(v) ? 'Review Practice' : started ? 'Continue Practice' : 'Start Practice'}</button>
-                <details className="relative"><summary className="quiet-button cursor-pointer" aria-label={'Options for ' + v.title}><MoreHorizontal size={18}/></summary>
-                  <button className="row-menu" onClick={event => { event.currentTarget.closest('details')?.removeAttribute('open'); setRemoveError(''); setVideoToRemove(v); }}>Remove {v.title} from library</button></details>
+                <button
+                  type="button"
+                  className="quiet-button row-delete hover:text-danger hover:bg-danger/10"
+                  aria-label={'Remove ' + v.title + ' from library'}
+                  title={'Remove ' + v.title}
+                  onClick={() => { setRemoveError(''); setVideoToRemove(v); }}
+                >
+                  <Trash2 size={16} />
+                </button>
               </article>;
             })}
           </div>
@@ -361,23 +371,27 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
           onSelectVideo(id);
         }}
       />
-      {videoToRemove && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget && !removeVideo.isPending) setVideoToRemove(null); }}>
-          <section ref={removeDialogRef} role="alertdialog" aria-modal="true" aria-labelledby="remove-video-title" aria-describedby="remove-video-description" className="w-full max-w-md rounded-2xl border border-border-subtle bg-surface p-6 shadow-2xl">
-            <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-danger/10 text-danger"><Trash2 size={20} /></div>
-            <h2 id="remove-video-title" className="text-xl font-semibold">Remove this video?</h2>
-            <p id="remove-video-description" className="mt-3 text-sm leading-relaxed text-text-secondary"><span className="font-medium text-text-primary">{videoToRemove.title}</span> and its practice history will be permanently removed from your library{videoToRemove.source_type === 'local' ? ', including the copy stored by this app' : ''}. This cannot be undone.</p>
-            {removeError && <p role="alert" className="mt-4 text-sm text-danger">{removeError}</p>}
-            <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
-              <button type="button" className="secondary-button justify-center" onClick={() => { setVideoToRemove(null); setRemoveError(''); }} disabled={removeVideo.isPending}>Keep video</button>
-              <button type="button" className="inline-flex items-center justify-center gap-2 rounded-xl bg-danger px-4 py-2.5 text-sm font-semibold text-background hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger disabled:opacity-60" onClick={() => removeVideo.mutate(videoToRemove.id)} disabled={removeVideo.isPending}>
-                <Trash2 size={16} />
-                {removeVideo.isPending ? 'Removing…' : 'Remove video'}
-              </button>
-            </div>
-          </section>
-        </div>
-      )}
+      <ConfirmDialog
+        open={Boolean(videoToRemove)}
+        title="Remove this video?"
+        icon={<Trash2 size={20} />}
+        description={
+          videoToRemove && (
+            <>
+              <span className="font-medium text-text-primary">{videoToRemove.title}</span> and its practice history will be permanently removed from your library
+              {videoToRemove.source_type === 'local' ? ', including the copy stored by this app' : ''}. This cannot be undone.
+            </>
+          )
+        }
+        cancelLabel="Keep video"
+        confirmLabel={removeVideo.isPending ? 'Removing…' : 'Remove video'}
+        confirmIcon={<Trash2 size={16} />}
+        tone="danger"
+        pending={removeVideo.isPending}
+        error={removeError || null}
+        onCancel={() => { setVideoToRemove(null); setRemoveError(''); }}
+        onConfirm={() => videoToRemove && removeVideo.mutate(videoToRemove.id)}
+      />
     </div>
   );
 };

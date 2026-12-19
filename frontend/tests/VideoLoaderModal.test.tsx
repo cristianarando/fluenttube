@@ -1,4 +1,4 @@
-import { screen, waitFor, fireEvent } from '@testing-library/react';
+import { screen, waitFor, fireEvent, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderWithQueryClient } from './testUtils';
 import { VideoLoaderModal } from '../src/components/VideoLoaderModal';
@@ -250,5 +250,33 @@ describe('VideoLoaderModal Component', () => {
     expect(resume).toHaveBeenCalledWith(failed.id);
     expect(upload).not.toHaveBeenCalled();
     expect(localStorage.getItem('fluenttube_pending_job_id')).toBe(failed.id);
+  });
+
+  it('accepts dropped MP4 files and confirms discard with custom alertdialog instead of window.confirm', async () => {
+    const confirmSpy = vi.spyOn(window, 'confirm');
+    const discard = vi.spyOn(apiClient, 'discardImport').mockResolvedValue(undefined as never);
+    const view = renderWithQueryClient(<VideoLoaderModal isOpen onClose={vi.fn()} onSuccess={vi.fn()} />);
+
+    const dropzone = screen.getByLabelText('Choose a video file').closest('div')!;
+    const file = new File(['video-bytes'], 'dropped.mp4', { type: 'video/mp4' });
+    fireEvent.dragOver(dropzone, { dataTransfer: { files: [file] } });
+    fireEvent.drop(dropzone, { dataTransfer: { files: [file] } });
+    expect(screen.getByText(/dropped\.mp4/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Remove selected file' }));
+    expect(screen.queryByText(/dropped\.mp4/)).toBeNull();
+    view.unmount();
+
+    const failed: JobDTO = { id: 'discard-job', kind: 'local_ingest', status: 'failed', stage: 'transcribing', progress: 0.2, error: { code: 'JOB_INTERRUPTED', message: 'Interrupted.', details: { can_resume: true } }, created_at: '2026-10-28' };
+    vi.spyOn(apiClient, 'getJob').mockResolvedValue(failed);
+    const { rerender } = renderWithQueryClient(<VideoLoaderModal isOpen initialJobId={failed.id} onClose={vi.fn()} onSuccess={vi.fn()} />);
+    expect(await screen.findByText('Processing was interrupted')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /Discard/i }));
+    expect(confirmSpy).not.toHaveBeenCalled();
+    const alertDialog = screen.getByRole('alertdialog');
+    expect(alertDialog).toBeInTheDocument();
+    fireEvent.click(within(alertDialog).getByRole('button', { name: 'Discard import' }));
+    await waitFor(() => expect(discard).toHaveBeenCalledWith(failed.id));
+    rerender(<VideoLoaderModal isOpen={false} onClose={vi.fn()} onSuccess={vi.fn()} />);
   });
 });

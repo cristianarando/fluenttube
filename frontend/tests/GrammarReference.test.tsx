@@ -64,10 +64,10 @@ it('lets a learner look up a construction from another level, browse a family or
   fireEvent.change(searchbox,{target:{value:'will have been'}});
   expect(within(screen.getByRole('navigation',{name:'Search results'})).getAllByRole('button')[0]).toHaveTextContent('Future perfect continuous');
   fireEvent.click(screen.getByRole('button',{name:'Clear search'}));
-  fireEvent.click(screen.getByRole('button',{name:'Family'}));
+  fireEvent.click(screen.getByRole('radio',{name:'Family'}));
   fireEvent.click(screen.getByRole('button',{name:'Modality and conditions'}));
   expect(within(screen.getByRole('navigation',{name:'Topics'})).getByRole('button',{name:/Mixed conditionals/})).toBeVisible();
-  fireEvent.click(screen.getByRole('button',{name:'A–Z'}));
+  fireEvent.click(screen.getByRole('radio',{name:'A–Z'}));
   fireEvent.click(screen.getByRole('button',{name:/^Cleft sentence/}));
   await waitFor(()=>expect(screen.getByRole('heading',{name:'It-clefts and pseudo-clefts'})).toBeVisible());
   fireEvent.keyDown(window,{key:'Escape'});expect(close).toHaveBeenCalledOnce();

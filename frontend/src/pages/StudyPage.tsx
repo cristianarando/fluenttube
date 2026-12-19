@@ -19,9 +19,14 @@ import {
   Play,
   BookOpen,
   X,
+  Repeat,
 } from 'lucide-react';
 import { apiClient } from '../api/client';
 import { useStudyStore, StudyStep } from '../stores/useStudyStore';
+import { useSettingsStore } from '../stores/useSettingsStore';
+import { ChoiceGroup } from '../components/ChoiceGroup';
+import { Tabs } from '../components/ui/Tabs';
+import { OriginalWaveform } from '../components/OriginalWaveform';
 import { SegmentList } from '../components/SegmentList';
 import { TranscriptEditor } from '../components/TranscriptEditor';
 import { VideoPlayer, VideoPlayerRef } from '../components/VideoPlayer';
@@ -66,6 +71,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
     setShowRecordingWarning,
     requestDiscardRecording,
     toggleSidebar,
+    setSidebarOpen,
     setActiveStep,
   } = useStudyStore();
 
@@ -74,6 +80,11 @@ export const StudyPage: React.FC<StudyPageProps> = ({
   const [isLoadingTutor, setIsLoadingTutor] = useState<boolean>(false);
   const [tutorError, setTutorError] = useState<string | null>(null);
   const [isInspectorOpen, setIsInspectorOpen] = useState(false);
+  const [inspectorTab, setInspectorTab] = useState<'word' | 'grammar'>('word');
+  const playbackSpeed = useSettingsStore((s) => s.playbackSpeed);
+  const setPlaybackSpeed = useSettingsStore((s) => s.setPlaybackSpeed);
+  const autoLoop = useSettingsStore((s) => s.autoLoop);
+  const setAutoLoop = useSettingsStore((s) => s.setAutoLoop);
 
 
   const playerRef = useRef<VideoPlayerRef>(null);
@@ -82,7 +93,21 @@ export const StudyPage: React.FC<StudyPageProps> = ({
   const pendingNavigationRef = useRef<(() => void) | null>(null);
   const inspectorRef = useRef<HTMLElement>(null);
   const recordingDialog = useRef<HTMLDivElement>(null);
+  const autoExpandedSidebarRef = useRef(false);
   useDialogFocus(recordingDialog, showRecordingWarning, () => setShowRecordingWarning(false));
+
+  useEffect(() => {
+    if (autoExpandedSidebarRef.current) return;
+    autoExpandedSidebarRef.current = true;
+    if (
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(min-width: 1024px) and (min-height: 600px)').matches &&
+      !useStudyStore.getState().isSidebarOpen
+    ) {
+      setSidebarOpen(true);
+    }
+  }, [setSidebarOpen]);
 
   useEffect(() => {
     if (isInspectorOpen) inspectorRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
@@ -91,6 +116,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
   useEffect(() => {
     if (!isInspectorOpen || suspended) return;
     const onOutside = (event: PointerEvent) => {
+      if (event.target instanceof Element && event.target.closest('[data-word-chip], [data-inspector-trigger]')) return;
       if (event.target instanceof Node && !inspectorRef.current?.contains(event.target)) setIsInspectorOpen(false);
     };
     const onEscape = (event: KeyboardEvent) => {
@@ -337,30 +363,45 @@ export const StudyPage: React.FC<StudyPageProps> = ({
             </h1>
           </div>
 
-          {/* Right: Progress bar */}
-          {currentVideo && (
-            <div className="flex items-center space-x-2 sm:space-x-4 shrink-0">
-              <div className="hidden sm:flex flex-col items-end space-y-1">
+          {/* Right: Global nav + Progress bar */}
+          <div className="flex items-center space-x-2 sm:space-x-3 shrink-0">
+            <div className="hidden md:flex items-center gap-1">
+              {openPhoneticsLab && (
+                <button
+                  type="button"
+                  className="quiet-button px-2.5 py-1.5 text-xs whitespace-nowrap"
+                  disabled={isRecording || review.busy}
+                  onClick={() => openPhoneticsLab()}
+                >
+                  Phonetics Lab
+                </button>
+              )}
+              <span className="[&>button]:px-2.5 [&>button]:py-1.5 [&>button]:text-xs [&>button]:whitespace-nowrap">
+                <GrammarButton disabled={isRecording || review.busy} />
+              </span>
+            </div>
+            {currentVideo && (
+              <div className="hidden sm:flex flex-col items-end space-y-1 pl-2 border-l border-border/60">
                 <div className="flex items-center space-x-2 text-[11px] font-mono text-text-secondary">
                   <span>
                     {currentVideo.completed_count}/{currentVideo.segment_count} completed
                   </span>
                   <span className="font-semibold text-accent">{completionPct}%</span>
                 </div>
-                <div className="w-24 sm:w-32 h-1.5 bg-background rounded-full overflow-hidden border border-border/50">
+                <div className="w-24 sm:w-28 h-1.5 bg-background rounded-full overflow-hidden border border-border/50">
                   <div
                     className="h-full bg-accent rounded-full transition-all duration-300"
                     style={{ width: `${completionPct}%` }}
                   />
                 </div>
               </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </header>
 
       {/* Main Workspace Body: Unified 3-Column Layout */}
-      <main id="main-content" className="study-main flex-1 w-full mx-auto p-4 sm:p-6">
+      <main id="main-content" className="study-main flex-1 w-full mx-auto p-3 sm:p-5">
         {isLoading && (
           <div className="flex flex-col items-center justify-center py-24 space-y-3">
             <div className="w-8 h-8 border-3 border-accent/20 border-t-accent rounded-full animate-spin" />
@@ -446,37 +487,25 @@ export const StudyPage: React.FC<StudyPageProps> = ({
               className="study-work lg:col-span-7 flex flex-col space-y-4 min-w-0"
             >
               {/* Stepper & Navigation Card */}
-              <div className="study-navigation bg-surface rounded-panel border border-border p-4 shadow-lg space-y-3">
-                <div className="flex items-center justify-between border-b border-border/80 pb-3 flex-wrap gap-3">
-                  <div role="tablist" aria-label="Practice activity" className="flex items-center gap-1 w-full bg-background p-1 rounded-2xl">
-                    {(['listen', 'dictate', 'shadow'] as StudyStep[]).map((step, index) => {
-                      const isActiveStep = activeStep === step;
+              <div className="study-navigation bg-surface rounded-panel border border-border p-2.5 sm:p-4 shadow-lg space-y-2 sm:space-y-3">
+                <div className="flex items-center justify-between border-b border-border/80 pb-2 sm:pb-3 flex-wrap gap-2 sm:gap-3">
+                  <Tabs<StudyStep>
+                    label="Practice activity"
+                    value={activeStep}
+                    onChange={changeStep}
+                    className="flex items-center gap-1 w-full bg-background p-1 rounded-2xl"
+                    tabClassName="study-step"
+                    options={(['listen', 'dictate', 'shadow'] as StudyStep[]).map((step, index) => {
                       const Icon = step === 'listen' ? Headphones : step === 'dictate' ? PenLine : Mic;
-                      return (
-                        <button
-                          key={step}
-                          type="button"
-                          role="tab"
-                          id={`step-${step}`}
-                          aria-controls="practice-panel"
-                          aria-selected={isActiveStep}
-                          onClick={() => changeStep(step)}
-                          onKeyDown={event => {
-                            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
-                            event.preventDefault();
-                            const steps: StudyStep[] = ['listen', 'dictate', 'shadow'];
-                            const next = event.key === 'Home' ? 0 : event.key === 'End' ? 2 : (index + (event.key === 'ArrowRight' ? 1 : 2)) % 3;
-                            changeStep(steps[next]);
-                            if (!isRecording) document.getElementById(`step-${steps[next]}`)?.focus();
-                          }}
-                          tabIndex={isActiveStep ? 0 : -1}
-                          className="study-step"
-                        >
-                          <Icon size={16} /><span>{index + 1}. {step === 'listen' ? 'Listen' : step === 'dictate' ? 'Write' : 'Speak'}</span>
-                        </button>
-                      );
+                      return {
+                        value: step,
+                        id: `step-${step}`,
+                        controls: 'practice-panel',
+                        icon: <Icon size={16} />,
+                        label: `${index + 1}. ${step === 'listen' ? 'Listen' : step === 'dictate' ? 'Write' : 'Speak'}`,
+                      };
                     })}
-                  </div>
+                  />
 
                   {/* Sentence Indicator */}
                   <div className="flex items-center space-x-2 text-xs text-text-secondary">
@@ -537,9 +566,22 @@ export const StudyPage: React.FC<StudyPageProps> = ({
                   <button
                     ref={tutorTriggerRef}
                     type="button"
+                    data-inspector-trigger="true"
                     disabled={!isSegmentUnlocked}
                     onClick={() => {
-                      setIsTutorOpen(true);
+                      const wideDesktop =
+                        typeof window !== 'undefined' &&
+                        typeof window.matchMedia === 'function' &&
+                        window.matchMedia('(min-width: 1280px)').matches;
+                      if (wideDesktop) {
+                        setInspectorTab('grammar');
+                        setIsInspectorOpen(true);
+                        if (!tutorExplanation && !isLoadingTutor) {
+                          void handleRequestTutor();
+                        }
+                      } else {
+                        setIsTutorOpen(true);
+                      }
                     }}
                     aria-label="Explain sentence with AI tutor"
                     title={
@@ -560,10 +602,52 @@ export const StudyPage: React.FC<StudyPageProps> = ({
               </div>
 
               <div id="practice-panel" role="tabpanel" aria-labelledby={`step-${activeStep}`} className="space-y-4">
-              {activeStep === 'listen' && activeSegment && <div className="listen-panel"><h2><Headphones size={20}/> First, just listen.</h2>
-                <p>Listen for the rhythm of the sentence. You can slow it down below the video.</p>
-                <div><button className="secondary-button" onClick={() => playerRef.current?.replay()}><Play size={16}/>Listen to this sentence</button>
-                  <button className="primary-button" onClick={() => changeStep('dictate')}>I’m ready to write<ChevronRight size={16}/></button></div>
+              {activeStep === 'listen' && activeSegment && <div className="listen-panel space-y-4">
+                <div className="space-y-1.5">
+                  <h2><Headphones size={20}/> First, just listen.</h2>
+                  <p className="m-0">Listen for the rhythm, stress, and linked sounds of the sentence before you write.</p>
+                </div>
+                {video.source_type === 'local' && (
+                  <OriginalWaveform
+                    segmentId={activeSegment.id}
+                    paused={false}
+                    disabled={false}
+                    onPlay={() => playerRef.current?.pause()}
+                    onFallback={() => playerRef.current?.replay()}
+                  />
+                )}
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-border/60">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <ChoiceGroup
+                      size="sm"
+                      label="Listening speed"
+                      value={String([0.75, 1, 1.25].reduce((prev, curr) => (Math.abs(curr - playbackSpeed) < Math.abs(prev - playbackSpeed) ? curr : prev)))}
+                      options={[
+                        { value: '0.75', label: '0.75x' },
+                        { value: '1', label: '1x' },
+                        { value: '1.25', label: '1.25x' },
+                      ]}
+                      onChange={(value) => setPlaybackSpeed(Number(value))}
+                    />
+                    <button
+                      type="button"
+                      aria-pressed={autoLoop}
+                      onClick={() => setAutoLoop(!autoLoop)}
+                      className={`clip-repeat px-2.5 text-xs border rounded-control transition ${
+                        autoLoop
+                          ? 'bg-accent/15 border-accent text-accent font-semibold'
+                          : 'bg-background border-border text-text-secondary hover:text-white'
+                      }`}
+                    >
+                      <Repeat size={13} />
+                      <span>Loop</span>
+                    </button>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button type="button" className="secondary-button" onClick={() => playerRef.current?.replay()}><Play size={16}/>Listen to this sentence</button>
+                    <button type="button" className="primary-button" onClick={() => changeStep('dictate')}>I’m ready to write<ChevronRight size={16}/></button>
+                  </div>
+                </div>
               </div>}
               {/* Keep drafts and sessions intact while switching activities. */}
               <div hidden={activeStep !== 'dictate'}>
@@ -575,7 +659,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
                   segment={activeSegment}
                   onNext={handleNextSegment}
                   isLastSegment={isLastSegment}
-                  onSelectWord={(word) => { setSelectedWord(word); setIsInspectorOpen(true); }}
+                  onSelectWord={(word) => { setSelectedWord(word); setInspectorTab('word'); setIsInspectorOpen(true); }}
                   onToggleShadowing={() => changeStep('shadow')}
                   isShadowingRecording={isRecording}
                 />
@@ -596,7 +680,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
               </div>
               </div>
 
-              <div className="study-tools flex flex-wrap items-center justify-end gap-2 text-xs text-text-secondary">
+              <div className="study-tools flex flex-wrap items-center justify-end gap-1.5 sm:gap-2 text-xs text-text-secondary border-t border-border/60 pt-2">
                 {review.message && <p role="status">{review.message}</p>}
                 {reviewIndex >= 0 ? <><span>Review {reviewIndex+1} of {review.sentences.length}</span><button className="quiet-button" onClick={()=>review.reset('Review finished.')}>Finish review</button></> :
                   <button className="quiet-button" disabled={isRecording || review.busy} onClick={()=>void review.open()}>Practise my mistakes</button>}
@@ -605,9 +689,11 @@ export const StudyPage: React.FC<StudyPageProps> = ({
                   queryClient.setQueryData(['video',videoId],updated); void queryClient.invalidateQueries({queryKey:['videos']});
                   activeTutorSegmentRef.current = null; setTutorExplanation(null); setIsInspectorOpen(false); review.reset(); setSpeechSegment(null);
                 }}/>}
-                <button className="quiet-button" disabled={isRecording || review.busy || !openPhoneticsLab} onClick={() => openPhoneticsLab?.()}>Phonetics Lab</button>
-                <GrammarButton disabled={isRecording || review.busy}/>
-                <button className="quiet-button" aria-expanded={isInspectorOpen} onClick={() => setIsInspectorOpen(!isInspectorOpen)}><BookOpen size={16}/>Vocabulary &amp; study notes</button>
+                <span className="md:hidden flex items-center gap-1">
+                  <button className="quiet-button" disabled={isRecording || review.busy || !openPhoneticsLab} onClick={() => openPhoneticsLab?.()}>Phonetics Lab</button>
+                  <GrammarButton disabled={isRecording || review.busy}/>
+                </span>
+                <button data-inspector-trigger="true" className="quiet-button" aria-expanded={isInspectorOpen} onClick={() => setIsInspectorOpen(!isInspectorOpen)}><BookOpen size={16}/>Vocabulary &amp; study notes</button>
               </div>
               {video.completed_count === video.segment_count && video.segment_count > 0 && <div role="status" className="study-complete"><h2 className="font-semibold text-accent">You’ve practiced every sentence. Nicely done.</h2><button className="secondary-button" onClick={handleBackToLibrary}>Back to your library<ChevronRight size={16} /></button></div>}
             </section>
@@ -616,7 +702,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
             {isInspectorOpen && <section
               ref={inspectorRef}
               aria-label="British Study Inspector"
-              className="study-inspector lg:col-span-12 bg-surface rounded-panel border border-border overflow-hidden flex flex-col scroll-mt-20"
+              className="study-inspector bg-surface rounded-panel border border-border overflow-hidden flex flex-col scroll-mt-20"
             >
               <div className="flex items-center justify-between px-5 pt-4"><h2 className="text-sm font-semibold">Your study notes</h2><button className="quiet-button" aria-label="Close study notes" onClick={() => setIsInspectorOpen(false)}><X size={18} /></button></div>
               <BritishInspector
@@ -627,6 +713,8 @@ export const StudyPage: React.FC<StudyPageProps> = ({
                 isLoadingTutor={isLoadingTutor}
                 tutorError={tutorError}
                 onRequestTutor={handleRequestTutor}
+                activeTab={inspectorTab}
+                onTabChange={setInspectorTab}
               />
             </section>}
           </div>

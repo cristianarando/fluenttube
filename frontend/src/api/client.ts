@@ -105,6 +105,15 @@ export const apiClient = {
     }
     return response.blob();
   },
+  getStorage: (): Promise<import('./types').StorageSummaryDTO> =>
+    request<import('./types').StorageSummaryDTO>('/storage'),
+  optimizeStorage: (
+    options: import('./types').StorageOptimizeRequestDTO = {}
+  ): Promise<import('./types').StorageOptimizeResponseDTO> =>
+    request<import('./types').StorageOptimizeResponseDTO>('/storage/optimize', {
+      method: 'POST',
+      body: JSON.stringify(options),
+    }),
   getThumbnailUrl: (id: number) => API_BASE_URL + '/videos/' + id + '/thumbnail',
   getMistakes: (id: number) => request<{segment_ids: number[]}>('/videos/' + id + '/mistakes'),
   correctTranscript: (id: number, previous_text: string, text: string) => request<VideoDetailDTO>('/segments/' + id + '/transcript', {
@@ -204,7 +213,7 @@ export const apiClient = {
   getDictionaryEntry: (word: string): Promise<import('./types').DictionaryEntryDTO> =>
     request<import('./types').DictionaryEntryDTO>(`/british/dictionary?word=${encodeURIComponent(word)}`),
   getBritishAudioUrl: (text: string): string =>
-    `/api/british/audio?text=${encodeURIComponent(text)}`,
+    `${API_BASE_URL}/british/audio?text=${encodeURIComponent(text)}`,
 };
 
 
