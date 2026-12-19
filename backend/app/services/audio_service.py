@@ -30,6 +30,28 @@ def ensure_temp_dir() -> Path:
     TEMP_DIR.mkdir(parents=True, exist_ok=True)
     return TEMP_DIR
 
+
+def cleanup_orphaned_temp_files(keep_paths: Optional[set[Path]] = None) -> Tuple[int, int]:
+    """Remove leftover temporary files in TEMP_DIR not listed in keep_paths."""
+    if not TEMP_DIR.exists():
+        return 0, 0
+    keep = {p.resolve() for p in (keep_paths or set())}
+    removed = 0
+    freed = 0
+    for entry in TEMP_DIR.iterdir():
+        try:
+            resolved = entry.resolve()
+            if not resolved.is_relative_to(TEMP_DIR.resolve()) or resolved in keep:
+                continue
+            if entry.is_file():
+                size = entry.stat().st_size
+                entry.unlink(missing_ok=True)
+                removed += 1
+                freed += size
+        except Exception as exc:
+            logger.warning(f"Failed to remove orphaned temp file {entry}: {exc}")
+    return removed, freed
+
 def safe_cleanup(*paths: Union[Path, str, None]) -> None:
     """Safely delete temporary files, suppressing errors."""
     for raw_path in paths:

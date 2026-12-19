@@ -1,8 +1,9 @@
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, Query
 from fastapi.responses import FileResponse
 from sqlmodel import Session
 
 from backend.app.database import get_session
+from backend.app.errors import AppException
 from backend.app.schemas import DictionaryEntryDTO, SentenceIpaDTO
 from backend.app.services.british_service import get_or_create_british_audio, lookup_word
 
@@ -23,8 +24,13 @@ async def get_british_audio(
             media_type="audio/mpeg",
             filename=f"{audio_path.name}",
         )
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Failed to generate British audio: {str(e)}")
+    except Exception as exc:
+        raise AppException(
+            code="AUDIO_UNAVAILABLE",
+            message="British audio is unavailable. Retry when connected.",
+            status_code=503,
+            retryable=True,
+        ) from exc
 
 
 @router.get("/dictionary", response_model=DictionaryEntryDTO)

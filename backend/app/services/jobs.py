@@ -77,6 +77,10 @@ class JobRunner:
         Resume saved local imports after a restart. Other interrupted work is marked
         failed; external requests are never retried automatically.
         """
+        from pathlib import Path
+        from backend.app.services import audio_service
+
+        active_temp_paths: set[Path] = set()
         with Session(self.engine) as session:
             interrupted_jobs = session.exec(
                 select(Job).where(Job.status.in_(["queued", "running"]))
@@ -96,12 +100,10 @@ class JobRunner:
                     except (AppException, ValueError, KeyError, TypeError):
                         pass
                 if job.kind == "shadowing":
-                    from backend.app.services.audio_service import TEMP_DIR, safe_cleanup
-                    from pathlib import Path
                     try:
                         wav = Path(json.loads(job.payload_json)["wav_path"]).resolve()
-                        if wav.parent == TEMP_DIR.resolve() and wav.suffix == ".wav":
-                            safe_cleanup(wav, wav.with_suffix(".reference.wav"))
+                        if wav.parent == audio_service.TEMP_DIR.resolve() and wav.suffix == ".wav":
+                            audio_service.safe_cleanup(wav, wav.with_suffix(".reference.wav"))
                     except (ValueError, KeyError, TypeError):
                         pass
                 job.status = "failed"
@@ -114,6 +116,7 @@ class JobRunner:
                 logger.warning(
                     f"Recovered {len(interrupted_jobs)} interrupted jobs from prior execution."
                 )
+        audio_service.cleanup_orphaned_temp_files(active_temp_paths)
 
     def discard_local_import(self, job_id):
         from backend.app.models import LocalVideoMedia

@@ -8,12 +8,13 @@ def isolate_application_storage(tmp_path, monkeypatch):
     from backend.app import database
     from backend.app.config import settings
     from backend.app.routers import health
-    from backend.app.services import jobs, local_video, shadowing_service
+    from backend.app.services import audio_service, jobs, local_video, shadowing_service
     database_url = f"sqlite:///{tmp_path / 'isolated-app.db'}"
     engine = database.get_engine(database_url)
     database.init_db(engine)
     monkeypatch.setattr(settings, "DATABASE_URL", database_url)
     monkeypatch.setattr(settings, "MEDIA_ROOT", str(tmp_path / "media"))
+    monkeypatch.setattr(audio_service, "TEMP_DIR", tmp_path / "temp")
     monkeypatch.setattr(database, "engine", engine)
     monkeypatch.setattr(health, "engine", engine)
     monkeypatch.setattr(jobs, "default_engine", engine)

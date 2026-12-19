@@ -334,3 +334,51 @@ class SentenceIpaWordDTO(BaseModel):
 class SentenceIpaDTO(BaseModel):
     segment_id: int
     words: List[SentenceIpaWordDTO]
+
+
+# -----------------------------------------------------------------------------
+# Storage Inspector & Space Optimization DTOs
+# -----------------------------------------------------------------------------
+
+class CachedModelDTO(BaseModel):
+    name: str
+    bytes: int
+    active: bool
+
+class StorageSummaryDTO(BaseModel):
+    videos_bytes: int
+    video_count: int
+    playback_copies_bytes: int
+    playback_copy_count: int
+    temp_files_bytes: int
+    temp_file_count: int
+    orphan_media_bytes: int
+    orphan_media_count: int
+    tts_cache_bytes: int
+    tts_cache_count: int
+    database_bytes: int
+    db_backups_bytes: int
+    db_backups_count: int
+    models_bytes: int
+    cached_models: List[CachedModelDTO] = Field(default_factory=list)
+    total_bytes: int
+    reclaimable_bytes: int
+
+class StorageOptimizeRequestDTO(BaseModel):
+    compact_playback_copies: bool = True
+    clean_temp_files: bool = True
+    clean_orphan_media: bool = True
+    clean_db_backups: bool = True
+    clean_tts_cache: bool = False
+    vacuum_database: bool = True
+    backfill_thumbnails: bool = True
+
+class StorageOptimizeResponseDTO(BaseModel):
+    bytes_freed: int
+    compacted_videos: int
+    removed_temp_files: int
+    removed_orphan_files: int
+    removed_db_backups: int
+    removed_tts_files: int
+    generated_thumbnails: int
+    summary: StorageSummaryDTO

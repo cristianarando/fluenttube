@@ -163,3 +163,5 @@ The word inspector prioritises senses matching the contextual part of speech (wh
 | GET /api/videos/{id}/thumbnail | Serves the saved JPEG for a library row with has_thumbnail. |
 | GET /api/phonetics/course/{id}/takes/{index} | Returns the bundled audio for a labelled course example. |
 | POST /api/backup | Accepts drafts and preferences as nullable local-storage strings and returns a ZIP, or 409 while jobs are active. |
+| GET /api/storage | Reports local disk usage across videos, duplicate playback copies, temp files, orphan media, TTS cache, database/backups and cached speech models. |
+| POST /api/storage/optimize | Safely compacts duplicate `.playback.mp4` copies into indexed originals, backfills missing thumbnails, removes orphan temp/media/verified DB backup files (optional TTS cache cleanup) and vacuums SQLite, or returns 409 while jobs are active. |

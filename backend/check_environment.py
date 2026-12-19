@@ -111,7 +111,9 @@ def check_environment() -> dict:
     gpu_diag = get_gpu_diagnostics()
 
     # 5. Cached models
-    model_cache = Path("./data/models").resolve()
+    from backend.app.config import BACKEND_DIR, settings
+    raw_model_cache = Path(settings.MODEL_CACHE_DIR)
+    model_cache = (raw_model_cache if raw_model_cache.is_absolute() else BACKEND_DIR / raw_model_cache).resolve()
     cached_models = []
     if model_cache.exists():
         for d in model_cache.iterdir():
@@ -122,7 +124,6 @@ def check_environment() -> dict:
     db_ok = False
     tutor_info = {"enabled": False, "provider": None, "has_key": False}
     try:
-        from backend.app.config import settings
         from backend.app.database import get_engine, init_db
         from sqlalchemy import text
         engine = get_engine(settings.DATABASE_URL)
