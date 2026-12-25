@@ -29,6 +29,7 @@ import { Tabs } from '../components/ui/Tabs';
 import { OriginalWaveform } from '../components/OriginalWaveform';
 import { SegmentList } from '../components/SegmentList';
 import { TranscriptEditor } from '../components/TranscriptEditor';
+import { SavePhrase } from '../components/ReviewActions';
 import { VideoPlayer, VideoPlayerRef } from '../components/VideoPlayer';
 import { DictationBox } from '../components/DictationBox';
 import { ShadowingStudio } from '../components/ShadowingStudio';
@@ -110,7 +111,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
   }, [setSidebarOpen]);
 
   useEffect(() => {
-    if (isInspectorOpen) inspectorRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+    if (isInspectorOpen) inspectorRef.current?.scrollIntoView?.({ block: 'nearest' });
   }, [isInspectorOpen, selectedWord]);
 
   useEffect(() => {
@@ -130,7 +131,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
     };
   }, [isInspectorOpen, suspended]);
 
-  const { data: fetchedVideo, isLoading, isError, error } = useQuery({
+  const { data: fetchedVideo, isLoading, isError, error, refetch } = useQuery({
     queryKey: ['video', videoId],
     queryFn: () => apiClient.getVideo(videoId),
   });
@@ -181,7 +182,6 @@ export const StudyPage: React.FC<StudyPageProps> = ({
       }
     } catch (err: any) {
       if (activeTutorSegmentRef.current === reqSegmentId) {
-        console.error('Failed to get tutor explanation:', err);
         const code = err?.code || '';
         if (code === 'TUTOR_PROVIDER_UNAVAILABLE' || err?.statusCode === 503) {
           setTutorError(err?.message || "Tutor service is unavailable. Check provider config.");
@@ -219,10 +219,10 @@ export const StudyPage: React.FC<StudyPageProps> = ({
       await apiClient.updateVideoProgress(videoId, id);
     }).catch(() => { if (lastProgress.current === id) lastProgress.current = null; });
   }, [activeSegment?.id, videoId, suspended]);
-  const handleSelectSegment = (id: number) => {
+  const handleSelectSegment = useCallback((id: number) => {
     if (isRecording) pendingNavigationRef.current = () => { selectSegment(id); };
     selectSegment(id);
-  };
+  }, [isRecording, selectSegment]);
 
   const handleNextSegment = (autoPlay = false) => {
     if (isLastSegment || !video) return;
@@ -416,6 +416,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
             <p className="text-xs text-danger">
               {error instanceof Error ? error.message : 'Video could not be loaded.'}
             </p>
+            <button type="button" className="secondary-button mx-auto" onClick={() => void refetch()}>Retry video</button>
             <button
               type="button"
               onClick={onBackToLibrary}
@@ -428,9 +429,9 @@ export const StudyPage: React.FC<StudyPageProps> = ({
 
         {currentVideo && video && !isError && (
           <div className="study-grid w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* COLUMN 1: LEFT (Video Player & Anti-Spoiler Transcript) */}
+            {/* The player stays first in the keyboard and mobile reading order. */}
             <section
-              aria-label="Video Player and Segment Navigation"
+              aria-label="Video player"
               className="study-media lg:col-span-5 flex flex-col space-y-4 min-w-0"
             >
               {/* Local Video Player */}
@@ -444,41 +445,6 @@ export const StudyPage: React.FC<StudyPageProps> = ({
                 nextStartSeconds={video.segments[activePosition + 1]?.start_seconds ?? undefined}
                 customAdapter={customPlayerAdapter}
               />
-
-              {/* Segment List Panel: Anti-Spoiler Transcript with Masked Dots */}
-              <div data-expanded={isSidebarOpen} className="study-sentences bg-surface rounded-panel border border-border p-4 shadow-lg flex flex-col space-y-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center space-x-2">
-                    <FileText className="w-4 h-4 text-accent" />
-                    <h2 className="text-xs font-bold uppercase tracking-wider text-text-primary">
-                      Practice Sentences ({video.segments.length})
-                    </h2>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={toggleSidebar}
-                    aria-expanded={isSidebarOpen}
-                    aria-label={isSidebarOpen ? 'Collapse sentence list' : 'Expand sentence list'}
-                    className="flex items-center space-x-1 px-2.5 py-2 rounded-control bg-surface-raised border border-border text-xs text-text-secondary hover:text-white transition"
-                  >
-                    <span>{isSidebarOpen ? 'Hide' : 'Show'}</span>
-                    {isSidebarOpen ? (
-                      <ChevronUp className="w-3.5 h-3.5" />
-                    ) : (
-                      <ChevronDown className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-                </div>
-
-                <div className={isSidebarOpen ? 'block' : 'hidden'}>
-                  <SegmentList
-                    segments={video.segments}
-                    activeSegmentId={activeSegmentId}
-                    onSelectSegment={handleSelectSegment}
-                  />
-                </div>
-              </div>
             </section>
 
             {/* COLUMN 2: CENTER (Active Dictation & Unified Shadowing Studio) */}
@@ -684,8 +650,15 @@ export const StudyPage: React.FC<StudyPageProps> = ({
                 {review.message && <p role="status">{review.message}</p>}
                 {reviewIndex >= 0 ? <><span>Review {reviewIndex+1} of {review.sentences.length}</span><button className="quiet-button" onClick={()=>review.reset('Review finished.')}>Finish review</button></> :
                   <button className="quiet-button" disabled={isRecording || review.busy} onClick={()=>void review.open()}>Practise my mistakes</button>}
+                {activeSegment && <SavePhrase key={activeSegment.id + activeSegment.text} segmentId={activeSegment.id}/>}
                 {activeSegment && <TranscriptEditor key={activeSegment.id} segment={activeSegment} disabled={isRecording || review.busy} onSave={updated=>{
-                  useStudyStore.getState().forgetVideo(-1,[activeSegment.id]); setVideo(updated); setActiveStep('dictate');
+                  const state = useStudyStore.getState();
+                  const draft = state.drafts[activeSegment.id];
+                  state.forgetVideo(-1, [activeSegment.id]);
+                  if (draft) state.setDraft(activeSegment.id, draft);
+                  state.setRetryingSegmentId(null);
+                  setVideo(updated); setActiveStep('dictate');
+                  void queryClient.invalidateQueries({queryKey:['reviews']});
                   queryClient.setQueryData(['video',videoId],updated); void queryClient.invalidateQueries({queryKey:['videos']});
                   activeTutorSegmentRef.current = null; setTutorExplanation(null); setIsInspectorOpen(false); review.reset(); setSpeechSegment(null);
                 }}/>}
@@ -695,8 +668,43 @@ export const StudyPage: React.FC<StudyPageProps> = ({
                 </span>
                 <button data-inspector-trigger="true" className="quiet-button" aria-expanded={isInspectorOpen} onClick={() => setIsInspectorOpen(!isInspectorOpen)}><BookOpen size={16}/>Vocabulary &amp; study notes</button>
               </div>
-              {video.completed_count === video.segment_count && video.segment_count > 0 && <div role="status" className="study-complete"><h2 className="font-semibold text-accent">You’ve practiced every sentence. Nicely done.</h2><button className="secondary-button" onClick={handleBackToLibrary}>Back to your library<ChevronRight size={16} /></button></div>}
+              {video.completed_count === video.segment_count && video.segment_count > 0 && <div role="status" className="study-complete"><h2 className="font-semibold text-accent">You’ve practised every sentence. Nicely done.</h2><button className="secondary-button" onClick={handleBackToLibrary}>Back to your library<ChevronRight size={16} /></button></div>}
             </section>
+
+            {/* Segment List Panel: Anti-Spoiler Transcript with Masked Dots */}
+            <div data-expanded={isSidebarOpen} className="study-sentences bg-surface rounded-panel border border-border p-4 shadow-lg flex flex-col space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-2">
+                  <FileText className="w-4 h-4 text-accent" />
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-text-primary">
+                    Practice Sentences ({video.segments.length})
+                  </h2>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={toggleSidebar}
+                  aria-expanded={isSidebarOpen}
+                  aria-label={isSidebarOpen ? 'Collapse sentence list' : 'Expand sentence list'}
+                  className="flex items-center space-x-1 px-2.5 py-2 rounded-control bg-surface-raised border border-border text-xs text-text-secondary hover:text-white transition"
+                >
+                  <span>{isSidebarOpen ? 'Hide' : 'Show'}</span>
+                  {isSidebarOpen ? (
+                    <ChevronUp className="w-3.5 h-3.5" />
+                  ) : (
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  )}
+                </button>
+              </div>
+
+              <div className={isSidebarOpen ? 'block' : 'hidden'}>
+                <SegmentList
+                  segments={video.segments}
+                  activeSegmentId={activeSegmentId}
+                  onSelectSegment={handleSelectSegment}
+                />
+              </div>
+            </div>
 
             {/* COLUMN 3: RIGHT (Fixed British Study Inspector) */}
             {isInspectorOpen && <section

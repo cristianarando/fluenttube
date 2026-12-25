@@ -45,8 +45,9 @@ export function useMistakeReview(videoId: number, suspended: boolean) {
       state.selectSegment(segmentId);
       state.setSession(segmentId, session);
       if (!resume) {
-        state.setDraft(segmentId, '');
+        if (!state.staleDiffs[segmentId]) state.setDraft(segmentId, '');
         state.setResult(segmentId, null);
+        if (state.staleDiffs[segmentId]) state.setStaleDiff(segmentId, true);
       }
       state.setRetryingSegmentId(segmentId);
       state.setActiveStep('dictate');

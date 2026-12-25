@@ -1,0 +1,21 @@
+{
+  "title": "What could have gone better?",
+  "level": "B2 practice",
+  "language": "en-GB",
+  "target": "could have",
+  "provenance": "Original practice prompts. No video or recording is supplied. Use your own authorised local clips and check each transcript against the sound.",
+  "clips": [
+    {
+      "role": "practice",
+      "suggested_file": "debugging.mp4",
+      "example_transcript": "We could have caught the bug earlier."
+    },
+    {
+      "role": "new context",
+      "suggested_file": "trade-off.webm",
+      "example_transcript": "I could have explained the trade-off more clearly."
+    }
+  ],
+  "free_response": "Think of a project you worked on. What could you have done differently, and why?",
+  "retry": "Explain the same idea in different words. Give one concrete example."
+}
