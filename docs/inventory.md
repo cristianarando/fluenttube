@@ -1,12 +1,12 @@
 # Resource and dependency inventory
 
-This inventory describes the source tree and its installation inputs. It grants no additional rights. The [licensing statement](../README.md#license) and [original notices](../THIRD_PARTY_NOTICES.md) remain in effect. Review the actual artefact and its third-party notices before any distribution.
+The [MIT License](../LICENSE) applies to FluentTube’s original code. This inventory distinguishes that code from the resources in the checkout and the packages installed separately. See the [licence scope](../README.md#license) and [third-party notices](../THIRD_PARTY_NOTICES.md). Review the contents of the actual distribution, including resources embedded in compiled bundles.
 
 ## Files in the checkout
 
 | Material | Evidence | Attribution, terms and open checks |
 | --- | --- | --- |
-| Application, migrations, tests and documentation | `git shortlog -sn 2f70861` lists 24 commits under Cristian Arando. | Commit attribution alone cannot establish ownership of every contribution. Confirm the right to license code and incoming contributions. No project-wide open-source licence has been granted. |
+| Original application code, migrations, scripts and test code | [MIT License](../LICENSE), copyright © 2026 Cristian Arando | Retain the copyright and permission notices. Check separately credited code, data, teaching examples and media under their own terms, even when embedded in a code file. |
 | Britfone 3.0.1 | [Original CSV, source revision, hash and licence](../backend/app/resources/britfone/) | Jose Llarena, MIT. Keep copyright and permission notices. |
 | UK IPA data | [Original tab-separated data, revision, hashes and both licences](../backend/app/resources/ipa_dict_uk/) | open-dict-data, derived from leoboiko/ipacards. The UK data carries GPL-3.0. MIT covers the repository utilities. Retain source and notices and review any combined or transformed distribution against the [GPL](https://opensource.org/license/gpl-3.0). |
 | English definitions and examples | [WordNet 3.0 archive, hash and licence](../backend/app/resources/wordnet/) | Princeton University, 2006. Preserve all [required statements](https://wordnet.princeton.edu/license-and-commercial-use) with copies and modifications. Avoid promotional use of Princeton’s name. |

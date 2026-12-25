@@ -83,4 +83,8 @@ FastAPI, SQLModel and SQLite WAL provide the local API and persistence. React, T
 
 ## License
 
-No open-source license has been granted. The source is available for review; contact the repository owner for permission to reuse or redistribute it. Third-party dependencies retain their own licenses.
+FluentTube’s original code is licensed under the [MIT License](LICENSE). Copyright © 2026 Cristian Arando. Include the copyright and permission notices in copies or substantial portions of the software.
+
+The project’s MIT grant covers its own code only. Third-party code, dependencies, dictionaries, models, recordings, illustrations and teaching content retain their respective terms. This includes learning material embedded in source files.
+
+Before redistributing a build, check the [third-party notices](THIRD_PARTY_NOTICES.md) and [resource inventory](docs/inventory.md). Redistribution rights for the synthetic MP3s, illustrations and some teaching materials remain unverified. Exclude those materials unless you have permission to distribute them.

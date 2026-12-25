@@ -1,6 +1,8 @@
 # Contributing to FluentTube
 
-Read the [licensing statement](README.md#license) before preparing a contribution. Agree permissions and scope with the owner. These engineering notes grant no reuse or redistribution rights. Use English for code, tests and documentation and British English for learner-facing copy. Report sensitive problems [privately](SECURITY.md#reporting-a-vulnerability).
+FluentTube’s original code uses the [MIT License](LICENSE). Read the [licence scope](README.md#license) and [third-party notices](THIRD_PARTY_NOTICES.md) before contributing. Submit only work you have permission to share. For third-party material, document its source, applicable terms and required attribution. Flag unresolved permissions before including any files.
+
+Use English for code, tests and documentation and British English for learner-facing copy. Report sensitive problems [privately](SECURITY.md#reporting-a-vulnerability).
 
 ## Reproduce a change
 
