@@ -45,6 +45,7 @@ class TutorHealthDTO(BaseModel):
     provider: Optional[str] = None
 
 class HealthResponseDTO(BaseModel):
+    local_only: bool = False
     status: str = Field(description="ok | degraded")
     database: str = Field(description="ok | unhealthy")
     ffmpeg_available: bool
@@ -170,6 +171,7 @@ class RevealResponseDTO(BaseModel):
 
 class CheckRequestDTO(BaseModel):
     input_text: str = Field(max_length=2000)
+    review_segment_id: Optional[int] = Field(default=None, gt=0, description="Source prompt for a paired context check")
     client_request_id: Optional[str] = Field(default_factory=lambda: str(uuid.uuid4()))
 
 class AlignmentOpDTO(BaseModel):
@@ -181,6 +183,7 @@ class AlignmentOpDTO(BaseModel):
 
 class DictationResultDTO(BaseModel):
     attempt_id: int
+    revision_id: int = 0
     is_exact: bool
     score: float
     distance: int
@@ -200,6 +203,7 @@ class ShadowingEvaluateResponseDTO(BaseModel):
     status: str = "queued"
 
 class ShadowingAttemptDTO(BaseModel):
+    revision_id: int = 0
     reference_text: Optional[str] = None
     current_transcript: bool = True
     insertions: List[dict] = Field(default_factory=list)
@@ -368,12 +372,14 @@ class StorageOptimizeRequestDTO(BaseModel):
     compact_playback_copies: bool = True
     clean_temp_files: bool = True
     clean_orphan_media: bool = True
-    clean_db_backups: bool = True
+    clean_db_backups: bool = False
     clean_tts_cache: bool = False
     vacuum_database: bool = True
     backfill_thumbnails: bool = True
 
 class StorageOptimizeResponseDTO(BaseModel):
+    skipped_playback_copies: int = 0
+    skip_reasons: List[str] = Field(default_factory=list)
     bytes_freed: int
     compacted_videos: int
     removed_temp_files: int

@@ -10,6 +10,8 @@ class Settings(BaseSettings):
     APP_PORT: int = 8000
     DATABASE_URL: str = "sqlite:///./data/fluenttube.db"
     MEDIA_ROOT: str = "./media_cache"
+    FLUENTTUBE_TEMP_DIR: Optional[str] = None
+    LOCAL_ONLY: bool = False
     ALLOWED_ORIGINS: Union[List[str], str] = [
         "http://localhost:5173",
         "http://127.0.0.1:5173",

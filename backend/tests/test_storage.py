@@ -171,33 +171,37 @@ def test_storage_summary_and_safe_optimization(storage_client):
         + data["db_backups_bytes"]
     )
 
-    # Optimize with default options (preserves TTS cache!)
+    # Default optimisation preserves backups, playback in use and TTS.
+    original_bytes = owned_source.read_bytes()
+    playback_bytes = owned_playback.read_bytes()
     opt = client.post("/api/storage/optimize", json={})
     assert opt.status_code == 200
     result = opt.json()
-    assert result["compacted_videos"] == 1
+    assert result["compacted_videos"] == 0
+    assert result["skipped_playback_copies"] == 1
     assert result["removed_temp_files"] == 1
     assert result["removed_orphan_files"] == 1
-    assert result["removed_db_backups"] == 1
+    assert result["removed_db_backups"] == 0
     assert result["removed_tts_files"] == 0
     assert result["generated_thumbnails"] == 1
     assert result["bytes_freed"] > 0
 
-    # Verify compacted MP4 is faststart and streams 206 with zero remuxing
-    assert owned_source.is_file()
-    assert not owned_playback.exists()
-    assert not _mp4_needs_preparation(owned_source)
+    # The fast-start derivative still streams without touching the original.
+    assert owned_source.read_bytes() == original_bytes
+    assert owned_playback.read_bytes() == playback_bytes
+    assert _mp4_needs_preparation(owned_source)
+    assert not _mp4_needs_preparation(owned_playback)
     assert MediaFiles(owned_source).thumbnail.is_file()
     with patch("backend.app.services.local_video.subprocess.run", side_effect=AssertionError("Must not remux")):
         stream = client.get(f"/api/videos/{video_id}/media", headers={"Range": "bytes=0-31"})
     assert stream.status_code == 206
     assert len(stream.content) == 32
 
-    # Recoverable failed import preserved, orphan/temp/bak deleted, TTS kept
+    # Only explicitly selected backups can be removed.
     assert recoverable_source.is_file()
     assert not orphan_file.exists()
     assert not temp_file.exists()
-    assert not bak_file.exists()
+    assert bak_file.read_bytes() == b"old-backup-bytes"
     assert tts_file.is_file()
 
     # DB integrity stays ok
@@ -205,7 +209,9 @@ def test_storage_summary_and_safe_optimization(storage_client):
         assert conn.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
 
     # Now opt-in to clearing TTS cache
-    opt_tts = client.post("/api/storage/optimize", json={"clean_tts_cache": True})
+    opt_tts = client.post("/api/storage/optimize", json={"clean_tts_cache": True, "clean_db_backups": True})
+    assert opt_tts.json()["removed_db_backups"] == 1
+    assert not bak_file.exists()
     assert opt_tts.status_code == 200
     assert opt_tts.json()["removed_tts_files"] == 1
     assert not tts_file.exists()

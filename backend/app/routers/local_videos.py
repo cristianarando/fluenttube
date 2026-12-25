@@ -1,6 +1,8 @@
+import hashlib
 import uuid
+from typing import Annotated
 from pathlib import Path
-from fastapi import APIRouter, Depends, File, UploadFile
+from fastapi import APIRouter, Depends, File, Form, UploadFile
 from fastapi.responses import FileResponse
 from starlette.concurrency import run_in_threadpool
 from sqlmodel import Session
@@ -17,14 +19,30 @@ router = APIRouter(tags=["local videos"])
 
 
 @router.post("/videos/upload", response_model=IngestResponseDTO, status_code=202)
-async def upload_local_video(video_file: UploadFile = File(...)):
-    payload = await prepare_local_upload(video_file, uuid.uuid4().hex)
+async def upload_local_video(
+    video_file: UploadFile = File(...),
+    client_request_id: Annotated[str | None, Form(min_length=1, max_length=128)] = None,
+):
+    payload, staged = await prepare_local_upload(video_file, uuid.uuid4().hex)
     try:
-        job, _ = await run_in_threadpool(job_runner.enqueue_job, "local_ingest", str(uuid.uuid4()), payload)
-    except Exception:
-        safe_cleanup(local_media_path(payload["file_relative_path"]))
-        raise
-    return IngestResponseDTO(job_id=job.id, status=job.status, cached=False)
+        identity = None
+        if client_request_id:
+            # Fingerprint the validated bytes before taking the database lock.
+            # A second selection has a new ID even for the same video.
+            def fingerprint():
+                with staged.open("rb") as source:
+                    return hashlib.file_digest(source, "sha256").hexdigest()
+
+            identity = {"content": await run_in_threadpool(fingerprint), "title": payload["title"],
+                        "extension": Path(payload["file_relative_path"]).suffix}
+        job, created = await run_in_threadpool(
+            job_runner.enqueue_job, "local_ingest", client_request_id or str(uuid.uuid4()), payload,
+            request_identity=identity, staged_source=staged,
+        )
+    finally:
+        # Only the runner can publish. A final name may already have a durable owner.
+        safe_cleanup(staged)
+    return IngestResponseDTO(job_id=job.id, status=job.status, cached=not created)
 
 
 @router.get("/videos/{video_id}/media")

@@ -11,7 +11,7 @@ from fastapi import UploadFile
 from starlette.concurrency import run_in_threadpool
 from sqlmodel import Session, select
 from backend.app.config import settings
-from backend.app.services.media_files import MediaFiles, local_media_path, media_root
+from backend.app.services.media_files import MediaFiles, local_media_path, managed_directory, media_root
 from backend.app.database import engine as default_engine
 from backend.app.errors import AppException
 from backend.app.models import Video, Segment, LocalVideoMedia
@@ -56,9 +56,12 @@ def local_playback_path(source: Path) -> Path:
         return source
     cached = MediaFiles(source).playback
     with _playback_lock:
+        if (cached.is_symlink() or cached.resolve() != cached
+                or (cached.is_file() and cached.stat().st_nlink != 1)):
+            raise AppException(code="INVALID_MEDIA_PATH", message="Check the playback copy.", status_code=409)
         if cached.is_file() and cached.stat().st_size > 0 and cached.stat().st_mtime_ns >= source.stat().st_mtime_ns:
             return cached
-        temporary = source.with_name(f"{source.stem}.{uuid.uuid4().hex}.pending.mp4")
+        temporary = managed_directory(".upload-staging") / f"{uuid.uuid4().hex}.pending.mp4"
         try:
             ffmpeg = shutil.which("ffmpeg")
             if not ffmpeg:
@@ -78,14 +81,17 @@ def local_playback_path(source: Path) -> Path:
             safe_cleanup(temporary)
 
 
-async def prepare_local_upload(file: UploadFile, file_id: str) -> dict:
+async def prepare_local_upload(file: UploadFile, file_id: str) -> tuple[dict, Path]:
     filename = (file.filename or "video.mp4").replace("\\", "/").split("/")[-1]
     extension = Path(filename).suffix.lower()
-    if extension not in ALLOWED_EXTENSIONS:
-        raise AppException(code="UNSUPPORTED_VIDEO", message="Choose an MP4 or WebM video with English speech.", status_code=415)
     raw = None
     try:
-        raw = await stream_and_validate_upload(file, file_id, max_bytes=settings.MAX_SOURCE_AUDIO_BYTES)
+        if extension not in ALLOWED_EXTENSIONS:
+            raise AppException(code="UNSUPPORTED_VIDEO", message="Choose an MP4 or WebM video with English speech.", status_code=415)
+        raw = await stream_and_validate_upload(
+            file, file_id, max_bytes=settings.MAX_SOURCE_AUDIO_BYTES,
+            directory=managed_directory(".upload-staging"),
+        )
         probe = await run_in_threadpool(probe_audio, raw)
         streams = probe.get("streams", [])
         if not any(stream.get("codec_type") == "video" for stream in streams):
@@ -102,13 +108,16 @@ async def prepare_local_upload(file: UploadFile, file_id: str) -> dict:
         if duration > settings.MAX_VIDEO_SECONDS:
             raise AppException(code="VIDEO_TOO_LONG", message=f"Choose a video no longer than {settings.MAX_VIDEO_SECONDS / 60:g} minutes.", status_code=422, details={"duration_seconds": duration, "max_seconds": settings.MAX_VIDEO_SECONDS})
         relative = f"local/{file_id}{extension}"
-        destination = media_root() / relative
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        raw.replace(destination)
-        return {"file_relative_path": relative, "duration": duration, "title": Path(filename).stem[:200] or "Local video", "source_key": f"local:{file_id}"}
-    finally:
+        return {"file_relative_path": relative, "duration": duration, "title": Path(filename).stem[:200] or "Local video", "source_key": f"local:{file_id}"}, raw
+    except BaseException:
         safe_cleanup(raw)
-        await file.close()
+        raise
+    finally:
+        try:
+            await file.close()
+        except Exception:
+            # A close error must not mask the validation failure or interrupt handoff.
+            pass
 
 
 def extract_audio_chunk(source: Path, output: Path, start: float, duration: float) -> None:
@@ -172,7 +181,7 @@ def transcribe_local_video(path: Path, duration: float, update_progress: Callabl
 
 def create_thumbnail(source, duration):
     frame = MediaFiles(source).thumbnail
-    temporary = frame.with_suffix(".pending.jpg")
+    temporary = managed_directory(".upload-staging") / f"{uuid.uuid4().hex}.pending.jpg"
     try:
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(min(duration / 3, 5)),
                         "-i", str(source), "-frames:v", "1", "-vf", "scale=240:-2", str(temporary)],
