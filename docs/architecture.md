@@ -1,40 +1,41 @@
 # Architecture
 
-FluentTube is a single-user local application. React and TypeScript render the library and Listen / Write / Speak workspace; FastAPI owns imports, scoring and persistence. The API binds to loopback and validates hosts and request origins. SQLite uses WAL mode and foreign keys.
+FluentTube runs as a single-user application on loopback. Run one FastAPI process per library. The in-memory worker, startup recovery and playback lock assume a single application instance. SQLite coordinates writes from independent connections. It cannot arbitrate arbitrary changes to files by other programs.
 
-## Media and speech
+```mermaid
+flowchart LR
+    Browser[React and TypeScript] --> API[FastAPI]
+    Browser --> Drafts[Browser storage]
+    API --> DB[(SQLite WAL)]
+    API --> Jobs[Bounded job queue]
+    Jobs --> DB
+    Jobs --> Media[Local media and checkpoints]
+    Jobs --> Speech[FFmpeg and Faster-Whisper]
+    API --> Dictionary[Bundled dictionaries]
+    API -. optional text .-> External[Voice and tutor providers]
+```
 
-The video routes delegate library reads to `library_queries.py` and transactional changes to `library_commands.py`. Playback, deletion and backup share the file naming rules in `media_files.py` so each operation can find the same thumbnail and transcription checkpoint.
+## Import and maintenance
 
-MP4 and WebM uploads are stored locally and processed with FFmpeg and Faster-Whisper. A bounded background queue tracks jobs. Long imports checkpoint completed transcription parts and can resume without uploading again. The native video player streams local media with byte-range requests. Transcription supports CPU and optional NVIDIA acceleration.
+The storage invariant applies from the first byte written by the app. A source stays in private staging, under the SQLite writer lock during publication, or under the ownership of a library row or recoverable job. An interrupted publication may also leave an unclaimed file for a later sweep.
 
-Recordings are compared with the original segment using local speech recognition and timing feedback. Experimental pitch and energy displays help compare takes; they do not assess individual phonemes or certify pronunciation. Phonetics Lab adds sound guides, articulation diagrams, listening quizzes, reviews and a guided course.
+1. [Local upload](../backend/app/services/local_video.py) streams to a unique name in `MEDIA_ROOT/.upload-staging` on the destination filesystem. Size checks and probing finish there, outside the writer transaction. The request payload uses the final relative path. Pending remuxes also use private staging. Recording conversions use request-specific `.active-*` directories under `FLUENTTUBE_TEMP_DIR` (default `backend/data/temp`). Use a dedicated folder, separate from the media tree. General sweeps exclude private work in both locations.
+2. [Job admission](../backend/app/services/jobs.py) serialises callers, checks request identity and capacity, and under `BEGIN IMMEDIATE` moves the file into `MEDIA_ROOT/local`, inserts the queued job and commits in one session. Only then does the runner notify the worker. An independent session can see the job before the worker receives its ID. A worker claims a queued job before starting the handler.
+3. [Maintenance](../backend/app/services/storage_service.py) builds a fixed inventory outside the writer transaction. It acquires its own `BEGIN IMMEDIATE`, rechecks for active jobs even if orphan cleanup is disabled and returns `409 STORAGE_BUSY` when work is active. Otherwise it reads current owners and keeps the lock through orphan removal. Library rows and queued, running or failed local imports protect the [source and its derivatives](../backend/app/services/media_files.py). Uncertain paths and changed identities are unsafe to delete. Other housekeeping, media probes and SQLite compaction run outside this critical section.
+4. If cleanup gets the lock first, publication waits. If publication commits first, cleanup sees the active job or its subsequent owner. A scan cannot grow to include a new file after its inventory closes. A validation in progress is never a general temporary-file candidate.
 
-## Practice state
+SQLite WAL allows readers during normal writes. Writers still contend for a single slot and have a 5-second busy timeout. File removal and renaming cannot be undone by rolling back SQLite. See the [recovery procedure](backup.md#interrupted-work) before reclaiming anything manually.
 
-TanStack Query handles server data; Zustand and browser storage preserve practice preferences and drafts. The backend persists library progress, sessions and attempts. The portable backup bundles browser state with SQLite and the stored media. The server reopens the existing dictation session on return and tracks the longest hint per word. Correcting a transcript creates a revision, invalidates derived caches and starts a fresh practice history for the edited text. Earlier attempts retain their original reference.
+### Playback and storage accounting
 
-Dictation validates words in order as they are completed. Contractions and internal hyphens remain readable display units while normalisation accepts equivalent forms. Hints reveal successive letters of the first unfinished word; the backend records assisted words once. Completed or revealed segments unlock the answer-dependent speaking tools and sentence IPA.
+The native player uses HTTP HEAD and byte ranges. A fragmented MP4 or one with trailing metadata may need an indexed `.playback.mp4`. FFmpeg copies the selected video and optional first audio stream. This can omit alternative tracks, subtitles, chapters or metadata. A derivative therefore never replaces the managed original. Maintenance removes a playback copy only when it matches the original byte for byte, the original can be served directly and the safety checks pass. Keep enough space for both when a remux is needed.
 
-On desktop, the video keeps its natural height and the sentence list scrolls independently. Vocabulary notes dismiss on outside clicks or Escape. Practice tools share the footer to avoid floating controls covering each other.
+The storage preview is an estimate. Occupied files, uncertain media and live work can prevent reclamation. The response reports actual removals and skips. Generating thumbnails, SQLite journal activity and filesystem allocation can affect free disk space independently. Clearing migration backups and the remote voice cache is opt-in.
 
-## Offline dictionaries
+## Worker and practice data
 
-British IPA comes from bundled Britfone and ipa-dict UK data, with a small editorial fallback. WordNet supplies English definitions, grammatical categories and available examples; original function-word entries cover common prepositions and articles that WordNet omits. Loading is lazy and lookups make no external requests. Historic cached IPA is not treated as a verified British source.
+[Startup](../backend/app/main.py) runs [Alembic migrations](../backend/app/database.py), registers handlers and recovers interrupted work. A single worker processes bounded local import and shadowing jobs. Long transcripts checkpoint completed 300-second parts using temporary files and atomic replacement. A matching size, modification time, duration and chunk length allow a resume from the next part. The current unfinished part may need processing again.
 
-Word Inspector prioritises senses matching the contextual part of speech when available. Other uses stay collapsed; examples that use only a synonym instead of the queried lemma are omitted. Sentence IPA displays the first dictionary reading of each word in sequence. An underlined reading opens its alternatives; missing entries remain in brackets. This guide stays British regardless of the video accent and does not infer connected speech from audio.
+TanStack Query manages server data. Zustand stores the current practice view and selected browser state. SQLite stores the library, sessions, hints, checks, reviews and transcript revisions. Checking a dictation persists its review evidence in the same transaction. Transcription edits retire stale practice prompts while preserving earlier attempts. [The API guide](contracts.md) describes idempotency and review intervals.
 
-Bundled data, original licenses, source revisions and hashes live in `backend/app/resources/`. See [third-party notices](../THIRD_PARTY_NOTICES.md).
-
-## Optional online features
-
-The AI tutor supplies separate contextual explanations. The fixed sentence profile provides a plain-English paraphrase and contextual explanations, vocabulary, idioms, phrasal verbs, examples and British connected-speech tips. Opening the sentence explanation starts the request immediately. Reference speech can use an online synthetic British voice. Neither service resolves the local dictionary entries.
-
-Source code and bundled dictionaries belong in Git. Databases, uploaded videos, recordings, credentials and downloaded speech models stay private. See [backup instructions](backup.md).
-
-## Technical trade-offs
-
-- **Local desktop execution vs. hosted SaaS:** FluentTube runs locally on loopback (`127.0.0.1`) rather than as a public web deployment. Offloading Faster-Whisper transcription, FFmpeg remuxing, and Praat acoustic extraction to the user's CPU or local GPU avoids server compute costs and third-party audio upload latency, while keeping large private media files on local disk. In exchange, the app assumes a single local operator and enforces strict `Host` and `Origin` checks instead of multi-tenant user accounts.
-- **SQLite WAL + online migration backups vs. external RDBMS:** SQLite requires zero daemon management for a local app. Enabling WAL mode (`busy_timeout=5000`, `foreign_keys=ON`) prevents lock contention between background transcription jobs and UI reads, and creating an online `.bak` snapshot before Alembic schema upgrades protects accumulated study history against partial migrations.
-- **Chunked filesystem checkpoints vs. monolithic transcription:** Transcribing long videos in `300s` increments with atomic `.transcript.json` checkpoints trades a small amount of temporary disk I/O for crash resumability, ensuring a user never loses progress mid-import.
-- **Deterministic alignment & bundled lexicons vs. cloud LLM grading:** Scoring dictation and shadowing locally with Unicode-normalized token Levenshtein alignment (`diagonal > omission > insertion`) and in-memory lazy-loaded offline lexicons (Britfone, `ipa-dict` UK, WordNet 3.0) keeps practice feedback sub-second, deterministic, and completely functional offline, reserving optional LLM calls solely for contextual tutor explanations.
+The shared Python and TypeScript aligners compare normalised tokens with deterministic edit-distance tie-breaking. British dictionary lookups resolve locally from Britfone, ipa-dict, WordNet and supplementary entries. Automatic speech recognition runs locally once the selected model is available. [Feedback guidance](assessment.md) separates word agreement, timing and experimental acoustic evidence. The [privacy map](../SECURITY.md) lists optional network operations and browser data.

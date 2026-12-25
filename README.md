@@ -1,151 +1,85 @@
 # FluentTube
 
-[Getting started](#getting-started) · [Architecture](docs/architecture.md) · [API contracts](docs/contracts.md) · [Backup and restore](docs/backup.md)
+FluentTube is a local-first English learning platform. Practise listening, dictation and shadowing with your own MP4 or WebM files. Correct a transcript, revisit difficult phrases and check whether you can recognise them in a different context.
 
-## What it does
+[Getting started](#getting-started) · [Privacy](SECURITY.md) · [Feedback](docs/assessment.md) · [Backup and restore](docs/backup.md) · [Development](CONTRIBUTING.md)
 
-FluentTube turns English speech into short exercises. Import a video, listen to one sentence, write what you hear, then practice saying it aloud. Your library and progress stay on your computer.
+## Try a lesson
 
-- **Bring your own video:** import MP4 or WebM files, with local transcription and native playback.
-- **A focused practice flow:** Listen → Write → Speak, with replay, speed controls and sentence looping.
-- **Dictation in sentence order:** checks completed words as you type, recognises contractions and hyphenated words, and keeps your place in the input. Hints reveal successive letters of the current unfinished word.
-- **Daily practice:** Resume the sentence, activity and draft. Hints remain attached to the attempt across reloads. Use **Practise my mistakes** for a short review or **Correct transcript** to fix the reference while retaining the earlier attempts.
-- **Offline word inspector:** British IPA for over 67,000 spellings, plus English meanings, parts of speech and available examples from local dictionaries. Contextual uses come first; other uses stay collapsed.
-- **British sentence IPA:** a continuous pronunciation guide below the shadowing sentence, even when the video has another accent. Click an underlined reading to choose a variant.
-- **Speaking practice:** record yourself, compare original and recorded audio, and review recognised words, timing and experimental pitch contours.
-- **Phonetics Lab:** watch all 44 British sounds in their example words or in isolation. Pause at a gesture, inspect the sound chart, or practise with listening quizzes and the guided course.
-- **Grammar** opens a local British English reference beside Phonetics Lab. Search 100 A1–C2 lessons and eight **Words & patterns** collections together. Compare uses with examples and diagrams, browse 200 multi-word verbs by base verb, ending or meaning, and return to the same reading position or video draft.
-- **A personal library:** search, filters, progress, resume, review completed videos and remove unwanted videos with confirmation.
-- **One-click sentence explanations:** plain-English paraphrase, contextual meaning, useful vocabulary, idioms, phrasal verbs, examples and British connected-speech tips when an optional tutor is configured.
-- **A quieter workspace:** the video stays visible above the scrolling sentence list on desktop. Compact study notes dismiss with an outside click or Escape; study tools share the footer without overlapping.
-- **Recoverable imports:** long local transcriptions save completed five-minute parts and can resume after a restart.
+**Without a video**, open **B2 interview practice** in the library. Write about something you could have done differently on a project. Check your response against the prompts and try again in your own words. Recording yourself is optional. This is a self-check and carries no exam score.
+
+**With a video**, use only material you have permission to process. Keep your own original somewhere safe. Choose **Import a video** and select a local MP4 or WebM with clear English speech. The defaults allow up to 250 MiB and 60 minutes. H.264 MP4 is a useful starting point. The first transcription may need a model download.
+
+1. **Listen** to one sentence. Replay it, loop it or change the speed.
+2. **Write** what you hear. Hints reveal letters progressively. Check the transcript against the recording before treating a mismatch as a mistake. Use **Correct transcript** to fix the reference or **Not a mistake** to dismiss a misleading check. Past attempts stay in the library.
+3. **Speak** after completing or revealing the sentence. Compare recordings and recognised words. Listening and writing work without microphone access. [How to interpret feedback](docs/assessment.md) explains timing, pitch and uncertainty.
+4. **Save phrase** keeps a sentence in context. Return to **Today’s review** for scheduled dictation across videos. To practise the same expression in another clip, choose **Choose another context**, select a video and sentence, then **Pair sentences** and **Try new context**. Write the whole sentence before asking for a hint. See the [sample two-clip lesson](docs/interview-lesson.json).
+
+Continue an unfinished lesson from the library. Dictation drafts and preferences belong to the browser profile you used. **Practise my mistakes** revisits recent difficulties in one video. **Today’s review** separates repeated checks, checks with help and first unaided attempts in new contexts.
+
+British IPA and English definitions use bundled dictionaries. Sentence IPA shows alternative readings where available. The reference can differ from the speaker’s accent. **Phonetics Lab** covers sound gestures, examples, quizzes and guided practice. **Grammar** includes 100 A1–C2 lessons and eight collections of words and patterns.
 
 ## Getting started
 
-The root launcher commands target **Windows PowerShell**. Python 3.11, Node.js 22 or newer, npm, and both `ffmpeg` and `ffprobe` on `PATH` are required. CPU transcription is supported; NVIDIA acceleration is optional. The pinned backend dependencies include NVIDIA runtime packages and can require a substantial download.
+Use a fresh checkout on Windows with PowerShell, Python 3.11, Node.js 22, npm, FFmpeg and ffprobe. The repository pins the Python and Node major/minor targets in [`.python-version`](.python-version) and [`.nvmrc`](.nvmrc). Both media tools must be on `PATH`. The pinned Python environment includes large NVIDIA runtime downloads even for CPU use.
 
-Run these commands from the project root after cloning:
+From the project root, check that each tool is available and install the locked dependencies.
 
 ```powershell
-# Install JavaScript dependencies
-npm ci
-npm --prefix frontend ci
-
-# Create the Python environment and install the pinned dependencies
+py -3.11 --version
+node --version
+npm --version
+ffmpeg -version
+ffprobe -version
 py -3.11 -m venv backend/.venv
 .\backend\.venv\Scripts\python.exe -m pip install -r backend/requirements-lock.txt
+.\backend\.venv\Scripts\python.exe -m pip check
+npm ci
+npm --prefix frontend ci
+if (-not (Test-Path -LiteralPath backend/.env)) {
+    Copy-Item -LiteralPath backend/.env.example -Destination backend/.env
+}
+```
 
-# Create your PRIVATE local configuration (only on first setup)
-Copy-Item backend/.env.example backend/.env
+### Choose your network settings
 
-# Start the API and browser app
+Edit `backend/.env` before starting. For predictable CPU selection set `SPEECH_DEVICE=cpu`. The CPU model defaults to `base.en`. No API key is needed for practice.
+
+- To block model downloads, optional tutor calls and online voices, set `LOCAL_ONLY=true`. The text exercise, bundled study tools and existing lessons remain available. New transcription and speech recognition need a complete local model.
+- To prepare the speech cache once, allow a network connection, set `LOCAL_ONLY=false`, leave `TUTOR_ENABLED=false`, then start the app and import a short authorised clip. Keep the same device, model and `MODEL_CACHE_DIR` (default `backend/data/models`). After the import finishes, stop the app, set `LOCAL_ONLY=true` and restart. Verify with a second short clip while disconnected.
+- Without local-only mode, requesting an uncached voice can send text to an online service, even with the tutor disabled. Review the [data flow and optional providers](SECURITY.md) before using private material.
+
+### Start and stop
+
+```powershell
 npm run dev
 ```
 
-Open **[http://127.0.0.1:5173](http://127.0.0.1:5173)**. Press **Ctrl+C** in the terminal to stop it.
+Open [the library](http://127.0.0.1:5173). Check [API health](http://127.0.0.1:8000/api/health) if it does not open. Press **Ctrl+C** to stop both services. Repeat `npm run dev` on subsequent visits. The separate commands are `npm run dev:backend` and `npm run dev:frontend`. Run one backend per library and avoid automatic reload during imports.
 
-On later visits, just run `npm run dev`. To start the two services separately, run `npm run dev:backend` and `npm run dev:frontend` in separate terminals. Backend reload is opt-in (`npm run dev:backend:reload`); avoid it during imports.
+The supplied launchers bind to loopback for one user. Keep the application off public interfaces. Linux CI exercises a CPU dependency subset. The full desktop workflow on Linux and macOS and hardware-specific NVIDIA performance require separate validation. The root backend launcher uses Windows paths. On other systems the equivalent API entry point, with dependencies installed in a compatible environment, is `backend/.venv/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000`.
 
-For macOS/Linux, create `backend/.venv` with `python3.11 -m venv`, install the same dependencies using `backend/.venv/bin/python`, and start the API with:
+### Troubleshooting
 
-```sh
-backend/.venv/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
-```
-
-Run `npm run dev:frontend` separately. The Windows root launcher is not portable; other operating systems have not been validated here.
-
-### First practice session
-
-1. Choose **Import Video**.
-2. Select an MP4 (H.264 recommended) or WebM with clear English speech, up to **250 MiB / 60 minutes** by default.
-3. Wait for transcription, then work through **Listen**, **Write** and **Speak**.
-
-The first transcription may download a speech model. Once cached, local imports and local playback work offline. Fragmented MP4 files get a cached playback copy without re-encoding; the app preserves its original copy and may use extra disk space.
-
-## Configuration and privacy
-
-Copy `backend/.env.example` to `backend/.env` and keep real credentials there. The example contains empty credential fields; `.env` files, session cookies, media, databases, logs and model downloads are excluded from Git.
-
-| Setting | Purpose |
+| Symptom | Next step |
 | --- | --- |
-| `SPEECH_DEVICE` | `auto`, `cpu` or `cuda` |
-| `SPEECH_MODEL` / `SPEECH_CPU_MODEL` | Speech models for the selected device / CPU fallback |
-| `MAX_VIDEO_SECONDS` | Maximum input duration; default 3600 seconds |
-| `MAX_SOURCE_AUDIO_BYTES` | Upload size limit; default 250 MiB |
-| `TUTOR_ENABLED` | Enable optional explanations; false in the example configuration |
-| `GEMINI_API_KEY` | Optional credential for the Gemini tutor |
-| `TUTOR_MODEL` | Provider model name; availability depends on your account |
+| Missing FFmpeg or ffprobe | Check both commands in the terminal that launches the app. Restart the terminal after changing PATH. |
+| Model unavailable | Confirm the selected device and cache directory. A health check alone does not warm the cache. Use the one-time setup above if downloads are permitted. |
+| CUDA initialisation fails | Set `SPEECH_DEVICE=cpu` and restart. Explicit `cuda` requires working NVIDIA hardware and drivers. `auto` can fall back to CPU and may need a different model. |
+| Interrupted import | Check **Saved imports** before uploading again. Resume a saved source where offered. Completed five-minute parts may be reused. |
+| Missing managed video | Restore a snapshot that includes the source. A fresh import creates a separate lesson. |
+| Microphone denied | Continue with **Listen** and **Write**. Check the browser’s site permissions before attempting another recording. |
+| Storage or backup is busy | Let active work finish. Refresh the estimate before retrying. A playback copy may still be needed for seeking. |
 
-You can practice without an API key. When used, cloud tutor features send sentence context or vocabulary text to the configured provider. British IPA and dictionary definitions use bundled local data without accounts, paid APIs or runtime downloads. The guided course and three illustrated contrast pairs have bundled audio. Other sound guides and dictionary playback can use an online synthetic voice. Local video transcription runs on your computer. See [dataset attribution and licenses](THIRD_PARTY_NOTICES.md).
+## Protect your library
 
-The API binds to `127.0.0.1:8000`; this is a single-user local application, not an authenticated public hosting service. API documentation is available at [localhost:8000/api/docs](http://127.0.0.1:8000/api/docs) while running.
+Download a ZIP under **Settings → Library backup** before changing versions or removing lessons. Keep the ZIP private and [restore into a new folder](docs/backup.md). Removing a lesson removes its practice history and managed files. Freeing space can permanently delete unlinked files and any backups you explicitly select.
 
-## Architecture
+## Engineering
 
-```mermaid
-flowchart LR
-    Browser[React + TypeScript] --> API[FastAPI / REST]
-    Browser --> Player[Native local video player]
-    API --> Jobs[Background job queue]
-    API --> SQLite[(SQLite: library + progress)]
-    Jobs --> Media[FFmpeg + local media storage]
-    Jobs --> ASR[Faster-Whisper]
-    API --> Dictionaries[Bundled UK IPA + WordNet]
-    API -. optional .-> Tutor[AI tutor provider]
-```
+FastAPI, SQLModel and SQLite WAL provide the local API and persistence. React, TypeScript, TanStack Query and Zustand power the workspace. FFmpeg handles media and Faster-Whisper transcribes on the selected device.
 
-The frontend uses TanStack Query for server state, Zustand for practice state, and Tailwind CSS for the interface. The backend owns scoring and persistence. SQLite uses WAL mode and foreign keys. Long imports run in a bounded worker queue, with checkpoints for local transcription.
-
-### Engineering highlights & technical trade-offs
-
-- **Intentional local-first hosting model:** Video transcoding, Faster-Whisper speech recognition (CPU or local NVIDIA GPU), Praat acoustic analysis, and SQLite state run directly on the user's machine (`127.0.0.1`). Avoiding multi-tenant cloud infrastructure removes GPU hosting costs, keeps private videos and voice recordings on disk, and allows byte-range local video streaming (`GET`/`HEAD`) without upload latency.
-- **Loopback security boundary:** Because the backend serves local media and mutates the local database, [main.py](backend/app/main.py) restricts bindings to loopback addresses and enforces strict `Host` (`localhost`, `127.0.0.1`), `Origin` validation on mutating requests, and scoped CORS headers.
-- **Fault-tolerant long media imports:** [local_video.py](backend/app/services/local_video.py) splits local transcription into 300-second chunks (`TRANSCRIPTION_CHUNK_SECONDS = 300`) with atomic `.transcript.json` checkpoints and lossless MP4 `faststart` remuxing (`.playback.mp4`), allowing interrupted long-form imports to resume without re-uploading or re-transcribing completed chunks.
-- **Resilient SQLite concurrency & migrations:** [database.py](backend/app/database.py) enables `PRAGMA foreign_keys=ON`, `journal_mode=WAL`, and a `5000 ms` busy timeout, and takes an online SQLite backup (`.pre-phonetics-<uuid>.bak`) inside an immediate transaction safeguard before running Alembic migrations.
-- **Deterministic alignment & zero-token offline dictionaries:** [aligner.py](backend/app/services/aligner.py) scores dictation and shadowing using NFKC Unicode normalization, contraction expansion, and token-level Levenshtein distance with deterministic tie-breaking (`diagonal > omission > insertion`), while [prosody.py](backend/app/services/prosody.py) extracts speaker-normalized median-semitone pitch (`praat-parselmouth`, `50–600 Hz` at `10 ms` steps). Offline dictionaries ([pronunciation_lexicon.py](backend/app/services/pronunciation_lexicon.py) and [local_dictionary.py](backend/app/services/local_dictionary.py)) lazy-load bundled Britfone, `ipa-dict` UK, and Princeton WordNet 3.0 data in memory with `@lru_cache(maxsize=1)` and zero external API calls.
-
-```text
-backend/
-  app/routers/       HTTP endpoints
-  app/services/      Import, speech recognition, alignment and tutor logic
-  app/resources/     Bundled dictionary data and licenses
-  tests/             Backend tests
-  .env.example       Safe configuration template
-frontend/
-  src/components/    Practice interface and controls
-  src/pages/         Library, study workspace and settings
-  src/player/        Native local playback adapter
-  src/stores/        Practice state and preferences
-  tests/             Frontend tests
-shared/              Normalization rules and test fixtures
-docs/                Current architecture, API contracts and backup guide
-scripts/             Local launchers and credential checks
-```
-
-## Development checks
-
-```powershell
-npm run test:frontend
-npm run test:backend
-npm run build
-npm run check-env
-.\backend\.venv\Scripts\python.exe scripts/check_secrets.py --history
-```
-
-Backend tests use isolated storage. The credential check looks for common key formats and private files without printing values; it is a supplementary check, not a guarantee that every possible secret is detected.
-
-## Practical limits
-
-- Speaking feedback estimates recognised words and timing. Pitch visualisation is experimental; neither feature grades individual phonemes or certifies an accent.
-- Sentence IPA is a broad British dictionary reference, independent of the recording. It does not model connected speech or infer the intended homograph. The first reading is shown initially; alternatives are selectable and missing words appear in brackets.
-- Local dictionaries have finite coverage. Examples appear only when available; proper names, new words and some inflections may be absent.
-- CPU transcription can take time. GPU support depends on compatible NVIDIA hardware, drivers and the installed runtime.
-- Browser drafts and preferences are stored separately from the SQLite library.
-- Removing a video permanently removes its practice history and the app's stored local copies after confirmation.
-
-## Backup and restore
-
-Download a portable ZIP from **Settings → Library backup** to save the database, videos and this browser’s drafts together. Follow the [restore guide](docs/backup.md) to open a snapshot in a separate folder.
+[Architecture and storage safety](docs/architecture.md) · [API contracts](docs/contracts.md) · [Checks and first contribution](CONTRIBUTING.md) · [Verification and screenshots](docs/verification.md) · [Changes](CHANGELOG.md) · [Roadmap](docs/roadmap.md) · [Resource inventory](docs/inventory.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## License
 
