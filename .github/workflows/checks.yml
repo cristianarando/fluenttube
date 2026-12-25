@@ -19,6 +19,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python scripts/check_secrets.py --history
+      - run: python scripts/check_resources.py
 
   frontend:
     runs-on: ubuntu-latest
@@ -31,6 +32,7 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
       - run: npm --prefix frontend ci
       - run: npm --prefix frontend run typecheck
       - run: npm --prefix frontend test
@@ -38,6 +40,9 @@ jobs:
 
   backend:
     runs-on: ubuntu-latest
+    env:
+      HF_HUB_OFFLINE: "1"
+      TUTOR_ENABLED: "false"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -54,5 +59,11 @@ jobs:
           grep -v '^nvidia-' backend/requirements-lock.txt > /tmp/requirements-ci.txt
           python -m pip install --upgrade pip
           pip install -r /tmp/requirements-ci.txt
-      - name: Run backend tests
-        run: pytest backend/tests
+          python -m pip check
+      - name: Check media tools, storage protocol and schema upgrades
+        run: |
+          ffmpeg -version
+          ffprobe -version
+          python -m pytest -q backend/tests/test_storage_upload_concurrency.py backend/tests/test_storage_compaction.py backend/tests/test_reviews.py backend/tests/test_backup_integrity.py
+      - name: Run offline backend suite
+        run: python -m pytest -q backend/tests -m "not integration"
