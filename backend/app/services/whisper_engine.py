@@ -167,8 +167,21 @@ class WhisperEngine:
                 cache_dir = BACKEND_DIR / cache_dir
             cache_dir.mkdir(parents=True, exist_ok=True)
 
-            from faster_whisper import WhisperModel
+            from faster_whisper import WhisperModel as load_whisper
             import ctranslate2
+
+            def create_model(*, model_size_or_path, **kwargs):
+                if settings.LOCAL_ONLY:
+                    from faster_whisper.utils import download_model
+                    path = Path(model_size_or_path)
+                    if not path.is_dir():
+                        path = Path(download_model(model_size_or_path, cache_dir=str(cache_dir), local_files_only=True))
+                    # An incomplete snapshot triggers a separate online tokenizer fallback.
+                    if not (path / "tokenizer.json").is_file():
+                        raise FileNotFoundError("The cached speech model is missing its tokenizer.")
+                    model_size_or_path = str(path)
+                    kwargs["local_files_only"] = True
+                return load_whisper(model_size_or_path=model_size_or_path, **kwargs)
 
             # =========================================================================
             # Case 1: Explicit CPU Mode
@@ -194,7 +207,7 @@ class WhisperEngine:
 
                 try:
                     logger.info(f"Loading faster-whisper model '{target_model}' on CPU (compute_type={target_compute})...")
-                    model = WhisperModel(
+                    model = create_model(
                         model_size_or_path=target_model,
                         device="cpu",
                         compute_type=target_compute,
@@ -249,7 +262,7 @@ class WhisperEngine:
                         raise RuntimeError("No CUDA devices detected by CTranslate2 runtime")
 
                     logger.info(f"Loading faster-whisper model '{target_model}' on CUDA (compute_type={target_compute})...")
-                    model = WhisperModel(
+                    model = create_model(
                         model_size_or_path=target_model,
                         device="cuda",
                         compute_type=target_compute,
@@ -321,7 +334,7 @@ class WhisperEngine:
             if cuda_available:
                 try:
                     logger.info(f"Auto mode: attempting CUDA model '{target_gpu_model}' (compute_type={target_gpu_compute})...")
-                    model = WhisperModel(
+                    model = create_model(
                         model_size_or_path=target_gpu_model,
                         device="cuda",
                         compute_type=target_gpu_compute,
@@ -363,7 +376,7 @@ class WhisperEngine:
             # Fallback to CPU
             try:
                 logger.info(f"Loading CPU model '{target_cpu_model}' (compute_type={target_cpu_compute})...")
-                cpu_model = WhisperModel(
+                cpu_model = create_model(
                     model_size_or_path=target_cpu_model,
                     device="cpu",
                     compute_type=target_cpu_compute,

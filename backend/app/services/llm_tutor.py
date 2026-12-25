@@ -136,7 +136,7 @@ class TutorService:
 
     def health(self):
         provider, model = self._get_provider_and_model()
-        configured = bool(settings.TUTOR_ENABLED and (provider == "ollama" or settings.GEMINI_API_KEY))
+        configured = bool(not settings.LOCAL_ONLY and settings.TUTOR_ENABLED and (provider == "ollama" or settings.GEMINI_API_KEY))
         state = self._last_availability.get((provider, model), "configured")
         return {"enabled": configured, "provider": provider if configured else None,
                 "state": state if configured else "disabled"}
@@ -187,6 +187,8 @@ class TutorService:
             return cached, True
 
         vocabulary = table is VocabularyCache
+        if settings.LOCAL_ONLY:
+            raise AppException(code="TUTOR_DISABLED", message="Only saved explanations are available in local-only mode.", status_code=503)
         if self._client is None:
             if not settings.TUTOR_ENABLED:
                 message = ("Contextual AI explanations are disabled. Local dictionary entries are available."

@@ -55,7 +55,7 @@ class GeminiTutorClient(BaseTutorClient):
                 from google import genai
                 self._client = genai.Client(api_key=key)
             except Exception as e:
-                logger.error(f"Failed to initialize google-genai Client: {e}")
+                logger.error("Could not initialise the tutor client.")
                 raise AppException(
                     code="TUTOR_PROVIDER_ERROR",
                     message="Failed to initialize Gemini tutor client.",
@@ -129,14 +129,14 @@ class GeminiTutorClient(BaseTutorClient):
                         retryable=False,
                     )
                 if error_code in (401, 403) or "unauthenticated" in err_str or "permission_denied" in err_str:
-                    logger.error(f"Gemini authentication failed: {e}")
+                    logger.error("Gemini authentication failed.")
                     raise AppException(
                         code="TUTOR_AUTH_ERROR",
                         message="Tutor provider authentication failed.",
                         status_code=502,
                         retryable=False,
                     )
-                logger.warning(f"Gemini model {model_name} failed: {e}. Trying fallback if available.")
+                logger.warning("Gemini request failed. Trying a fallback if available.")
                 last_error = e
                 continue
 
@@ -149,7 +149,7 @@ class GeminiTutorClient(BaseTutorClient):
                 retryable=False,
             )
 
-        logger.error(f"All Gemini tutor model calls failed. Last error: {last_error}")
+        logger.error("All Gemini tutor requests failed.")
         raise AppException(
             code="TUTOR_PROVIDER_ERROR",
             message="Failed to obtain response from Gemini tutor.",
@@ -224,7 +224,7 @@ class OllamaTutorClient(BaseTutorClient):
         except AppException:
             raise
         except Exception as e:
-            logger.error(f"Ollama generation failed: {e}")
+            logger.error("Ollama generation failed.")
             raise AppException(
                 code="TUTOR_PROVIDER_ERROR",
                 message=f"Failed to obtain response from local LLM: {str(e)}",

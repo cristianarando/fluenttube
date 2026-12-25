@@ -24,6 +24,8 @@ async def get_british_audio(
             media_type="audio/mpeg",
             filename=f"{audio_path.name}",
         )
+    except AppException:
+        raise
     except Exception as exc:
         raise AppException(
             code="AUDIO_UNAVAILABLE",

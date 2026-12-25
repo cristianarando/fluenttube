@@ -16,8 +16,8 @@ router = APIRouter(tags=["health"])
 
 @router.get("/health", response_model=HealthResponseDTO)
 def get_health(response: Response) -> HealthResponseDTO:
-    ffmpeg_exists = shutil.which("ffmpeg") is not None
-    
+    ffmpeg_exists = bool(shutil.which("ffmpeg") and shutil.which("ffprobe"))
+
     db_status = "ok"
     try:
         with Session(engine) as session:
@@ -29,6 +29,7 @@ def get_health(response: Response) -> HealthResponseDTO:
     speech_health = whisper_engine.get_health_status()
 
     return HealthResponseDTO(
+        local_only=settings.LOCAL_ONLY,
         status="ok" if db_status == "ok" else "degraded",
         database=db_status,
         ffmpeg_available=ffmpeg_exists,

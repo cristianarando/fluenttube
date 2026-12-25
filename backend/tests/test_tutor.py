@@ -293,6 +293,7 @@ def test_tutor_valid_json_response_and_caching(tutor_client: TestClient, db_sess
     assert cached_row.language == "en"
 
     # Second call: cache hit
+    monkeypatch.setattr(settings, "LOCAL_ONLY", True)
     resp2 = tutor_client.post(
         "/api/tutor/explain",
         json={"segment_id": target_segment.id, "language": "es"},

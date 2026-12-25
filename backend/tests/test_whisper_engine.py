@@ -258,6 +258,7 @@ def test_iteration_exception_handling(tmp_path):
     assert "Native CTranslate2 computation failure" in exc_info.value.message
     assert engine._last_error is not None
 
+@pytest.mark.integration
 def test_real_cpu_transcription_integration(tmp_path):
     """Real CPU integration test with cached 'tiny.en' model."""
     engine = WhisperEngine()
@@ -275,6 +276,7 @@ def test_real_cpu_transcription_integration(tmp_path):
     assert result["model_name"] == "tiny.en"
     assert result["inference_time_ms"] > 0
 
+@pytest.mark.integration
 def test_real_cuda_transcription_integration(tmp_path):
     """
     Real CUDA GPU integration test with cached 'tiny.en' model on NVIDIA RTX 3050.
