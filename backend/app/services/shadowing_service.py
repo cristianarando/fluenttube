@@ -7,6 +7,7 @@ from backend.app.database import engine as default_engine
 from backend.app.models import Segment, ShadowingAttempt
 from backend.app.services.assessment import assess_shadowing
 from backend.app.services.audio_service import safe_cleanup
+from backend.app.services.reviews import revision_id
 from backend.app.services.whisper_engine import whisper_engine
 
 logger = logging.getLogger(__name__)
@@ -36,8 +37,8 @@ def handle_shadowing_job(
     update_progress("audio_validated", 0.2)
 
     if not wav_path_str or not Path(wav_path_str).exists():
-        logger.error(f"Shadowing job {job_id} missing converted WAV file: {wav_path_str}")
-        raise ValueError(f"WAV audio file not found at path: {wav_path_str}")
+        logger.error("Shadowing job %s has no converted recording", job_id)
+        raise ValueError("Recording unavailable. Record a new take.")
 
     try:
         # Verify segment in database and capture reference parameters
@@ -46,12 +47,15 @@ def handle_shadowing_job(
             if not segment:
                 raise ValueError(f"Segment with id {segment_id} does not exist.")
             reference_text = segment.text
-            if payload.get("reference_text", reference_text) != reference_text:
+            reference_version = revision_id(session, segment_id)
+            if (payload.get("reference_text", reference_text) != reference_text
+                    or payload.get("revision_id", reference_version) != reference_version):
                 from backend.app.errors import AppException
                 raise AppException(code="TRANSCRIPT_CHANGED", message="The sentence changed. Record a new take.", status_code=409)
             reference_speech_seconds = segment.reference_speech_seconds
             segment_window_seconds = max(0.0, segment.end_seconds - segment.start_seconds)
             timing_quality = segment.timing_quality
+            automatic = not reference_version and segment.video.transcription_source in {"local_asr", "captions_auto"}
 
         # Stage 2: Transcribe speech with faster-whisper ASR engine
         update_progress("transcribing_speech", 0.5)
@@ -72,7 +76,10 @@ def handle_shadowing_job(
             recognized_text=transcription["text"],
             recognized_words=transcription["words"],
             timing_quality=timing_quality,
+            recording_duration=payload.get("duration_seconds", transcription.get("duration")),
         )
+        if automatic:
+            assessment["warning_codes"].append("AUTOMATIC_REFERENCE")
 
         prosody = None
         if evaluation_version == "2":
@@ -123,6 +130,7 @@ def handle_shadowing_job(
             "evaluation_version": evaluation_version,
             "prosody": prosody,
             "attempt_id": attempt_id,
+            "revision_id": reference_version,
             "job_id": job_id,
             "segment_id": segment_id,
             "status": assessment["status"],
