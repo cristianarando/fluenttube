@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { ChevronDown, Copy, Check, Download, Upload, RotateCcw } from 'lucide-react';
 import { apiClient } from '../api/client';
 import { ConfirmDialog } from './ui/ConfirmDialog';
+import { browserProgress, readBrowserFile, type BrowserProgress } from '../stores/browserProgress';
 
 const keys = { drafts:'fluenttube_study_drafts', preferences:'fluenttube_user_preferences' };
 const RESTORE_CMD = 'python scripts/restore_backup.py BACKUP.zip NEW_FOLDER';
@@ -10,13 +11,14 @@ export function BackupControls() {
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [pendingRecord, setPendingRecord] = useState<Record<string, string | null> | null>(null);
+  const [pendingRecord, setPendingRecord] = useState<BrowserProgress | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
 
   async function download() {
     setBusy(true);
     try {
-      const blob = await apiClient.downloadBackup(localStorage.getItem(keys.drafts), localStorage.getItem(keys.preferences));
+      const { drafts, preferences } = browserProgress(localStorage.getItem(keys.drafts), localStorage.getItem(keys.preferences));
+      const blob = await apiClient.downloadBackup(drafts, preferences);
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
@@ -34,26 +36,7 @@ export function BackupControls() {
   async function restore(file?: File) {
     if (!file) return;
     try {
-      const record = JSON.parse(await file.text());
-      if (record.format !== 'fluenttube-browser-1') throw new Error('Select browser.json from a FluentTube backup.');
-      if (record.drafts !== null) {
-        const draft = JSON.parse(record.drafts)?.state;
-        if (!draft || !draft.drafts || Array.isArray(draft.drafts) || typeof draft.drafts !== 'object' ||
-          Object.entries(draft.drafts).some(([id, value]) => !/^\d+$/.test(id) || typeof value !== 'string') ||
-          (draft.retryingSegmentId != null && !Number.isInteger(draft.retryingSegmentId)) ||
-          (draft.resumeView != null && (typeof draft.resumeView.source !== 'string' ||
-            !['listen','dictate','shadow'].includes(draft.resumeView.step) ||
-            (draft.resumeView.segmentId != null && !Number.isInteger(draft.resumeView.segmentId))))) {
-          throw new Error('This file contains invalid study progress.');
-        }
-        record.drafts = JSON.stringify({state:{drafts:draft.drafts, retryingSegmentId:draft.retryingSegmentId ?? null,
-          resumeView:draft.resumeView}, version:0});
-      }
-      if (record.preferences !== null) {
-        const prefs = JSON.parse(record.preferences);
-        if (!prefs || Array.isArray(prefs) || typeof prefs !== 'object') throw new Error('Invalid preferences.');
-      }
-      setPendingRecord(record);
+      setPendingRecord(readBrowserFile(await file.text()));
       setMessage('');
     } catch (err) {
       setMessage(err instanceof Error ? err.message : 'Could not restore drafts.');
@@ -64,10 +47,24 @@ export function BackupControls() {
 
   function applyRestore() {
     if (!pendingRecord) return;
-    for (const [field, key] of Object.entries(keys)) {
-      const value = pendingRecord[field];
-      if (value === null || value === undefined) localStorage.removeItem(key);
+    // The Web Storage API has no multi-key transaction. Revert the first write if the second fails.
+    function write(key: string, value: string | null) {
+      if (value === null) localStorage.removeItem(key);
       else localStorage.setItem(key, value);
+    }
+    try {
+      const previous = localStorage.getItem(keys.drafts);
+      write(keys.drafts, pendingRecord.drafts);
+      try {
+        write(keys.preferences, pendingRecord.preferences);
+      } catch (error) {
+        write(keys.drafts, previous);
+        throw error;
+      }
+    } catch {
+      setPendingRecord(null);
+      setMessage('Could not restore browser progress. Check available browser storage and try again in a fresh profile.');
+      return;
     }
     setPendingRecord(null);
     window.location.reload();
@@ -87,7 +84,8 @@ export function BackupControls() {
     <section className="rounded-panel bg-surface border border-border p-5 space-y-3">
       <h2 className="text-xs font-bold uppercase tracking-wider text-text-primary">Library backup</h2>
       <p className="text-xs text-text-secondary leading-relaxed">
-        Download your library, saved videos, practice history and browser drafts together.
+        Download your library, saved videos, practice history, dictation drafts and preferences.
+        Keep the unencrypted ZIP private. It excludes model downloads, raw recordings and unfinished interview or review answers.
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" className="secondary-button" disabled={busy} onClick={download}>
@@ -105,7 +103,7 @@ export function BackupControls() {
         </summary>
         <div className="space-y-3 text-xs text-text-secondary leading-relaxed">
           <p>
-            From the project folder, restore the ZIP into a new folder, set <code>DATABASE_URL</code> and <code>MEDIA_ROOT</code> to the restored <code>library.db</code> and media folder, then restart FluentTube.
+            From the project folder, restore the ZIP into a new folder, set <code>DATABASE_URL</code> and <code>MEDIA_ROOT</code> to the restored <code>library.db</code> and media folder, then restart FluentTube. Use a fresh browser profile to load browser.json.
           </p>
           <div className="flex items-center justify-between gap-2 rounded-control bg-background border border-border px-3 py-2 font-mono text-[11px] text-text-primary">
             <code className="overflow-x-auto">{RESTORE_CMD}</code>
