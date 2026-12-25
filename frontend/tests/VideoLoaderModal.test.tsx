@@ -11,6 +11,36 @@ describe('VideoLoaderModal Component', () => {
     localStorage.clear();
   });
 
+  it('keeps one upload identity across a lost response and changes it on a new selection', async () => {
+    const ids: FormDataEntryValue[] = [];
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (_, options) => {
+      const body = options?.body as FormData;
+      ids.push(body.get('client_request_id')!);
+      throw new Error('Lost response');
+    });
+    const file = new File(['video'], 'clip.mp4');
+    for (const selected of [file, file, new File(['video'], 'clip.mp4')]) {
+      await expect(apiClient.uploadVideo(selected)).rejects.toThrow('Lost response');
+    }
+    expect(ids[0]).toBeTruthy();
+    expect(ids[0]).toBe(ids[1]);
+    expect(ids[1]).not.toBe(ids[2]);
+  });
+
+  it.each([
+    ['FFMPEG_UNAVAILABLE', 'Install FFmpeg and ffprobe'],
+    ['MODEL_UNAVAILABLE', 'Check the model cache'],
+    ['LOCAL_MEDIA_NOT_FOUND', 'Restore the saved copy'],
+  ])('provides recovery guidance for %s', async (code, guidance) => {
+    vi.spyOn(apiClient, 'getJob').mockResolvedValue({
+      id: 'failed', kind: 'local_ingest', status: 'failed', created_at: '2026-01-01',
+      error: {code, message: 'Internal error', details: {can_resume: code !== 'LOCAL_MEDIA_NOT_FOUND'}},
+    });
+    renderWithQueryClient(<VideoLoaderModal isOpen initialJobId="failed" onClose={vi.fn()} onSuccess={vi.fn()}/>);
+    expect(await screen.findByRole('alert')).toHaveTextContent(guidance);
+    expect(!!screen.queryByRole('button', {name: 'Continue import'})).toBe(code !== 'LOCAL_MEDIA_NOT_FOUND');
+  });
+
   it('renders modal with input field and validates empty submission', async () => {
     const handleClose = vi.fn();
     const handleSuccess = vi.fn();

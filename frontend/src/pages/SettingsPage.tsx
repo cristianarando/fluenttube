@@ -185,6 +185,12 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBackToLibrary }) =
               </h2>
             </div>
 
+            {health && !health.ffmpeg_available && <p role="alert" className="text-sm text-amber-300">
+              Install FFmpeg and ffprobe and restart the local server before importing videos. You can still use the text exercise.
+            </p>}
+            {health?.speech.state === 'unavailable' && <p role="alert" className="text-sm text-amber-300">
+              Speech recognition is unavailable. Check the model cache and restart the server. Saved dictation is still available.
+            </p>}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {/* Backend Server */}
               <div className="p-4 rounded-panel bg-surface border border-border flex flex-col justify-between space-y-2">
@@ -324,10 +330,11 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBackToLibrary }) =
           <section className="p-4 rounded-panel bg-surface-raised/40 border border-border/60 flex items-start space-x-3 text-xs text-text-secondary leading-relaxed">
             <Shield className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <h3 className="font-semibold text-white">Local Privacy Boundaries</h3>
-              <p>
-                ASR speech recognition and dictation processing execute 100% locally on your machine with zero external telemetry. Uploaded videos play directly from local storage.
-              </p>
+              <h3 className="font-semibold text-white">Local-only mode {health?.local_only == null ? '· status unknown' : health.local_only ? '· on' : '· off'}</h3>
+              <p>Videos, dictation and speech recognition run locally. First use may need a model download.
+                Online voices receive the selected text. A configured tutor may receive words and sentences you ask about.</p>
+              <p>To block those requests and model downloads, set <code>LOCAL_ONLY=true</code> in <code>backend/.env</code> and restart the server.
+                Cached materials remain available.</p>
             </div>
           </section>
         </div>

@@ -2,7 +2,7 @@ import { useDialogFocus } from '../hooks/useDialogFocus';
 import { ConfirmDialog } from './ui/ConfirmDialog';
 import React, { useState, useEffect, useRef } from 'react';
 import { X, Loader2, AlertCircle, CheckCircle2, ArrowRight, RotateCcw, FileVideo, Upload, Trash2 } from 'lucide-react';
-import { apiClient } from '../api/client';
+import { apiClient, ApiError } from '../api/client';
 import { useJob } from '../hooks/useJob';
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -23,6 +23,15 @@ const STAGE_LABELS: Record<string, string> = {
 };
 
 function importFailure(code: string, message: string) {
+  if (code === 'FFMPEG_UNAVAILABLE') {
+    return { title: 'Media tools unavailable', message: 'Install FFmpeg and ffprobe, restart the local server and try again.' };
+  }
+  if (code === 'MODEL_UNAVAILABLE' || code === 'MODEL_NOT_CACHED') {
+    return { title: 'Speech model unavailable', message: 'Check the model cache in Settings. If the model is missing, complete the one-time download before continuing this import.' };
+  }
+  if (code === 'LOCAL_MEDIA_NOT_FOUND') {
+    return { title: 'Saved video missing', message: 'Restore the saved copy from a backup or import the original file again.' };
+  }
   if (code === 'JOB_INTERRUPTED') {
     return { title: 'Processing was interrupted', message: 'The local app restarted before processing finished. Your previous practice progress is still saved.' };
   }
@@ -128,7 +137,8 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
         setSelectedFile(null);
       }
     } catch (error) {
-      setSubmitError(error instanceof Error ? error.message : 'The video file could not be imported. Try again.');
+      setSubmitError(error instanceof ApiError ? importFailure(error.code, error.message).message
+        : error instanceof Error ? error.message : 'The video file could not be imported. Try again.');
     } finally { setIsSubmitting(false); }
   };
 
@@ -201,7 +211,7 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
               <FileVideo className="w-5 h-5" />
             </div>
             <h2 id="modal-title" className="text-lg font-semibold text-white">
-              {failed ? 'Let’s get you back to practicing' : activeJobId ? 'Processing Video' : 'Import a video file'}
+              {failed ? 'Let’s get you back to practising' : activeJobId ? 'Processing Video' : 'Import a video file'}
             </h2>
           </div>
           <button
@@ -280,7 +290,7 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
                   </div>
                 )}
                 <p className="text-xs text-text-secondary">
-                  Speech recognition uses a local model. The first run may need to download the model; your video is not sent to an AI provider.
+                  Use a video you have permission to process. Speech recognition runs locally. First use may require a model download.
                 </p>
               </div>
               {submitError && (
@@ -391,7 +401,7 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
 
               <div className="flex items-center justify-between pt-2 border-t border-border-subtle">
                 <p className="text-xs text-text-muted">
-                  {canResumeLocal ? 'Your file is saved on this computer. Completed parts will not be transcribed again.' : failed ? 'You can return to your library and practice another video.' : 'You can close this window; the process will continue in the background.'}
+                  {canResumeLocal ? 'Your file is saved on this computer. Completed parts will not be transcribed again.' : failed ? 'You can return to your library and practise with another video.' : 'You can close this window. The process will continue in the background.'}
                 </p>
                 {job?.status === 'failed' ? (
                   <button
