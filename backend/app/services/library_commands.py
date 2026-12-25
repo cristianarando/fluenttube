@@ -1,17 +1,18 @@
 """Transactional updates to videos, their transcripts and owned media."""
 
-from sqlalchemy import delete, or_, text
+from sqlalchemy import delete, or_, text, update
 from sqlmodel import Session, func, select
 
 from backend.app.errors import AppException
 from backend.app.models import (
-    Job, LocalVideoMedia, ReferenceAnalysisCache, Segment, ShadowingAttempt,
+    Job, LocalVideoMedia, ReferenceAnalysisCache, ReviewEvidence, Segment, ShadowingAttempt,
     TranscriptRevision, TutorCache, Video, VocabularyCache, utc_now,
 )
 from backend.app.schemas import VideoProgressResponseDTO
 from backend.app.services.aligner import normalize_text
 from backend.app.services.audio_service import safe_cleanup
 from backend.app.services.media_files import MediaFiles, local_media_path
+from backend.app.services.reviews import retire_reference
 
 
 def update_progress(session: Session, video_id: int, segment_id: int) -> VideoProgressResponseDTO:
@@ -83,6 +84,10 @@ def remove_video(session: Session, video_id: int) -> dict:
         session.delete(media)
 
     segment_ids = select(Segment.id).where(Segment.video_id == video_id)
+    # Transfer checks on a different clip retain their own attempt history.
+    # Retire only their connection to the deleted lesson and its statistics.
+    session.exec(update(ReviewEvidence).where(ReviewEvidence.source_segment_id.in_(segment_ids))
+                 .values(superseded=True, source_segment_id=None, source_revision_id=None))
     session.exec(delete(TutorCache).where(TutorCache.segment_id.in_(segment_ids)))
     session.exec(delete(VocabularyCache).where(VocabularyCache.segment_id.in_(segment_ids)))
     # Break the progress pointer before removing the segment it references.
@@ -116,6 +121,7 @@ def revise_transcript(session: Session, segment_id: int, previous_text: str, new
         if active:
             raise AppException(code="VIDEO_BUSY", message="Wait for the speaking evaluation before editing.", status_code=409)
         session.add(TranscriptRevision(segment_id=segment_id, previous_text=segment.text))
+        retire_reference(session, segment_id)
         segment.text = updated
         segment.completed_at = segment.revealed_at = None
         segment.reference_words_json = segment.reference_words_version = segment.reference_speech_seconds = None

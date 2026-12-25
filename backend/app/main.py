@@ -19,6 +19,7 @@ from backend.app.routers.jobs import router as jobs_router
 from backend.app.routers.videos import router as videos_router
 from backend.app.routers.local_videos import router as local_videos_router
 from backend.app.routers.dictation import router as dictation_router
+from backend.app.routers.reviews import router as reviews_router
 from backend.app.routers.shadowing import router as shadowing_router
 from backend.app.routers.tutor import router as tutor_router
 from backend.app.routers.british import router as british_router
@@ -109,6 +110,7 @@ app.include_router(videos_router, prefix="/api")
 app.include_router(videos_router, include_in_schema=False)
 app.include_router(local_videos_router, prefix="/api")
 app.include_router(dictation_router, prefix="/api")
+app.include_router(reviews_router, prefix="/api")
 app.include_router(dictation_router, include_in_schema=False)
 app.include_router(shadowing_router, prefix="/api")
 app.include_router(shadowing_router, include_in_schema=False)

@@ -20,7 +20,8 @@ try:
         SessionCreateDTO,
         SessionResponseDTO,
     )
-    from backend.app.services.aligner import align, normalize_text
+    from backend.app.services.aligner import CanonicalToken, DisplayToken, NormalizedText, align, align_tokens, normalize_text
+    from backend.app.services.reviews import record_check, revision_id
 except ImportError:
     from app.database import get_session
     from app.errors import AppException
@@ -35,10 +36,20 @@ except ImportError:
         SessionCreateDTO,
         SessionResponseDTO,
     )
-    from app.services.aligner import align, normalize_text
+    from app.services.aligner import CanonicalToken, DisplayToken, NormalizedText, align, align_tokens, normalize_text
+    from app.services.reviews import record_check, revision_id
 
 
 router = APIRouter(tags=["dictation"])
+
+
+def _stored_text(raw: str) -> NormalizedText:
+    data = json.loads(raw)
+    return NormalizedText(
+        raw_text=data["raw_text"], normalized_text=data["normalized_text"],
+        display_tokens=[DisplayToken(**token) for token in data["display_tokens"]],
+        canonical_tokens=[CanonicalToken(**token) for token in data["canonical_tokens"]],
+    )
 
 
 def current_session(db, session_id):
@@ -319,7 +330,10 @@ def check_dictation(
 
     # 3. Idempotency check on client_request_id
     client_req_id = payload.client_request_id or str(uuid.uuid4())
-    req_hash = hashlib.sha256(f"check:{id}:{payload.input_text}".encode()).hexdigest()
+    # Keep pre-upgrade hashes valid for ordinary checks. A paired check has a
+    # distinct identity even if its input and session match an earlier retry.
+    kind = "check" if payload.review_segment_id is None else f"transfer:{payload.review_segment_id}"
+    req_hash = hashlib.sha256(f"{kind}:{id}:{payload.input_text}".encode()).hexdigest()
 
     existing_attempt = db.exec(
         select(DictationAttempt).where(DictationAttempt.client_request_id == client_req_id)
@@ -336,15 +350,18 @@ def check_dictation(
 
         if existing_attempt.request_hash == req_hash:
             # Replay existing result for this specific attempt
+            version = revision_id(db, segment.id)
             if session_obj.last_result_json:
                 try:
                     cached_dict = json.loads(session_obj.last_result_json)
                     if cached_dict.get("attempt_id") == existing_attempt.id:
+                        cached_dict.setdefault("revision_id", version)
                         return DictationResultDTO(**cached_dict)
                 except Exception:
                     pass
 
-            align_res = align(target_text=segment.text, input_text=existing_attempt.input_text)
+            align_res = align_tokens(_stored_text(existing_attempt.normalized_target_json),
+                                     _stored_text(existing_attempt.normalized_input_json))
             alignment_ops = [
                 AlignmentOpDTO(
                     op=at.operation,
@@ -362,6 +379,7 @@ def check_dictation(
             )
             return DictationResultDTO(
                 attempt_id=existing_attempt.id,
+                revision_id=version,
                 is_exact=existing_attempt.is_exact,
                 score=existing_attempt.score,
                 distance=existing_attempt.distance,
@@ -407,7 +425,7 @@ def check_dictation(
     except Exception:
         hinted_indices = []
 
-    assisted = len(hinted_indices) > 0
+    assisted = session_obj.answer_revealed or bool(hinted_indices)
     is_exact = align_result.is_exact
 
     # Segment completion policy (Invariants 4.3.4, 4.3.5, 4.3.7):
@@ -443,14 +461,16 @@ def check_dictation(
         score=float(align_result.score),
         is_exact=is_exact,
         assisted=assisted,
-        rules_version="normalization-v1",
+        rules_version=f"normalization-v{align_result.rules_version}",
         created_at=utc_now(),
     )
     db.add(attempt)
     db.flush()
+    version = record_check(db, segment, attempt, align_result, payload.review_segment_id)
 
     result_dto = DictationResultDTO(
         attempt_id=attempt.id,
+        revision_id=version,
         is_exact=is_exact,
         score=float(align_result.score),
         distance=align_result.distance,
@@ -458,7 +478,7 @@ def check_dictation(
         shadowing_unlocked=shadowing_unlocked,
         assisted=assisted,
         alignment=alignment_ops,
-        rules_version="normalization-v1",
+        rules_version=attempt.rules_version,
     )
 
     session_obj.last_input = payload.input_text

@@ -6,7 +6,17 @@ from sqlmodel import Session, col, func, select
 from backend.app.errors import AppException
 from backend.app.models import DictationAttempt, LocalVideoMedia, Segment, ShadowingAttempt, TranscriptRevision, Video
 from backend.app.schemas import PaginatedResponse, SegmentDTO, VideoDetailDTO, VideoSummaryDTO
-from backend.app.services.media_files import MediaFiles, media_root
+from backend.app.services.media_files import MediaFiles, local_media_path
+
+
+def available_media(relative: str | None) -> MediaFiles | None:
+    """A database record can outlive its file, particularly after a partial restore."""
+    if not relative:
+        return None
+    try:
+        return MediaFiles(local_media_path(relative))
+    except (AppException, OSError, ValueError, RuntimeError):
+        return None
 
 
 def list_videos(session: Session, limit: int, offset: int) -> PaginatedResponse[VideoSummaryDTO]:
@@ -28,7 +38,7 @@ def list_videos(session: Session, limit: int, offset: int) -> PaginatedResponse[
         select(LocalVideoMedia.video_id, LocalVideoMedia.file_relative_path)
         .where(LocalVideoMedia.video_id.in_(video_ids))
     ).all())
-    root = media_root()
+    files = {vid: media for vid, relative in local_files.items() if (media := available_media(relative))}
     resume_ids = [video.last_segment_id for video, _, _ in rows if video.last_segment_id is not None]
     positions = dict(session.exec(
         select(Segment.id, Segment.position).where(Segment.id.in_(resume_ids))
@@ -38,8 +48,9 @@ def list_videos(session: Session, limit: int, offset: int) -> PaginatedResponse[
             id=video.id,
             source_key=video.source_key,
             resume_position=positions.get(video.last_segment_id),
-            has_thumbnail=video.id in local_files and MediaFiles(root / local_files[video.id]).thumbnail.is_file(),
-            source_type="local" if video.id in local_files else "unavailable",
+            has_thumbnail=(video.id in files and not files[video.id].thumbnail.is_symlink()
+                           and files[video.id].thumbnail.is_file()),
+            source_type="local" if video.id in files else "unavailable",
             title=video.title,
             channel=video.channel,
             duration_seconds=video.duration_seconds,
@@ -115,10 +126,11 @@ def video_detail(session: Session, video_id: int) -> VideoDetailDTO:
             )
         )
 
+    media = session.get(LocalVideoMedia, video.id)
     return VideoDetailDTO(
         id=video.id,
         source_key=video.source_key,
-        source_type="local" if session.get(LocalVideoMedia, video.id) else "unavailable",
+        source_type="local" if media and available_media(media.file_relative_path) else "unavailable",
         title=video.title,
         channel=video.channel,
         duration_seconds=video.duration_seconds,
@@ -145,10 +157,16 @@ def mistake_ids(session: Session, video_id: int) -> list[int]:
             JOIN current_sentences s ON s.id = p.segment_id
             WHERE p.hinted_display_indices_json NOT IN ('[]', '{}')
               AND (s.revised_at IS NULL OR p.created_at >= s.revised_at)
+              AND NOT EXISTS (
+                  SELECT 1 FROM dictationattempt d JOIN review_evidence e ON e.attempt_id = d.id
+                  WHERE d.session_id = p.id AND e.dismissed
+              )
             UNION ALL
             SELECT d.segment_id, d.created_at FROM dictationattempt d
             JOIN current_sentences s ON s.id = d.segment_id
+            LEFT JOIN review_evidence e ON e.attempt_id = d.id
             WHERE NOT d.is_exact AND (s.revised_at IS NULL OR d.created_at >= s.revised_at)
+              AND NOT coalesce(e.dismissed, 0)
             UNION ALL
             SELECT a.segment_id, a.created_at FROM shadowingattempt a
             JOIN current_sentences s ON s.id = a.segment_id JOIN job j ON j.id = a.job_id

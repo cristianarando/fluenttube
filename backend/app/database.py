@@ -60,7 +60,7 @@ def init_db(engine_override: Optional[Engine] = None) -> None:
         if "alembic_version" in tables:
             current = connection.exec_driver_sql("SELECT version_num FROM alembic_version").scalar()
         connection.rollback()
-        if current != "0003_transcript" and tables and target_engine.url.database not in (None, "", ":memory:"):
+        if current != "0004_practice" and tables and target_engine.url.database not in (None, "", ":memory:"):
             source = Path(target_engine.url.database)
             backup = source.with_name(source.name + ".pre-phonetics-" + uuid.uuid4().hex + ".bak")
             with sqlite3.connect(str(source)) as origin, sqlite3.connect(str(backup)) as destination:
