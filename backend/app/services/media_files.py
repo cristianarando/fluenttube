@@ -12,10 +12,20 @@ def media_root() -> Path:
     return (root if root.is_absolute() else BACKEND_DIR / root).resolve()
 
 
+def managed_directory(name: str) -> Path:
+    """Refuse redirected staging and publication directories, including junctions."""
+    directory = media_root() / name
+    directory.mkdir(parents=True, exist_ok=True)
+    if directory.resolve() != directory or directory.is_symlink():
+        raise AppException(code="INVALID_MEDIA_PATH", message="Check the media directory.", status_code=409)
+    return directory
+
+
 def local_media_path(relative: str) -> Path:
     root = media_root()
-    path = (root / relative).resolve()
-    if not path.is_relative_to(root) or not path.is_file():
+    path = root / relative
+    if (Path(relative).is_absolute() or path.parent != root / "local"
+            or path.resolve() != path or not path.is_file() or path.stat().st_nlink != 1):
         raise AppException(code="LOCAL_MEDIA_NOT_FOUND", message="The local video file is no longer available. Import it again.", status_code=404)
     return path
 

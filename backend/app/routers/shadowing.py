@@ -19,11 +19,12 @@ from backend.app.schemas import (
 )
 from backend.app.services.audio_service import (
     convert_to_pcm16k_mono,
-    ensure_temp_dir,
+    recording_directory,
     safe_cleanup,
     stream_and_validate_upload,
 )
 from backend.app.services.jobs import job_runner
+from backend.app.services.reviews import revision_id
 
 logger = logging.getLogger(__name__)
 
@@ -40,14 +41,14 @@ async def reference_audio(segment_id: int, session: Session = Depends(get_sessio
     if media is None:
         raise AppException(code="REFERENCE_UNAVAILABLE", message="Original audio requires an imported local video.", status_code=404)
     start, end = segment.start_seconds, segment.end_seconds
-    if not math.isfinite(start) or not math.isfinite(end) or not 0 < end-start <= 30:
+    if not math.isfinite(start) or start < 0 or not math.isfinite(end) or not 0 < end-start <= 30:
         raise AppException(code="INVALID_REFERENCE_INTERVAL", message="Choose a sentence of up to 30 seconds.", status_code=422)
     source = local_media_path(media.file_relative_path)
-    output = ensure_temp_dir() / f"{uuid.uuid4()}-reference-playback.wav"
+    output = recording_directory(str(uuid.uuid4())) / "reference-playback.wav"
     try:
         await run_in_threadpool(extract_audio_chunk, source, output, start, end-start)
         return FileResponse(output, media_type="audio/wav", background=BackgroundTask(safe_cleanup, output))
-    except Exception:
+    except BaseException:
         safe_cleanup(output)
         raise
 
@@ -91,15 +92,16 @@ async def evaluate_shadowing(
         )
 
     reference_text = segment.text
+    version = revision_id(session, segment_id)
 
     # 4. Stream upload and transcode to 16 kHz mono WAV
     job_uuid = str(uuid.uuid4())
-    temp_dir = ensure_temp_dir()
+    temp_dir = recording_directory(job_uuid)
     wav_path = temp_dir / f"{job_uuid}.wav"
     raw_path = None
 
     try:
-        raw_path = await stream_and_validate_upload(audio_file, job_uuid)
+        raw_path = await stream_and_validate_upload(audio_file, job_uuid, directory=temp_dir)
         def audio_hash():
             digest = hashlib.sha256()
             with raw_path.open("rb") as source:
@@ -108,6 +110,8 @@ async def evaluate_shadowing(
             return digest.hexdigest()
         identity = {"segment_id": segment_id, "audio_sha256": await run_in_threadpool(audio_hash),
                     "evaluation_version": evaluation_version}
+        if version:
+            identity["revision_id"] = version
         existing = session.exec(select(Job).where(Job.client_request_id == client_req_id)).first()
         if existing:
             from backend.app.services.jobs import compute_payload_hash
@@ -118,7 +122,7 @@ async def evaluate_shadowing(
                 return JSONResponse(status_code=200 if existing.status == "succeeded" else 202,
                                     content={"job_id": existing.id, "status": existing.status})
         duration = await run_in_threadpool(convert_to_pcm16k_mono, raw_path, wav_path)
-    except Exception:
+    except BaseException:
         safe_cleanup(raw_path, wav_path)
         raise
     finally:
@@ -131,6 +135,7 @@ async def evaluate_shadowing(
         payload = {
             "segment_id": segment_id,
             "reference_text": reference_text,
+            "revision_id": version,
             "wav_path": str(wav_path),
             "duration_seconds": duration,
             "evaluation_version": evaluation_version,
@@ -149,7 +154,9 @@ async def evaluate_shadowing(
             status_code=status_code,
             content={"job_id": job.id, "status": job.status},
         )
-    except Exception:
+    except Exception as error:
+        if isinstance(error, AppException) and error.code == "JOB_COMMIT_UNKNOWN":
+            raise
         safe_cleanup(wav_path)
         raise
 
@@ -189,10 +196,15 @@ def list_shadowing_attempts(
     ).all()
 
     items = []
-    revisions = session.exec(select(TranscriptRevision).where(TranscriptRevision.segment_id == id).order_by(TranscriptRevision.created_at)).all()
+    revisions = session.exec(select(TranscriptRevision).where(TranscriptRevision.segment_id == id)
+                             .order_by(TranscriptRevision.id)).all()
     for att, result_json in attempts:
-        revision = next((row for row in revisions if att.created_at < row.created_at), None)
         saved = json.loads(result_json or "{}")
+        version = saved.get("revision_id")
+        if version is None:
+            # Legacy attempts have a timestamp and the old reference, but no explicit ID.
+            version = max((r.id for r in revisions if r.created_at <= att.created_at), default=0)
+        revision = next((row for row in revisions if row.id > version), None)
         extra = {key: saved[key] for key in ("insertions", "spoken_duration", "reference_duration", "timing_basis",
                  "duration_seconds", "inference_time_ms") if key in saved}
 
@@ -212,6 +224,7 @@ def list_shadowing_attempts(
         items.append(
             ShadowingAttemptDTO(
                 **extra,
+                revision_id=version,
                 reference_text=revision.previous_text if revision else segment.text, current_transcript=revision is None,
                 model_name=att.model_name, scoring_version=att.scoring_version, device=att.device, compute_type=att.compute_type,
                 evaluation_version=att.evaluation_version or "1",

@@ -10,6 +10,8 @@ from typing import Optional
 
 from sqlmodel import Session
 
+from backend.app.config import settings
+from backend.app.errors import AppException
 from backend.app.models import DictionaryCache
 from backend.app.schemas import DictionaryEntryDTO
 from backend.app.services.media_files import media_root
@@ -55,9 +57,13 @@ async def get_or_create_british_audio(
     cache_dir = tts_cache_dir()
     cache_dir.mkdir(parents=True, exist_ok=True)
     file_path = cache_dir / f"{slug}.mp3"
+    if file_path.resolve() != file_path or (file_path.is_file() and file_path.stat().st_nlink != 1):
+        raise AppException(code="AUDIO_UNAVAILABLE", message="Check the voice cache directory.", status_code=409)
 
     if file_path.exists() and file_path.stat().st_size > 0:
         return file_path
+    if settings.LOCAL_ONLY:
+        raise AppException(code="LOCAL_ONLY", message="Only saved voices are available in local-only mode.", status_code=503)
 
     temporary = file_path.with_name(file_path.name + "." + uuid.uuid4().hex + ".tmp")
     try:
@@ -69,8 +75,8 @@ async def get_or_create_british_audio(
             raise ValueError("Empty TTS response")
         temporary.replace(file_path)
         return file_path
-    except Exception as e:
-        logger.error(f"edge-tts synthesis failed for '{clean_text}': {e}")
+    except Exception:
+        logger.warning("Online voice synthesis failed.")
         raise
     finally:
         temporary.unlink(missing_ok=True)

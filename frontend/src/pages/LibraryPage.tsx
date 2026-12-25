@@ -19,6 +19,8 @@ import {
 import { apiClient } from '../api/client';
 import { VideoSummaryDTO } from '../api/types';
 import { VideoLoaderModal } from '../components/VideoLoaderModal';
+import { InterviewPractice } from '../components/InterviewPractice';
+import { TodayReview } from '../components/TodayReview';
 import { useStudyStore } from '../stores/useStudyStore';
 
 export interface LibraryPageProps {
@@ -65,6 +67,7 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
     onSuccess: async (result) => {
       useStudyStore.getState().forgetVideo(result.video_id, result.segment_ids);
       queryClient.removeQueries({ queryKey: ['video', result.video_id] });
+      void queryClient.invalidateQueries({ queryKey: ['reviews'] });
       setVideoToRemove(null);
       setRemoveError('');
       await queryClient.invalidateQueries({ queryKey: ['videos'] });
@@ -192,6 +195,8 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
               ? 'Continue · sentence ' + (resume.resume_position + 1) + ' of ' + resume.segment_count
               : resume.last_segment_id || resume.completed_count ? 'Continue studying' : 'Start practice'} <ArrowRight size={17}/></button>
         </section>}
+        {videos.length > 0 && <TodayReview videos={videos}/>}
+        {videos.length > 0 && <InterviewPractice/>}
         {Boolean(imports.data?.length) && <section aria-label="Saved imports" className="space-y-2"><h2 className="font-semibold">Saved imports</h2>
           {imports.data?.map(job => <button className="secondary-button" key={job.id} onClick={() => openJob(job.id)}>
             {job.title || 'Local video'} · {job.status === 'failed' ? 'Needs attention' : 'Processing'}</button>)}
@@ -292,12 +297,24 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
                 Your study library is empty
               </h3>
               <p className="text-sm text-text-secondary mt-3 mb-6 max-w-md mx-auto leading-relaxed">
-                Upload an MP4 or WebM file with English speech. FluentTube turns it into sentences for listening, dictation and speaking.
+                Upload an MP4 or WebM file with English speech. Choose a clip you have permission to use.
+                Listen, write what you hear and practise speaking. Audio practice begins once you import a clip.
               </p>
-              <button className="primary-button mx-auto" onClick={openImport}>
-                <Plus size={17} />
-                Import a video
-              </button>
+              <div className="flex flex-wrap items-center justify-center gap-2 [&>button]:sm:w-auto">
+                <button className="primary-button" onClick={openImport}>
+                  <Plus size={17} /> Import a video
+                </button>
+                <InterviewPractice/>
+              </div>
+              <details className="max-w-md mx-auto mt-6 text-left text-text-secondary leading-relaxed">
+                <summary className="cursor-pointer text-center text-accent">How to practise with two clips</summary>
+                <ol className="list-decimal pl-5 mt-3 space-y-2">
+                  <li>Choose two clips with the same phrase in different sentences. Try “could have”.</li>
+                  <li>Import the first clip. Check its transcript, correct any errors and choose Save phrase.</li>
+                  <li>Import the second clip. In Today’s review, choose another context and pair the two sentences by number.</li>
+                  <li>Listen to the new context and write the sentence before asking for a hint.</li>
+                </ol>
+              </details>
             </div>
           )}
           {!isLoading &&

@@ -3,7 +3,7 @@ import pytest
 
 
 @pytest.fixture(autouse=True)
-def isolate_application_storage(tmp_path, monkeypatch):
+def isolate_application_storage(tmp_path, monkeypatch, request):
     """Test app lifespans must never recover or modify jobs in the user's database."""
     from backend.app import database
     from backend.app.config import settings
@@ -14,6 +14,11 @@ def isolate_application_storage(tmp_path, monkeypatch):
     database.init_db(engine)
     monkeypatch.setattr(settings, "DATABASE_URL", database_url)
     monkeypatch.setattr(settings, "MEDIA_ROOT", str(tmp_path / "media"))
+    if not request.node.get_closest_marker("integration"):
+        monkeypatch.setattr(settings, "MODEL_CACHE_DIR", str(tmp_path / "models"))
+        monkeypatch.setattr(settings, "LOCAL_ONLY", False)
+        monkeypatch.setattr(settings, "TUTOR_ENABLED", False)
+        monkeypatch.setattr(settings, "GEMINI_API_KEY", None)
     monkeypatch.setattr(audio_service, "TEMP_DIR", tmp_path / "temp")
     monkeypatch.setattr(database, "engine", engine)
     monkeypatch.setattr(health, "engine", engine)

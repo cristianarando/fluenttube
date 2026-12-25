@@ -208,6 +208,35 @@ def seed_test_video_and_segments(engine):
         session.refresh(seg3)
         return video, [seg1, seg2, seg3]
 
+def test_correcting_reference_retains_versioned_history_and_invalidates_recording_key(shadowing_db):
+    engine, runner = shadowing_db
+    _, segments = seed_test_video_and_segments(engine)
+    sid = segments[1].id
+    client = TestClient(app)
+    with Session(engine) as db:
+        db.get(Video, segments[1].video_id).transcription_source = "local_asr"
+        db.commit()
+
+    def submit(key):
+        return client.post("/api/shadowing/evaluate", data={"segment_id": sid, "client_request_id": key},
+                           files={"audio_file": ("take.wav", create_synthetic_wav(), "audio/wav")})
+
+    assert submit("before").status_code == 202
+    runner.queue.join()
+    base = f"/api/segments/{sid}"
+    client.patch(base + "/transcript", json={"previous_text": segments[1].text, "text": "A revised sentence."}).raise_for_status()
+    session = client.post(base + "/sessions", json={}).json()["id"]
+    client.post(f"/api/sessions/{session}/reveal").raise_for_status()
+    assert submit("before").status_code == 409
+    assert submit("after").status_code == 202
+    runner.queue.join()
+    edited, original = client.get(base + "/shadowing-attempts").json()["items"]
+    assert original["revision_id"] == 0 and original["reference_text"] == segments[1].text
+    assert "AUTOMATIC_REFERENCE" in original["warning_codes"] and not original["current_transcript"]
+    assert edited["revision_id"] > 0 and edited["reference_text"] == "A revised sentence."
+    assert "AUTOMATIC_REFERENCE" not in edited["warning_codes"] and edited["current_transcript"]
+
+
 def test_shadowing_locked_rejection(shadowing_db):
     engine, _ = shadowing_db
     _, segments = seed_test_video_and_segments(engine)

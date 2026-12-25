@@ -19,6 +19,7 @@ export interface TutorHealthDTO {
 }
 
 export interface HealthResponse {
+  local_only?: boolean;
   status: string;
   database: string;
   ffmpeg_available: boolean;
@@ -152,6 +153,31 @@ export interface RevealResponseDTO {
 export interface CheckRequestDTO {
   input_text: string;
   client_request_id?: string;
+  review_segment_id?: number;
+}
+
+export interface ReviewContextDTO {
+  segment_id: number;
+  video_id: number;
+  position: number;
+  title: string;
+  available: boolean;
+}
+
+export interface ReviewItemDTO extends ReviewContextDTO {
+  phrase: string;
+  revision_id: number;
+  error_type: string;
+  assisted: boolean;
+  attempt_id: number | null;
+  due_at: string;
+  due: boolean;
+  transfer: ReviewContextDTO | null;
+}
+
+export interface ReviewQueueDTO {
+  items: ReviewItemDTO[];
+  stats: Record<'assisted' | 'repeated' | 'first_unseen', { attempts: number; correct: number }>;
 }
 
 export interface AlignmentOpDTO {
@@ -377,6 +403,8 @@ export interface StorageOptimizeRequestDTO {
 }
 
 export interface StorageOptimizeResponseDTO {
+  skipped_playback_copies: number;
+  skip_reasons: string[];
   bytes_freed: number;
   compacted_videos: number;
   removed_temp_files: number;

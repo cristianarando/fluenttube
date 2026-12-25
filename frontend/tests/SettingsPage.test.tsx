@@ -47,6 +47,7 @@ describe('SettingsPage Component', () => {
   it('renders system health diagnostics from backend health API', async () => {
     vi.spyOn(apiClient, 'getHealth').mockResolvedValueOnce({
       status: 'ok',
+      local_only: true,
       database: 'ok',
       ffmpeg_available: true,
       speech: {
@@ -72,6 +73,8 @@ describe('SettingsPage Component', () => {
       expect(screen.getByText(/2800 MB free/i)).toBeInTheDocument();
       expect(screen.getByText(/gemini \(cloud\)/i)).toBeInTheDocument();
       expect(screen.getByText('WAL mode enabled')).toBeInTheDocument();
+      expect(screen.getByText('Local-only mode · on')).toBeInTheDocument();
+      expect(screen.getByText('LOCAL_ONLY=true')).toBeInTheDocument();
     });
   });
 

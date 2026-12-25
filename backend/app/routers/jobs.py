@@ -29,12 +29,23 @@ def has_saved_source(payload):
     try:
         local_media_path(payload["file_relative_path"])
         return True
-    except (AppException, ValueError, TypeError, KeyError):
+    except (AppException, ValueError, TypeError, KeyError, OSError, RuntimeError):
         return False
 
 
+def local_payload(job):
+    if job.kind == "local_ingest":
+        try:
+            payload = json.loads(job.payload_json)
+            if isinstance(payload, dict):
+                return payload
+        except (ValueError, TypeError):
+            pass
+    return {}
+
+
 def job_details(job):
-    payload = json.loads(job.payload_json) if job.kind == "local_ingest" else {}
+    payload = local_payload(job)
     result_data = None
     if job.result_json:
         try:
@@ -83,7 +94,7 @@ def get_recoverable_local_imports() -> list[JobDTO]:
     with Session(job_runner.engine) as session:
         jobs = session.exec(select(Job).where(Job.kind == "local_ingest",
                             Job.status.in_(["queued", "running", "failed"])).order_by(Job.created_at.desc())).all()
-        return [job_details(job) for job in jobs if has_saved_source(json.loads(job.payload_json))]
+        return [job_details(job) for job in jobs if has_saved_source(local_payload(job))]
 
 
 @router.delete("/{job_id}")

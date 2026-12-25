@@ -180,7 +180,7 @@ def test_check_authoritative_scoring_and_completion(client):
     assert res1["completed"] is False
     assert res1["assisted"] is False
     assert res1["score"] < 100
-    assert res1["rules_version"] == "normalization-v1"
+    assert res1["rules_version"] == "normalization-v2"
 
     # Exact attempt with contraction expansion: "i am ready to learn"
     c2 = client.post(f"/api/sessions/{session_id}/check", json={"input_text": "i am ready to learn"})

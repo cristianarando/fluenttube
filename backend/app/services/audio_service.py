@@ -1,6 +1,5 @@
 import json
 import logging
-import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -8,10 +7,12 @@ from typing import Any, Dict, Optional, Tuple, Union
 from fastapi import UploadFile
 from backend.app.config import BACKEND_DIR, settings
 from backend.app.errors import AppException
+from backend.app.services.media_files import media_root
 
 logger = logging.getLogger(__name__)
 
-TEMP_DIR = BACKEND_DIR / "data" / "temp"
+TEMP_DIR = (Path(settings.FLUENTTUBE_TEMP_DIR).absolute()
+            if settings.FLUENTTUBE_TEMP_DIR else BACKEND_DIR / "data" / "temp")
 
 # Permitted audio containers / format names from ffprobe
 ALLOWED_CONTAINER_PATTERNS = [
@@ -25,15 +26,35 @@ ALLOWED_CONTAINER_PATTERNS = [
     "flac",
 ]
 
+def temp_directory_is_separate() -> bool:
+    """A recording sweep must never enter the publication or staging tree."""
+    try:
+        root = media_root()
+        return (TEMP_DIR.resolve() == TEMP_DIR
+                and not TEMP_DIR.is_relative_to(root)
+                and not root.is_relative_to(TEMP_DIR))
+    except (OSError, RuntimeError):
+        return False
+
+
 def ensure_temp_dir() -> Path:
     """Ensure the temporary audio directory exists and return its path."""
+    if not temp_directory_is_separate():
+        raise AppException(code="INVALID_TEMP_PATH", message="Choose a separate recording directory outside your media folder.", status_code=409)
     TEMP_DIR.mkdir(parents=True, exist_ok=True)
     return TEMP_DIR
 
 
+def recording_directory(key: str) -> Path:
+    """One private directory per request. General sweeps only visit top-level files."""
+    directory = ensure_temp_dir() / f".active-{key}"
+    directory.mkdir()
+    return directory
+
+
 def cleanup_orphaned_temp_files(keep_paths: Optional[set[Path]] = None) -> Tuple[int, int]:
     """Remove leftover temporary files in TEMP_DIR not listed in keep_paths."""
-    if not TEMP_DIR.exists():
+    if not TEMP_DIR.is_dir() or not temp_directory_is_separate():
         return 0, 0
     keep = {p.resolve() for p in (keep_paths or set())}
     removed = 0
@@ -41,13 +62,15 @@ def cleanup_orphaned_temp_files(keep_paths: Optional[set[Path]] = None) -> Tuple
     for entry in TEMP_DIR.iterdir():
         try:
             resolved = entry.resolve()
-            if not resolved.is_relative_to(TEMP_DIR.resolve()) or resolved in keep:
+            if entry.is_symlink() or not resolved.is_relative_to(TEMP_DIR.resolve()) or resolved in keep:
                 continue
-            if entry.is_file():
-                size = entry.stat().st_size
-                entry.unlink(missing_ok=True)
+            if entry.suffix.lower() in {".raw", ".wav"} and entry.is_file():
+                info = entry.stat()
+                if info.st_nlink != 1:
+                    continue
+                entry.unlink()
                 removed += 1
-                freed += size
+                freed += info.st_size
         except Exception as exc:
             logger.warning(f"Failed to remove orphaned temp file {entry}: {exc}")
     return removed, freed
@@ -62,8 +85,11 @@ def safe_cleanup(*paths: Union[Path, str, None]) -> None:
             if isinstance(path, Path):
                 if path.is_file():
                     path.unlink(missing_ok=True)
-                elif path.is_dir():
-                    shutil.rmtree(path, ignore_errors=True)
+                if path.parent.parent == TEMP_DIR and path.parent.name.startswith(".active-"):
+                    try:
+                        path.parent.rmdir()  # Only remove an empty request directory.
+                    except OSError:
+                        pass
         except Exception as e:
             logger.warning(f"Failed to remove temporary file {raw_path}: {e}")
 
@@ -71,29 +97,31 @@ async def stream_and_validate_upload(
     audio_file: UploadFile,
     file_id: str,
     max_bytes: int = settings.MAX_RECORDING_BYTES,
+    *,
+    directory: Path | None = None,
 ) -> Path:
     """
     Stream and write an uploaded audio file to a safe UUID-keyed path in chunks.
     Enforces maximum size limit and zero-byte check during streaming.
     Never uses client-supplied filenames.
     """
-    temp_dir = ensure_temp_dir()
+    temp_dir = directory or ensure_temp_dir()
     # Explicitly use UUID file_id, never trusting or using client-supplied filename
     raw_path = temp_dir / f"{file_id}.raw"
 
     total_bytes = 0
     chunk_size = 65536  # 64 KB
 
+    created = False
     try:
-        with open(raw_path, "wb") as f:
+        with raw_path.open("xb") as f:
+            created = True
             while True:
                 chunk = await audio_file.read(chunk_size)
                 if not chunk:
                     break
                 total_bytes += len(chunk)
                 if total_bytes > max_bytes:
-                    f.close()
-                    safe_cleanup(raw_path)
                     raise AppException(
                         code="AUDIO_TOO_LARGE",
                         message=f"Audio file exceeds maximum allowed size of {max_bytes // (1024 * 1024)} MiB.",
@@ -103,7 +131,6 @@ async def stream_and_validate_upload(
                 f.write(chunk)
 
         if total_bytes == 0:
-            safe_cleanup(raw_path)
             raise AppException(
                 code="EMPTY_AUDIO",
                 message="Uploaded audio file contains zero bytes.",
@@ -111,14 +138,15 @@ async def stream_and_validate_upload(
             )
 
         return raw_path
-    except AppException:
-        raise
-    except Exception as e:
-        safe_cleanup(raw_path)
-        logger.error(f"Error while reading audio upload stream: {e}", exc_info=True)
+    except BaseException as e:
+        if created:
+            safe_cleanup(raw_path)
+        if not isinstance(e, Exception) or isinstance(e, AppException):
+            raise
+        logger.warning("Could not read the upload stream.")
         raise AppException(
             code="UNSUPPORTED_AUDIO",
-            message=f"Failed to read audio upload stream: {str(e)}",
+            message="Could not read the upload stream.",
             status_code=415,
         )
 

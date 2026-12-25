@@ -1,0 +1,144 @@
+// Run through browser_smoke.py. This driver never connects to a user's app.
+const { chromium } = require('playwright');
+const { writeFileSync } = require('node:fs');
+const { join } = require('node:path');
+const assert = require('node:assert/strict');
+const [origin, mode, folder, shots] = process.argv.slice(2);
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
+
+async function main() {
+  const browser = await chromium.launch({channel: process.env.FT_BROWSER || 'chrome', headless: true});
+  const page = await browser.newPage({viewport: {width: 1366, height: 900}, reducedMotion: 'reduce'});
+  page.setDefaultTimeout(8000);
+  const unexpected = [];
+  page.on('pageerror', e => unexpected.push(e.message));
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.origin === origin || ['blob:', 'data:'].includes(url.protocol)) return route.continue();
+    unexpected.push(url.origin);
+    return route.abort();
+  });
+  const button = name => page.getByRole('button', { name, exact: typeof name === 'string' });
+  const openReviews = () => button(/Today.s review/).click();
+  const snapshot = async name => {
+    if (shots) await page.screenshot({path: join(shots, mode + '-' + name + '.png')});
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    if (mode !== 'baseline') assert.ok(overflow <= 1, name + ' horizontal overflow ' + overflow);
+  };
+  const review = async answer => {
+    await button('Play Review recording').click();
+    await page.waitForFunction(() => document.querySelector('audio[aria-label="Review recording"]')?.currentTime > 0);
+    await page.getByLabel('Review answer').fill(answer);
+    await button('Check answer').click();
+  };
+  try {
+    const start = performance.now();
+    await page.goto(origin);
+    if (mode === 'empty') {
+      await button('Import a video').waitFor();
+      await page.setViewportSize({width:360, height:900});
+      await snapshot('library');
+      await button('B2 interview practice').click();
+      await page.evaluate(() => {
+        navigator.mediaDevices.getUserMedia = async () => {throw new DOMException('Denied', 'NotAllowedError');};
+      });
+      await button('Record my response').click();
+      await page.getByText(/You can still practise in writing/).waitFor();
+      const prompt = page.getByPlaceholder('Answer in your own words');
+      await prompt.fill('We could have tested our assumptions sooner.');
+      await button('Check my response').click();
+      await button('Try again').click();
+      assert.equal(await prompt.inputValue(), 'We could have tested our assumptions sooner.');
+      await snapshot('interview');
+      console.log('Empty library and interview retry after simulated microphone denial');
+    } else if (mode === 'restore') {
+      await button('Settings').click();
+      await page.locator('#restore-browser-progress').setInputFiles(join(folder, 'browser.json'));
+      await Promise.all([page.waitForEvent('load'), button('Replace & reload').click()]);
+      await button('Back to Library').or(button(/Today.s review/)).first().waitFor();
+      if (await button('Back to Library').isVisible()) await button('Back to Library').click();
+      await openReviews();
+      await page.getByText('0 / 1', {exact:true}).waitFor();
+      await page.getByText('1 / 2', {exact:true}).waitFor();
+      await snapshot('results');
+      console.log('Restored review statistics, database, media and browser state');
+    } else {
+      const row = page.locator('article').filter({hasText:'Retrospective'});
+      await row.getByRole('button', {name:/Start Practice/i}).click();
+      await page.locator('#step-dictate').click();
+      const answer = page.getByLabel('Type what you hear', {exact:true});
+      await answer.waitFor();
+      const first = performance.now() - start;
+      const navigate = async n => {
+        const target = page.locator('button[aria-label^="Sentence ' + n + ',"]');
+        await target.click();
+        await page.locator('button[aria-label^="Sentence ' + n + ',"][aria-current=true]').waitFor();
+      };
+      const jump = performance.now();
+      await navigate(500);
+      await navigate(1);
+      console.log(JSON.stringify({mode, browser:browser.version(), firstWriteMs:Math.round(first),
+        jump500AndBackMs:Math.round(performance.now()-jump)}));
+      if (mode === 'baseline') return;
+      await page.waitForFunction(() => document.querySelector('video')?.readyState >= 2);
+      await page.locator('button[aria-label^="Sentence 1,"]').press('End');
+      assert.match(await page.locator(':focus').getAttribute('aria-label'), /^Sentence 500,/);
+      await page.keyboard.press('Home');
+      assert.match(await page.locator(':focus').getAttribute('aria-label'), /^Sentence 1,/);
+      for (const width of [1366, 768, 360, 1366]) {
+        await page.setViewportSize({width,height:900});
+        await page.waitForFunction(() => {
+          const video = document.querySelector('video');
+          return video && video.readyState >= 3 && !video.seeking && video.currentTime < 2;
+        });
+        await snapshot('write-' + width);
+      }
+      const corrected = 'We could have caught the bug earlier.';
+      await answer.fill(corrected);
+      await button('Check sentence').click();
+      await button('Not a mistake').waitFor();
+      await button('Correct transcript').click();
+      await page.getByRole('dialog').getByRole('textbox').fill(corrected);
+      await button('Save correction').click();
+      await page.getByRole('dialog').waitFor({state:'hidden'});
+      await button('Save phrase').click();
+      await page.getByText('Saved for review').waitFor();
+      // A second mismatch on the corrected revision is due after ten minutes.
+      await answer.fill('We missed it.');
+      await button('Check sentence').click();
+      await button('Not a mistake').waitFor();
+      await button('Back to Library').click();
+      await button(/Today.s review 0 due/).waitFor();
+      writeFileSync(join(folder, 'day'), '1');
+      await page.reload();
+      await button(/Today.s review 1 due/).click();
+      await button('Review sentence').click();
+      await review(corrected);
+      await page.getByText(/Exact match ·/).waitFor();
+      await button('Back to reviews').click();
+      await button('Choose another context').click();
+      await page.getByLabel('Context video').selectOption({label:'Interview'});
+      await page.getByLabel('Context sentence').selectOption({index:1});
+      await button('Pair sentences').click();
+      await button('Try new context').click();
+      assert.equal(await page.getByText(/explained the trade-off/).count(),0);
+      await review('We missed it.');
+      await page.getByText(/Different from the transcript/).waitFor();
+      await snapshot('transfer');
+      await button('Back to reviews').click();
+      await page.keyboard.press('Escape');
+      await button('Settings').click();
+      const download = page.waitForEvent('download');
+      await button('Download backup').click();
+      await (await download).saveAs(join(folder,'backup.zip'));
+    }
+    assert.deepEqual(unexpected, []);
+  } catch (error) {
+    console.error((await page.locator('body').innerText()).slice(-900));
+    if (shots) await page.screenshot({path:join(shots,mode+'-error.png')});
+    throw error;
+  } finally {
+    await browser.close();
+  }
+}
+main().catch(error => {console.error(error); process.exitCode = 1;});

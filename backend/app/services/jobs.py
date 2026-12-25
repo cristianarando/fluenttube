@@ -3,13 +3,16 @@ import json
 import logging
 import queue
 import threading
+from pathlib import Path
+from sqlalchemy import text
+from sqlalchemy.exc import OperationalError
 from typing import Any, Callable, Dict, Optional, Tuple
 from sqlmodel import Session, select
 from backend.app.config import settings
 from backend.app.database import engine as default_engine
 from backend.app.errors import AppException
 from backend.app.models import Job, utc_now
-from backend.app.services.media_files import MediaFiles, local_media_path, media_root
+from backend.app.services.media_files import MediaFiles, local_media_path, managed_directory, media_root
 
 logger = logging.getLogger(__name__)
 
@@ -33,6 +36,9 @@ class JobRunner:
         self.queue: queue.Queue = queue.Queue(maxsize=self.max_waiting)
         self.engine = engine_override or default_engine
         self._lock = threading.Lock()
+        # A failed notification cannot undo a committed job. The worker also
+        # drains these IDs directly, even when queue.put_nowait remains broken.
+        self._pending: set[str] = set()
         self._stop_event = threading.Event()
         self._worker_thread: Optional[threading.Thread] = None
         self._handlers: Dict[
@@ -77,16 +83,17 @@ class JobRunner:
         Resume saved local imports after a restart. Other interrupted work is marked
         failed; external requests are never retried automatically.
         """
-        from pathlib import Path
         from backend.app.services import audio_service
 
-        active_temp_paths: set[Path] = set()
+        recover = []
+        self._pending.clear()
         with Session(self.engine) as session:
+            session.execute(text('BEGIN IMMEDIATE'))
             interrupted_jobs = session.exec(
                 select(Job).where(Job.status.in_(["queued", "running"]))
             ).all()
             for job in interrupted_jobs:
-                if job.kind == "local_ingest" and job.kind in self._handlers and not self.queue.full():
+                if job.kind == "local_ingest" and job.kind in self._handlers and len(recover) < self.max_waiting:
                     try:
                         local_media_path(json.loads(job.payload_json)["file_relative_path"])
                         job.status = "queued"
@@ -95,14 +102,15 @@ class JobRunner:
                         job.error_message = None
                         job.finished_at = None
                         session.add(job)
-                        self.queue.put_nowait(job.id)
+                        recover.append(job.id)
                         continue
                     except (AppException, ValueError, KeyError, TypeError):
                         pass
-                if job.kind == "shadowing":
+                if job.kind == "shadowing" and audio_service.temp_directory_is_separate():
                     try:
                         wav = Path(json.loads(job.payload_json)["wav_path"]).resolve()
-                        if wav.parent == audio_service.TEMP_DIR.resolve() and wav.suffix == ".wav":
+                        root = audio_service.TEMP_DIR.resolve()
+                        if (wav.parent == root or (wav.parent.parent == root and wav.parent.name.startswith(".active-"))) and wav.suffix == ".wav":
                             audio_service.safe_cleanup(wav, wav.with_suffix(".reference.wav"))
                     except (ValueError, KeyError, TypeError):
                         pass
@@ -116,31 +124,75 @@ class JobRunner:
                 logger.warning(
                     f"Recovered {len(interrupted_jobs)} interrupted jobs from prior execution."
                 )
-        audio_service.cleanup_orphaned_temp_files(active_temp_paths)
+        for job_id in recover:
+            self._notify(job_id)
+        audio_service.cleanup_orphaned_temp_files()
+
+    def _notify(self, job_id: str) -> None:
+        """Called with the admission lock, strictly after the database commit."""
+        try:
+            self.queue.put_nowait(job_id)
+        except Exception:
+            self._pending.add(job_id)
+            logger.warning("Worker notification deferred for job %s", job_id)
+
+    def _commit_job(self, session: Session, job: Job) -> None:
+        session.add(job)
+        job_id, request_hash = job.id, job.request_hash
+        # Flush failures are definite rollbacks. A lost commit acknowledgement
+        # instead needs a new connection before reporting success.
+        session.flush()
+        try:
+            session.commit()
+        except Exception as error:
+            session.close()
+            try:
+                persisted = self.get_job(job_id)
+            except Exception:
+                self._pending.add(job_id)
+                raise AppException(
+                    code="JOB_COMMIT_UNKNOWN", status_code=503, retryable=True,
+                    message="Could not confirm the save. Check the job before trying again.",
+                    details={"job_id": job_id},
+                ) from error
+            if not persisted or persisted.status != "queued" or persisted.request_hash != request_hash:
+                raise
+        self._notify(job_id)
 
     def discard_local_import(self, job_id):
+        from backend.app.services.audio_service import safe_cleanup
         from backend.app.models import LocalVideoMedia
         with self._lock, Session(self.engine) as session:
+            session.execute(text("BEGIN IMMEDIATE"))
             job = session.get(Job, job_id)
             if not job:
                 raise AppException(code="RESOURCE_NOT_FOUND", message="Import not found.", status_code=404)
             if job.kind != "local_ingest" or job.status != "failed":
                 raise AppException(code="IMPORT_BUSY", message="Only a failed import can be discarded.", status_code=409)
-            relative = json.loads(job.payload_json)["file_relative_path"]
-            root = (media_root() / "local").resolve()
-            source = (media_root() / relative).resolve()
-            owned = session.exec(select(LocalVideoMedia).where(LocalVideoMedia.file_relative_path == relative)).first()
-            if owned or source.parent != root or source.suffix.lower() not in {".mp4", ".webm"}:
-                raise AppException(code="IMPORT_IN_USE", message="This file belongs to the library.", status_code=409)
-            for path in MediaFiles(source).owned():
-                path.unlink(missing_ok=True)
+            try:
+                source = local_media_path(json.loads(job.payload_json)["file_relative_path"])
+                owned = set(MediaFiles(source).owned())
+                references = list(session.exec(select(LocalVideoMedia.file_relative_path)))
+                references.extend(json.loads(raw)["file_relative_path"] for raw in session.exec(
+                    select(Job.payload_json).where(Job.kind == "local_ingest", Job.id != job.id,
+                                                   Job.status.in_(["failed", "queued", "running"]))
+                ))
+                if source.suffix.lower() not in {".mp4", ".webm"} or any(
+                    owned.intersection(MediaFiles(media_root() / relative).owned()) for relative in references
+                ):
+                    raise ValueError("Shared media")
+            except (ValueError, KeyError, TypeError) as exc:
+                raise AppException(code="IMPORT_IN_USE", message="The file's ownership is unclear.", status_code=409) from exc
             session.delete(job)
             session.commit()
+            # An interrupted discard can leave an orphan, never a row pointing to lost bytes.
+            safe_cleanup(*owned)
 
     def resume_local_job(self, job_id: str) -> Job:
         """Resume a saved local file once."""
         with self._lock:
-            with Session(self.engine) as session:
+            with Session(self.engine, expire_on_commit=False) as session:
+                session.execute(text("BEGIN IMMEDIATE"))
                 job = session.get(Job, job_id)
                 if not job:
                     raise AppException(code="RESOURCE_NOT_FOUND", message="This import was not found.", status_code=404)
@@ -154,7 +206,7 @@ class JobRunner:
                     local_media_path(json.loads(job.payload_json)["file_relative_path"])
                 except (ValueError, KeyError, TypeError) as exc:
                     raise AppException(code="LOCAL_MEDIA_NOT_FOUND", message="The saved file could not be found. Choose it again.", status_code=404) from exc
-                if self.queue.full():
+                if self.queue.full() or self.queue.qsize() + len(self._pending) >= self.max_waiting:
                     raise AppException(code="QUEUE_FULL", message="Another video is being processed. Try continuing this import a little later.", status_code=429, retryable=True)
                 job.status = "queued"
                 job.stage = "recovering"
@@ -163,10 +215,7 @@ class JobRunner:
                 job.finished_at = None
                 job.started_at = None
                 job.result_json = None
-                session.add(job)
-                session.commit()
-                session.refresh(job)
-                self.queue.put_nowait(job.id)
+                self._commit_job(session, job)
                 return job
 
     def enqueue_job(
@@ -176,6 +225,7 @@ class JobRunner:
         payload: Dict[str, Any],
         request_identity: Optional[Dict[str, Any]] = None,
         retry_failed: bool = False,
+        staged_source: Path | None = None,
     ) -> Tuple[Job, bool]:
         """
         Idempotently enqueue a new background job.
@@ -187,84 +237,50 @@ class JobRunner:
         """
         request_hash = compute_payload_hash({"kind": kind, "identity": request_identity}) if request_identity is not None else compute_payload_hash(payload)
 
-        with self._lock:
-            # 1. Check idempotency in database
-            with Session(self.engine) as session:
-                existing_job = session.exec(
-                    select(Job).where(Job.client_request_id == client_request_id)
-                ).first()
+        with self._lock, Session(self.engine, expire_on_commit=False) as session:
+            session.execute(text("BEGIN IMMEDIATE"))
+            existing = session.exec(select(Job).where(Job.client_request_id == client_request_id)).first()
+            if existing:
+                if existing.kind != kind or existing.request_hash != request_hash:
+                    raise AppException(
+                        code="IDEMPOTENCY_CONFLICT", status_code=409,
+                        message="This request ID belongs to a different job.",
+                        details={"client_request_id": client_request_id},
+                    )
+                if not retry_failed or existing.status != "failed":
+                    return existing, False
 
-                if existing_job:
-                    if existing_job.kind != kind or existing_job.request_hash != request_hash:
-                        raise AppException(
-                            code="IDEMPOTENCY_CONFLICT",
-                            message="A job with this client_request_id already exists with a different payload.",
-                            status_code=409,
-                            retryable=False,
-                            details={"client_request_id": client_request_id},
-                        )
-                    if retry_failed and existing_job.status == "failed":
-                        if self.queue.full():
-                            raise AppException(code="QUEUE_FULL", message="Job queue is full.", status_code=429, retryable=True)
-                        existing_job.payload_json = json.dumps(payload)
-                        existing_job.status = "queued"
-                        existing_job.stage = "retrying"
-                        existing_job.progress = 0
-                        existing_job.result_json = None
-                        existing_job.error_code = None
-                        existing_job.error_message = None
-                        existing_job.started_at = None
-                        existing_job.finished_at = None
-                        session.add(existing_job)
-                        session.commit()
-                        session.refresh(existing_job)
-                        self.queue.put_nowait(existing_job.id)
-                        return existing_job, True
-                    return existing_job, False
-
-            # 2. Check queue capacity before writing to DB (prevent orphaned 'queued' records)
-            if self.queue.full():
+            if self.queue.full() or self.queue.qsize() + len(self._pending) >= self.max_waiting:
                 raise AppException(
-                    code="QUEUE_FULL",
+                    code="QUEUE_FULL", status_code=429, retryable=True,
                     message="Job queue is full. Please retry after current operations complete.",
-                    status_code=429,
-                    retryable=True,
                     details={"max_waiting": self.max_waiting},
                 )
+            if existing:
+                existing.payload_json = json.dumps(payload)
+                existing.status, existing.stage, existing.progress = "queued", "retrying", 0
+                existing.result_json = existing.error_code = existing.error_message = None
+                existing.started_at = existing.finished_at = None
+                self._commit_job(session, existing)
+                return existing, True
 
-            # 3. Create persistent job record
-            new_job = Job(
-                client_request_id=client_request_id,
-                request_hash=request_hash,
-                kind=kind,
-                status="queued",
-                payload_json=json.dumps(payload),
-                created_at=utc_now(),
-            )
-            with Session(self.engine) as session:
-                session.add(new_job)
-                session.commit()
-                session.refresh(new_job)
-
-            # 4. Enqueue job ID for worker consumption
-            try:
-                self.queue.put_nowait(new_job.id)
-            except queue.Full:
-                # Should not happen due to prior check under lock, but guard against race
-                with Session(self.engine) as session:
-                    failed_job = session.get(Job, new_job.id)
-                    if failed_job:
-                        session.delete(failed_job)
-                        session.commit()
-                raise AppException(
-                    code="QUEUE_FULL",
-                    message="Job queue is full. Please retry after current operations complete.",
-                    status_code=429,
-                    retryable=True,
-                    details={"max_waiting": self.max_waiting},
-                )
-
-            return new_job, True
+            job = Job(client_request_id=client_request_id, request_hash=request_hash,
+                      kind=kind, status="queued", payload_json=json.dumps(payload), created_at=utc_now())
+            if staged_source is not None:
+                destination = media_root() / payload["file_relative_path"]
+                if (kind != "local_ingest" or destination.parent != managed_directory("local")
+                        or staged_source.parent != managed_directory(".upload-staging")
+                        or staged_source.is_symlink() or destination.is_symlink() or destination.exists()):
+                    raise AppException(code="INVALID_MEDIA_PATH", message="Cannot publish this file.", status_code=409)
+                try:
+                    staged_source.replace(destination)
+                except OSError as exc:
+                    raise AppException(code="MEDIA_PUBLISH_FAILED", status_code=503, retryable=True,
+                                       message="Could not save the video. Check free space and retry.") from exc
+            # A failed transaction may leave an unowned file. Only a fresh
+            # ownership sweep can safely reclaim that name.
+            self._commit_job(session, job)
+            return job, True
 
     def get_job(self, job_id: str) -> Optional[Job]:
         """Fetch a job by ID using a dedicated short-lived session."""
@@ -274,17 +290,46 @@ class JobRunner:
     def _worker_loop(self) -> None:
         """Worker loop processing jobs sequentially off the queue."""
         while not self._stop_event.is_set():
-            try:
-                job_id = self.queue.get(timeout=0.2)
-            except queue.Empty:
-                continue
+            with self._lock:
+                job_id = self._pending.pop() if self._pending else None
+            from_queue = job_id is None
+            if from_queue:
+                try:
+                    job_id = self.queue.get(timeout=0.2)
+                except queue.Empty:
+                    continue
 
             try:
                 self._execute_job(job_id)
+            except OperationalError:
+                # Never replay a handler whose work may already have started.
+                # A queued claim can be retried, a running job needs explicit
+                # recovery. Keep the notification until SQLite responds again.
+                self._recover_database_error(job_id)
             except Exception as e:
                 logger.exception(f"Unhandled exception in worker loop processing {job_id}: {e}")
             finally:
-                self.queue.task_done()
+                if from_queue:
+                    self.queue.task_done()
+
+    def _recover_database_error(self, job_id: str) -> None:
+        while not self._stop_event.wait(0.2):
+            try:
+                with self._lock, Session(self.engine) as session:
+                    session.execute(text("BEGIN IMMEDIATE"))
+                    job = session.get(Job, job_id)
+                    if job and job.status == "queued":
+                        self._pending.add(job_id)
+                    elif job and job.status == "running":
+                        job.status = "failed"
+                        job.error_code = "JOB_INTERRUPTED"
+                        job.error_message = "Database access was interrupted. Check the saved work and retry."
+                        job.finished_at = utc_now()
+                        session.add(job)
+                        session.commit()
+                return
+            except OperationalError:
+                continue
 
     def _execute_job(self, job_id: str) -> None:
         """Execute a single job with progress updates and failure resilience."""
@@ -292,6 +337,7 @@ class JobRunner:
         kind = None
         payload = {}
         with Session(self.engine) as session:
+            session.execute(text("BEGIN IMMEDIATE"))
             job = session.get(Job, job_id)
             if not job:
                 logger.error(f"Job {job_id} queued but missing from database.")

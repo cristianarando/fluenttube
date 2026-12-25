@@ -1,5 +1,8 @@
 import '@testing-library/jest-dom';
 
+// A component test must never reach a developer's running library or an external provider.
+globalThis.fetch = async () => { throw new Error('Offline unit test. Mock the API boundary.'); };
+
 function createMemoryStorage(): Storage {
   const store = new Map<string, string>();
   return {

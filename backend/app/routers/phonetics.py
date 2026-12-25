@@ -66,16 +66,17 @@ async def compare_voice(lesson_id: str, audio_file: UploadFile = File(...)):
     """Ephemeral comparison with the word example; never writes student scores."""
     lesson = lesson_by_id(lesson_id)
     from backend.app.services.audio_service import (
-        stream_and_validate_upload, convert_to_pcm16k_mono, ensure_temp_dir, safe_cleanup,
+        stream_and_validate_upload, convert_to_pcm16k_mono, recording_directory, safe_cleanup,
     )
     from backend.app.services.prosody import analyze_audio, VERSION
     from backend.app.services.local_video import extract_audio_chunk
     key = str(uuid4())
     raw = None
-    recording = ensure_temp_dir() / f"{key}.wav"
-    reference = ensure_temp_dir() / f"{key}-reference.wav"
+    directory = recording_directory(key)
+    recording = directory / f"{key}.wav"
+    reference = directory / f"{key}-reference.wav"
     try:
-        raw = await stream_and_validate_upload(audio_file, key)
+        raw = await stream_and_validate_upload(audio_file, key, directory=directory)
         await run_in_threadpool(convert_to_pcm16k_mono, raw, recording)
         example = await word_audio(lesson["word"])
         await run_in_threadpool(extract_audio_chunk, example, reference, 0, 30)
@@ -107,6 +108,8 @@ async def lesson_audio(lesson_id: str):
     text = UNITS[lesson_id]["example"] if lesson_id in UNITS else lesson_by_id(lesson_id)["word"]
     try:
         path = await word_audio(text)
+    except AppException:
+        raise
     except Exception as exc:
         raise AppException(code="AUDIO_UNAVAILABLE", message="British audio is unavailable. Retry when connected.", status_code=503, retryable=True) from exc
     return FileResponse(path, media_type="audio/mpeg", headers={"X-Audio-Source": "edge-tts-en-GB-RyanNeural"})

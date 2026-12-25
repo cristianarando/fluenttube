@@ -1,5 +1,5 @@
 {
-  "rules_version": 1,
+  "rules_version": 2,
   "max_input_length": 2000,
   "max_tokens": 256,
   "costs": {
@@ -17,6 +17,12 @@
     "you've": ["you", "have"],
     "we've": ["we", "have"],
     "they've": ["they", "have"],
+    "could've": ["could", "have"],
+    "would've": ["would", "have"],
+    "should've": ["should", "have"],
+    "might've": ["might", "have"],
+    "must've": ["must", "have"],
+    "shan't": ["shall", "not"],
     "don't": ["do", "not"],
     "doesn't": ["does", "not"],
     "didn't": ["did", "not"],

@@ -33,7 +33,7 @@ export function TranscriptEditor({segment,disabled,onSave}: {segment:SegmentDTO;
       <p className="text-xs text-text-secondary mb-3 leading-relaxed">Edit the reference for future practice. Earlier attempts keep their original wording. This sentence will be ready for a fresh dictation.</p>
       <label className="block text-xs font-semibold text-text-primary space-y-1.5">
         <span>Sentence</span>
-        <textarea className="w-full p-2.5 border border-border rounded-control bg-background text-sm text-text-primary focus:border-accent" rows={3} maxLength={2000} value={value} onChange={event=>setValue(event.target.value)}/>
+        <textarea aria-label="Sentence" className="w-full p-2.5 border border-border rounded-control bg-background text-sm text-text-primary focus:border-accent" rows={3} maxLength={2000} value={value} onChange={event=>setValue(event.target.value)}/>
       </label>
       {error && <p role="alert" className="mt-2 text-xs text-danger">{error}</p>}
       <div className="flex justify-end gap-2 mt-4">

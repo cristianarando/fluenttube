@@ -47,7 +47,7 @@ export class ApiError extends Error {
 
 export async function request<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const url = `${API_BASE_URL}${endpoint.startsWith('/') ? endpoint : `/${endpoint}`}`;
-  
+
   const headers = new Headers(options.headers || {});
   if (!headers.has('Content-Type') && !(options.body instanceof FormData)) {
     headers.set('Content-Type', 'application/json');
@@ -91,9 +91,15 @@ export async function request<T>(endpoint: string, options: RequestInit = {}): P
   return response.json() as Promise<T>;
 }
 
+// Retrying a selected File after a lost HTTP response reuses the same import.
+const uploadIds = new WeakMap<File, string>();
+
 export const apiClient = {
   uploadVideo: (file: File): Promise<IngestResponseDTO> => {
     const body = new FormData();
+    const id = uploadIds.get(file) ?? crypto.randomUUID();
+    uploadIds.set(file, id);
+    body.append('client_request_id', id);
     body.append('video_file', file);
     return request<IngestResponseDTO>('/videos/upload', { method: 'POST', body });
   },
@@ -116,6 +122,16 @@ export const apiClient = {
     }),
   getThumbnailUrl: (id: number) => API_BASE_URL + '/videos/' + id + '/thumbnail',
   getMistakes: (id: number) => request<{segment_ids: number[]}>('/videos/' + id + '/mistakes'),
+  getReviews: () => request<import('./types').ReviewQueueDTO>('/reviews'),
+  savePhrase: (segment_id: number, phrase?: string) => request<{ok: true}>('/reviews/save', {
+    method: 'POST', body: JSON.stringify({segment_id, phrase}),
+  }),
+  dismissMistake: (attempt_id: number) => request<{ok: true}>('/reviews/dismiss', {
+    method: 'POST', body: JSON.stringify({attempt_id}),
+  }),
+  pairContext: (segment_id: number, context_segment_id: number) => request<{ok: true}>('/reviews/pair', {
+    method: 'POST', body: JSON.stringify({segment_id, context_segment_id}),
+  }),
   correctTranscript: (id: number, previous_text: string, text: string) => request<VideoDetailDTO>('/segments/' + id + '/transcript', {
     method: 'PATCH', body: JSON.stringify({previous_text, text}),
   }),

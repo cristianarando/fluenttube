@@ -103,6 +103,36 @@ describe('SegmentList Component', () => {
 
     expect(handleSelect).toHaveBeenCalledWith(92);
   });
+
+  it('offers one tab stop and keyboard navigation across 500 sentences without moving the selection', () => {
+    const segments = Array.from({length: 500}, (_, position) => ({
+      ...sampleSegments[0], id: position + 1000, position,
+    }));
+    const select = vi.fn();
+    const {rerender} = renderWithQueryClient(
+      <SegmentList segments={segments} activeSegmentId={1001} onSelectSegment={select}/>
+    );
+    const list = screen.getByRole('list', {name: 'Sentence segment list'});
+    const rows = list.querySelectorAll('button');
+    expect(rows).toHaveLength(500);
+    expect(list.querySelectorAll('[tabindex="0"]')).toHaveLength(1);
+    expect(rows[1]).toHaveAttribute('tabindex', '0');
+    rows[1].focus();
+    fireEvent.keyDown(rows[1], {key: 'End'});
+    expect(rows[499]).toHaveFocus();
+    fireEvent.keyDown(rows[499], {key: 'ArrowUp'});
+    expect(rows[498]).toHaveFocus();
+    fireEvent.keyDown(rows[498], {key: 'Home'});
+    expect(rows[0]).toHaveFocus();
+    fireEvent.keyDown(rows[0], {key: 'ArrowDown', altKey: true});
+    expect(rows[0]).toHaveFocus();
+    expect(select).not.toHaveBeenCalled();
+    fireEvent.click(rows[0]);
+    expect(select).toHaveBeenCalledWith(1000);
+    rerender(<SegmentList segments={segments} activeSegmentId={1000} onSelectSegment={select}/>);
+    expect(rows[0]).toHaveAttribute('tabindex', '0');
+    expect(rows[1]).toHaveAttribute('tabindex', '-1');
+  });
 });
 
 describe('StudyPage Workspace Integration', () => {
@@ -339,6 +369,31 @@ describe('StudyPage Workspace Integration', () => {
     renderWithQueryClient(<StudyPage videoId={5} onBackToLibrary={vi.fn()} />);
     expect(await screen.findByRole('heading', { name: 'First, just listen.' })).toBeVisible();
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+  });
+
+  it('preserves the active sentence and draft after correction without automatically grading the new reference', async () => {
+    const text = 'We could have caught the bug earlier.';
+    vi.spyOn(apiClient, 'getVideo').mockResolvedValue(mockVideoDetail);
+    const save = vi.spyOn(apiClient, 'correctTranscript').mockResolvedValue({
+      ...mockVideoDetail, segments: [mockSegments[0], {...mockSegments[1], text}],
+    });
+    const check = vi.spyOn(apiClient, 'checkDictation');
+    renderWithQueryClient(<StudyPage videoId={5} onBackToLibrary={vi.fn()}/>);
+    const input = await screen.findByLabelText('Type what you hear');
+    // jsdom lacks native modal methods. Scope this shim to the test instance.
+    const dialog = document.querySelector('dialog')!;
+    dialog.showModal = () => { dialog.open = true; };
+    dialog.close = () => { dialog.open = false; };
+    fireEvent.change(input, {target: {value: text}});
+    fireEvent.click(screen.getByRole('button', {name: 'Correct transcript'}));
+    expect(dialog.open).toBe(true);
+    fireEvent.change(screen.getByLabelText('Sentence'), {target: {value: text}});
+    fireEvent.click(screen.getByRole('button', {name: 'Save correction'}));
+    await waitFor(() => expect(useStudyStore.getState().video?.segments[1].text).toEqual(text));
+    expect(save).toHaveBeenCalledWith(502, mockSegments[1].text, text);
+    expect(useStudyStore.getState().activeSegmentId).toBe(502);
+    expect(screen.getByLabelText('Type what you hear')).toHaveValue(text);
+    expect(check).not.toHaveBeenCalled();
   });
 
   it('does not display a previously opened video when the next video fails', async () => {

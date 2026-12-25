@@ -11,24 +11,41 @@ Implements Section 10.4 of the specification:
 
 from __future__ import annotations
 
-import logging
 import math
 import re
+from decimal import Decimal, ROUND_HALF_UP
 from typing import Any, Dict, List, Optional, Tuple
 
 from backend.app.services.aligner import (
     AlignmentResult,
     NormalizedText,
     align,
+    match_percentage,
+    normalize_apostrophes,
     normalize_text,
-    round_half_up,
 )
-
-logger = logging.getLogger(__name__)
 
 # Minimum confidence threshold for "matched" status (Section 10.4)
 CONFIDENCE_THRESHOLD = 0.75
-SCORING_VERSION = "1.0"
+SCORING_VERSION = "1.1"
+_NOISE = re.compile(r"(?:\s*[\[(](?:noise|background noise|music|applause|inaudible|silence)[\])]\s*)+", re.I)
+
+
+def _finite(value: Any) -> bool:
+    return type(value) in (int, float) and math.isfinite(value)
+
+
+def _word_span(words: list[dict], duration: float | None) -> float | None:
+    """Discard a bad timeline as a whole. Dropping words can invent a shorter span."""
+    last = 0.0
+    for word in words:
+        start, end = word.get("start"), word.get("end")
+        if not (_finite(start) and _finite(end) and last <= start < end):
+            return None
+        if duration is not None and (not _finite(duration) or end > duration):
+            return None
+        last = end
+    return float(Decimal(str(last)) - Decimal(str(words[0]["start"]))) if words else None
 
 
 def calculate_word_match_score(n: int, substitutions: int, omissions: int, insertions: int) -> int:
@@ -36,12 +53,7 @@ def calculate_word_match_score(n: int, substitutions: int, omissions: int, inser
     word_match_score = round_half_up(100 * max(0, 1 - (S + D + I) / N))
     Insertions penalize the score. All scores clamped to [0, 100].
     """
-    if n <= 0:
-        return 0
-    penalty = (substitutions + omissions + insertions) / float(n)
-    raw = 100.0 * max(0.0, 1.0 - penalty)
-    score = round_half_up(raw)
-    return max(0, min(100, score))
+    return match_percentage(n, substitutions + omissions + insertions)
 
 
 def calculate_timing_similarity_score(
@@ -53,16 +65,17 @@ def calculate_timing_similarity_score(
     )
     If durations are invalid or <= 0, returns None.
     """
-    if spoken_duration is None or reference_duration is None:
+    if not _finite(spoken_duration) or not _finite(reference_duration):
         return None
     if spoken_duration <= 0 or reference_duration <= 0:
         return None
 
-    denom = max(reference_duration, 1.5)
-    diff = abs(spoken_duration - reference_duration)
-    raw = 100.0 * max(0.0, 1.0 - (diff / denom))
-    score = round_half_up(raw)
-    return max(0, min(100, score))
+    # The recogniser supplies decimal timestamps. Preserve exact half-point ties.
+    reference = Decimal(str(reference_duration))
+    denom = max(reference, Decimal("1.5"))
+    diff = abs(Decimal(str(spoken_duration)) - reference)
+    raw = 100 * max(0, denom - diff) / denom
+    return int(raw.to_integral_value(rounding=ROUND_HALF_UP))
 
 
 def calculate_overall_score(
@@ -75,15 +88,14 @@ def calculate_overall_score(
         overall_score = word_match_score
     """
     if timing_similarity_score is not None:
-        raw = 0.70 * float(word_match_score) + 0.30 * float(timing_similarity_score)
-        score = round_half_up(raw)
+        score = (7 * word_match_score + 3 * timing_similarity_score + 5) // 10
         return max(0, min(100, score))
     return max(0, min(100, word_match_score))
 
 
 def _clean_word_token(text: str) -> str:
     """Strip leading/trailing punctuation and whitespace, lowercase."""
-    return re.sub(r"^[^\w']+|[^\w']+$", "", text).lower()
+    return re.sub(r"^[^\w']+|[^\w']+$", "", normalize_apostrophes(text or "")).lower()
 
 
 def _map_recognized_words_to_canonical_tokens(
@@ -110,20 +122,17 @@ def _map_recognized_words_to_canonical_tokens(
             search_limit = min(rw_count, rw_idx + 4)
             for cand_idx in range(rw_idx, search_limit):
                 cand_clean = _clean_word_token(recognized_words[cand_idx].get("word", ""))
-                if cand_clean == clean_dt or cand_clean in clean_dt or clean_dt in cand_clean:
+                if cand_clean and cand_clean == clean_dt:
                     matched_rw = recognized_words[cand_idx]
                     rw_idx = cand_idx + 1
                     break
 
-            # Fallback: if not found, use rw_idx if within bounds
-            if matched_rw is None and rw_idx < rw_count:
-                matched_rw = recognized_words[rw_idx]
-                rw_idx += 1
-
+            # A neighbouring word's confidence is not evidence for this word.
             if matched_rw:
+                confidence = matched_rw.get("probability")
                 dt_meta.append(
                     {
-                        "probability": matched_rw.get("probability"),
+                        "probability": confidence if _finite(confidence) and 0 <= confidence <= 1 else None,
                         "start": matched_rw.get("start"),
                         "end": matched_rw.get("end"),
                         "word": matched_rw.get("word", "").strip(),
@@ -247,6 +256,7 @@ def assess_shadowing(
     recognized_text: str,
     recognized_words: List[Dict[str, Any]],
     timing_quality: str = "caption",
+    recording_duration: float | None = None,
 ) -> Dict[str, Any]:
     """
     Authoritative speech assessment implementation per Section 10.4.
@@ -254,11 +264,18 @@ def assess_shadowing(
     clean_recognized = recognized_text.strip() if recognized_text else ""
     warnings: List[str] = []
 
-    # 1. Target normalization
-    target_norm = normalize_text(reference_text, is_input=False)
+    target_norm = normalize_text(reference_text)
+    input_norm = normalize_text(clean_recognized, is_input=True)
     n = len(target_norm.canonical_tokens)
-    if n == 0:
-        logger.warning(f"Target reference '{reference_text}' produced 0 canonical tokens.")
+    reason = None
+    if not n:
+        reason = "EMPTY_TARGET"
+    elif _NOISE.fullmatch(clean_recognized):
+        reason = "NOISE_ONLY"
+    elif not input_norm.canonical_tokens or not recognized_words:
+        reason = "NO_SPEECH"
+    if reason:
+        # Without usable transcription, even an omission badge would overstate the evidence.
         return {
             "status": "unscorable",
             "word_match_score": None,
@@ -269,77 +286,7 @@ def assess_shadowing(
             "timing_basis": None,
             "alignment": [],
             "insertions": [],
-            "warning_codes": ["EMPTY_TARGET"],
-            "scoring_version": SCORING_VERSION,
-        }
-
-    # 2. Silence / Unscorable Check (Section 10.4)
-    # If no speech recognized: status = unscorable, all three scores = null, warnings adds NO_SPEECH
-    if not clean_recognized or len(recognized_words) == 0:
-        empty_alignment = [
-            {
-                "display_index": dt.index,
-                "text": dt.text,
-                "status": "omitted",
-                "asr_confidence": None,
-                "canonical_tokens": [
-                    target_norm.canonical_tokens[ci].value
-                    for ci in dt.canonical_indices
-                    if ci < len(target_norm.canonical_tokens)
-                ],
-            }
-            for dt in target_norm.display_tokens
-        ]
-        return {
-            "status": "unscorable",
-            "word_match_score": None,
-            "timing_similarity_score": None,
-            "overall_score": None,
-            "spoken_duration": None,
-            "reference_duration": (
-                reference_speech_seconds
-                if reference_speech_seconds and reference_speech_seconds > 0
-                else (segment_window_seconds if segment_window_seconds > 0 else None)
-            ),
-            "timing_basis": (
-                "active_reference_words"
-                if reference_speech_seconds and reference_speech_seconds > 0
-                else "segment_window"
-            ),
-            "alignment": empty_alignment,
-            "insertions": [],
-            "warning_codes": ["NO_SPEECH"],
-            "scoring_version": SCORING_VERSION,
-        }
-
-    # 3. Input normalization and alignment
-    input_norm = normalize_text(clean_recognized, is_input=True)
-    if len(input_norm.canonical_tokens) == 0:
-        empty_alignment = [
-            {
-                "display_index": dt.index,
-                "text": dt.text,
-                "status": "omitted",
-                "asr_confidence": None,
-                "canonical_tokens": [
-                    target_norm.canonical_tokens[ci].value
-                    for ci in dt.canonical_indices
-                    if ci < len(target_norm.canonical_tokens)
-                ],
-            }
-            for dt in target_norm.display_tokens
-        ]
-        return {
-            "status": "unscorable",
-            "word_match_score": None,
-            "timing_similarity_score": None,
-            "overall_score": None,
-            "spoken_duration": None,
-            "reference_duration": None,
-            "timing_basis": None,
-            "alignment": empty_alignment,
-            "insertions": [],
-            "warning_codes": ["NO_SPEECH"],
+            "warning_codes": [reason],
             "scoring_version": SCORING_VERSION,
         }
 
@@ -359,30 +306,24 @@ def assess_shadowing(
         recognized_words=recognized_words,
     )
 
-    # 6. Spoken duration calculation
-    # spoken_duration = last_word_end - first_word_start over valid ASR words. Ignore leading/trailing silence.
-    valid_words = [
-        w
-        for w in recognized_words
-        if w.get("start") is not None
-        and w.get("end") is not None
-        and float(w["end"]) >= float(w["start"])
-    ]
-    if valid_words:
-        first_start = float(valid_words[0]["start"])
-        last_end = float(valid_words[-1]["end"])
-        spoken_duration = max(0.0, last_end - first_start)
-    else:
-        spoken_duration = None
+    if (any(token["status"] == "uncertain" for token in alignment_evaluations)
+            or any(not _finite(w.get("probability")) or not CONFIDENCE_THRESHOLD <= w["probability"] <= 1
+                   for w in recognized_words)):
+        warnings.append("RECOGNITION_UNCERTAIN")
 
-    # 7. Reference duration calculation
-    if reference_speech_seconds is not None and reference_speech_seconds > 0:
+    # Timestamps may describe just part of a recognition result. Check that
+    # they cover the same words in order, allowing equivalent contractions.
+    labels = normalize_text(" ".join(word.get("word") or "" for word in recognized_words))
+    complete = [t.value for t in labels.canonical_tokens] == [t.value for t in input_norm.canonical_tokens]
+    spoken_duration = _word_span(recognized_words, recording_duration) if complete else None
+    if not complete and "RECOGNITION_UNCERTAIN" not in warnings:
+        warnings.append("RECOGNITION_UNCERTAIN")
+    if (_finite(segment_window_seconds) and _finite(reference_speech_seconds)
+            and 0 < reference_speech_seconds <= segment_window_seconds):
         reference_duration = reference_speech_seconds
         timing_basis = "active_reference_words"
-    elif timing_quality == "word" and segment_window_seconds > 0:
-        reference_duration = segment_window_seconds
-        timing_basis = "active_reference_words"
-    elif segment_window_seconds > 0:
+    elif _finite(segment_window_seconds) and segment_window_seconds > 0:
+        # A word-level label alone does not supply active boundary times.
         reference_duration = segment_window_seconds
         timing_basis = "segment_window"
         warnings.append("COARSE_REFERENCE_TIMING")

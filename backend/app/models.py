@@ -267,3 +267,28 @@ class TranscriptRevision(SQLModel, table=True):
     segment_id: int = Field(foreign_key="segment.id", ondelete="CASCADE", index=True)
     previous_text: str
     created_at: datetime = Field(default_factory=utc_now, nullable=False)
+
+
+class ReviewItem(SQLModel, table=True):
+    """One active prompt per sentence. Media remain owned by the source video."""
+    __tablename__ = "review_item"
+    segment_id: int = Field(primary_key=True, foreign_key="segment.id", ondelete="CASCADE")
+    revision_id: int  # Zero denotes the imported text. Later IDs identify the edit that introduced it.
+    phrase: str
+    error_type: str
+    attempt_id: Optional[int] = Field(default=None, foreign_key="dictationattempt.id", ondelete="SET NULL")
+    context_segment_id: Optional[int] = Field(default=None, foreign_key="segment.id", ondelete="SET NULL", index=True)
+    independent_streak: int = 0
+    due_at: datetime = Field(index=True)
+
+
+class ReviewEvidence(SQLModel, table=True):
+    """A check belongs to exactly one category. Earlier references remain in history."""
+    __tablename__ = "review_evidence"
+    attempt_id: int = Field(primary_key=True, foreign_key="dictationattempt.id", ondelete="CASCADE")
+    revision_id: int
+    source_segment_id: Optional[int] = Field(default=None, foreign_key="segment.id", ondelete="SET NULL", index=True)
+    source_revision_id: Optional[int] = None
+    category: str
+    dismissed: bool = False
+    superseded: bool = False

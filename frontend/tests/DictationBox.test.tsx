@@ -311,8 +311,9 @@ describe('DictationBox Component', () => {
 
     renderWithQueryClient(<DictationBox segment={sampleSegment} />);
 
-    // Set initial result in store to show "Try again"
+    // The result belongs to the submitted draft. New edits would be an unsent draft.
     act(() => {
+      useStudyStore.getState().setDraft(101, 'Some wrong input');
       useStudyStore.getState().setResult(101, {
         attempt_id: 4,
         is_exact: false,
@@ -324,7 +325,6 @@ describe('DictationBox Component', () => {
         alignment: [],
         rules_version: '1.0.0',
       });
-      useStudyStore.getState().setDraft(101, 'Some wrong input');
     });
 
     const tryAgainBtn = await screen.findByRole('button', { name: /try again/i });
@@ -339,6 +339,26 @@ describe('DictationBox Component', () => {
     // Draft is cleared
     const textarea = screen.getByLabelText(/type what you hear/i);
     expect(textarea).toHaveValue('');
+  });
+
+  it('preserves unsent edits during a retry and dismisses just the selected mismatch', async () => {
+    const dismiss = vi.spyOn(apiClient, 'dismissMistake').mockResolvedValue({ ok: true });
+    vi.spyOn(apiClient, 'checkDictation').mockResolvedValue({
+      attempt_id: 46, is_exact: false, score: 50, distance: 2, completed: false,
+      shadowing_unlocked: false, assisted: false, alignment: [], rules_version: '1',
+    });
+    renderWithQueryClient(<DictationBox segment={sampleSegment}/>);
+    const field = screen.getByRole('textbox');
+    fireEvent.change(field, {target: {value: 'My own wording'}});
+    fireEvent.keyDown(field, {key: 'Enter'});
+    fireEvent.click(await screen.findByRole('button', {name: 'Not a mistake'}));
+    expect(await screen.findByText(/excluded from review/i)).toBeInTheDocument();
+    expect(dismiss).toHaveBeenCalledWith(46);
+    fireEvent.change(field, {target: {value: 'My unfinished draft'}});
+    fireEvent.click(screen.getByRole('button', {name: 'Try again'}));
+    await waitFor(() => expect(useStudyStore.getState().retryingSegmentId).toBe(101));
+    expect(field).toHaveValue('My unfinished draft');
+    expect(field).toHaveFocus();
   });
 
   it('opens and closes keyboard shortcuts modal via button and Esc key', async () => {

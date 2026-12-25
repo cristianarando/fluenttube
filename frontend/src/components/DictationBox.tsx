@@ -17,6 +17,9 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { Switch } from './ui/Switch';
+import { DismissMistake, SavePhrase } from './ReviewActions';
+import { SentenceIpa } from './SentenceIpa';
+import { useQueryClient } from '@tanstack/react-query';
 import { SegmentDTO } from '../api/types';
 import { apiClient } from '../api/client';
 import { useStudyStore } from '../stores/useStudyStore';
@@ -44,6 +47,7 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
   onToggleShadowing,
   isShadowingRecording = false,
 }) => {
+  const queryClient = useQueryClient();
   const autoAdvance = useSettingsStore(s => s.autoAdvance);
   const setAutoAdvance = useSettingsStore(s => s.setAutoAdvance);
   const {
@@ -65,10 +69,12 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
   const [checkError, setCheckError] = useState<string | null>(null);
   const [showHelpModal, setShowHelpModal] = useState(false);
   const [selectedText, setSelectedText] = useState<string>('');
+  const [showIpa, setShowIpa] = useState(false);
 
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const lastTabTimeRef = useRef<number>(0);
-  const autoSubmittedRef = useRef<boolean>(false);
+  // Only submit an exact answer following a learner edit, never when restoring a draft.
+  const autoSubmittedRef = useRef<boolean>(true);
   const currentSubmissionIdRef = useRef<string | null>(null);
   const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -96,8 +102,9 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
 
   // Reset auto-submit tracker and submission ID on segment change
   useEffect(() => {
-    autoSubmittedRef.current = false;
+    autoSubmittedRef.current = true;
     currentSubmissionIdRef.current = null;
+    setShowIpa(false);
   }, [segment.id]);
 
   const targetNorm = useMemo(() => practiceTokens(segment.text), [segment.text]);
@@ -145,8 +152,8 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
         client_request_id: currentSubmissionIdRef.current,
       });
 
-      // Clear stable request ID on successful response so next draft gets fresh ID
-      currentSubmissionIdRef.current = null;
+      void queryClient.invalidateQueries({queryKey: ['reviews']});
+      // Repeated checks of the same answer use the same ID until the learner edits the draft.
       if (!mounted.current || activeSegmentIdRef.current !== segment.id || (useStudyStore.getState().drafts[segment.id] ?? '') !== draft) return;
       setResult(segment.id, checkRes);
 
@@ -209,7 +216,7 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
         shadowing_unlocked: revRes.shadowing_unlocked,
       });
     } catch (err: unknown) {
-      console.error('Failed to reveal answer:', err);
+      setCheckError(err instanceof Error ? err.message : 'Could not reveal the answer. Try again.');
     } finally {
       setIsRevealing(false);
     }
@@ -227,19 +234,22 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
     try {
       const newSess = await apiClient.createSession(segment.id);
       if (!mounted.current || activeSegmentIdRef.current !== segment.id) return;
-      setDraft(segment.id, '');
-      autoSubmittedRef.current = false;
+      const state = useStudyStore.getState();
+      const changed = state.drafts[segment.id] !== draft || state.staleDiffs[segment.id];
+      if (!changed) setDraft(segment.id, '');
+      autoSubmittedRef.current = true;
       currentSubmissionIdRef.current = null;
       setRetryingSegmentId(segment.id);
       setSession(segment.id, newSess);
       setResult(segment.id, null);
+      if (changed) state.setStaleDiff(segment.id, true);
       textareaRef.current?.focus();
     } catch (err: unknown) {
       setCheckError(err instanceof Error ? err.message : 'Could not start another attempt.');
     } finally {
       setIsLoadingSession(false);
     }
-  }, [segment.id, setDraft, setSession, setResult, setRetryingSegmentId]);
+  }, [segment.id, draft, setDraft, setSession, setResult, setRetryingSegmentId]);
 
   // Keyboard shortcuts integration
   useKeyboardShortcuts({
@@ -326,6 +336,11 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
 
       <DictationWords tokens={targetNorm.display_tokens} matchedDisplayTokens={wordFeedback.matched} wrong={wordFeedback.wrong}
         isAnswerVisible={isAnswerVisible} isCompleted={isCompleted} session={session} onSelectWord={onSelectWord}/>
+      {isAnswerVisible && <>
+        <button type="button" className="quiet-button text-xs" aria-expanded={showIpa}
+          onClick={() => setShowIpa(value => !value)}>{showIpa ? 'Hide British IPA' : 'Show British IPA'}</button>
+        {showIpa && <SentenceIpa segmentId={segment.id} text={segment.text}/>}
+      </>}
 
       {!isAnswerVisible && draft.trim() && <p role="status" className="text-sm text-text-secondary">
         {wordFeedback.wrong !== undefined ? `Check word ${wordFeedback.wrong + 1}. Keep the sentence order.` : wordFeedback.extra ? 'There are extra words at the end.' : `${matchedDisplayTokens.size} / ${targetNorm.display_tokens.length} words correct in order`}
@@ -340,12 +355,15 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
             <span className="font-mono text-slate-300">Score: {result.score}%</span>
           </div>
 
-          {!result.is_exact && (
+          <p className="text-text-secondary">Each missing, extra or changed word reduces the score by one part of the normalised transcript length, down to zero.{result.assisted && ' You used a hint or revealed the answer.'}</p>
+          {!result.is_exact && <>
             <div className="flex items-center space-x-4 text-[11px] text-text-secondary">
               <span>Words to revisit: {result.alignment.filter(a => a.op === 'substitution').length}</span>
               <span>Missing words: {result.alignment.filter(a => a.op === 'omission').length}</span>
             </div>
-          )}
+            <p>Another wording may be valid. Listen again and use Correct transcript if the reference is wrong.</p>
+            <DismissMistake key={result.attempt_id} attemptId={result.attempt_id}/>
+          </>}
         </div>
       )}
 
@@ -398,10 +416,11 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
         />
         <p id="dictation-input-help" className="text-xs text-text-secondary">Enter to check · Shift+Enter for a new line · Alt+R to listen again</p>
         {selectedText && (
-          <div className="flex items-center justify-between px-3 py-1.5 rounded-md bg-accent/10 border border-accent/30 text-xs text-text-primary animate-in fade-in duration-100">
+          <div className="flex flex-wrap items-center justify-between px-3 py-1.5 rounded-md bg-accent/10 border border-accent/30 text-xs text-text-primary animate-in fade-in duration-100">
             <span className="truncate">
               Selected: <strong className="text-white">"{selectedText}"</strong>
             </span>
+            {segment.text.includes(selectedText) && <SavePhrase key={selectedText} segmentId={segment.id} phrase={selectedText}/>}
             <button
               type="button"
               onClick={() => onSelectWord?.(selectedText)}
@@ -548,7 +567,7 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
       </div>
 
       {checkError && (
-        <div className="p-3 bg-danger/10 border border-danger/30 rounded-control text-xs text-danger flex items-center space-x-2">
+        <div role="alert" className="p-3 bg-danger/10 border border-danger/30 rounded-control text-xs text-danger flex items-center space-x-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{checkError}</span>
         </div>

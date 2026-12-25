@@ -72,6 +72,7 @@ export function ProsodyPanel({result}: {result:ProsodyResult}) {
       {anyPitch && <ChoiceGroup<Measure> label="Acoustic measure" value={measure} onChange={setView} options={[{value:'pitch',label:'Pitch'},{value:'sound',label:'Timing'}]}/>}</div>
     <p>{measure === 'pitch' ? (both ? '' : reason+' ') + 'Follow the rises and falls. Zero marks the median pitch of each clip. Gaps mark unvoiced intervals.' :
       (both ? '' : reason+' ') + (reference.energy_rms && recording.energy_rms ? 'Bars show loud and quiet moments within each clip. Shading marks its detected sound span.' : 'Compare the clip lengths and pauses.')}</p>
+    <p>Use these traces to compare rhythm. They cannot grade your accent or identify individual sound errors.</p>
     <div className="signal-pair">{(measure==='sound' || hasPitch(reference)) && <Trace features={reference} label="Reference" measure={measure} scale={scale}/>}
       {(measure==='sound' || hasPitch(recording)) && <Trace features={recording} label="Your recording" measure={measure} scale={scale}/>}</div>
     {result.warning_codes.includes('LOW_TEXT_COVERAGE') && <p role="status">Practise the same sentence to compare its rhythm.</p>}

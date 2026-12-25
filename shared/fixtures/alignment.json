@@ -3,6 +3,30 @@
   "version": 1,
   "cases": [
     {
+      "id": "contracted_modal_with_curly_apostrophe",
+      "target": "We could have caught the bug earlier.",
+      "input": "We could’ve caught the bug earlier.",
+      "expected_distance": 0,
+      "expected_score": 100,
+      "expected_exact": true,
+      "expected_substitutions": 0,
+      "expected_omissions": 0,
+      "expected_insertions": 0,
+      "expected_operations": ["match", "match", "match", "match", "match", "match", "match"]
+    },
+    {
+      "id": "british_shant",
+      "target": "I shall not forget.",
+      "input": "I shan’t forget.",
+      "expected_distance": 0,
+      "expected_score": 100,
+      "expected_exact": true,
+      "expected_substitutions": 0,
+      "expected_omissions": 0,
+      "expected_insertions": 0,
+      "expected_operations": ["match", "match", "match", "match"]
+    },
+    {
       "id": "contractions_im",
       "target": "I'm ready.",
       "input": "i am ready",
@@ -133,6 +157,15 @@
       "expected_omissions": 1,
       "expected_insertions": 0,
       "expected_operations": ["omission"]
+    },
+    {
+      "id": "round_exact_half_up_after_seventeen_omissions",
+      "target": "We could have caught the bug earlier if we had tested the new design with realistic workloads and checked every request for errors. The next step was to repeat the test and compare the results with our previous measurements carefully.",
+      "input": "We could have caught the bug earlier if we had tested the new design with realistic workloads and checked every request for errors.",
+      "expected_distance": 17,
+      "expected_score": 58,
+      "expected_exact": false,
+      "expected_omissions": 17
     },
     {
       "id": "hyphen_delimiter",
