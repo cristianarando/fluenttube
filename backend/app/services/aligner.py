@@ -121,6 +121,13 @@ def round_half_up(x: float) -> int:
     return math.floor(x + 0.5)
 
 
+def match_percentage(token_count: int, edits: int) -> int:
+    """Scale integer counts before dividing so a half-point tie stays exact."""
+    if token_count <= 0:
+        return 0
+    return round_half_up(100 * max(0, token_count - edits) / token_count)
+
+
 def normalize_apostrophes(text: str) -> str:
     """Normalize typographic single quotes and accents to standard ASCII apostrophe."""
     return (
@@ -213,8 +220,11 @@ def align(target_text: str, input_text: str) -> AlignmentResult:
     Computes token-level Levenshtein alignment between target and user input.
     Tie-breaking priority: diagonal (match/substitution) > target omission > input insertion.
     """
-    target_norm = normalize_text(target_text, is_input=False)
-    input_norm = normalize_text(input_text, is_input=True)
+    return align_tokens(normalize_text(target_text), normalize_text(input_text, is_input=True))
+
+
+def align_tokens(target_norm: NormalizedText, input_norm: NormalizedText) -> AlignmentResult:
+    """Use stored canonical tokens when replaying an attempt from an older ruleset."""
 
     target_tokens = target_norm.canonical_tokens
     input_tokens = input_norm.canonical_tokens
@@ -375,7 +385,7 @@ def align(target_text: str, input_text: str) -> AlignmentResult:
     insertions = sum(1 for at in aligned_tokens if at.operation == "insertion")
     distance = substitutions + omissions + insertions
 
-    score = round_half_up(100.0 * max(0.0, 1.0 - distance / n))
+    score = match_percentage(n, distance)
     is_exact = distance == 0
 
     return AlignmentResult(

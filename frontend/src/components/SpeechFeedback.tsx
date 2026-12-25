@@ -24,11 +24,19 @@ export function SpeechFeedback({ result }: { result: ShadowingResultDTO | null }
                 <span>Speech Unscorable</span>
               </div>
               <p className="text-xs text-text-secondary leading-relaxed">
-                No clear speech was recognized in your recording. Please speak clearly into your microphone and try again.
+                {result.warning_codes.includes('EMPTY_TARGET')
+                  ? 'The transcript has no usable words. Correct the sentence before trying again.'
+                  : result.warning_codes.includes('NOISE_ONLY')
+                  ? 'Only noise was detected. Try again in a quieter place or check your microphone.'
+                  : 'No clear speech was recognised. Check your recording level and try again.'}
               </p>
             </div>
           ) : (
             <>
+              <p className="text-xs leading-relaxed text-text-secondary">
+                This compares recognised words with the transcript. Recognition can be wrong.
+                Your accent, individual sounds and English level are ungraded.
+              </p>
               {/* Score Metrics Grid (Section 8.2 & 10.4) */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {/* Practice Score */}
@@ -40,7 +48,7 @@ export function SpeechFeedback({ result }: { result: ShadowingResultDTO | null }
                     {result.overall_score != null ? `${result.overall_score}%` : '—'}
                   </div>
                   <p className="text-[10px] text-text-secondary leading-tight">
-                    Weighted: 70% word match + 30% duration
+                    {result.timing_similarity_score == null ? 'Word match only' : '70% word match + 30% duration'}
                   </p>
                 </div>
 
@@ -53,7 +61,7 @@ export function SpeechFeedback({ result }: { result: ShadowingResultDTO | null }
                     {result.word_match_score != null ? `${result.word_match_score}%` : '—'}
                   </div>
                   <p className="text-[10px] text-text-secondary leading-tight">
-                    Aligned words against target sentence
+                    Missing, extra and changed words reduce the match
                   </p>
                 </div>
 
@@ -77,6 +85,12 @@ export function SpeechFeedback({ result }: { result: ShadowingResultDTO | null }
               {result.warning_codes && result.warning_codes.length > 0 && (
                 <div className="space-y-1">
                   {result.warning_codes.map((code) => {
+                    if (code === 'AUTOMATIC_REFERENCE') {
+                      return <p key={code} className="text-xs text-amber-300">The transcript was generated automatically. Listen again and use Correct transcript if it is inaccurate.</p>;
+                    }
+                    if (code === 'RECOGNITION_UNCERTAIN') {
+                      return <p key={code} className="text-xs text-amber-300">Some words could not be recognised reliably. Compare both recordings before trying again.</p>;
+                    }
                     if (code === 'TIMING_UNAVAILABLE') {
                       return (
                         <p key={code} className="text-[11px] text-amber-400/90 flex items-center space-x-1.5">
@@ -111,7 +125,7 @@ export function SpeechFeedback({ result }: { result: ShadowingResultDTO | null }
                       let StatusIcon = Minus;
                       if (token.status === 'matched') {
                         badgeClass = 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
-                        label = 'Recognized';
+                        label = 'Recognised';
                         StatusIcon = Check;
                       } else if (token.status === 'uncertain') {
                         badgeClass = 'bg-amber-500/15 text-amber-400 border-amber-500/30';
@@ -146,7 +160,7 @@ export function SpeechFeedback({ result }: { result: ShadowingResultDTO | null }
                   <span className="font-semibold text-slate-400">Legend:</span>
                   <span className="flex items-center space-x-1">
                     <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block" />
-                    <span>Recognized</span>
+                    <span>Recognised</span>
                   </span>
                   <span className="flex items-center space-x-1">
                     <span className="w-2 h-2 rounded-full bg-amber-400 inline-block" />
@@ -186,7 +200,7 @@ export function SpeechFeedback({ result }: { result: ShadowingResultDTO | null }
               {result.recognized_text && (
                 <div className="p-2.5 rounded bg-surface border border-border/60 text-xs space-y-1">
                   <span className="text-[10px] font-mono text-text-secondary uppercase tracking-wider block font-semibold">
-                    Recognized Speech
+                    Recognised speech
                   </span>
                   <p className="text-xs text-text-primary italic">
                     "{result.recognized_text}"

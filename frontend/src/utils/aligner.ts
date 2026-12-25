@@ -337,7 +337,8 @@ export function align(targetText: string, inputText: string): AlignmentResult {
   }
 
   const distance = substitutions + omissions + insertions;
-  const score = roundHalfUp(100.0 * Math.max(0.0, 1.0 - distance / n));
+  // Scale integer counts first so 23/40 rounds from exactly 57.5 to 58.
+  const score = roundHalfUp(100 * Math.max(0, n - distance) / n);
   const is_exact = distance === 0;
 
   return {

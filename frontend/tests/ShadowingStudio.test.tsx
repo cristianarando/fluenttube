@@ -580,7 +580,7 @@ describe('ShadowingStudio Component & Recording Lifecycle', () => {
 
       // Verify word status legend
       expect(screen.getByText('Legend:')).toBeInTheDocument();
-      expect(screen.getAllByText('Recognized').length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText('Recognised').length).toBeGreaterThanOrEqual(1);
       expect(screen.getAllByText('Uncertain').length).toBeGreaterThanOrEqual(1);
       expect(screen.getAllByText('Missing').length).toBeGreaterThanOrEqual(1);
 
@@ -592,10 +592,23 @@ describe('ShadowingStudio Component & Recording Lifecycle', () => {
       expect(screen.getByText('+please')).toBeInTheDocument();
 
       // Verify surfaced recognized speech
-      expect(screen.getByText('Recognized Speech')).toBeInTheDocument();
+      expect(screen.getByText('Recognised speech')).toBeInTheDocument();
       expect(
         screen.getByText('"A great journey begins with single step please"')
       ).toBeInTheDocument();
+    });
+
+    it('explains uncertain recognition, automatic references and scores without timestamps', () => {
+      useStudyStore.getState().setShadowingResult(102, {
+        segment_id: 102, status: 'scored', recognized_text: 'a journey', word_match_score: 25,
+        timing_similarity_score: null, overall_score: 25, alignment: [], insertions: [],
+        warning_codes: ['AUTOMATIC_REFERENCE', 'RECOGNITION_UNCERTAIN', 'TIMING_UNAVAILABLE'],
+      });
+      renderWithQueryClient(<ShadowingStudio segment={unlockedCompletedSegment} />);
+      expect(screen.getByText('Word match only')).toBeInTheDocument();
+      expect(screen.getByText(/transcript was generated automatically/)).toBeInTheDocument();
+      expect(screen.getByText(/could not be recognised reliably/)).toBeInTheDocument();
+      expect(screen.queryByText(/30% duration/)).toBeNull();
     });
 
     it('renders unscorable feedback when status is unscorable without fake grades', async () => {
@@ -615,7 +628,7 @@ describe('ShadowingStudio Component & Recording Lifecycle', () => {
       expect(screen.getByText('Speech Unscorable')).toBeInTheDocument();
       expect(
         screen.getByText(
-          'No clear speech was recognized in your recording. Please speak clearly into your microphone and try again.'
+          'No clear speech was recognised. Check your recording level and try again.'
         )
       ).toBeInTheDocument();
       expect(screen.queryByText('Practice score')).not.toBeInTheDocument();

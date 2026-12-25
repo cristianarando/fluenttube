@@ -252,3 +252,40 @@ def test_assess_shadowing_coarse_reference_timing_warning():
     assert result["timing_basis"] == "segment_window"
     assert "COARSE_REFERENCE_TIMING" in result["warning_codes"]
     assert result["timing_similarity_score"] is not None
+
+
+@pytest.mark.parametrize("transcript", ["[noise]", "(background noise)", "[Music] [applause]"])
+def test_non_speech_annotations_cannot_turn_into_word_errors(transcript):
+    result = assess_shadowing("Try again.", 1, 2, transcript, [
+        {"word": transcript, "probability": .95, "start": 0, "end": 1},
+    ])
+    assert result["status"] == "unscorable" and "NOISE_ONLY" in result["warning_codes"]
+    assert result["alignment"] == []
+    assert all(result[key] is None for key in ("word_match_score", "timing_similarity_score", "overall_score"))
+
+
+@pytest.mark.parametrize("start,end", [
+    (None, 1), ("bad", 1), (float("nan"), 1), (.6, float("inf")),
+    (-.5, 1), (.1, 1), (1.2, 1), (1, 1), (.5, 5),
+])
+def test_invalid_word_boundaries_disable_timing_without_changing_match(start, end):
+    result = assess_shadowing("Try again", 1, 2, "Try again", [
+        {"word": "Try", "probability": .95, "start": 0, "end": .5},
+        {"word": "again", "probability": .95, "start": start, "end": end},
+    ], recording_duration=2)
+    assert result["word_match_score"] == result["overall_score"] == 100
+    assert result["timing_similarity_score"] is result["spoken_duration"] is None
+    assert "TIMING_UNAVAILABLE" in result["warning_codes"]
+
+
+def test_missing_word_times_do_not_create_active_reference_or_false_confidence():
+    import json
+
+    result = assess_shadowing("Try again", None, 2, "Try again", [
+        {"word": "Try", "probability": float("nan"), "start": 0, "end": .5},
+        {"word": "a", "probability": .99, "start": .5, "end": 1},
+    ], timing_quality="word")
+    assert result["timing_basis"] == "segment_window"
+    assert {"RECOGNITION_UNCERTAIN", "COARSE_REFERENCE_TIMING"} <= set(result["warning_codes"])
+    assert all(token["status"] == "uncertain" and token["asr_confidence"] is None for token in result["alignment"])
+    json.dumps(result, allow_nan=False)
