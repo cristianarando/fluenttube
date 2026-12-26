@@ -149,8 +149,10 @@ def record_check(db: Session, segment: Segment, attempt: DictationAttempt,
 def queue(db: Session) -> dict:
     """Return all active prompts in due order, including missing clips for recovery."""
     instant = now()
-    rows = db.exec(select(ReviewItem, DictationAttempt.assisted)
+    rows = db.exec(select(ReviewItem, DictationAttempt.assisted, ExpressionCard.id)
                    .outerjoin(DictationAttempt, DictationAttempt.id == ReviewItem.attempt_id)
+                   .outerjoin(ExpressionCard, (ExpressionCard.segment_id == ReviewItem.segment_id)
+                              & (ExpressionCard.phrase == ReviewItem.phrase))
                    .order_by(ReviewItem.due_at, ReviewItem.segment_id)).all()
     descriptors = {}
     available = {}
@@ -169,9 +171,9 @@ def queue(db: Session) -> dict:
             descriptors[sid] = dict(segment_id=sid, video_id=vid, position=position,
                                     title=title, available=available[vid])
     items = []
-    for item, assisted in rows:
+    for item, assisted, card_id in rows:
         due = item.due_at.replace(tzinfo=timezone.utc)
-        items.append(dict(**descriptors[item.segment_id], revision_id=item.revision_id, phrase=item.phrase,
+        items.append(dict(**descriptors[item.segment_id], revision_id=item.revision_id, phrase=item.phrase, card_id=card_id,
                           error_type=item.error_type, assisted=bool(assisted), attempt_id=item.attempt_id,
                           due_at=due, due=due <= instant, transfer=descriptors.get(item.context_segment_id)))
     categories = ("assisted", "repeated", "first_unseen")

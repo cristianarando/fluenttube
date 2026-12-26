@@ -165,6 +165,7 @@ export interface ReviewContextDTO {
 }
 
 export interface ReviewItemDTO extends ReviewContextDTO {
+  card_id?: string | null;
   phrase: string;
   revision_id: number;
   error_type: string;

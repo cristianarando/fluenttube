@@ -22,6 +22,7 @@ class Context(BaseModel):
 
 class Prompt(Context):
     phrase: str
+    card_id: str | None
     revision_id: int
     attempt_id: int | None
     assisted: bool

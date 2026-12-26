@@ -141,11 +141,15 @@ function Response({
         <div className="space-y-3 border-l-2 border-emerald-400 pl-3">
           <p role="status">Read your answer aloud or listen to your recording. {task.check}</p>
           {recall?.expression && <p>Expression to recall · {recall.expression}</p>}
-          {!recall && stage === 'first' && hint < 3 && (
+          {!recall && stage === 'first' && (
             <details>
               <summary className="cursor-pointer text-blue-300">Compare clarity, tone and purpose</summary>
-              <blockquote className="mt-2">{task.example}</blockquote>
-              <p className="mt-2">{task.intent}</p>
+              {hint < 3 && <blockquote className="mt-2">{task.example}</blockquote>}
+              <ul className="mt-3 space-y-1">
+                <li><strong>Clarity</strong> · Which detail makes your meaning precise?</li>
+                <li><strong>Tone</strong> · Which words would you change for this listener?</li>
+                <li><strong>Purpose</strong> · {task.intent}</li>
+              </ul>
             </details>
           )}
           <div className="flex flex-wrap gap-2">

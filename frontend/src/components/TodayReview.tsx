@@ -92,7 +92,7 @@ function ReviewRow({ item, videos, open }: {
     mutationFn:()=>apiClient.changeReview('postpone',item),
     onSuccess:()=>client.invalidateQueries({queryKey:['reviews']}),
   });
-  const identity=[item.video_id,item.segment_id,item.revision_id].join('.');
+  const identity=item.card_id ?? [item.video_id,item.segment_id,item.revision_id].join('.');
   const [pairing, setPairing] = useState(false);
   const choices = videos.filter(v => v.source_type !== 'unavailable' && v.segment_count > (v.id === item.video_id ? 1 : 0));
   const context = item.transfer;
@@ -155,8 +155,7 @@ function ReviewExercise({ task: { target, source, identity, expression }, draft,
     onSuccess: result => {
       recordReview();
       if(confidence) {
-        const key=['confidence',identity,confidence,result.assisted?'assisted':'independent'].join('.');
-        setFeedback(compareConfidence(key,confidence,result.is_exact));
+        setFeedback(compareConfidence(identity,confidence,result.is_exact,result.assisted));
       }
       draft.confidence=undefined;
       draft.text = '';

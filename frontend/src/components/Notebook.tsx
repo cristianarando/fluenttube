@@ -2,6 +2,7 @@ import { useContext, useState } from 'react';
 import { OpenGrammar } from '../grammar/GrammarButton';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { ExpressionDTO, MistakeDTO, ReviewContextDTO } from '../api/types';
+import { confidenceCounts } from '../utils/reviewPreferences';
 import { apiClient } from '../api/client';
 import { PracticeDialog } from './PracticeDialog';
 import { DismissMistake } from './ReviewActions';
@@ -178,6 +179,8 @@ function Card({ card, start }: { card: ExpressionDTO; start: StartReview }) {
   const [example, setExample] = useState(card.example);
   const [confirm, setConfirm] = useState(false);
   const [search, setSearch] = useState(false);
+  const sure = confidenceCounts(card.id, 'Sure', false);
+  const unsure = confidenceCounts(card.id, 'Unsure', false);
   const matches = useQuery({
     queryKey: ['matches', card.id],
     queryFn: () => apiClient.getMatches(card.id),
@@ -204,6 +207,15 @@ function Card({ card, start }: { card: ExpressionDTO; start: StartReview }) {
       <p className="text-xs text-text-secondary">
         {card.title} · Sentence {card.position + 1}
       </p>
+      {(sure.total > 0 || unsure.total > 0) && (
+        <div className="text-sm space-y-1">
+          <p>Unaided matches in this browser</p>
+          {sure.total > 0 && <p className={sure.missed ? 'text-amber-200' : 'text-emerald-300'}>
+            Sure · {sure.total - sure.missed} of {sure.total} correct
+          </p>}
+          {unsure.total > 0 && <p>Unsure · {unsure.total - unsure.missed} of {unsure.total} correct</p>}
+        </div>
+      )}
       <details>
         <summary className="cursor-pointer text-blue-300">Original sentence</summary>
         <p>{card.sentence}</p>

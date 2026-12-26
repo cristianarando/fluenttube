@@ -19,7 +19,8 @@ export function recordReview() {
   writeLocal('review.daily', { day: new Date().toDateString(), count: dailyCount() + 1 });
 }
 
-export function compareConfidence(key: string, choice: Confidence, exact: boolean) {
+export function confidenceCounts(identity: string, choice: Confidence, assisted: boolean) {
+  const key = ['confidence', identity, choice, assisted ? 'assisted' : 'independent'].join('.');
   const previous = readLocal(key) as { total: number; missed: number } | null;
   const valid =
     previous &&
@@ -27,8 +28,14 @@ export function compareConfidence(key: string, choice: Confidence, exact: boolea
     Number.isSafeInteger(previous.missed) &&
     previous.total >= previous.missed &&
     previous.missed >= 0;
-  const total = (valid ? previous.total : 0) + 1;
-  const missed = (valid ? previous.missed : 0) + (exact ? 0 : 1);
+  return {key, total: valid ? previous.total : 0, missed: valid ? previous.missed : 0};
+}
+
+export function compareConfidence(identity: string, choice: Confidence, exact: boolean, assisted: boolean) {
+  const counts = confidenceCounts(identity, choice, assisted);
+  const {key} = counts;
+  const total = counts.total + 1;
+  const missed = counts.missed + (exact ? 0 : 1);
   writeLocal(key, { total, missed });
   return (
     choice +

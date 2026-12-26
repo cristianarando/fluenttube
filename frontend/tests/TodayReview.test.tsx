@@ -176,6 +176,8 @@ it('groups repeated omissions, explains the form, and resolves a checked sentenc
 
 it('edits the example and starts a matching context from a card without showing its transcript',async()=>{
   const card={...item,id:'card',sentence:video.segments[0].text,example:''};
+  localStorage.setItem('fluenttube.confidence.card.Sure.independent', JSON.stringify({total:3, missed:2}));
+  localStorage.setItem('fluenttube.confidence.card.Sure.assisted', JSON.stringify({total:9, missed:0}));
   vi.spyOn(apiClient,'getNotebook').mockResolvedValue({cards:[card],mistakes:[]});
   const update=vi.spyOn(apiClient,'updateExample').mockResolvedValue({ok:true});
   vi.spyOn(apiClient,'getMatches').mockResolvedValue([{...item,video_id:2,segment_id:20,title:second.title}]);
@@ -183,6 +185,7 @@ it('edits the example and starts a matching context from a card without showing 
   renderWithQueryClient(<TodayReview videos={[video,second]}/>);
   fireEvent.click(screen.getByText('Notebook'));
   fireEvent.click(await screen.findByText('Expressions'));
+  expect(await screen.findByText('Sure · 1 of 3 correct')).toBeVisible();
   fireEvent.change(await screen.findByLabelText('My example'),{target:{value:'I could have called.'}});
   fireEvent.click(screen.getByText('Save example'));
   await waitFor(()=>expect(update).toHaveBeenCalledWith('card','I could have called.'));

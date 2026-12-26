@@ -348,8 +348,10 @@ def test_cards_survive_restart_and_find_only_other_playable_clips_without_transc
     assert client.post(path + "/pair", json={"context_segment_id": wrong}).status_code == 409
     client.post(path + "/pair", json={"context_segment_id": other}).raise_for_status()
     assert queue(client)["items"][0]["transfer"] == matches[0]
+    assert queue(client)["items"][0]["card_id"] == cards[0]["id"]
     post(client, "reviews/save", segment_id=sid, phrase="the bug")
     assert queue(client)["items"][0]["transfer"] is None
+    assert queue(client)["items"][0]["card_id"] == cards[1]["id"]
     client.delete(path).raise_for_status()
     assert len(notebook(client)["cards"]) == 1
     client.delete(f"/api/videos/{source_video}").raise_for_status()
@@ -406,6 +408,12 @@ def test_migrate_existing_selected_phrase_once(client, clock):
         db.exec_driver_sql("DROP TABLE expression_card")
         db.exec_driver_sql("UPDATE alembic_version SET version_num='0004_practice'")
     database.init_db(database.engine)
+    migrated = queue(client)
+    cards = notebook(client)["cards"]
+    assert [card["phrase"] for card in cards] == ["could have"]
+    # Revision 0004 had only the phrase. Its first card ID is assigned on upgrade.
+    original["items"][0]["card_id"] = cards[0]["id"]
+    assert migrated == original
     database.init_db(database.engine)
-    assert queue(client) == original
-    assert [card["phrase"] for card in notebook(client)["cards"]] == ["could have"]
+    assert queue(client) == migrated
+    assert notebook(client)["cards"] == cards
