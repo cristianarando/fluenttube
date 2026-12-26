@@ -20,7 +20,7 @@ try:
         SessionCreateDTO,
         SessionResponseDTO,
     )
-    from backend.app.services.aligner import CanonicalToken, DisplayToken, NormalizedText, align, align_tokens, normalize_text
+    from backend.app.services.aligner import align, align_tokens, normalize_text, stored_text
     from backend.app.services.reviews import record_check, revision_id
 except ImportError:
     from app.database import get_session
@@ -36,20 +36,11 @@ except ImportError:
         SessionCreateDTO,
         SessionResponseDTO,
     )
-    from app.services.aligner import CanonicalToken, DisplayToken, NormalizedText, align, align_tokens, normalize_text
+    from app.services.aligner import align, align_tokens, normalize_text, stored_text
     from app.services.reviews import record_check, revision_id
 
 
 router = APIRouter(tags=["dictation"])
-
-
-def _stored_text(raw: str) -> NormalizedText:
-    data = json.loads(raw)
-    return NormalizedText(
-        raw_text=data["raw_text"], normalized_text=data["normalized_text"],
-        display_tokens=[DisplayToken(**token) for token in data["display_tokens"]],
-        canonical_tokens=[CanonicalToken(**token) for token in data["canonical_tokens"]],
-    )
 
 
 def current_session(db, session_id):
@@ -360,8 +351,8 @@ def check_dictation(
                 except Exception:
                     pass
 
-            align_res = align_tokens(_stored_text(existing_attempt.normalized_target_json),
-                                     _stored_text(existing_attempt.normalized_input_json))
+            align_res = align_tokens(stored_text(existing_attempt.normalized_target_json),
+                                     stored_text(existing_attempt.normalized_input_json))
             alignment_ops = [
                 AlignmentOpDTO(
                     op=at.operation,

@@ -319,3 +319,93 @@ def test_replay_uses_stored_tokens_even_after_contraction_rules_change(client, m
     assert replay["alignment"] == original["alignment"]
     assert replay["score"] == original["score"]
     assert replay["rules_version"] == "normalization-v1"
+
+
+def notebook(client):
+    response = client.get("/api/reviews/notebook")
+    response.raise_for_status()
+    return response.json()
+
+
+def test_cards_survive_restart_and_find_only_other_playable_clips_without_transcripts(client, clock):
+    source_video, (sid, _) = clip("original", count=2)
+    _, (other,) = clip("another", "I could’ve finished.")
+    _, (wrong,) = clip("unrelated", "I could haven.")
+    clip("missing", CONTEXT)
+    (media_root() / "local/missing.mp4").unlink()
+    for phrase in ["could have", "the bug", "could have"]:
+        post(client, "reviews/save", segment_id=sid, phrase=phrase)
+    cards = notebook(client)["cards"]
+    assert [c["phrase"] for c in cards] == ["could have", "the bug"]
+    path = "/api/reviews/cards/" + cards[0]["id"]
+    client.patch(path, json={"example": "We could have waited."}).raise_for_status()
+    database.engine.dispose()
+    database.init_db(database.engine)
+    assert [c["example"] for c in notebook(client)["cards"]] == ["We could have waited.", ""]
+    matches = client.get(path + "/matches").json()
+    assert [r["segment_id"] for r in matches] == [other]
+    assert set(matches[0]) == {"position", "video_id", "segment_id", "title", "available"}
+    assert client.post(path + "/pair", json={"context_segment_id": wrong}).status_code == 409
+    client.post(path + "/pair", json={"context_segment_id": other}).raise_for_status()
+    assert queue(client)["items"][0]["transfer"] == matches[0]
+    post(client, "reviews/save", segment_id=sid, phrase="the bug")
+    assert queue(client)["items"][0]["transfer"] is None
+    client.delete(path).raise_for_status()
+    assert len(notebook(client)["cards"]) == 1
+    client.delete(f"/api/videos/{source_video}").raise_for_status()
+    assert not notebook(client)["cards"]
+
+
+def test_notebook_groups_current_errors_resolves_only_the_expected_attempt_and_preserves_counts(client, clock):
+    vid, (sid,) = clip("one")
+    _, (other,) = clip("two", CONTEXT)
+    check(client, sid, SOURCE.replace("have ", ""))
+    check(client, other, CONTEXT.replace("have ", ""))
+    errors = notebook(client)["mistakes"]
+    assert [(e["word"], e["operation"]) for e in errors] == [("have", "omission")] * 2
+    change = {k: errors[0][k] for k in ("segment_id", "revision_id", "attempt_id")}
+    check(client, sid, "We could caught the bug earlier.")
+    assert client.post("/api/reviews/resolve", json=change).status_code == 409
+    counts = queue(client)["stats"]
+    change["attempt_id"] = notebook(client)["mistakes"][0]["attempt_id"]
+    post(client, "reviews/save", segment_id=sid, phrase="could have")
+    post(client, "reviews/resolve", **change)
+    assert queue(client)["stats"] == counts
+    assert notebook(client)["mistakes"] == errors[1:]
+    assert len(notebook(client)["cards"]) == 1
+    assert client.get(f"/api/videos/{vid}/mistakes").json()["segment_ids"] == []
+    post(client, "reviews/dismiss", attempt_id=errors[1]["attempt_id"])
+    assert not notebook(client)["mistakes"]
+    client.patch(f"/api/segments/{sid}/transcript", json={
+        "previous_text": SOURCE, "text": CONTEXT,
+    }).raise_for_status()
+    assert not notebook(client)["cards"]
+
+
+def test_postpone_is_idempotent_does_not_change_evidence_and_rejects_stale_reviews(client, clock):
+    _, (sid,) = clip("delay")
+    post(client, "reviews/save", segment_id=sid)
+    original = queue(client)
+    body = {"segment_id": sid, "attempt_id": None, "revision_id": 0}
+    post(client, "reviews/postpone", **body)
+    clock[0] += timedelta(hours=23)
+    post(client, "reviews/postpone", **body)
+    assert not queue(client)["items"][0]["due"]
+    clock[0] += timedelta(hours=1)
+    assert queue(client)["items"][0]["due"]
+    assert queue(client)["stats"] == original["stats"]
+    check(client, sid, "We caught it.")
+    assert client.post("/api/reviews/postpone", json=body).status_code == 409
+
+
+def test_migrate_existing_selected_phrase_once(client, clock):
+    _, (sid,) = clip("prior")
+    post(client, "reviews/save", segment_id=sid, phrase="could have")
+    original = queue(client)
+    with database.engine.begin() as db:
+        db.exec_driver_sql("DROP TABLE expression_card")
+        db.exec_driver_sql("UPDATE alembic_version SET version_num='0004_practice'")
+    database.init_db(database.engine)
+    database.init_db(database.engine)
+    assert queue(client) == original
+    assert [card["phrase"] for card in notebook(client)["cards"]] == ["could have"]

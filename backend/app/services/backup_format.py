@@ -60,13 +60,15 @@ def snapshot_sources(db: sqlite3.Connection) -> set[str]:
     if db.execute("PRAGMA integrity_check").fetchall() != [("ok",)] or db.execute("PRAGMA foreign_key_check").fetchone():
         raise ValueError("Database integrity check failed.")
     versions = db.execute("SELECT version_num FROM alembic_version").fetchall()
-    if versions not in ([("0003_transcript",)], [("0004_practice",)]):
+    if versions not in ([("0003_transcript",)], [("0004_practice",)], [("0005_cards",)]):
         raise ValueError("Unsupported database revision. Use the matching version of FluentTube.")
     required = {"video", "segment", "local_video_media", "transcript_revision", "job", "practicesession",
                 "dictationattempt", "shadowingattempt", "tutorcache", "vocabularycache", "dictionary_cache",
                 "reference_analysis_cache", "phonetics_challenge", "phonetics_review"}
-    if versions == [("0004_practice",)]:
+    if versions != [("0003_transcript",)]:
         required.update(("review_item", "review_evidence"))
+    if versions == [("0005_cards",)]:
+        required.add("expression_card")
     tables = {row[0] for row in db.execute("SELECT name FROM sqlite_schema WHERE type='table'")}
     if not required <= tables:
         raise ValueError("The database is missing required tables.")

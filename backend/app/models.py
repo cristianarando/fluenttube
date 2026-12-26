@@ -292,3 +292,13 @@ class ReviewEvidence(SQLModel, table=True):
     category: str
     dismissed: bool = False
     superseded: bool = False
+
+
+class ExpressionCard(SQLModel, table=True):
+    """Each selected phrase has its own editable example, independent of sentence scheduling."""
+    __tablename__ = "expression_card"
+    __table_args__ = (UniqueConstraint("segment_id", "phrase"),)
+    id: str = Field(default_factory=lambda: uuid.uuid4().hex, primary_key=True)
+    segment_id: int = Field(foreign_key="segment.id", ondelete="CASCADE", index=True)
+    phrase: str
+    example: str = ""

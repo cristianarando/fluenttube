@@ -215,6 +215,15 @@ def normalize_text(text: str, is_input: bool = False) -> NormalizedText:
     )
 
 
+def stored_text(raw: str) -> NormalizedText:
+    data = json.loads(raw)
+    return NormalizedText(
+        raw_text=data["raw_text"], normalized_text=data["normalized_text"],
+        display_tokens=[DisplayToken(**token) for token in data["display_tokens"]],
+        canonical_tokens=[CanonicalToken(**token) for token in data["canonical_tokens"]],
+    )
+
+
 def align(target_text: str, input_text: str) -> AlignmentResult:
     """
     Computes token-level Levenshtein alignment between target and user input.

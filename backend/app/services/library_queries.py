@@ -159,11 +159,15 @@ def mistake_ids(session: Session, video_id: int) -> list[int]:
               AND (s.revised_at IS NULL OR p.created_at >= s.revised_at)
               AND NOT EXISTS (
                   SELECT 1 FROM dictationattempt d JOIN review_evidence e ON e.attempt_id = d.id
-                  WHERE d.session_id = p.id AND e.dismissed
+                  WHERE d.session_id = p.id AND (e.dismissed OR
+                        (NOT d.is_exact AND NOT EXISTS (
+                            SELECT 1 FROM review_item i WHERE i.attempt_id = d.id
+                        )))
               )
             UNION ALL
             SELECT d.segment_id, d.created_at FROM dictationattempt d
             JOIN current_sentences s ON s.id = d.segment_id
+            JOIN review_item i ON i.attempt_id = d.id
             LEFT JOIN review_evidence e ON e.attempt_id = d.id
             WHERE NOT d.is_exact AND (s.revised_at IS NULL OR d.created_at >= s.revised_at)
               AND NOT coalesce(e.dismissed, 0)

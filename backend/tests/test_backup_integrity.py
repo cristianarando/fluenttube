@@ -54,7 +54,7 @@ def download(tmp_path):
     return archive
 
 
-@pytest.mark.parametrize("revision", ["0003_transcript", "0004_practice"])
+@pytest.mark.parametrize("revision", ["0003_transcript", "0004_practice", "0005_cards"])
 def test_backup_restores_complete_profile_without_recordings_or_keys(tmp_path, library, revision):
     for path in MediaFiles(library).owned():
         path.write_bytes(path.name.encode())
@@ -63,6 +63,10 @@ def test_backup_restores_complete_profile_without_recordings_or_keys(tmp_path, l
         path.parent.mkdir(exist_ok=True)
         path.write_bytes(SECRET.encode())
     (tmp_path / "voice.wav").write_bytes(SECRET.encode())
+    if revision != "0005_cards":
+        with database.engine.begin() as db:
+            db.exec_driver_sql("DROP TABLE expression_card")
+            db.exec_driver_sql("UPDATE alembic_version SET version_num='0004_practice'")
     if revision == "0003_transcript":
         with database.engine.begin() as db:
             db.exec_driver_sql("DROP TABLE review_evidence")
@@ -90,7 +94,7 @@ def test_backup_restores_complete_profile_without_recordings_or_keys(tmp_path, l
         database.init_db(fresh)
         with fresh.connect() as db:
             assert db.exec_driver_sql("PRAGMA integrity_check").scalar() == "ok"
-            assert db.exec_driver_sql("SELECT version_num FROM alembic_version").scalar() == "0004_practice"
+            assert db.exec_driver_sql("SELECT version_num FROM alembic_version").scalar() == "0005_cards"
             assert db.exec_driver_sql("SELECT count(*) FROM job").scalar() == 2
     finally:
         fresh.dispose()
