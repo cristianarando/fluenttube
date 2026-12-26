@@ -97,3 +97,5 @@
 .grammar-contrast button { white-space: normal; text-align: left; }
 .grammar-contrast [aria-pressed=true] { outline: 2px solid #93c5fd; }
 .grammar-contrast [role=status] strong { color: #93c5fd; }
+.grammar-topics button > small { white-space:nowrap; }
+.grammar-practice-mark { color:var(--mark); }

@@ -218,6 +218,26 @@
   },
   {
     "id": "past-modals",
+    "checks": [
+      {
+        "prompt": "The lights were on. Express a possibility about last night. Someone ___ left them on.",
+        "options": [
+          "might have",
+          "might"
+        ],
+        "answer": 0,
+        "reason": "An inference about an earlier action needs a modal followed by have and a past participle."
+      },
+      {
+        "prompt": "The trip is tomorrow. If the weather holds, we ___ take the boat.",
+        "options": [
+          "could have",
+          "could"
+        ],
+        "answer": 1,
+        "reason": "The base form take refers to a future option. Could have taken would look back at a past option."
+      }
+    ],
     "title": "Deduction and criticism about the past",
     "family": "Modality",
     "aliases": [
@@ -265,6 +285,26 @@
   },
   {
     "id": "past-necessity",
+    "checks": [
+      {
+        "prompt": "You paid the fee and later learnt entry was free. I ___ paid.",
+        "options": [
+          "didn’t need to",
+          "needn’t have"
+        ],
+        "answer": 1,
+        "reason": "Needn’t have paid makes the unnecessary payment explicit."
+      },
+      {
+        "prompt": "The venue supplied a projector, so I ___ bring mine. I left it at home.",
+        "options": [
+          "didn’t need to",
+          "needn’t have"
+        ],
+        "answer": 0,
+        "reason": "The base verb bring follows didn’t need to. The final sentence confirms that no projector was brought."
+      }
+    ],
     "title": "Needn’t have and didn’t need to",
     "family": "Modality",
     "aliases": [
@@ -308,6 +348,26 @@
   },
   {
     "id": "mixed-conditionals",
+    "checks": [
+      {
+        "prompt": "I missed yesterday’s briefing. If I had attended, I ___ the plan now.",
+        "options": [
+          "would understand",
+          "would have understood"
+        ],
+        "answer": 0,
+        "reason": "The condition is past, but now places the result in the present."
+      },
+      {
+        "prompt": "I am naturally cautious. If I were less cautious, I ___ that offer last week.",
+        "options": [
+          "would accept",
+          "would have accepted"
+        ],
+        "answer": 1,
+        "reason": "The present trait explains a different outcome in a finished past period."
+      }
+    ],
     "title": "Mixed conditionals",
     "family": "Modality",
     "aliases": [
@@ -776,6 +836,26 @@
   },
   {
     "id": "concession",
+    "checks": [
+      {
+        "prompt": "___ the delays, the event finished on schedule.",
+        "options": [
+          "Although",
+          "Despite"
+        ],
+        "answer": 1,
+        "reason": "Despite takes the noun phrase the delays. Although would need a clause here."
+      },
+      {
+        "prompt": "___ the roads were empty, the journey still took an hour.",
+        "options": [
+          "Although",
+          "Despite"
+        ],
+        "answer": 0,
+        "reason": "The roads were empty is a complete clause. Despite would need a noun or an -ing form."
+      }
+    ],
     "title": "Concession and contrast",
     "family": "Clauses",
     "aliases": [

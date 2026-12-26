@@ -88,7 +88,7 @@ function Response({
 
   return (
     <>
-      <p className="eyebrow">{recall ? 'Recall' : stage === 'first' ? task.focus : 'New situation'}</p>
+      <p className="eyebrow">{recall ? 'Recall · ' + task.focus : stage === 'first' ? task.focus : 'New situation'}</p>
       <label className="block font-medium">
         {prompt}
         <textarea

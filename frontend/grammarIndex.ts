@@ -30,7 +30,7 @@ export function grammarIndex(): Plugin {
         const path=folder+file;
         this.addWatchFile(path);
         const lessons:Lesson[]=JSON.parse(readFileSync(path,'utf8'));
-        return lessons.map(({id,title,family,aliases,form,pairs})=>({id,title,family,aliases,form,level:file.slice(0,2),
+        return lessons.map(({id,title,family,aliases,form,pairs,checks})=>({id,title,family,aliases,form,hasChecks:!!checks?.length,level:file.slice(0,2),
           examples:pairs.flatMap(p=>[p.first,p.second]).join(' | ')}));
       });
       return 'export default '+JSON.stringify(entries);

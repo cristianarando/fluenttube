@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
+import { OpenGrammar } from '../grammar/GrammarButton';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type { ExpressionDTO, MistakeDTO, ReviewContextDTO } from '../api/types';
 import { apiClient } from '../api/client';
@@ -42,7 +43,21 @@ function Challenge({ mistake }: { mistake: MistakeDTO }) {
   const [answer, setAnswer] = useState('');
   const [checked, setChecked] = useState(false);
   const word = mistake.word.toLowerCase();
-  const example = mistake.operation === 'omission' && Object.prototype.hasOwnProperty.call(contrasts, word) ? contrasts[word] : null;
+  const openGrammar = useContext(OpenGrammar);
+  const topic =
+    word === 'have'
+      ? 'past-modals'
+      : word === 'would' || word === 'had'
+        ? 'mixed-conditionals'
+        : word === 'been'
+          ? 'reporting-time'
+          : word === 'though' || word === 'if'
+            ? 'remote-concession'
+            : undefined;
+  const example =
+    mistake.operation === 'omission' && Object.prototype.hasOwnProperty.call(contrasts, word)
+      ? contrasts[word]
+      : null;
   return (
     <div className="space-y-2 rounded-control bg-background p-3">
       {example ? (
@@ -84,6 +99,14 @@ function Challenge({ mistake }: { mistake: MistakeDTO }) {
             : 'This word differs in multiple sentences. Use it in a new sentence, then compare its position with the examples below.'}
         </p>
       )}
+      {openGrammar && topic && (
+        <button
+          className="quiet-button text-blue-300"
+          onClick={(event) => openGrammar(event.currentTarget, topic)}
+        >
+          Practise a related contrast
+        </button>
+      )}
     </div>
   );
 }
@@ -112,6 +135,11 @@ function Mistake({ item }: { item: MistakeDTO }) {
   );
 }
 
+function clipCount(group: MistakeDTO[]) {
+  const count = new Set(group.map((item) => item.video_id)).size;
+  return count === 1 ? '1 clip' : count + ' clips';
+}
+
 function Mistakes({ items }: { items: MistakeDTO[] }) {
   const groups = new Map<string, MistakeDTO[]>();
   for (const item of items) {
@@ -131,8 +159,7 @@ function Mistakes({ items }: { items: MistakeDTO[] }) {
         .map(([label, group]) => (
           <details className="space-y-3" key={label}>
             <summary className="cursor-pointer font-semibold text-blue-300">
-              {label} · {group.length} {group.length === 1 ? 'sentence' : 'sentences'} ·{' '}
-              {new Set(group.map((g) => g.video_id)).size} clips
+              {label} · {group.length} {group.length === 1 ? 'sentence' : 'sentences'} · {clipCount(group)}
             </summary>
             {group.length > 1 && <Challenge mistake={group[0]} />}
             {group.map((item) => (

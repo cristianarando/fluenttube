@@ -21,6 +21,7 @@ export interface Lesson {
 }
 export interface Entry extends Pick<Lesson, 'id'|'title'|'family'|'aliases'> {
   level: Level;
+  hasChecks: boolean;
   form: string;
   examples: string;
 }

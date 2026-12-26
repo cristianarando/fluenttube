@@ -46,6 +46,8 @@ it('opens a related section, returns to its source and restores the current less
   expect(JSON.parse(localStorage.getItem('fluenttube.grammar.position.v1')!).section).toBe('comparison');
   fireEvent.click(screen.getByRole('button',{name:'Back to previous topic'}));
   expect(await screen.findByRole('heading',{name:'Future perfect continuous'})).toBeVisible();
+  expect(screen.queryByRole('button',{name:'A1'})).toBeNull();
+  fireEvent.click(screen.getByRole('button',{name:'More levels'}));
   fireEvent.click(screen.getByRole('button',{name:'A1'}));
   const nav=within(screen.getByRole('navigation',{name:'Topics'}));
   fireEvent.click(nav.getByRole('button',{name:/Articles and reference/}));
@@ -74,7 +76,7 @@ it('lets a learner look up a construction from another level, browse a family or
 });
 
 it('links to advanced practice and explains both sides of a contrast without retaining answers', async()=>{
-  for (const level of ['C1','C2']) {
+  for (const level of ['B2','C1','C2']) {
     const practice=books['../src/grammar/content/'+level+'.json'].filter(l=>l.checks);
     expect(practice).toHaveLength(4);
     for (const lesson of practice) {
