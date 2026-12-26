@@ -58,13 +58,67 @@ async function main() {
       await prompt.fill('I could have booked an earlier train.');
       await button('Back to first situation').click();
       assert.equal(await prompt.inputValue(), 'We could have tested our assumptions sooner.');
-      console.log('Empty library, microphone denial, interview retry and second situation');
+      await button('Close practice').click();
+      await page.setViewportSize({width:1366,height:900});
+      await button('C1 report a shift').click();
+      await prompt.fill('The firm is said to have relocated.');
+      await button('Save drafts').click();
+      await button(/Review grammar/).click();
+      await page.getByRole('heading',{name:'Time in passive reports'}).waitFor();
+      await button('to have closed the deal').click();
+      await page.getByText(/The rumour is current/).waitFor();
+      await snapshot('grammar-c1');
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(()=>document.activeElement?.textContent.includes('Review grammar'));
+      assert.equal(await prompt.inputValue(),'The firm is said to have relocated.');
+      await page.reload();
+      await button('C1 report a shift').click();
+      assert.equal(await prompt.inputValue(),'The firm is said to have relocated.');
+      await button('Delete saved drafts').click();
+      await button('Close practice').click();
+      await button('Travel').click();
+      await button('C2 keep plans open').click();
+      await button('Show intent').click();
+      await button('Show structure').click();
+      await snapshot('travel-c2');
+      await button(/Review grammar/).click();
+      await page.getByRole('heading',{name:'Even if, even though and whether or not'}).waitFor();
+      await button('Even if').click();
+      await page.getByText(/The result is still open/).waitFor();
+      await snapshot('grammar-c2');
+      await button('Close Grammar').click();
+      await button('Close practice').click();
+      await snapshot('goals');
+      // Use a local silent stream for the voice-only path, never a physical microphone.
+      await page.evaluate(() => {
+        navigator.mediaDevices.getUserMedia = async () => {
+          const audio = new AudioContext();
+          const output = audio.createMediaStreamDestination();
+          await audio.resume();
+          return output.stream;
+        };
+      });
+      await button('C1 a narrow escape').click();
+      await button('Record my response').click();
+      await button('Stop recording').click();
+      await page.getByLabel('My practice response').waitFor();
+      assert.equal(await prompt.inputValue(),'');
+      await button('Check my response').click();
+      await page.getByText(/Read your answer aloud/).waitFor();
+      await button('Close practice').click();
+      console.log('Empty library, microphone denial, voice-only response, draft recovery and C1/C2 grammar');
+
     } else if (mode === 'restore') {
       await button('Settings').click();
       await page.locator('#restore-browser-progress').setInputFiles(join(folder, 'browser.json'));
       await Promise.all([page.waitForEvent('load'), button('Replace & reload').click()]);
       await button('Back to Library').or(button(/Today.s review/)).first().waitFor();
       if (await button('Back to Library').isVisible()) await button('Back to Library').click();
+      await button('Notebook').click();
+      await button('Expressions').click();
+      await page.getByLabel('My example').waitFor();
+      assert.equal(await page.getByLabel('My example').inputValue(),'We could have taken the train.');
+      await page.keyboard.press('Escape');
       await openReviews();
       await page.getByText('0 / 1', {exact:true}).waitFor();
       await page.getByText('1 / 2', {exact:true}).waitFor();
@@ -78,6 +132,13 @@ async function main() {
       await snapshot('progress');
       console.log('Restored review statistics, database, media, browser state and aggregate summary');
     } else {
+      if (mode!=='baseline') {
+        await button('Notebook').waitFor();
+        await button(/Today.s review 0 due/).waitFor();
+        await snapshot('today');
+        await page.getByRole('link',{name:'Library',exact:true}).click();
+        await page.getByLabel('Search videos').fill('Retro');
+      }
       const row = page.locator('article').filter({hasText:'Retrospective'});
       await row.getByRole('button', {name:/Start Practice/i}).click();
       await page.locator('#step-dictate').click();
@@ -122,13 +183,39 @@ async function main() {
       await answer.fill('We missed it.');
       await button('Check sentence').click();
       await button('Not a mistake').waitFor();
+      await answer.fill('We could have');
+      await answer.press('End');
+      for(let i=0;i<'could have'.length;i++) await answer.press('Shift+ArrowLeft');
+      await Promise.all([
+        page.waitForResponse(r=>r.url().endsWith('/api/reviews/save') && r.ok()),
+        button('Save selected phrase').click(),
+      ]);
       await button('Back to Library').click();
+      await page.getByLabel('Search videos').waitFor();
+      assert.equal(await page.getByLabel('Search videos').inputValue(),'Retro');
+      await page.waitForFunction(()=>document.activeElement?.classList.contains('row-action'));
+      await page.getByRole('link',{name:'Today',exact:true}).click();
       await button(/Today.s review 0 due/).waitFor();
+      await button('Notebook').click();
+      await page.getByText(/Missing ·/).first().waitFor();
+      await page.getByText(/Missing ·/).first().click();
+      await snapshot('notebook');
+      await button('Expressions').click();
+      await page.getByLabel('My example').fill('We could have taken the train.');
+      await button('Save example').click();
+      await page.getByText('Example saved.').waitFor();
+      await button('Find other clips').click();
+      await button(/Practise · Interview/).waitFor();
+      assert.equal(await page.getByText(/explained the trade-off/).count(),0);
+      await snapshot('expressions');
+      await page.keyboard.press('Escape');
       writeFileSync(join(folder, 'day'), '1');
       await page.reload();
       await button(/Today.s review 1 due/).click();
       await button('Review sentence').click();
+      await button('Sure').click();
       await review(corrected);
+      await page.getByText(/0 missed out of 1 marked/).waitFor();
       await page.getByText(/Exact match ·/).waitFor();
       await button('Back to reviews').click();
       await button('Choose another context').click();
