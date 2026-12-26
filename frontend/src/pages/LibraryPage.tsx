@@ -284,7 +284,7 @@ export const LibraryPage: React.FC<LibraryPageProps> = ({
             <section className="daily-review">
               <h2><RotateCcw size={19}/> Spaced review</h2>
               <p>{videos.length ? 'Recall a saved sentence, then try the expression in another clip.'
-                : 'Save a phrase during video practice. Come back here to review it when it’s due.'}</p>
+                : 'No saved sentences in this library yet.'}</p>
               {videos.length > 0 && <TodayReview videos={videos}/>}
             </section>
           </div>

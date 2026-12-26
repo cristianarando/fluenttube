@@ -500,7 +500,7 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
                 }}
                 title="Advance to next sentence and play"
                 aria-label="Advance to next"
-                className="px-4 py-2 rounded-control text-xs font-bold bg-emerald-500 text-white hover:bg-emerald-600 transition shadow-lg shadow-emerald-500/20 flex items-center space-x-1.5 ml-auto"
+                className="px-4 py-2 rounded-control text-xs font-bold bg-emerald-500 text-black hover:bg-emerald-400 transition shadow-lg shadow-emerald-500/20 flex items-center space-x-1.5 ml-auto"
               >
                 <span>Next sentence</span>
                 <ArrowRight className="w-3.5 h-3.5" />
