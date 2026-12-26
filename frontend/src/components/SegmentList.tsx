@@ -206,7 +206,7 @@ const SentenceRow = React.memo(function SentenceRow({
           <span
             className={`font-mono text-xs font-semibold px-1.5 py-0.5 rounded shrink-0 ${
               isActive
-                ? 'bg-accent/20 text-accent'
+                ? 'bg-accent/20 text-blue-200'
                 : 'bg-background/80 text-text-secondary'
             }`}
           >

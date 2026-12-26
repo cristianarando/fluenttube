@@ -285,7 +285,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBackToLibrary }) =
                 </div>
                 <span className="text-[11px] text-text-secondary font-mono">
                   {health?.tutor.provider
-                    ? `${health.tutor.provider} (${health.tutor.provider === 'ollama' ? 'local' : 'cloud'})`
+                    ? `${health.tutor.provider} (${health.tutor.provider === 'ollama' ? 'check server address' : 'cloud'})`
                     : 'Unconfigured'}
                 </span>
               </div>
@@ -314,7 +314,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBackToLibrary }) =
                 <p className="text-accent">TUTOR_ENABLED=true</p>
                 <p className="text-emerald-400">GEMINI_API_KEY=&lt;your API key&gt;</p>
                 <p className="text-accent">TUTOR_PROVIDER=gemini</p>
-                <p>For a local tutor, use TUTOR_PROVIDER=ollama with your installed Ollama model.</p>
+                <p>For Ollama, use TUTOR_PROVIDER=ollama and verify that OLLAMA_BASE_URL points to this device before using private text.</p>
               </div>
 
               <div className="flex items-start space-x-2 text-[11px] text-slate-400 bg-surface-raised/50 p-3 rounded-control border border-border/60">

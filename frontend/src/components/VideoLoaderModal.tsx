@@ -1,3 +1,4 @@
+import { readPendingImport, rememberImport } from '../utils/pendingImport';
 import { useDialogFocus } from '../hooks/useDialogFocus';
 import { ConfirmDialog } from './ui/ConfirmDialog';
 import React, { useState, useEffect, useRef } from 'react';
@@ -76,7 +77,7 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
   const { job, error: jobError, refetch: retryJob } = useJob(activeJobId, {
     enabled: Boolean(activeJobId),
     onSucceeded: (result) => {
-      localStorage.removeItem('fluenttube_pending_job_id');
+      rememberImport(null);
       queryClient.invalidateQueries({ queryKey: ['videos'] });
       queryClient.invalidateQueries({ queryKey: ['imports'] });
       const videoId = result?.video_id as number | undefined;
@@ -89,9 +90,9 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
     },
     onFailed: (_error, failedJob) => {
       queryClient.invalidateQueries({ queryKey: ['imports'] });
-      if (failedJob.kind === 'local_ingest' && failedJob.error?.details?.can_resume !== false) localStorage.setItem('fluenttube_pending_job_id', failedJob.id);
+      if (failedJob.kind === 'local_ingest' && failedJob.error?.details?.can_resume !== false) rememberImport(failedJob.id);
       else {
-        localStorage.removeItem('fluenttube_pending_job_id');
+        rememberImport(null);
         if (failedJob.kind !== 'local_ingest') setActiveJobId(null);
       }
     },
@@ -108,14 +109,14 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
   useDialogFocus(dialogRef, isOpen && !confirmDiscard, handleClose, inputRef);
   useEffect(() => {
     if ((jobError as {statusCode?: number} | null)?.statusCode === 404) {
-      if (localStorage.getItem('fluenttube_pending_job_id') === activeJobId) localStorage.removeItem('fluenttube_pending_job_id');
+      if (readPendingImport() === activeJobId) rememberImport(null);
       setActiveJobId(null);
       setSubmitError('This saved import is no longer available. Choose another file.');
     }
   }, [jobError, activeJobId]);
 
   const handleReset = () => {
-    localStorage.removeItem('fluenttube_pending_job_id');
+    rememberImport(null);
     setActiveJobId(null);
     setSubmitError(null);
   };
@@ -133,7 +134,7 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
       if (response.job_id) {
         setActiveJobId(response.job_id);
         queryClient.invalidateQueries({queryKey:['imports']});
-        localStorage.setItem('fluenttube_pending_job_id', response.job_id);
+        rememberImport(response.job_id);
         setSelectedFile(null);
       }
     } catch (error) {
@@ -154,7 +155,7 @@ export const VideoLoaderModal: React.FC<VideoLoaderModalProps> = ({
       const resumed = await apiClient.resumeLocalJob(activeJobId);
       queryClient.setQueryData(['job', resumed.id], resumed);
       queryClient.invalidateQueries({queryKey:['imports']});
-      localStorage.setItem('fluenttube_pending_job_id', resumed.id);
+      rememberImport(resumed.id);
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : 'The saved import could not be continued.');
     } finally { setIsSubmitting(false); }
