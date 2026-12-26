@@ -10,9 +10,9 @@ const lessons=Object.values(books).flat();
 beforeEach(()=>localStorage.clear());
 
 it('indexes six complete volumes and resolves every authored cross-reference and glossary destination',()=>{
-  expect(levels.map(level=>entries.filter(e=>e.level===level).length)).toEqual([12,14,16,20,20,18]);
+  expect(levels.map(level=>entries.filter(e=>e.level===level).length)).toEqual([12,14,16,20,24,22]);
   const ids=new Set(lessons.map(l=>l.id));
-  expect(ids.size).toBe(100);
+  expect(ids.size).toBe(108);
   expect(entries.map(e=>e.id).sort()).toEqual([...ids].sort());
   for(const lesson of lessons){
     expect(families[lesson.family]).toBeTruthy();
@@ -71,4 +71,28 @@ it('lets a learner look up a construction from another level, browse a family or
   fireEvent.click(screen.getByRole('button',{name:/^Cleft sentence/}));
   await waitFor(()=>expect(screen.getByRole('heading',{name:'It-clefts and pseudo-clefts'})).toBeVisible());
   fireEvent.keyDown(window,{key:'Escape'});expect(close).toHaveBeenCalledOnce();
+});
+
+it('links to advanced practice and explains both sides of a contrast without retaining answers', async()=>{
+  for (const level of ['C1','C2']) {
+    const practice=books['../src/grammar/content/'+level+'.json'].filter(l=>l.checks);
+    expect(practice).toHaveLength(4);
+    for (const lesson of practice) {
+      expect(lesson.checks).toHaveLength(2);
+      for(const c of lesson.checks!) {
+        expect(new Set(c.options).size).toBe(2);
+        expect(c.options[c.answer]).toBeTruthy();
+        expect(c.reason.length).toBeGreaterThan(25);
+      }
+    }
+  }
+  render(<GrammarReader lessonId="rapid-sequence" onClose={()=>{}}/>);
+  const quiz=within(await screen.findByRole('group',{name:'Contrast practice'}));
+  fireEvent.click(quiz.getByText('when'));
+  expect(quiz.getByRole('status')).toHaveTextContent('Try again. No sooner takes than');
+  fireEvent.click(quiz.getByText('than'));
+  expect(quiz.getByRole('status')).toHaveTextContent('Correct.');
+  fireEvent.click(quiz.getByText('Next contrast'));
+  expect(quiz.getByRole('status')).toBeEmptyDOMElement();
+  expect(quiz.getByText('had we docked')).toBeVisible();
 });

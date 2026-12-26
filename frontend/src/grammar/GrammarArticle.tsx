@@ -1,4 +1,4 @@
-import {Fragment} from 'react';
+import {Fragment,useState} from 'react';
 import {BookOpen} from 'lucide-react';
 import {LessonFigure} from './LessonFigure';
 import {families,sections,type Entry,type Lesson,type Section} from './model';
@@ -24,6 +24,7 @@ export function GrammarArticle({entry,lesson,follow,openWord}:Props) {
       <div className="grammar-meta"><span>{entry.level}</span>{families[entry.family]}</div>
       <h2 tabIndex={-1}>{lesson.title}</h2><p className="grammar-lead">{rich(lesson.intro)}</p>
       <div className="grammar-form"><b>Form</b><span>{lesson.form}</span></div>
+      {lesson.checks?.length ? <Contrast key={lesson.id} checks={lesson.checks}/> : null}
       <blockquote>{opening.first}<br/>{opening.second}</blockquote><p>{rich(opening.comment)}</p>
     </section>
     <section data-section="comparison"><h3>{sections.comparison}</h3>
@@ -45,4 +46,24 @@ export function GrammarArticle({entry,lesson,follow,openWord}:Props) {
       <a className="grammar-source" href={source.url} target="_blank" rel="noreferrer"><BookOpen size={15}/>{source.title}</a>
     </section>
   </article>;
+}
+
+function Contrast({checks}:{checks:NonNullable<Lesson['checks']>}) {
+  const [index,setIndex]=useState(0);
+  const [choice,setChoice]=useState<number>();
+  const check=checks[index];
+  const correct=choice===check.answer;
+  return <div className="grammar-contrast" role="group" aria-label="Contrast practice">
+    <b>Contrast {index+1} of {checks.length}</b>
+    <p aria-live="polite">{check.prompt}</p>
+    <div className="flex flex-wrap gap-2">
+      {check.options.map((option,i)=><button className="secondary-button" key={i}
+        aria-pressed={choice===i} onClick={()=>setChoice(i)}>{option}</button>)}
+      {checks.length>1 && <button className="quiet-button" onClick={()=>{
+        setChoice(undefined);
+        setIndex((index+1)%checks.length);
+      }}>{index===checks.length-1?'Restart contrasts':'Next contrast'}</button>}
+    </div>
+    <div role="status">{choice!==undefined && <p><strong>{correct?'Correct.':'Try again.'}</strong> {check.reason}</p>}</div>
+  </div>;
 }

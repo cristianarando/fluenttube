@@ -801,5 +801,256 @@
       "IELTS Academic example. “Sales rose after the price cut” reports a sequence. “Sales rose because prices were cut” adds causation. For a chart showing dates and sales alone, the first relationship is defensible.",
       "Speaking example. “I used to commute, but I work from home now” marks the change explicitly. A longer answer can then explain its effect. Extra embedded clauses will only help if the listener can still follow where the time frame changes."
     ]
+  },
+  {
+    "id": "reframing",
+    "title": "Not so much X as Y",
+    "family": "Discourse",
+    "aliases": [
+      "not so much as",
+      "more a question of",
+      "reframing a claim"
+    ],
+    "intro": "A corrective comparison can recast the terms of a disagreement without rejecting the first description outright. Parallel constituents make the competing interpretations easier to see.",
+    "form": "not so much + X + as + Y · less a matter of X than of Y",
+    "pairs": [
+      {
+        "first": "The delay was not so much a setback as a warning.",
+        "second": "The delay was a warning, not a setback.",
+        "comment": "The first gives warning more weight. The second explicitly rejects the label setback."
+      },
+      {
+        "first": "She was not so much angry as exhausted.",
+        "second": "She was not as angry as I had expected.",
+        "comment": "The first reclassifies an emotion. The second compares its intensity against an expectation."
+      },
+      {
+        "first": "He did not so much as glance at the draft.",
+        "second": "He did not so much revise the draft as rewrite it.",
+        "comment": "Not so much as before one verb means not even. In the other construction two actions compete."
+      }
+    ],
+    "detail": "Keep both alternatives at the same grammatical level. To correct the implied cause rather than the description, compare “not because X but because Y”. See [[parallelism#form~parallel structure]].",
+    "diagram": {
+      "steps": [
+        "Provisional label",
+        "Better label",
+        "Degree of rejection"
+      ],
+      "caption": "Can the first label still be partly true?"
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/comparison-clauses-bigger-than-we-had-imagined"
+    },
+    "checks": [
+      {
+        "prompt": "The proposal was ___ a compromise as a postponement.",
+        "options": [
+          "not so much",
+          "not even"
+        ],
+        "answer": 0,
+        "reason": "As introduces the preferred reclassification, a postponement."
+      },
+      {
+        "prompt": "She did not so much as nod. What does this imply?",
+        "options": [
+          "She chose to wave instead.",
+          "Even a nod was absent."
+        ],
+        "answer": 1,
+        "reason": "There is no competing phrase after nod. The expression marks a minimal expectation."
+      }
+    ]
+  },
+  {
+    "id": "scalar-addition",
+    "title": "Scalar contrast with let alone",
+    "family": "Discourse",
+    "aliases": [
+      "let alone",
+      "much less",
+      "still less",
+      "scalar inference"
+    ],
+    "intro": "Let alone invites the listener to place two alternatives on a scale. Under a negative, failure to meet the more modest threshold makes the more demanding alternative especially unlikely.",
+    "form": "negative clause + modest threshold, let alone + stronger alternative",
+    "pairs": [
+      {
+        "first": "I could not afford a ticket, let alone a season pass.",
+        "second": "I could not afford a season pass, let alone a ticket.",
+        "comment": "The second order needs an unusual pricing context. Normally one ticket costs less than the whole season."
+      },
+      {
+        "first": "She barely had time to eat, let alone cook.",
+        "second": "She had time to eat but not to cook.",
+        "comment": "Barely supplies a near-negative starting point. The second simply distinguishes two activities."
+      },
+      {
+        "first": "He cannot read the map, still less navigate by it.",
+        "second": "He cannot read the map or navigate by it.",
+        "comment": "Still less explicitly orders the skills. Or merely coordinates them."
+      }
+    ],
+    "detail": "Find the missing material in the second alternative. “We cannot spare an hour, let alone a week” silently repeats “we cannot spare”. See [[ellipsis#form~ellipsis and substitution]].",
+    "diagram": {
+      "steps": [
+        "Find the lower threshold",
+        "Recover the omitted verb",
+        "Test the stronger alternative"
+      ],
+      "caption": "If the scale seems reversed, check the context before rewriting."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/substitution"
+    },
+    "checks": [
+      {
+        "prompt": "Assume ordinary prices. He cannot afford a bicycle, let alone ___.",
+        "options": [
+          "a bell",
+          "a car"
+        ],
+        "answer": 1,
+        "reason": "The cost of the car supplies the higher threshold."
+      },
+      {
+        "prompt": "I barely know her name, let alone her address. Which is harder to supply here?",
+        "options": [
+          "Her address",
+          "Her name"
+        ],
+        "answer": 0,
+        "reason": "The speaker presents the address as less accessible."
+      }
+    ]
+  },
+  {
+    "id": "remote-concession",
+    "title": "Even if, even though and whether or not",
+    "family": "Modality",
+    "aliases": [
+      "even if",
+      "even though",
+      "whether or not",
+      "unconditional alternatives"
+    ],
+    "intro": "An obstacle can be stated as a fact, entertained as a possibility or set aside by considering both outcomes. The choice controls what the speaker commits to and which outcome would be surprising.",
+    "form": "Even though + accepted fact · Even if + possible obstacle · Whether or not + alternatives",
+    "pairs": [
+      {
+        "first": "Even though the pass is closed, we are leaving.",
+        "second": "Even if the pass is closed, we are leaving.",
+        "comment": "The first presents closure as established. The second can leave the status of the pass unresolved."
+      },
+      {
+        "first": "Whether or not the grant comes through, we will proceed.",
+        "second": "Even if the grant falls through, we will proceed.",
+        "comment": "Both allow the project to continue. The second singles out the outcome most likely to stop it."
+      },
+      {
+        "first": "Even if I knew, I would not say.",
+        "second": "Even though I knew, I said nothing.",
+        "comment": "The hypothetical refuses a disclosure without admitting knowledge. The factual account acknowledges it."
+      }
+    ],
+    "detail": "Even if need not imply that the condition is false. It establishes that even the named case would not change the outcome. Compare [[conditional-limits#comparison~restrictions on conditions]].",
+    "diagram": {
+      "steps": [
+        "Check the evidence",
+        "Test both outcomes",
+        "Decide what to emphasise"
+      ],
+      "caption": "Ask whether a listener could infer that the obstacle is already a fact."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/conditionals-other-expressions-unless-should-as-long-as"
+    },
+    "checks": [
+      {
+        "prompt": "The vote has not happened. ___ we lose, the service will continue.",
+        "options": [
+          "Even if",
+          "Even though"
+        ],
+        "answer": 0,
+        "reason": "The result is still open, so the obstacle is hypothetical."
+      },
+      {
+        "prompt": "Present a confirmed strike as fact. ___ the staff are on strike, the doors are open.",
+        "options": [
+          "Whether or not",
+          "Even though"
+        ],
+        "answer": 1,
+        "reason": "Even though commits to the strike and signals an unexpected result."
+      }
+    ]
+  },
+  {
+    "id": "degree-qualification",
+    "title": "If anything, if at all and if ever",
+    "family": "Discourse",
+    "aliases": [
+      "if anything",
+      "if at all",
+      "if ever",
+      "parenthetical qualification"
+    ],
+    "intro": "Short conditional expressions can reverse an expectation, question whether an effect exists or cast doubt on its frequency. Their position determines which claim is being qualified.",
+    "form": "If anything, + correction · degree + if at all · rarely, if ever, + verb",
+    "pairs": [
+      {
+        "first": "If anything, the room felt colder.",
+        "second": "The room warmed only slightly, if at all.",
+        "comment": "The first suggests movement in the opposite direction. The second allows a small rise or none."
+      },
+      {
+        "first": "They seldom, if ever, issue refunds.",
+        "second": "They occasionally issue refunds.",
+        "comment": "The first leaves open whether there has been a single refund. The second asserts some occur."
+      },
+      {
+        "first": "The change helped very little.",
+        "second": "The change helped very little, if at all.",
+        "comment": "The qualification withdraws even the weak commitment to a positive effect."
+      }
+    ],
+    "detail": "Do not substitute if anything for if at all. The former often introduces a counterclaim. The latter limits an already weak assertion. See [[evidential-stance#form~strength of evidence]].",
+    "diagram": {
+      "steps": [
+        "Identify the expectation",
+        "Test zero effect",
+        "Consider the opposite"
+      ],
+      "caption": "Separate uncertainty about existence from a reversal of direction."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/hedges-just"
+    },
+    "checks": [
+      {
+        "prompt": "The update was meant to save time. ___, it made things slower.",
+        "options": [
+          "If ever",
+          "If anything"
+        ],
+        "answer": 1,
+        "reason": "Slower reverses the prediction of a time saving."
+      },
+      {
+        "prompt": "The fee has fallen very little, ___.",
+        "options": [
+          "if at all",
+          "if anything"
+        ],
+        "answer": 0,
+        "reason": "The writer is unsure that any reduction occurred."
+      }
+    ]
   }
 ]

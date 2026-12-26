@@ -18,8 +18,10 @@ const patternBooks=import.meta.glob<Pattern[]>('./patterns/content/*.json',{impo
 type Page = {id:string; lesson:Lesson} | {id:string; pattern:Pattern};
 const isMobile=()=>window.matchMedia?.('(max-width: 760px)').matches;
 
-export default function GrammarReader({onClose}:{onClose:()=>void}) {
-  const [current,setCurrent]=useState(readPosition);
+export default function GrammarReader({onClose, lessonId}:{onClose:()=>void; lessonId?:string}) {
+  const [current,setCurrent]=useState<Destination>(() =>
+    lessonId && lessonById.has(lessonId) ? {id:lessonId, section:'form', offset:0} : readPosition()
+  );
   const [page,setPage]=useState<Page>();
   const [failed,setFailed]=useState(false);
   const [retry,setRetry]=useState(0);

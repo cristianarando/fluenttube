@@ -92,3 +92,8 @@
   .grammar-toc nav button:hover { color:var(--ink); background:var(--color-bg-surface-raised); }
   .grammar-toc nav [aria-current=location] { color:var(--mark); border-left-color:var(--mark); background:#342d24; font-weight:600; }
 }
+
+.grammar-contrast { margin-block: 1.25rem; border-left: 3px solid var(--color-accent); padding-left: 1rem; }
+.grammar-contrast button { white-space: normal; text-align: left; }
+.grammar-contrast [aria-pressed=true] { outline: 2px solid #93c5fd; }
+.grammar-contrast [role=status] strong { color: #93c5fd; }

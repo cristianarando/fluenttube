@@ -883,5 +883,256 @@
       "title": "Further reading in Cambridge English Grammar Today",
       "url": "https://dictionary.cambridge.org/grammar/british-grammar/reported-speech-indirect-speech"
     }
+  },
+  {
+    "id": "rapid-sequence",
+    "title": "Hardly … when and no sooner … than",
+    "family": "Clauses",
+    "aliases": [
+      "hardly had",
+      "scarcely",
+      "no sooner",
+      "inverted time clauses"
+    ],
+    "intro": "Two events can follow so closely that the second interrupts the first. Fronting a restrictive expression gives that interval prominence, especially in a vivid account of what went wrong.",
+    "form": "Hardly had + subject + participle + when … · No sooner had + subject + participle + than …",
+    "pairs": [
+      {
+        "first": "We had hardly unpacked when the alarm went off.",
+        "second": "Hardly had we unpacked when the alarm went off.",
+        "comment": "The second version moves hardly to the front. The auxiliary now precedes the subject. The alarm still comes second."
+      },
+      {
+        "first": "No sooner had the band started than the lights went out.",
+        "second": "Scarcely had the band started when the lights went out.",
+        "comment": "Both suggest an almost immediate interruption. The paired conjunction changes with the opener."
+      },
+      {
+        "first": "By the time I called, the gates had closed.",
+        "second": "Hardly had I called when the gates closed.",
+        "comment": "In the first account the call comes too late. In the second the gates close just after the call."
+      }
+    ],
+    "detail": "Use [[negative-inversion#form~restrictive inversion]] in the main clause alone. Keep the second event in statement order. In conversation, “I’d only just arrived when…” is often less dramatic.",
+    "diagram": {
+      "steps": [
+        "First event",
+        "Very short interval",
+        "Interruption"
+      ],
+      "caption": "Draw the order before choosing your opener."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/inversion"
+    },
+    "checks": [
+      {
+        "prompt": "No sooner had I sat down ___ the phone rang.",
+        "options": [
+          "when",
+          "than"
+        ],
+        "answer": 1,
+        "reason": "No sooner takes than. Hardly would take when."
+      },
+      {
+        "prompt": "Scarcely ___ when the storm broke.",
+        "options": [
+          "had we docked",
+          "we had docked"
+        ],
+        "answer": 0,
+        "reason": "A fronted scarcely triggers inversion. The storm follows the docking."
+      }
+    ]
+  },
+  {
+    "id": "reporting-time",
+    "title": "Time in passive reports",
+    "family": "Time",
+    "aliases": [
+      "is said to have",
+      "is believed to be",
+      "passive infinitives"
+    ],
+    "intro": "The tense of the reporting verb locates the report. The infinitive then places the reported event before that point, alongside it or in progress at it.",
+    "form": "be reported + to do / to be doing / to have done",
+    "pairs": [
+      {
+        "first": "The ferry is thought to be crossing now.",
+        "second": "The ferry is thought to have crossed.",
+        "comment": "The crossing is ongoing in the first report and complete in the second. Both reports are current."
+      },
+      {
+        "first": "The keys were believed to be in the car.",
+        "second": "The keys were believed to have been in the car.",
+        "comment": "The simple form locates the keys at the time of the belief. The perfect form looks back from it."
+      },
+      {
+        "first": "The musician is said to have left early.",
+        "second": "The musician has left early.",
+        "comment": "Only the first explicitly attributes the information to others. The second makes a direct assertion."
+      }
+    ],
+    "detail": "Keep the time line separate from the strength of the evidence. The perfect infinitive marks an earlier event. It does not guarantee the claim is true. Compare [[reporting-passives#comparison~other reporting passives]].",
+    "diagram": {
+      "steps": [
+        "Date the report",
+        "Place the event",
+        "Keep the attribution"
+      ],
+      "caption": "Change the reporting tense without changing the relative time."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/perfect-infinitive-with-to-to-have-worked"
+    },
+    "checks": [
+      {
+        "prompt": "The current rumour places the sale last May. The shop is said ___ then.",
+        "options": [
+          "to have closed the deal",
+          "to be closing the deal"
+        ],
+        "answer": 0,
+        "reason": "The rumour is current but the deal predates it."
+      },
+      {
+        "prompt": "Repairs were in progress when reported. The team was reported ___.",
+        "options": [
+          "to have finished",
+          "to be working"
+        ],
+        "answer": 1,
+        "reason": "The progressive infinitive overlaps the past report."
+      }
+    ]
+  },
+  {
+    "id": "prevention",
+    "title": "Prevent, avoid and risk",
+    "family": "Verbs",
+    "aliases": [
+      "prevent from",
+      "avoid doing",
+      "risk doing",
+      "verb complements"
+    ],
+    "intro": "These verbs describe different relationships to an unwanted outcome. The person who acts and the person affected need not be the same. The complement makes their roles explicit.",
+    "form": "prevent someone from doing · avoid doing · risk doing",
+    "pairs": [
+      {
+        "first": "I avoided taking the toll road.",
+        "second": "The closure prevented me from taking the toll road.",
+        "comment": "The first highlights my choice. The second assigns the constraint to an external cause."
+      },
+      {
+        "first": "We risked losing the deposit.",
+        "second": "We lost the deposit.",
+        "comment": "Only the second confirms a loss. Risk introduces a possible consequence."
+      },
+      {
+        "first": "The lock prevents the panel from opening.",
+        "second": "The lock prevents us from opening the panel.",
+        "comment": "In one version the panel moves. In the other, people try to move it."
+      }
+    ],
+    "detail": "After avoid and risk use an -ing clause. With prevent, from is especially useful when the two participants might be confused. Compare [[complement-change#form~other complement patterns]].",
+    "diagram": {
+      "steps": [
+        "Name the cause",
+        "Find the affected party",
+        "Choose the outcome"
+      ],
+      "caption": "Ask who would perform the action after the main verb."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/stop-ing-form-or-to-infinitive"
+    },
+    "checks": [
+      {
+        "prompt": "The barrier prevented riders ___ the track.",
+        "options": [
+          "from crossing",
+          "to cross"
+        ],
+        "answer": 0,
+        "reason": "From introduces the action the riders could not carry out."
+      },
+      {
+        "prompt": "To avoid ___ twice, keep your receipt.",
+        "options": [
+          "to pay",
+          "paying"
+        ],
+        "answer": 1,
+        "reason": "Avoid selects an -ing complement, even after the purpose marker to."
+      }
+    ]
+  },
+  {
+    "id": "concession-fronting",
+    "title": "Concession with as and though",
+    "family": "Clauses",
+    "aliases": [
+      "tired though",
+      "much as",
+      "try as",
+      "concessive fronting"
+    ],
+    "intro": "You can give a quality or effort special prominence by moving it before as or though. The main clause then frustrates an expectation raised by that quality or effort.",
+    "form": "Adjective + though + subject + verb · Much as … · Try as … might",
+    "pairs": [
+      {
+        "first": "Although the room was small, it felt airy.",
+        "second": "Small though the room was, it felt airy.",
+        "comment": "Both concede the size. The fronted adjective draws attention to the apparent contradiction."
+      },
+      {
+        "first": "Much as I enjoy the coast, I miss the hills.",
+        "second": "As I enjoy the coast, I go there every spring.",
+        "comment": "Much as signals a concession here. Bare as in the second example introduces a reason."
+      },
+      {
+        "first": "Try as she might, she could not make out the signature.",
+        "second": "She tried until she could make out the signature.",
+        "comment": "The first stresses unsuccessful effort. The second implies eventual success."
+      }
+    ],
+    "detail": "The subject stays before the finite verb in “expensive though it was”. Compare the auxiliary movement in [[negative-inversion#form~negative inversion]].",
+    "diagram": {
+      "steps": [
+        "Concede a point",
+        "Predict the result",
+        "Overturn it"
+      ],
+      "caption": "Test the relationship by paraphrasing the first clause with although."
+    },
+    "source": {
+      "title": "Further reading in Cambridge English Grammar Today",
+      "url": "https://dictionary.cambridge.org/grammar/british-grammar/although-or-though"
+    },
+    "checks": [
+      {
+        "prompt": "Convincing though ___, the account omitted a key date.",
+        "options": [
+          "was it",
+          "it was"
+        ],
+        "answer": 1,
+        "reason": "Fronting the adjective does not turn the clause into a question."
+      },
+      {
+        "prompt": "___ I admire her, I disagree with this decision.",
+        "options": [
+          "Much as",
+          "Because"
+        ],
+        "answer": 0,
+        "reason": "The intended contrast is admiration despite disagreement."
+      }
+    ]
   }
 ]

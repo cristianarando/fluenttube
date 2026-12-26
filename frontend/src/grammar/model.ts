@@ -15,6 +15,7 @@ export interface Lesson {
   pairs: {first: string; second: string; comment: string}[];
   detail: string;
   diagram: {steps: string[]; caption: string};
+  checks?: {prompt:string; options:[string,string]; answer:0|1; reason:string}[];
   notes?: string[];
   source?: {title: string; url: string};
 }

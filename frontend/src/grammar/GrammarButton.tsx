@@ -1,5 +1,5 @@
 import {createContext,useContext} from 'react';
-export const OpenGrammar=createContext<((trigger:HTMLElement)=>void)|null>(null);
+export const OpenGrammar=createContext<((trigger:HTMLElement, lessonId?:string)=>void)|null>(null);
 
 export function GrammarButton({disabled=false}:{disabled?:boolean}) {
   const open=useContext(OpenGrammar);
