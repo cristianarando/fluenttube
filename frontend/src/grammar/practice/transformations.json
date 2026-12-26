@@ -1,0 +1,487 @@
+{
+  "future-continuous": {
+    "task": "Ask about an existing plan using the future continuous of use.",
+    "sentence": "[Will you be using] the studio this evening?",
+    "foil": "Will you use",
+    "reason": "The continuous frames this as a check on arrangements. The simple form could sound like a request.",
+    "variants": []
+  },
+  "future-perfect": {
+    "task": "Use finish to present the work as complete before noon.",
+    "sentence": "By noon tomorrow, we [will have finished] the audit.",
+    "foil": "will be finishing",
+    "reason": "The future perfect looks back from noon at a completed task. The continuous would put the task in progress.",
+    "variants": []
+  },
+  "future-perfect-continuous": {
+    "task": "Use work in the future perfect continuous to emphasise duration.",
+    "sentence": "By Friday, I [will have been working] here for six months.",
+    "foil": "will be working",
+    "reason": "The activity extends up to a future reference point. The perfect links those six months to Friday.",
+    "variants": []
+  },
+  "stative-dynamic": {
+    "task": "Use think in the present continuous to describe current deliberation.",
+    "sentence": "We [are thinking] of moving the office.",
+    "foil": "think",
+    "reason": "Thinking of moving describes a process of consideration. Think that usually introduces an opinion.",
+    "variants": []
+  },
+  "narrative-viewpoint": {
+    "task": "Use lock in the past perfect to place the action before the discovery.",
+    "sentence": "When I got there, I realised someone [had locked] the gate.",
+    "foil": "was locking",
+    "reason": "The lock was already in place when you arrived. Was locking would put the action in progress at that moment.",
+    "variants": []
+  },
+  "past-modals": {
+    "task": "Make a strong deduction about the past with must and leave.",
+    "sentence": "His desk is empty. He [must have left] early.",
+    "foil": "must leave",
+    "reason": "Must plus a perfect infinitive points back to an inferred event. Must leave usually expresses a present obligation.",
+    "variants": []
+  },
+  "past-necessity": {
+    "task": "Use need to make clear that we paid, although it was unnecessary.",
+    "sentence": "We [needn’t have paid] for admission. Members get in free.",
+    "foil": "didn’t need to pay",
+    "reason": "Needn’t have paid confirms the payment. Didn’t need to pay leaves it open whether any payment was made.",
+    "variants": [
+      "need not have paid"
+    ]
+  },
+  "mixed-conditionals": {
+    "task": "Use be with would to express the present result of a missed opportunity.",
+    "sentence": "If she had accepted the post, she [would be] in Lisbon now.",
+    "foil": "would have been",
+    "reason": "The missed opportunity is past. The imagined location is current, so use would with a plain infinitive.",
+    "variants": []
+  },
+  "wishes": {
+    "task": "Use tell to express regret about yesterday’s silence.",
+    "sentence": "I wish I [had told] you before the vote.",
+    "foil": "would tell",
+    "reason": "A past perfect after wish puts the regretted action before the present. Would can express a desired change in behaviour.",
+    "variants": []
+  },
+  "causatives": {
+    "task": "Use have to say we arranged for a technician to repair the lift.",
+    "sentence": "We [had the lift repaired] yesterday.",
+    "foil": "had repaired the lift",
+    "reason": "Putting the lift between had and repaired gives it the role of the thing affected by another person’s work.",
+    "variants": []
+  },
+  "reporting-passives": {
+    "task": "Use a personal passive with believe and a present infinitive.",
+    "sentence": "The manuscript [is believed to date] from the 1600s.",
+    "foil": "is believed that it dates",
+    "reason": "With the manuscript as subject, follow the reporting passive with an infinitive. A that-clause would need an impersonal it.",
+    "variants": []
+  },
+  "reporting-patterns": {
+    "task": "Report the promise of help using offered and cover.",
+    "sentence": "Sam [offered to cover] the evening shift.",
+    "foil": "offered covering",
+    "reason": "Offer takes a to-infinitive for an action the speaker volunteers to perform.",
+    "variants": []
+  },
+  "reporting-viewpoint": {
+    "task": "Keep the fact explicitly current. Use the present tense of run.",
+    "sentence": "The guide said the ferry [runs] every hour, and it still does.",
+    "foil": "ran",
+    "reason": "The present keeps the timetable anchored to now. Backshift is also possible but leaves current validity less explicit.",
+    "variants": []
+  },
+  "complement-change": {
+    "task": "Use stop and check to show the purpose of an interruption.",
+    "sentence": "We [stopped to check] the map, then carried on walking.",
+    "foil": "stopped checking",
+    "reason": "A to-infinitive expresses the purpose of a pause. An -ing form names the activity that ended.",
+    "variants": []
+  },
+  "relative-prepositions": {
+    "task": "Move the preposition before the relative pronoun in formal writing.",
+    "sentence": "The architect [with whom] we worked has retired.",
+    "foil": "with who",
+    "reason": "Use whom after a fronted preposition for a person. In speech, the architect we worked with is natural.",
+    "variants": []
+  },
+  "participles": {
+    "task": "Shorten “After she had read” with a perfect participle.",
+    "sentence": "[Having read] the contract, Mina signed it.",
+    "foil": "Having been read",
+    "reason": "Mina both read and signed. The passive form would make Mina the thing being read.",
+    "variants": []
+  },
+  "institutional-articles": {
+    "task": "In British English, use hospital for treatment as a patient, with no article.",
+    "sentence": "After the accident, he spent a week [in hospital].",
+    "foil": "in the hospital",
+    "reason": "British English often omits the article for the institutional role. The hospital can identify a particular place and is usual in American English.",
+    "variants": []
+  },
+  "quantifier-scope": {
+    "task": "Use neither to say that zero of two options worked.",
+    "sentence": "[Neither option] met the safety standard.",
+    "foil": "Not every option",
+    "reason": "Neither rules out both members of a pair. Not every allows one to have succeeded.",
+    "variants": []
+  },
+  "concession": {
+    "task": "Use despite followed by a noun phrase about the rain.",
+    "sentence": "[Despite the rain], the match went ahead.",
+    "foil": "Despite it rained",
+    "reason": "Despite takes a noun phrase or an -ing clause. A finite clause can follow although.",
+    "variants": []
+  },
+  "comparison-data": {
+    "task": "Use by to specify the size of the change from £80 to £100 as a percentage.",
+    "sentence": "The subscription price increased [by 25%].",
+    "foil": "to 25%",
+    "reason": "The £20 increase is a quarter of the original £80. By marks the change and to marks a final value.",
+    "variants": [
+      "by 25 per cent",
+      "by 25 percent",
+      "by twenty-five per cent"
+    ]
+  },
+  "negative-inversion": {
+    "task": "After rarely, use have and see with we in the present perfect.",
+    "sentence": "Rarely [have we seen] such a close finish.",
+    "foil": "we have seen",
+    "reason": "A restrictive or negative adverb in initial position triggers auxiliary–subject inversion in the main clause.",
+    "variants": []
+  },
+  "conditional-inversion": {
+    "task": "Remove if from “If I had known” and keep the same time reference.",
+    "sentence": "[Had I known] about the strike, I would have walked.",
+    "foil": "Did I know",
+    "reason": "Move had before the subject and retain the participle. The result still describes an unreal past.",
+    "variants": []
+  },
+  "clefts": {
+    "task": "Focus on the person with an it-cleft. Use the past tense and a relative pronoun.",
+    "sentence": "[It was Noor who] spotted the discrepancy.",
+    "foil": "What Noor did was",
+    "reason": "An it-cleft places the highlighted person between be and the relative clause. A what-cleft here would focus on an action.",
+    "variants": [
+      "it was noor that"
+    ]
+  },
+  "fronting": {
+    "task": "Place “the second” first and keep “I rejected” in ordinary order.",
+    "sentence": "I accepted the first offer. [The second I rejected] outright.",
+    "foil": "The second did I reject",
+    "reason": "A contrastive object can move to the front without triggering the inversion used after a negative adverb.",
+    "variants": [
+      "the second one I rejected"
+    ]
+  },
+  "mandative": {
+    "task": "Use the mandative subjunctive of be without a modal.",
+    "sentence": "The panel recommended that the file [be reopened].",
+    "foil": "was reopened",
+    "reason": "The base form marks a proposed action. Should be reopened is a common British alternative with a modal.",
+    "variants": []
+  },
+  "indirectness": {
+    "task": "Use wonder in the past continuous to soften the request.",
+    "sentence": "I [was wondering] whether you could send the invoice today.",
+    "foil": "am wondering",
+    "reason": "Past time here creates interpersonal distance. The request itself concerns the present.",
+    "variants": []
+  },
+  "nonfinite-perfect": {
+    "task": "Use a perfect passive infinitive of inform for an earlier notification.",
+    "sentence": "She claims [to have been informed] before the meeting.",
+    "foil": "to be informed",
+    "reason": "Have places the notification before the claim. Been plus the participle makes her the recipient.",
+    "variants": []
+  },
+  "absolute-clauses": {
+    "task": "Give the opening clause its own subject, using “the vote” and “over”.",
+    "sentence": "[The vote over], the delegates returned home.",
+    "foil": "Being over",
+    "reason": "The vote supplies a subject separate from the delegates. An initial subjectless clause would normally describe the delegates.",
+    "variants": [
+      "the vote being over"
+    ]
+  },
+  "noun-phrases": {
+    "task": "Add an appositive using the words “the lead engineer”. Keep the commas outside the gap.",
+    "sentence": "Ana, [the lead engineer], signed off the design.",
+    "foil": "the engineer led",
+    "reason": "The second noun phrase names Ana’s role. Both expressions refer to the same person.",
+    "variants": []
+  },
+  "nominalisation": {
+    "task": "Turn “the board rejected the plan” into a noun phrase beginning with the board’s.",
+    "sentence": "[The board’s rejection of the plan] prompted an appeal.",
+    "foil": "The board’s rejection the plan",
+    "reason": "The possessive identifies the agent. Of introduces what was rejected, replacing the verb’s direct object.",
+    "variants": []
+  },
+  "evidential-stance": {
+    "task": "Use appear in the present tense and a perfect infinitive of fall to hedge the finding.",
+    "sentence": "Demand [appears to have fallen] since May.",
+    "foil": "appears to fall",
+    "reason": "The appearance is current, while the decline precedes it. This leaves room for uncertainty in the evidence.",
+    "variants": []
+  },
+  "ellipsis": {
+    "task": "Use so with did to avoid repeating “supported the proposal”.",
+    "sentence": "Ruth supported the proposal, and [so did I].",
+    "foil": "so I did",
+    "reason": "So plus auxiliary plus subject adds another person. So I did would confirm something said about me.",
+    "variants": []
+  },
+  "parallelism": {
+    "task": "Use review to match the two earlier -ing complements.",
+    "sentence": "The role involves interviewing staff, analysing data and [reviewing reports].",
+    "foil": "to review reports",
+    "reason": "Each item completes involves, so the final item needs the same -ing structure.",
+    "variants": []
+  },
+  "concessive-patterns": {
+    "task": "Use however and the adjective costly before the subject.",
+    "sentence": "[However costly] the repairs may be, the bridge must reopen.",
+    "foil": "However the costly",
+    "reason": "However modifies the adjective directly and means no matter how in this construction.",
+    "variants": []
+  },
+  "cohesion": {
+    "task": "Use instead to signal that the second action replaced the first.",
+    "sentence": "We did not renew the lease. [Instead], we moved into shared premises.",
+    "foil": "Likewise",
+    "reason": "Instead introduces the alternative actually chosen. Likewise would signal a parallel action.",
+    "variants": []
+  },
+  "future-in-past": {
+    "task": "Use be going to with travel for an abandoned intention.",
+    "sentence": "We [were going to travel] by rail, but the line closed.",
+    "foil": "are going to travel",
+    "reason": "Were places the intention before the current moment. The later clause explains why the trip changed.",
+    "variants": []
+  },
+  "comparison-clauses": {
+    "task": "Use the correlative pattern with long in the comparative.",
+    "sentence": "[The longer] we wait, the more it will cost.",
+    "foil": "Longer than",
+    "reason": "The two comparative clauses present linked changes. Each opens with the and a comparative.",
+    "variants": []
+  },
+  "boundaries": {
+    "task": "Join the independent clauses with however, a semicolon and a comma.",
+    "sentence": "The forecast was grim[; however,] the event went ahead.",
+    "foil": ", however,",
+    "reason": "A comma alone cannot join these two independent clauses. The semicolon marks the boundary and the comma sets off the linking adverb.",
+    "variants": []
+  },
+  "report-register": {
+    "task": "Replace “we think you should” with a direct recommendation using we and recommend.",
+    "sentence": "[We recommend] a phased launch.",
+    "foil": "We are inclined to speculate about",
+    "reason": "The active verb identifies the source and the intended action. Speculation would weaken the force of the recommendation.",
+    "variants": []
+  },
+  "embedded-clauses": {
+    "task": "Embed “Where is the archive?” after the introductory phrase.",
+    "sentence": "Could you tell me [where the archive is]?",
+    "foil": "where is the archive",
+    "reason": "Inversion belongs to the outer question. The embedded clause keeps subject–verb order.",
+    "variants": []
+  },
+  "rapid-sequence": {
+    "task": "Begin with no sooner and invert “we had landed”.",
+    "sentence": "[No sooner had we landed] than the storm broke.",
+    "foil": "No sooner we had landed",
+    "reason": "Initial no sooner triggers inversion and pairs with than. Hardly usually pairs with when.",
+    "variants": []
+  },
+  "reporting-time": {
+    "task": "Use report in the present passive and a perfect infinitive of leave.",
+    "sentence": "The minister [is reported to have left] last night.",
+    "foil": "was reported to leave",
+    "reason": "The report is current. The perfect infinitive places the departure earlier, as required by last night.",
+    "variants": []
+  },
+  "prevention": {
+    "task": "Use prevent in the past followed by us, from and enter.",
+    "sentence": "The guards [prevented us from entering] the site.",
+    "foil": "prevented us to enter",
+    "reason": "Prevent takes an object followed by from and an -ing form. A to-infinitive does not fit this frame.",
+    "variants": []
+  },
+  "concession-fronting": {
+    "task": "Front tired with as to concede a fact about her.",
+    "sentence": "[Tired as she was], she finished the climb.",
+    "foil": "As tired she was",
+    "reason": "The adjective comes first, followed by as and a clause in statement order. The concession makes the outcome surprising.",
+    "variants": []
+  },
+  "negation-scope": {
+    "task": "Use not and all to deny unanimity without claiming universal opposition.",
+    "sentence": "[Not all members] supported the proposal.",
+    "foil": "No members",
+    "reason": "Not all leaves open how many supported it. No would exclude every supporter.",
+    "variants": []
+  },
+  "focus-position": {
+    "task": "Restrict the object to the budget. Place only directly before the noun phrase.",
+    "sentence": "We discussed [only the budget] at Monday’s meeting.",
+    "foil": "the budget only on Monday",
+    "reason": "This position makes the budget the focus. Putting only before a time expression would restrict when the discussion happened.",
+    "variants": []
+  },
+  "attachment": {
+    "task": "Remove ambiguity by making “the guard” the person carrying binoculars. Use a relative clause with who.",
+    "sentence": "I saw the guard [who was carrying binoculars].",
+    "foil": "with binoculars",
+    "reason": "With binoculars could name the guard’s equipment or your means of seeing. The relative clause attaches the action to the guard.",
+    "variants": [
+      "who carried binoculars"
+    ]
+  },
+  "modal-calibration": {
+    "task": "Use might and misread to allow for an earlier error without asserting it.",
+    "sentence": "The analyst [might have misread] the figures.",
+    "foil": "must have misread",
+    "reason": "Might marks a live possibility. Must would present the error as a strong inference from the evidence.",
+    "variants": []
+  },
+  "counterfactual-time": {
+    "task": "Use would and face in the continuous for the unreal present consequence.",
+    "sentence": "Had we acted sooner, we [would not be facing] this shortage now.",
+    "foil": "would not have faced",
+    "reason": "The inverted past perfect fixes the missed opportunity in the past. The continuous keeps the imagined consequence current.",
+    "variants": [
+      "wouldn’t be facing"
+    ]
+  },
+  "marked-order": {
+    "task": "Invert “we understood” after the opening phrase.",
+    "sentence": "Only after the hearing [did we understand] the scale of the loss.",
+    "foil": "we understood",
+    "reason": "Inversion follows the entire fronted restriction. The verb after did returns to its base form.",
+    "variants": []
+  },
+  "passage-time": {
+    "task": "Use already and leave to step back from a past narrative before resuming it.",
+    "sentence": "I reached the pier at six. The ferry [had already left]. I called a taxi.",
+    "foil": "already leaves",
+    "reason": "The past perfect marks the earlier departure. The final simple past resumes the sequence at the pier.",
+    "variants": [
+      "had left already"
+    ]
+  },
+  "end-weight": {
+    "task": "Use anticipatory it, was and clear to postpone the long subject clause.",
+    "sentence": "[It was clear] that replacing every pipe would take months.",
+    "foil": "That was clear",
+    "reason": "It holds the subject position while the heavier content clause comes last. That would point to an earlier idea instead.",
+    "variants": []
+  },
+  "agency": {
+    "task": "Assign responsibility explicitly. Use the contractor as the subject and omit in the simple past.",
+    "sentence": "[The contractor omitted] two safety checks from the report.",
+    "foil": "The omission of",
+    "reason": "A named subject and active verb identify who made the omission. A noun phrase alone would leave this sentence without a finite verb.",
+    "variants": []
+  },
+  "dense-prose": {
+    "task": "Unpack “a staff recruitment freeze” using a freeze and a preposition.",
+    "sentence": "The council announced [a freeze on recruiting staff].",
+    "foil": "a staff freeze recruitment",
+    "reason": "On introduces the activity being suspended. The -ing clause identifies staff as the people who would have been recruited.",
+    "variants": [
+      "a freeze on staff recruitment",
+      "a freeze on the recruitment of staff"
+    ]
+  },
+  "reference-chains": {
+    "task": "Replace vague this with a demonstrative and the noun delay.",
+    "sentence": "The hearing was postponed twice. [This delay] pushed the decision into June.",
+    "foil": "These hearings",
+    "reason": "A singular summary noun packages the postponements as one delay. The source mentions only one hearing.",
+    "variants": []
+  },
+  "spoken-ellipsis": {
+    "task": "Use a conversational tail to repeat the subject “my neighbours” after the main clause.",
+    "sentence": "They’re generous, [my neighbours].",
+    "foil": "are they",
+    "reason": "The tail identifies who they refers to. A question tag would ask for a response or signal the speaker’s stance.",
+    "variants": []
+  },
+  "authority": {
+    "task": "Use may to grant discretion rather than impose a duty. Keep waive in the active voice.",
+    "sentence": "The chair [may waive] the fee in exceptional cases.",
+    "foil": "must waive",
+    "reason": "May authorises a choice in a rule. Must would oblige the chair to act whenever the condition held.",
+    "variants": []
+  },
+  "register-variation": {
+    "task": "Use were with a to-infinitive of fail to form a formal, remote condition.",
+    "sentence": "[Were the talks to fail], a mediator would step in.",
+    "foil": "Should the talks to fail",
+    "reason": "Were plus subject plus to-infinitive presents a remote contingency. Should would take the plain form fail.",
+    "variants": []
+  },
+  "equivalence": {
+    "task": "Preserve the force of “You don’t have to attend” using need without to.",
+    "sentence": "You [needn’t attend] the briefing.",
+    "foil": "mustn’t attend",
+    "reason": "Lack of obligation leaves attendance optional. Mustn’t would prohibit it.",
+    "variants": [
+      "need not attend"
+    ]
+  },
+  "article-perspective": {
+    "task": "Use a singular definite noun phrase to present the telescope as an invention.",
+    "sentence": "[The telescope] transformed observational astronomy.",
+    "foil": "A few telescopes",
+    "reason": "A generic singular with the points to a whole class of invention. A few selects individual instruments.",
+    "variants": []
+  },
+  "conditional-limits": {
+    "task": "Use only if to make approval necessary for payment.",
+    "sentence": "Payment will be released [only if] the board approves.",
+    "foil": "even if",
+    "reason": "Only if rules out payment without approval. Approval alone need not guarantee payment.",
+    "variants": []
+  },
+  "editing-precision": {
+    "task": "Use fewer and than for a count strictly below 50.",
+    "sentence": "The trial involved [fewer than] 50 volunteers.",
+    "foil": "no more than",
+    "reason": "Fewer than excludes 50. No more than includes it, which changes the upper bound.",
+    "variants": []
+  },
+  "reframing": {
+    "task": "Recast a disagreement as a misunderstanding with “not so much … as”.",
+    "sentence": "It was [not so much a disagreement as] a misunderstanding.",
+    "foil": "not as much a disagreement than",
+    "reason": "The second description is presented as the better fit. The construction compares labels for the same event.",
+    "variants": []
+  },
+  "scalar-addition": {
+    "task": "Use let alone and the plain verb buy to move to a less attainable option.",
+    "sentence": "I can’t afford to rent here, [let alone buy].",
+    "foil": "let alone to have bought",
+    "reason": "The second item raises the threshold while preserving the verb form and time reference of rent.",
+    "variants": []
+  },
+  "remote-concession": {
+    "task": "Use even if to leave open whether the appeal will succeed.",
+    "sentence": "[Even if] the appeal succeeds, the delay will have cost us dearly.",
+    "foil": "Even though",
+    "reason": "Even if allows both outcomes. Even though would present success as an established fact.",
+    "variants": []
+  },
+  "degree-qualification": {
+    "task": "Use if at all to allow for the possibility of zero improvement.",
+    "sentence": "Productivity rose only slightly, [if at all].",
+    "foil": "if ever",
+    "reason": "If at all questions whether there was any increase. If ever typically qualifies frequency.",
+    "variants": []
+  }
+}
