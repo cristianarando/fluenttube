@@ -7,7 +7,9 @@ const [origin, mode, folder, shots] = process.argv.slice(2);
 assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+$/);
 
 async function main() {
-  const browser = await chromium.launch({channel: process.env.FT_BROWSER || 'chrome', headless: true});
+  const browser = await chromium.launch(process.env.FT_BROWSER_EXECUTABLE
+    ? {executablePath: process.env.FT_BROWSER_EXECUTABLE, headless: true}
+    : {channel: process.env.FT_BROWSER || 'chrome', headless: true});
   const page = await browser.newPage({viewport: {width: 1366, height: 900}, reducedMotion: 'reduce'});
   page.setDefaultTimeout(8000);
   const unexpected = [];
@@ -50,7 +52,13 @@ async function main() {
       await button('Try again').click();
       assert.equal(await prompt.inputValue(), 'We could have tested our assumptions sooner.');
       await snapshot('interview');
-      console.log('Empty library and interview retry after simulated microphone denial');
+      await button('Check my response').click();
+      await button('Try a new situation').click();
+      assert.equal(await prompt.inputValue(), '');
+      await prompt.fill('I could have booked an earlier train.');
+      await button('Back to first situation').click();
+      assert.equal(await prompt.inputValue(), 'We could have tested our assumptions sooner.');
+      console.log('Empty library, microphone denial, interview retry and second situation');
     } else if (mode === 'restore') {
       await button('Settings').click();
       await page.locator('#restore-browser-progress').setInputFiles(join(folder, 'browser.json'));
@@ -61,7 +69,14 @@ async function main() {
       await page.getByText('0 / 1', {exact:true}).waitFor();
       await page.getByText('1 / 2', {exact:true}).waitFor();
       await snapshot('results');
-      console.log('Restored review statistics, database, media and browser state');
+      await page.keyboard.press('Escape');
+      await page.getByRole('link', {name: 'Progress', exact:true}).click();
+      const summary = page.getByRole('link', {name:'Download summary'});
+      const text = decodeURIComponent(await summary.getAttribute('href'));
+      assert.ok(text.includes('First try in a new context: 0 / 1') && text.includes('Repeated: 1 / 2'));
+      assert.ok(!text.includes('Retrospective') && !text.includes('Interview'));
+      await snapshot('progress');
+      console.log('Restored review statistics, database, media, browser state and aggregate summary');
     } else {
       const row = page.locator('article').filter({hasText:'Retrospective'});
       await row.getByRole('button', {name:/Start Practice/i}).click();

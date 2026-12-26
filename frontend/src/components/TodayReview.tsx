@@ -15,7 +15,7 @@ const labels = {
   first_unseen: 'First try in a new context',
 } as const;
 
-function ReviewStats({ stats }: Pick<ReviewQueueDTO, 'stats'>) {
+export function ReviewStats({ stats }: Pick<ReviewQueueDTO, 'stats'>) {
   return <section aria-label="Review results" className="space-y-2">
     <p className="text-text-secondary">Exact matches out of attempts</p>
     <dl className="grid grid-cols-3 gap-2">
@@ -202,15 +202,18 @@ export function TodayReview({ videos }: { videos: VideoSummaryDTO[] }) {
     staleTime: 0,
     enabled: !task,
   });
-  const due = reviews.data?.items.filter(item => item.due).length;
+  const due = reviews.data?.items.filter(item => item.due && item.available).length;
+  const missing = reviews.data?.items.filter(item => item.due && !item.available).length;
   function start(next: ReviewTask) {
     const id = next.target.segment_id;
     if (!drafts.current.has(id)) drafts.current.set(id, { text: '', sessionKey: crypto.randomUUID() });
     setTask(next);
   }
   return <>
-    <button type="button" className="secondary-button w-full" onClick={() => { setOpen(true); void reviews.refetch(); }}>
-      <CalendarDays size={17}/> Today’s review {due != null && <span className="text-accent">{due} due</span>}
+    <button type="button" className="secondary-button w-full flex-wrap" onClick={() => { setOpen(true); void reviews.refetch(); }}>
+      <CalendarDays size={17}/> Today’s review
+      {reviews.isError ? <span>Retry</span> : due != null && <span className="text-accent">{due} due</span>}
+      {!reviews.isError && !!missing && <span className="text-amber-300">{missing} missing</span>}
     </button>
     {open && <PracticeDialog title="Today’s review" onClose={() => { setOpen(false); setTask(undefined); }}>
       {task

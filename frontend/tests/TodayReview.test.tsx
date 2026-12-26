@@ -123,6 +123,7 @@ describe('Review across the library', () => {
   it('keeps missing clips visible and disables playback', async () => {
     vi.mocked(apiClient.getReviews).mockResolvedValue({...queue, items: [{...item, available: false}]});
     renderWithQueryClient(<TodayReview videos={[video]}/>);
+    expect(await screen.findByRole('button', {name: /Today’s review 0 due 1 missing/})).toBeVisible();
     await open();
     expect(await screen.findByRole('button', {name: 'Review sentence'})).toBeDisabled();
     expect(screen.getByText(/Media missing/)).toBeVisible();

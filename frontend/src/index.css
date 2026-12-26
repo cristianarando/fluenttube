@@ -80,7 +80,7 @@ body {
 .practice-dialog { overflow-wrap:anywhere; scroll-padding-top:5rem; }
 .practice-dialog button { min-height:40px; }
 .practice-dialog button:focus-visible, .study-shell button:focus-visible { outline-offset:1px; }
-.library-workspace > *, .library-row, .library-side > * { min-width:0; overflow-wrap:anywhere; }
+.library-workspace > *, .library-row, .daily-practice > * { min-width:0; overflow-wrap:anywhere; }
 .study-tools { flex-shrink:0; }
 
 .articulation-plate { background: var(--color-bg-base); border: 1px solid var(--color-border); border-radius: var(--radius-panel); overflow: hidden; }
@@ -173,8 +173,6 @@ body {
   .study-inspector { grid-row:3; }
 }
 
-.resume-strip { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; padding:1.25rem; border-left:3px solid var(--color-accent); background:var(--color-bg-surface); }
-.resume-strip h1 { font-size:clamp(1.35rem, 2.8vw, 2rem); line-height:1.2; margin:.35rem 0; overflow-wrap:anywhere; }
 .library-row { display:flex; align-items:center; gap:1rem; padding:.9rem 1rem; background:var(--color-bg-surface); border:1px solid var(--color-border); border-radius:var(--radius-panel); }
 .library-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.65rem; }
 .library-thumb { width:88px; aspect-ratio:16/9; object-fit:cover; border-radius:4px; }
