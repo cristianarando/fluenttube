@@ -21,7 +21,6 @@ def serve(folder, build, baseline, restore=False, empty=False):
     from backend.app.main import app
     from backend.app.services import audio_service, jobs, local_video, shadowing_service
     from backend.app.routers import health
-    from fastapi.staticfiles import StaticFiles
 
     settings.MEDIA_ROOT = str(folder / "media")
     settings.DATABASE_URL = "sqlite:///" + (folder / "library.db").as_posix()
@@ -39,7 +38,6 @@ def serve(folder, build, baseline, restore=False, empty=False):
     if not restore and not empty:
         database.init_db(engine)
         seed(engine, folder)
-        app.mount("/", StaticFiles(directory=build, html=True))
 
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
@@ -92,7 +90,9 @@ def seed(engine, folder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--baseline", action="store_true", help="Measure the earlier checkout without the review flow.")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--empty", action="store_true", help="Run independent English and grammar practice with an empty library.")
+    modes.add_argument("--baseline", action="store_true", help="Measure the earlier checkout without the review flow.")
     parser.add_argument("--screenshots", type=Path)
     args = parser.parse_args()
     checkout = Path.cwd()
@@ -109,10 +109,18 @@ def main():
         build = work / "dist"
         subprocess.run(["node", "node_modules/vite/bin/vite.js", "build", "--logLevel", "error",
                         "--outDir", str(build)], cwd=checkout / "frontend", check=True, timeout=90)
+        # Mount the UI once for all profiles, including a standalone empty-library run.
+        from backend.app.main import app
+        from fastapi.staticfiles import StaticFiles
+        app.mount("/", StaticFiles(directory=build, html=True))
         driver = Path(__file__).with_suffix(".cjs")
         def exercise(origin, mode, profile):
             subprocess.run(["node", str(driver), origin, mode, str(profile),
                             str(args.screenshots.resolve()) if args.screenshots else ""], check=True, timeout=120)
+        if args.empty:
+            with serve(folder, build, False, empty=True) as origin:
+                exercise(origin, "empty", folder)
+            return
         with serve(folder, build, args.baseline) as origin:
             exercise(origin, "baseline" if args.baseline else "study", folder)
         if not args.baseline:

@@ -23,6 +23,8 @@ async function main() {
   const button = name => page.getByRole('button', { name, exact: typeof name === 'string' });
   const openReviews = () => button(/Today.s review/).click();
   const snapshot = async name => {
+    // Measure only after the responsive layout has repainted following a viewport change.
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     if (shots) await page.screenshot({path: join(shots, mode + '-' + name + '.png')});
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     if (mode !== 'baseline') assert.ok(overflow <= 1, name + ' horizontal overflow ' + overflow);
@@ -106,7 +108,38 @@ async function main() {
       await button('Check my response').click();
       await page.getByText(/Read your answer aloud/).waitFor();
       await button('Close practice').click();
-      console.log('Empty library, microphone denial, voice-only response, draft recovery and C1/C2 grammar');
+      await button('Grammar').click();
+      const search = page.getByRole('textbox',{name:'Search grammar'});
+      await search.fill('iron out');
+      await search.press('Enter');
+      await page.getByRole('heading',{name:'Deal with a problem'}).waitFor();
+      await button('Write an example').click();
+      const ownSentence = 'We need to iron out the details by Friday.';
+      await page.getByLabel('Your own example').fill(ownSentence);
+      await button('Save example').click();
+      await button('Close Grammar').click();
+      await page.reload();
+      await button('Grammar').click();
+      await page.getByText(ownSentence).waitFor();
+      await snapshot('word-choice');
+      await button('Practise these expressions').click();
+      await button('Show choices').click();
+      await page.getByRole('group',{name:'Possible answers'}).getByRole('button').first().click();
+      await button('Next question').click();
+      await page.keyboard.press('Escape');
+      await page.waitForFunction(()=>document.activeElement?.textContent.includes('Practise these expressions'));
+      await search.fill('negative inversion');
+      await search.press('Enter');
+      await button('Practise this lesson').click();
+      const gap = page.getByRole('textbox',{name:'Complete the gap'});
+      await gap.fill('have we seen');
+      await gap.press('Enter');
+      await page.getByText('Recalled',{exact:true}).waitFor();
+      await snapshot('grammar-recall');
+      await button('See results').click();
+      await button('Done').click();
+      await button('Close Grammar').click();
+      console.log('Empty library, microphone denial, voice-only response, drafts, C1/C2 grammar and vocabulary recall');
 
     } else if (mode === 'restore') {
       await button('Settings').click();
