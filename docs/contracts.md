@@ -35,12 +35,19 @@ Application errors use `{"error":{"code":"…","message":"…","retryable":false
 
 | Method and path | Contract |
 | --- | --- |
-| `GET /reviews` | All current prompts ordered by due time and segment ID, including items with unavailable media. Each item has segment and video IDs, title, position, availability, phrase, revision ID (0 for the imported text), error type, assistance, optional attempt ID, UTC due time, due flag and optional paired context. |
-| `POST /reviews/save` | Send `segment_id` and optionally a literal `phrase` from the sentence. A new item is due immediately. Saving an existing one preserves its schedule. |
+| `GET /reviews` | All current prompts ordered by due time and segment ID, including items with unavailable media. Each item has segment and video IDs, title, position, availability, phrase, optional matching `card_id`, revision ID (0 for the imported text), error type, assistance, optional attempt ID, UTC due time, due flag and optional paired context. |
+| `POST /reviews/save` | Send `segment_id` and optionally a literal `phrase` from the sentence. A new item is due immediately. Saving an existing one preserves its schedule. An explicit phrase creates a card once per segment and literal selection. Changing the active phrase clears its pairing. |
 | `POST /reviews/dismiss` | Send a mismatched dictation’s `attempt_id`. Exclude that evidence and retire its current prompt. This keeps the historical attempt and any newer check. |
 | `POST /reviews/pair` | Send the source `segment_id` and a distinct `context_segment_id`. Choose a context containing the phrase yourself. Until paired, `transfer` is null. |
+| `GET /reviews/notebook` | Current unresolved mismatches by word and operation, plus expression cards with original sentences and examples. This view includes answers. |
+| `POST /reviews/resolve` | Send `segment_id`, `revision_id` and `attempt_id` to retire a checked mismatch. Preserve evidence, historical counts and cards. A newer check returns 409. |
+| `POST /reviews/postpone` | Send the same three fields, using a null attempt for an unchecked prompt. Reschedule a due prompt for 24 hours from now. A prompt already scheduled for later stays unchanged. |
+| `PATCH /reviews/cards/{id}` | Save an `example` of up to 1,000 characters. An empty string clears the example. |
+| `DELETE /reviews/cards/{id}` | Remove this expression and its example. The sentence keeps its own review schedule. |
+| `GET /reviews/cards/{id}/matches` | Up to 50 matching sentences in other playable videos, with title, position, availability and IDs only. Uses the dictation normaliser and contiguous token boundaries. |
+| `POST /reviews/cards/{id}/pair` | Supply `context_segment_id`. Revalidate the expression and target before selecting this card for the next context check. |
 
-Each successful review mutation returns `{"ok":true}`. Use the **second** segment’s session to submit a transfer check, with `review_segment_id` set to the **first** segment. A changed pairing returns 409 `CONTEXT_CHANGED`. The check compares the whole new sentence. It may create a new difficulty there and never advances the source streak. A correction retires the edited sentence’s prompt, unlinks pairings to it and supersedes associated evidence.
+Each successful review mutation returns `{"ok":true}`. Use the **second** segment’s session to submit a transfer check, with `review_segment_id` set to the **first** segment. A changed pairing returns 409 `CONTEXT_CHANGED`. The check compares the whole new sentence. It may create a new difficulty there and never advances the source streak. A correction retires the edited sentence’s prompt and cards, unlinks pairings to it and supersedes associated evidence.
 
 [Scheduling policy](../backend/app/services/reviews.py) uses elapsed UTC time from each new check. An error is due after 10 minutes. A correct assisted answer is due after 24 hours. Both reset the independent streak. Successive unaided successes on an item move its due time by 1, 3, 7 and then 14 days, capped at 14. Tests can replace `reviews.now` without changing the system clock.
 

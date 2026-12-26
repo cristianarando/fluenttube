@@ -4,20 +4,29 @@ FluentTube is a local-first English learning platform. Practise listening, dicta
 
 [Getting started](#getting-started) · [Privacy](SECURITY.md) · [Feedback](docs/assessment.md) · [Backup and restore](docs/backup.md) · [Development](CONTRIBUTING.md)
 
-## Try a lesson
+## Practice
 
-**Without a video**, open **B2 interview practice** in the library. Write about something you could have done differently on a project. Check your response against the prompts and try again in your own words. Recording yourself is optional. This is a self-check and carries no exam score.
+**Today** brings together the next playable video, spaced review, the notebook and independent English practice. **Library** remembers your search, sorting, filters and position when you return from a video. **Progress** shows cumulative library totals. Its optional text summary includes only counts.
 
-**With a video**, use only material you have permission to process. Keep your own original somewhere safe. Choose **Import a video** and select a local MP4 or WebM with clear English speech. The defaults allow up to 250 MiB and 60 minutes. H.264 MP4 is a useful starting point. The first transcription may need a model download.
+![FluentTube Today with video practice and B2, C1 and C2 activities](docs/screenshots/study-today.png)
 
-1. **Listen** to one sentence. Replay it, loop it or change the speed.
-2. **Write** what you hear. Hints reveal letters progressively. Check the transcript against the recording before treating a mismatch as a mistake. Use **Correct transcript** to fix the reference or **Not a mistake** to dismiss a misleading check. Past attempts stay in the library.
-3. **Speak** after completing or revealing the sentence. Compare recordings and recognised words. Listening and writing work without microphone access. [How to interpret feedback](docs/assessment.md) explains timing, pitch and uncertainty.
-4. **Save phrase** keeps a sentence in context. Return to **Today’s review** for scheduled dictation across videos. To practise the same expression in another clip, choose **Choose another context**, select a video and sentence, then **Pair sentences** and **Try new context**. Write the whole sentence before asking for a hint. See the [sample two-clip lesson](docs/interview-lesson.json).
+### English practice
 
-Continue an unfinished lesson from the library. Dictation drafts and preferences belong to the browser profile you used. **Practise my mistakes** revisits recent difficulties in one video. **Today’s review** separates repeated checks, checks with help and first unaided attempts in new contexts.
+Choose **Work**, **Travel**, **Leisure** or **Conversation**. Each goal has a B2, C1 and C2 task. Write a response or record up to 30 seconds. Hints reveal intent, structure and an example on request. Open the related grammar lesson without losing your answer. **Check my response** opens a self-assessment. **Try a new situation** changes the context. A scheduled review brings back the same language goal two days later with a fresh prompt and no model answer.
 
-British IPA and English definitions use bundled dictionaries. Sentence IPA shows alternative readings where available. The reference can differ from the speaker’s accent. **Phonetics Lab** covers sound gestures, examples, quizzes and guided practice. **Grammar** includes 100 A1–C2 lessons and eight collections of words and patterns.
+**Save drafts** keeps both written responses in this browser. **Delete saved drafts** clears both. Closing the exercise clears its recording. Starting another take replaces it. Goals, saved responses, scheduled free practice, reading preferences, review limits and confidence counts stay in this browser profile and are outside the library ZIP.
+
+**Grammar** contains 108 lessons, including 24 at C1 and 22 at C2. The 12 lessons linked from English practice include 24 interactive contrasts with explanations. **More levels** keeps earlier topics accessible. British IPA, definitions, **Phonetics Lab** and eight collections of words and patterns complement the reference.
+
+### Video practice
+
+Import an MP4 or WebM file you have permission to process. Keep your original safe. Defaults allow up to 250 MiB and 60 minutes. H.264 MP4 works well. The first transcription may require a model download.
+
+- **Write** opens directly. Replay, request a hint or check a dictation. **Listen** has speed and loop controls. **Speak** unlocks after completing or revealing the sentence. [Feedback notes](docs/assessment.md) explain how to interpret the results.
+- **Settings → Reading & subtitles** adjusts size, spacing and contrast. Optional subtitles appear only on completed or revealed sentences and hide on retry.
+- **Notebook → Errors** groups checked mismatches from different videos. Resolve a sentence to keep its history, dismiss a misleading result with **Not a mistake**, or use **Correct transcript** in the video. A correction retires cards and reviews tied to the previous wording.
+- **Notebook → Expressions** stores multiple selections from one sentence. Select words in a draft or choose **Save an expression** after unlocking the answer. Add a personal example and find other playable clips containing the same words. The search omits the matched transcript.
+- **Today’s review** separates repeated checks, assisted checks and first unaided attempts in another context. A daily limit controls the list. **Postpone one day** leaves results unchanged. Optional confidence ratings compare expectations with actual matches. [Sample two-clip lesson](docs/interview-lesson.json).
 
 ## Getting started
 

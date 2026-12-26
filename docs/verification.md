@@ -40,11 +40,11 @@ The [concurrency tests](../backend/tests/test_storage_upload_concurrency.py) gat
 
 The [compaction tests](../backend/tests/test_storage_compaction.py) require FFmpeg with H.264, AAC and MOV text support and ffprobe. A two-second source with an embedded subtitle had three streams. Playback preparation selected only two. Old compaction compared audio and video signatures and replaced the original, losing the subtitle. The fix retains the original even when duration and selected streams match. Tests check inventory, byte counts, HEAD and ranged GET before and after maintenance. They cover a second audio track, truncation, an open reader, injected permission and interruption errors and a real remux interrupted at publication.
 
-The [review tests](../backend/tests/test_reviews.py) upgrade a populated `0003_transcript` profile to `0004_practice` and check restart, duplicate submission, hints, timing boundaries, corrections, deletion and availability. The [backup tests](../backend/tests/test_backup_integrity.py) cover two database revisions, damaged archives, missing files, redirected paths, sensitive data and fresh destinations. See [recovery and rollback](backup.md).
+The [review tests](../backend/tests/test_reviews.py) upgrade profiles from `0003_transcript` and `0004_practice` to `0005_cards` and check restart, duplicate submission, hints, timing boundaries, corrections, deletion and availability. The [backup tests](../backend/tests/test_backup_integrity.py) cover three database revisions, damaged archives, missing files, redirected paths, sensitive data and fresh destinations. See [recovery and rollback](backup.md).
 
 ## Browser and screenshots
 
-Use an installed Chrome browser. The optional Playwright driver lives outside the project. The installation step needs package access. With Node 22 already on PATH, installing Playwright alone is sufficient. Set `FT_BROWSER=msedge` to try Edge separately.
+Use an installed Chrome browser. The optional Playwright driver lives outside the project. The installation step needs package access. With Node 22 already on PATH, installing Playwright alone is sufficient. Set `FT_BROWSER=msedge` to try Edge separately. To use an installed Chromium binary on Linux, set `FT_BROWSER_EXECUTABLE=/usr/bin/chromium`. An explicit executable takes precedence over the browser channel.
 
 ```powershell
 $tooling = Join-Path $work "tooling"
@@ -57,10 +57,13 @@ node --version
 
 The driver builds the production UI, serves it with FastAPI on a temporary loopback port and blocks page requests outside that origin. It seeds 500 two-second sentences in one 1,000-second clip and one in a second two-second clip. FFmpeg produces solid navy frames at 160 × 90, 2 fps, H.264 with silent AAC. Transcripts are fixtures. There is no model download or inference in this run.
 
-Chrome opens a lesson, navigates the long transcript with mouse and keyboard, corrects a reference, saves a phrase and records a mismatch. The test advances the review clock by one day, checks an exact repeat and misses the first attempt in a second context. It exports the ZIP, restores into a different folder and imports browser progress into a fresh browser. The restored totals are 1/2 repeated, 0/0 assisted and 0/1 first in a new context. The empty-library check simulates a denied microphone, writes an original response and retries. A real microphone, live speech quality and a screen reader need separate testing.
+Chrome opens a lesson, navigates the long transcript with mouse and keyboard, corrects a reference, saves a phrase and records a mismatch. The test advances the review clock by one day, checks an exact repeat and misses the first attempt in a second context. It exports the ZIP, restores into a different folder and imports browser progress into a fresh browser. The restored totals are 1/2 repeated, 0/0 assisted and 0/1 first in a new context. The empty-library check simulates a denied microphone, writes an original response, retries and changes situations without losing the first draft. The driver also checks saved drafts across reload, lesson links, focus restoration, two C1/C2 contrasts, a voice-only response with a synthetic stream and the notebook’s transcript-free search. The restore check verifies a saved personal example and confirms that the aggregate summary omits both video titles. A real microphone, live speech quality and a screen reader need separate testing.
 
 | Observed screen | Capture |
 | --- | --- |
+| Today and English practice | [Home](screenshots/study-today.png) · [C2 prompt](screenshots/empty-travel-c2.png) |
+| Contrast practice | [C1](screenshots/empty-grammar-c1.png) · [C2](screenshots/empty-grammar-c2.png) |
+| Notebook | [Mistakes](screenshots/study-notebook.png) · [Finding another clip](screenshots/study-expressions.png) |
 | Dictation, 500 sentences | [360 px](screenshots/study-write-360.png) · [768 px](screenshots/study-write-768.png) · [1366 px](screenshots/study-write-1366.png) |
 | Interview after microphone denial | [Written retry](screenshots/empty-interview.png) |
 | Paired review and restored results | [New context](screenshots/study-transfer.png) · [After restore](screenshots/restore-results.png) |

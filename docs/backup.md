@@ -7,18 +7,18 @@ Finish imports and speaking evaluations, then choose **Settings → Library back
 | Entry | Contents |
 | --- | --- |
 | `format.txt` | Archive format `fluenttube-backup-1`. The database has a separate Alembic revision. |
-| `library.db` | SQLite snapshot with library and media rows, segments and transcript revisions, sessions, hints and attempts, review items, pairings and evidence, jobs, phonetics challenges and reviews, dictionary, tutor, vocabulary and reference-analysis caches. The exporter removes temporary recording paths from shadowing job payloads on the copy. Treat historical diagnostics, text and derived recording features as sensitive. |
+| `library.db` | SQLite snapshot with library and media rows, segments and transcript revisions, sessions, hints and attempts, review items, pairings, evidence, expression cards and personal examples, jobs, phonetics challenges and reviews, dictionary, tutor, vocabulary and reference-analysis caches. The exporter removes temporary recording paths from shadowing job payloads on the copy. Treat historical diagnostics, text and derived recording features as sensitive. |
 | `media/local/` | Available sources from library rows and failed local imports, with available thumbnails and transcript checkpoints. |
 | `media-report.json` | Sources already missing at the time of backup. |
 | `browser.json` | The requesting profile’s dictation drafts, retry and resume position, playback speed, automatic loop and advance settings and explanation language, from `fluenttube_study_drafts` and `fluenttube_user_preferences`. Either store can be null. |
 
-The ZIP excludes files outside the managed library, raw microphone takes, temporary WAV chunks, private staging, regenerable playback copies, cached voice files, speech models, migration backups, logs and environment configuration. The two browser keys exclude the microphone choice, pending import pointer, grammar position, unsent in-memory review and interview responses, and other profiles. Keep your original videos separately.
+The ZIP excludes files outside the managed library, raw microphone takes, temporary WAV chunks, private staging, regenerable playback copies, cached voice files, speech models, migration backups, logs and environment configuration. The two browser keys exclude the microphone choice, pending import pointer, grammar position, unsent reviews, saved free responses, goals, scheduled expressions, reading settings, daily review and confidence counts, and other profiles. Keep your original videos separately.
 
 Export refuses linked media and sidecars, including hard links and directories redirected by junctions. The server checks browser fields and stops the download if it detects the configured Gemini key in saved browser data or in the rebuilt database. This check cannot identify arbitrary secrets in learner content, older credentials or media. Avoid entering credentials in lesson text or drafts.
 
 ## Restore a trusted archive
 
-The restore command supports ZIP format `fluenttube-backup-1` with database revisions `0003_transcript` and `0004_practice`. It checks the archive entries and CRCs, browser data, SQLite integrity and foreign keys, required tables, and source inventory against the missing-media report. It reads files into a temporary directory and publishes the profile only after validation succeeds. The ZIP has no signature. Use only a backup whose origin you trust.
+The restore command supports ZIP format `fluenttube-backup-1` with database revisions `0003_transcript`, `0004_practice` and `0005_cards`. It checks the archive entries and CRCs, browser data, SQLite integrity and foreign keys, required tables, and source inventory against the missing-media report. It reads files into a temporary directory and publishes the profile only after validation succeeds. The ZIP has no signature. Use only a backup whose origin you trust.
 
 Stop the app. Use a new PowerShell window from the project root and a new browser profile. The commands below select a fresh destination and keep model and temporary paths separate. Adjust the archive name to match your download.
 
