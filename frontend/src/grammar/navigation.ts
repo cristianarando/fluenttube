@@ -1,12 +1,14 @@
 import lessons from 'virtual:grammar-index';
 import words from 'virtual:grammar-pattern-index';
+import {findGuides, guideById, type UsagePosition} from './usage/model';
 import {glossary} from './glossary';
 import {initial, normalise, search, sections, type Position} from './model';
 import {collections, facetValues, lookupWords, wordPosition, type Collection, type Facet, type WordPosition} from './patterns/model';
 
-export type Destination = Position | WordPosition;
+export type Destination = Position | WordPosition | UsagePosition;
 export const lessonById = new Map(lessons.map(item => [item.id, item]));
 export const wordById = new Map(words.map(item => [item.id, item]));
+export const isUsage = (pos:Destination):pos is UsagePosition => 'kind' in pos && pos.kind === 'usage';
 export const isWord = (pos:Destination):pos is WordPosition => 'kind' in pos && pos.kind === 'word';
 export const collectionKeys = Object.keys(collections) as Collection[];
 export const collectionStart = (key:Collection) => wordPosition(wordById.get(key + '/' + collections[key].start)!);
@@ -38,6 +40,10 @@ export function readPosition():Destination {
   try {
     const pos=JSON.parse(localStorage.getItem(storageKey) ?? 'null');
     if (pos && Number.isFinite(pos.offset) && pos.offset >= 0) {
+      if (pos.kind === 'usage') {
+        const guide=guideById.get(pos.id);
+        if(guide && (pos.section==='' || guide.options.some(o=>o.phrase===pos.section))) return pos;
+      }
       if (pos.kind === 'word' && wordById.get(pos.id)?.senses.some(s=>s.id===pos.section)) return pos;
       if (!pos.kind && lessonById.has(pos.id) && Object.keys(sections).includes(pos.section)) return pos;
     }
@@ -63,6 +69,7 @@ export function lookup(input:string):Result[] {
     title:entry.word, detail:collections[entry.collection].title+' · '+entry.senses.find(s=>s.id===section)!.label,
     destination:wordPosition(entry,section), score,
   }));
+  hits.push(...findGuides(q));
   for (const key of collectionKeys) {
     if ([collections[key].title,...collectionTerms[key]].some(t=>normalise(t)===q)) {
       const group = key==='prepositions' && q.startsWith('prepositions of ') ? q.slice('prepositions of '.length) : '';

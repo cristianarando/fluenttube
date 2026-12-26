@@ -1,3 +1,5 @@
+import {byPhrase,usagePosition} from '../usage/model';
+import {normalise} from '../model';
 import {BookOpen} from 'lucide-react';
 import {lessonById, wordById, type Destination} from '../navigation';
 import {collections, wordPosition, type Pattern, type PatternIndex, type Placement, type Sense} from './model';
@@ -15,6 +17,7 @@ const placementNotes: Record<Placement,string> = {
 interface Props {entry:PatternIndex; article:Pattern; sense:Sense; visit:(pos:Destination)=>void}
 export function PatternArticle({entry, article, sense, visit}:Props) {
   const collection=collections[entry.collection];
+  const guide=byPhrase.get(normalise(entry.word));
   const lesson=lessonById.get(sense.lesson)!;
   return <article className="grammar-article pattern-article" aria-label={entry.word}>
     <div className="grammar-meta">{collection.title}<span>{sense.groups.join(' · ')}</span></div>
@@ -36,6 +39,7 @@ export function PatternArticle({entry, article, sense, visit}:Props) {
     {sense.placement && <p><strong>Object position. </strong>{placementNotes[sense.placement]}</p>}
     <p>{sense.note}</p>
     <footer className="pattern-links">
+      {guide && <div><b>In context</b><button className="grammar-inline" onClick={()=>visit(usagePosition(guide,entry.word))}>{guide.title} · {guide.focus}</button></div>}
       {sense.related?.length ? <div><b>Compare</b>{sense.related.map(target=>{
         const [id,section]=target.split('#');
         const other=wordById.get(id)!;

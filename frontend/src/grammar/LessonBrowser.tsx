@@ -36,7 +36,7 @@ export function LessonBrowser({entry,visit}:{entry:Entry;visit:(pos:Position)=>v
     <nav className="grammar-topics" aria-label="Topics">{options.map(item=><button type="button" key={item.term+item.entry.id}
       aria-current={item.entry.id===entry.id?'page':undefined} onClick={()=>visit({id:item.entry.id,section:item.section,offset:0})}>
       <span>{item.term}{item.definition && <small>{item.definition}</small>}</span><small>{item.entry.hasChecks && mode==='Level'
-        ? <span className="grammar-practice-mark">Practice</span> : item.entry.level}</small>
+        ? <span className="grammar-practice-mark">Contrasts</span> : item.entry.level}</small>
     </button>)}</nav>
   </>;
 }
