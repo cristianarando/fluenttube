@@ -28,7 +28,9 @@ const index = guides.map((guide) => ({
   choices: guide.options.map((option) => ({
     option,
     key: normalise(option.phrase),
-    context: normalise([option.register, option.when, option.example, option.practice].join(' ')),
+    context: normalise(
+      [option.register, option.when, option.example, option.plain, option.practice].join(' '),
+    ),
   })),
 }));
 
@@ -41,19 +43,13 @@ export function findGuides(input: string) {
     const phrase = exact ?? choices.find((o) => contains(o.key));
     const match = phrase ?? choices.find((o) => contains(o.context));
     const titleMatch = title === q || normalise(guide.id) === q;
-    const score = titleMatch
-      ? 101
-      : exact
-        ? 99
-        : contains(title) || group === q
-          ? 77
-          : phrase
-            ? 60
-            : contains(group) || contains(topics)
-              ? 48
-              : match
-                ? 22
-                : 0;
+    let score = 0;
+    if (titleMatch) score = 101;
+    else if (exact) score = 99;
+    else if (contains(title) || group === q) score = 77;
+    else if (phrase) score = 60;
+    else if (contains(group) || contains(topics)) score = 48;
+    else if (match) score = 22;
     if (!score) return [];
     const focus = !titleMatch && (phrase || score === 22) ? match?.option.phrase : undefined;
     return [

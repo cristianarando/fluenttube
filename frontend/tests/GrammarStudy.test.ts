@@ -10,7 +10,7 @@ it('covers every advanced lesson and each distinct expression in a new context',
   const advanced = lessons.filter((l) => ['B2', 'C1', 'C2'].includes(l.level)).map((l) => l.id);
   expect(
     prompts
-      .filter((p) => p.track === 'Grammar')
+      .filter((p) => p.track === 'Grammar' && p.id === p.topic)
       .map((p) => p.topic)
       .sort(),
   ).toEqual(advanced.sort());
@@ -18,7 +18,8 @@ it('covers every advanced lesson and each distinct expression in a new context',
   expect(groups).toHaveLength(6);
   expect(guides).toHaveLength(48);
   expect(byPhrase.size).toBe(144);
-  expect(prompts).toHaveLength(210);
+  expect(prompts).toHaveLength(258);
+  expect(prompts.filter((p) => p.id.startsWith('apply/'))).toHaveLength(guides.length);
   expect(new Set(prompts.map((p) => p.id)).size).toBe(prompts.length);
   for (const g of guides) {
     expect(advanced).toContain(g.lesson);
@@ -27,6 +28,8 @@ it('covers every advanced lesson and each distinct expression in a new context',
     for (const o of g.options) {
       for (const s of [o.example, o.practice]) expect(splitGap(s).answer.toLowerCase()).toBe(o.phrase);
       expect(o.example).not.toEqual(o.practice);
+      expect(splitGap(o.plain).answer.length).toBeGreaterThan(0);
+      expect(o.plain).not.toEqual(o.example);
       expect(o.note.length).toBeGreaterThan(30);
       expect(findGuides(o.phrase).some((hit) => hit.destination.id === 'usage/' + g.id)).toBe(true);
     }

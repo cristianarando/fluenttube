@@ -4,7 +4,7 @@
     "level": "B2",
     "title": "Very",
     "focus": "Degree and emphasis",
-    "lesson": "comparison-data",
+    "lesson": "comparison-clauses",
     "keywords": "very really intensifiers",
     "group": "Adverbs",
     "options": [
@@ -14,7 +14,8 @@
         "when": "a judgement",
         "example": "A same-day recovery is [highly] unlikely.",
         "note": "Highly often modifies an assessment of likelihood, skill or quality. It sounds odd with physical states such as tired.",
-        "practice": "A delay looks [highly] probable given the weather."
+        "practice": "A delay looks [highly] probable given the weather.",
+        "plain": "A same-day recovery is [very] unlikely."
       },
       {
         "phrase": "deeply",
@@ -22,7 +23,8 @@
         "when": "an emotion",
         "example": "They were [deeply] disappointed by the decision.",
         "note": "Deeply suggests a feeling that goes beyond the surface. It pairs naturally with concerned, hurt and disappointed.",
-        "practice": "I was [deeply] moved by her letter."
+        "practice": "I was [deeply] moved by her letter.",
+        "plain": "They were [very] disappointed by the decision."
       },
       {
         "phrase": "utterly",
@@ -30,9 +32,17 @@
         "when": "an extreme state",
         "example": "We were [utterly] exhausted by the climb.",
         "note": "Utterly presents a state as complete. Use it sparingly with extreme adjectives such as absurd or impossible.",
-        "practice": "The suggestion that we did nothing is [utterly] absurd."
+        "practice": "The suggestion that we did nothing is [utterly] absurd.",
+        "plain": "We were [completely] exhausted by the climb."
       }
-    ]
+    ],
+    "application": {
+      "task": "Compare two risks using more and likely, followed by than.",
+      "sentence": "A rail strike is highly likely. Delays are [more likely than] cancellations.",
+      "foil": "more likely that",
+      "reason": "Than introduces the benchmark. Highly describes likelihood on its own, while even intensifies the comparison.",
+      "variants": []
+    }
   },
   {
     "id": "probably",
@@ -49,7 +59,8 @@
         "when": "a defensible opinion",
         "example": "This is [arguably] her finest performance.",
         "note": "Signals a judgement you could defend, while leaving room for disagreement. It offers no numerical estimate of probability.",
-        "practice": "This is [arguably] the most elegant of the proposals."
+        "practice": "This is [arguably] the most elegant of the proposals.",
+        "plain": "[You could make a case that] this is her finest performance."
       },
       {
         "phrase": "presumably",
@@ -57,7 +68,8 @@
         "when": "an inference",
         "example": "The lights are off. They’ve [presumably] gone home.",
         "note": "You infer the conclusion from circumstances and leave it open to correction.",
-        "practice": "His coat is still here, so he’s [presumably] nearby."
+        "practice": "His coat is still here, so he’s [presumably] nearby.",
+        "plain": "The lights are off. [I suppose] they’ve gone home."
       },
       {
         "phrase": "reportedly",
@@ -65,9 +77,17 @@
         "when": "a second-hand claim",
         "example": "The company has [reportedly] withdrawn its offer.",
         "note": "Attributes information to reports. Name the source too when its reliability matters.",
-        "practice": "The two firms are [reportedly] discussing a merger."
+        "practice": "The two firms are [reportedly] discussing a merger.",
+        "plain": "[Reports say] the company has withdrawn its offer."
       }
-    ]
+    ],
+    "application": {
+      "task": "Allow for an unconfirmed past event using may and withdraw.",
+      "sentence": "The firm reportedly lost its funding and [may have withdrawn] its bid.",
+      "foil": "may withdraw",
+      "reason": "Reportedly attributes the funding claim. May plus a perfect infinitive presents withdrawal as a possible past consequence.",
+      "variants": []
+    }
   },
   {
     "id": "almost",
@@ -84,7 +104,8 @@
         "when": "a negligible difference",
         "example": "The two versions are [virtually] identical.",
         "note": "Treats a small remaining difference as unimportant for practical purposes.",
-        "practice": "The old service has [virtually] disappeared."
+        "practice": "The old service has [virtually] disappeared.",
+        "plain": "The two versions are [almost] identical."
       },
       {
         "phrase": "narrowly",
@@ -92,7 +113,8 @@
         "when": "a small margin",
         "example": "The motion was [narrowly] defeated by two votes.",
         "note": "Measures the gap between actual and possible outcomes. The defeat did occur.",
-        "practice": "She [narrowly] avoided a collision."
+        "practice": "She [narrowly] avoided a collision.",
+        "plain": "The motion [lost by just] two votes."
       },
       {
         "phrase": "barely",
@@ -100,9 +122,17 @@
         "when": "only just enough",
         "example": "There was [barely] enough room for one chair.",
         "note": "Places something just above a minimum and often conveys difficulty.",
-        "practice": "I could [barely] hear him over the traffic."
+        "practice": "I could [barely] hear him over the traffic.",
+        "plain": "There was [only just] enough room for one chair."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use a short conditional qualification with at all to allow for zero change.",
+      "sentence": "The two estimates are virtually identical. The cost fell only slightly, [if at all].",
+      "foil": "if ever",
+      "reason": "The issue is whether the fall happened to any degree. If ever would question frequency.",
+      "variants": []
+    }
   },
   {
     "id": "clearly",
@@ -119,7 +149,8 @@
         "when": "verifiable evidence",
         "example": "The revised estimate is [demonstrably] false. Here are the receipts.",
         "note": "Use this strong claim only when the relevant evidence can actually be shown.",
-        "practice": "The new seal is [demonstrably] stronger in every pressure test."
+        "practice": "The new seal is [demonstrably] stronger in every pressure test.",
+        "plain": "[I can prove that] the revised estimate is false. Here are the receipts."
       },
       {
         "phrase": "ostensibly",
@@ -127,7 +158,8 @@
         "when": "an apparent purpose",
         "example": "The visit was [ostensibly] about trade, but security dominated the talks.",
         "note": "Often implies a gap between the stated purpose and the underlying one.",
-        "practice": "The event was [ostensibly] a celebration, yet it felt like an audition."
+        "practice": "The event was [ostensibly] a celebration, yet it felt like an audition.",
+        "plain": "The visit was [supposed to be] about trade, but security dominated the talks."
       },
       {
         "phrase": "admittedly",
@@ -135,9 +167,17 @@
         "when": "a point you concede",
         "example": "The flat is [admittedly] small, but it gets the morning sun.",
         "note": "Grants a point that might weaken your argument before you respond to it.",
-        "practice": "The route is [admittedly] longer, but there are fewer delays."
+        "practice": "The route is [admittedly] longer, but there are fewer delays.",
+        "plain": "[I admit] the flat is small, but it gets the morning sun."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use appear and a perfect infinitive of serve to distance yourself from the inference.",
+      "sentence": "Ostensibly a trade visit, the trip [appears to have served] a political purpose.",
+      "foil": "appears to serve",
+      "reason": "The judgement is current but concerns a completed trip. Ostensibly signals a distinction between stated and inferred purpose.",
+      "variants": []
+    }
   },
   {
     "id": "slightly",
@@ -154,7 +194,8 @@
         "when": "a tiny difference",
         "example": "The second route is [marginally] quicker, by about thirty seconds.",
         "note": "Use it for a small comparative difference, often one too small to affect a decision.",
-        "practice": "The revised offer is [marginally] higher than the first."
+        "practice": "The revised offer is [marginally] higher than the first.",
+        "plain": "The second route is [a little] quicker, by about thirty seconds."
       },
       {
         "phrase": "somewhat",
@@ -162,7 +203,8 @@
         "when": "a qualified description",
         "example": "I found the ending [somewhat] abrupt.",
         "note": "Softens a judgement. It leaves the amount unspecified and can sound understated.",
-        "practice": "Her account was [somewhat] confusing."
+        "practice": "Her account was [somewhat] confusing.",
+        "plain": "I found the ending [a bit] abrupt."
       },
       {
         "phrase": "fractionally",
@@ -170,9 +212,19 @@
         "when": "a very fine margin",
         "example": "He crossed the line [fractionally] ahead of his rival.",
         "note": "Suggests a difference tiny enough to be measured in fractions, especially in timing or position.",
-        "practice": "The new lens is [fractionally] wider than the original."
+        "practice": "The new lens is [fractionally] wider than the original.",
+        "plain": "He crossed the line [just] ahead of his rival."
       }
-    ]
+    ],
+    "application": {
+      "task": "Describe the movement from 9% to 10% using by and percentage point.",
+      "sentence": "Demand rose marginally, [by one percentage point].",
+      "foil": "by one per cent",
+      "reason": "Subtract the two percentages to get one percentage point. The relative increase was about eleven per cent.",
+      "variants": [
+        "by 1 percentage point"
+      ]
+    }
   },
   {
     "id": "quickly",
@@ -189,7 +241,8 @@
         "when": "a timely response",
         "example": "She replied [promptly] to our request.",
         "note": "Emphasises the absence of unnecessary delay, particularly after a request or event.",
-        "practice": "Please report any damage [promptly]."
+        "practice": "Please report any damage [promptly].",
+        "plain": "She replied to our request [without delay]."
       },
       {
         "phrase": "abruptly",
@@ -197,7 +250,8 @@
         "when": "a sudden interruption",
         "example": "The music stopped [abruptly] halfway through the chorus.",
         "note": "The change feels sudden or unexpected. With speech it can also suggest brusqueness.",
-        "practice": "The path ended [abruptly] at a cliff."
+        "practice": "The path ended [abruptly] at a cliff.",
+        "plain": "The music [suddenly stopped] halfway through the chorus."
       },
       {
         "phrase": "steadily",
@@ -205,9 +259,17 @@
         "when": "a consistent pace",
         "example": "Demand rose [steadily] throughout the quarter.",
         "note": "Focuses on a regular direction or rate. A steady increase can be slow.",
-        "practice": "The water level fell [steadily] over six hours."
+        "practice": "The water level fell [steadily] over six hours.",
+        "plain": "Demand rose [at a regular pace] throughout the quarter."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use rise in the past perfect continuous to look back from the sudden fall.",
+      "sentence": "Prices [had been rising] steadily for months when they fell abruptly.",
+      "foil": "have been rising",
+      "reason": "The rise led up to a past event. The past perfect continuous emphasises its duration.",
+      "variants": []
+    }
   },
   {
     "id": "mainly",
@@ -224,7 +286,8 @@
         "when": "the largest share",
         "example": "The audience was [predominantly] local.",
         "note": "Describes the main component of a group or mixture.",
-        "practice": "The region is [predominantly] rural."
+        "practice": "The region is [predominantly] rural.",
+        "plain": "The audience was [mostly] local."
       },
       {
         "phrase": "primarily",
@@ -232,7 +295,8 @@
         "when": "the principal aim",
         "example": "The grant is intended [primarily] to cover travel.",
         "note": "Identifies the most important reason, purpose or responsibility.",
-        "practice": "We use this room [primarily] for rehearsals."
+        "practice": "We use this room [primarily] for rehearsals.",
+        "plain": "The grant is intended [mainly] to cover travel."
       },
       {
         "phrase": "particularly",
@@ -240,9 +304,17 @@
         "when": "a standout feature",
         "example": "I found the final chapter [particularly] revealing.",
         "note": "Singles something out by degree. It need not account for the largest share.",
-        "practice": "The valley is [particularly] beautiful in autumn."
+        "practice": "The valley is [particularly] beautiful in autumn.",
+        "plain": "I found the final chapter [especially] revealing."
       }
-    ]
+    ],
+    "application": {
+      "task": "Put primarily directly before the phrase expressing the purpose. Use for training.",
+      "sentence": "The hall is used [primarily for training], though we hold meetings there too.",
+      "foil": "for primarily training",
+      "reason": "Primarily focuses the prepositional phrase. The extra clause makes clear that other uses are possible.",
+      "variants": []
+    }
   },
   {
     "id": "only",
@@ -259,7 +331,8 @@
         "when": "minimising importance",
         "example": "It was [merely] a suggestion, so nothing is binding.",
         "note": "Downplays the status of an action or claim. It can sound dismissive in a disagreement.",
-        "practice": "The figures [merely] illustrate a possibility."
+        "practice": "The figures [merely] illustrate a possibility.",
+        "plain": "It was [just] a suggestion, so nothing is binding."
       },
       {
         "phrase": "solely",
@@ -267,7 +340,8 @@
         "when": "excluding other causes",
         "example": "The award is based [solely] on technical merit.",
         "note": "Excludes alternatives without implying that the criterion is trivial.",
-        "practice": "The decision rests [solely] with the panel."
+        "practice": "The decision rests [solely] with the panel.",
+        "plain": "The award is based [only] on technical merit."
       },
       {
         "phrase": "strictly",
@@ -275,9 +349,17 @@
         "when": "a firm restriction",
         "example": "The lounge is [strictly] for residents.",
         "note": "Marks a rule with no flexibility. It also intensifies adjectives such as confidential and prohibited.",
-        "practice": "Access is [strictly] limited to staff."
+        "practice": "Access is [strictly] limited to staff.",
+        "plain": "The lounge is for residents [only]."
       }
-    ]
+    ],
+    "application": {
+      "task": "Place solely directly before “on the evidence” to restrict the basis of the decision.",
+      "sentence": "The ruling rests [solely on the evidence].",
+      "foil": "on the solely evidence",
+      "reason": "The restriction applies to the entire on-phrase. Solely cannot act as an adjective before evidence.",
+      "variants": []
+    }
   },
   {
     "id": "deal-with",
@@ -294,7 +376,8 @@
         "when": "accept responsibility",
         "example": "We can [take on] the additional work next month.",
         "note": "Accept a task or challenge. With a pronoun, say take it on.",
-        "practice": "I’m ready to [take on] a more demanding role."
+        "practice": "I’m ready to [take on] a more demanding role.",
+        "plain": "We can [accept] the additional work next month."
       },
       {
         "phrase": "iron out",
@@ -302,7 +385,8 @@
         "when": "resolve small differences",
         "example": "Let’s [iron out] the remaining details before we sign.",
         "note": "Use it for wrinkles in an otherwise workable plan. A pronoun sits in the middle, as in iron them out.",
-        "practice": "We still need to [iron out] a few scheduling issues."
+        "practice": "We still need to [iron out] a few scheduling issues.",
+        "plain": "Let’s [sort out] the remaining details before we sign."
       },
       {
         "phrase": "get through",
@@ -310,9 +394,17 @@
         "when": "endure a difficult period",
         "example": "The team helped me [get through] a difficult winter.",
         "note": "Focuses on reaching the other side of an experience. Keep the object after through.",
-        "practice": "A little humour helped us [get through] the long delay."
+        "practice": "A little humour helped us [get through] the long delay.",
+        "plain": "The team helped me [cope with] a difficult winter."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use stop in the past and a to-infinitive to show why we paused.",
+      "sentence": "We [stopped to iron out] the final details before continuing the tour.",
+      "foil": "stopped ironing out",
+      "reason": "The task explains the pause. Stopped ironing out would mean the work on the details ended.",
+      "variants": []
+    }
   },
   {
     "id": "delay",
@@ -329,7 +421,8 @@
         "when": "postpone a decision",
         "example": "We can’t [put off] the decision much longer.",
         "note": "Delays an action. Use an -ing form for an activity, as in put off replying.",
-        "practice": "I tend to [put off] making difficult calls."
+        "practice": "I tend to [put off] making difficult calls.",
+        "plain": "We can’t [delay] the decision much longer."
       },
       {
         "phrase": "call off",
@@ -337,7 +430,8 @@
         "when": "cancel an event",
         "example": "High winds forced us to [call off] the race.",
         "note": "The event will not take place as planned. A replacement date is a separate decision.",
-        "practice": "The organisers may [call off] the outdoor concert."
+        "practice": "The organisers may [call off] the outdoor concert.",
+        "plain": "High winds forced us to [cancel] the race."
       },
       {
         "phrase": "push back",
@@ -345,9 +439,17 @@
         "when": "move a date later",
         "example": "Could we [push back] the launch by two weeks?",
         "note": "The event is still planned. Include a date or time interval to make the change clear.",
-        "practice": "We had to [push back] the deadline to Friday."
+        "practice": "We had to [push back] the deadline to Friday.",
+        "plain": "Could we [move the launch back] by two weeks?"
       }
-    ]
+    ],
+    "application": {
+      "task": "Report a plan from a past viewpoint with be going to and call off.",
+      "sentence": "The organisers [were going to call off] the race, but the fog lifted.",
+      "foil": "are going to call off",
+      "reason": "Were going to places the plan in the past. The improvement suggests it was abandoned.",
+      "variants": []
+    }
   },
   {
     "id": "mention",
@@ -364,7 +466,8 @@
         "when": "introduce a topic",
         "example": "Can I [bring up] the question of cost?",
         "note": "Introduces a subject for discussion. Say bring it up when the subject is already known.",
-        "practice": "I didn’t want to [bring up] money over dinner."
+        "practice": "I didn’t want to [bring up] money over dinner.",
+        "plain": "Can I [mention] the question of cost?"
       },
       {
         "phrase": "pick up on",
@@ -372,7 +475,8 @@
         "when": "develop a previous point",
         "example": "I’d like to [pick up on] your point about timing.",
         "note": "Responds to something already said. Keep both particles together, even before a pronoun.",
-        "practice": "Could I [pick up on] something Ravi said earlier?"
+        "practice": "Could I [pick up on] something Ravi said earlier?",
+        "plain": "I’d like to [come back to] your point about timing."
       },
       {
         "phrase": "gloss over",
@@ -380,9 +484,17 @@
         "when": "skip inconvenient detail",
         "example": "The report tends to [gloss over] the cost of repairs.",
         "note": "Implies that important details received too little attention. It can sound accusatory.",
-        "practice": "We should avoid trying to [gloss over] the risks."
+        "practice": "We should avoid trying to [gloss over] the risks.",
+        "plain": "The report tends to [say very little about] the cost of repairs."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use wonder in the past continuous to soften a request to raise a topic.",
+      "sentence": "I [was wondering] if I could bring up one more point.",
+      "foil": "wondered about",
+      "reason": "The past continuous adds distance to a present request. About would normally introduce a noun or an -ing form.",
+      "variants": []
+    }
   },
   {
     "id": "investigate",
@@ -399,7 +511,8 @@
         "when": "start an enquiry",
         "example": "We will [look into] the discrepancy and reply tomorrow.",
         "note": "Promises investigation while leaving the outcome open. Say look into it.",
-        "practice": "Could you [look into] the missing payment?"
+        "practice": "Could you [look into] the missing payment?",
+        "plain": "We will [check] the discrepancy and reply tomorrow."
       },
       {
         "phrase": "narrow down",
@@ -407,7 +520,8 @@
         "when": "reduce the possibilities",
         "example": "These results [narrow down] the search to three sites.",
         "note": "Reduces a set of options. Introduce the smaller set with to.",
-        "practice": "We need to [narrow down] the shortlist to two names."
+        "practice": "We need to [narrow down] the shortlist to two names.",
+        "plain": "These results [limit] the search to three sites."
       },
       {
         "phrase": "rule out",
@@ -415,9 +529,17 @@
         "when": "exclude a possibility",
         "example": "The test does not [rule out] a leak.",
         "note": "Exclusion requires stronger evidence than a low probability. Cannot rule out leaves the possibility open.",
-        "practice": "We can now [rule out] a faulty sensor."
+        "practice": "We can now [rule out] a faulty sensor.",
+        "plain": "The test does not [prove there is no] leak."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use promised and look into to report an undertaking.",
+      "sentence": "The bank [promised to look into] the missing payment.",
+      "foil": "promised looking into",
+      "reason": "Promise takes a to-infinitive for a future action by the same subject. Keep into before the object.",
+      "variants": []
+    }
   },
   {
     "id": "understand",
@@ -434,7 +556,8 @@
         "when": "reason towards an answer",
         "example": "I can’t [work out] why the price changed.",
         "note": "Often followed by a question word and ordinary statement order. Common in British English.",
-        "practice": "Can you [work out] how this lock opens?"
+        "practice": "Can you [work out] how this lock opens?",
+        "plain": "I can’t [understand] why the price changed."
       },
       {
         "phrase": "take in",
@@ -442,7 +565,8 @@
         "when": "absorb information",
         "example": "There was too much detail to [take in] at once.",
         "note": "Highlights processing capacity, especially when surprised or overwhelmed.",
-        "practice": "I needed a minute to [take in] the news."
+        "practice": "I needed a minute to [take in] the news.",
+        "plain": "There was too much detail to [understand] at once."
       },
       {
         "phrase": "make out",
@@ -450,9 +574,17 @@
         "when": "detect something unclear",
         "example": "I could just [make out] a voice behind the door.",
         "note": "Use it for words, shapes or sounds that are difficult to perceive.",
-        "practice": "Can you [make out] the number on that sign?"
+        "practice": "Can you [make out] the number on that sign?",
+        "plain": "I could just [hear] a voice behind the door."
       }
-    ]
+    ],
+    "application": {
+      "task": "Embed “Why did the pump fail?” after work out.",
+      "sentence": "We need to work out [why the pump failed].",
+      "foil": "why did the pump fail",
+      "reason": "An embedded question keeps statement order. The past ending moves from did to the main verb.",
+      "variants": []
+    }
   },
   {
     "id": "reduce",
@@ -469,7 +601,8 @@
         "when": "consume less",
         "example": "I’m trying to [cut back on] caffeine.",
         "note": "Name what you consume or spend less of after on.",
-        "practice": "We agreed to [cut back on] unnecessary travel."
+        "practice": "We agreed to [cut back on] unnecessary travel.",
+        "plain": "I’m trying to [have less] caffeine."
       },
       {
         "phrase": "scale down",
@@ -477,7 +610,8 @@
         "when": "reduce the scope",
         "example": "We may [scale down] the pilot to just two cities.",
         "note": "A smaller version continues. Say scale it down with a pronoun.",
-        "practice": "The charity had to [scale down] its expansion plans."
+        "practice": "The charity had to [scale down] its expansion plans.",
+        "plain": "We may [limit] the pilot to just two cities."
       },
       {
         "phrase": "phase out",
@@ -485,9 +619,21 @@
         "when": "remove gradually",
         "example": "The firm will [phase out] paper receipts over a year.",
         "note": "Describes a gradual transition towards complete removal.",
-        "practice": "The council plans to [phase out] diesel buses by 2030."
+        "practice": "The council plans to [phase out] diesel buses by 2030.",
+        "plain": "The firm will [gradually stop using] paper receipts over a year."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use by to give the percentage reduction from £500 to £400.",
+      "sentence": "We cut back on travel and reduced costs [by 20%].",
+      "foil": "to 20%",
+      "reason": "The £100 saving is one fifth of the original budget. To would introduce the new amount.",
+      "variants": [
+        "by 20 per cent",
+        "by 20 percent",
+        "by twenty per cent"
+      ]
+    }
   },
   {
     "id": "support",
@@ -504,7 +650,8 @@
         "when": "supply evidence",
         "example": "Can you [back up] that claim with figures?",
         "note": "Give evidence for a statement. Say back it up with evidence.",
-        "practice": "We need independent data to [back up] the forecast."
+        "practice": "We need independent data to [back up] the forecast.",
+        "plain": "Can you [support] that claim with figures?"
       },
       {
         "phrase": "bear out",
@@ -512,7 +659,8 @@
         "when": "confirm a prediction",
         "example": "The final figures [bear out] our initial suspicion.",
         "note": "The evidence is typically the subject. In the past, the figures bore it out.",
-        "practice": "The interviews appear to [bear out] her account."
+        "practice": "The interviews appear to [bear out] her account.",
+        "plain": "The final figures [confirm] our initial suspicion."
       },
       {
         "phrase": "chip away at",
@@ -520,9 +668,17 @@
         "when": "gradually weaken confidence",
         "example": "Small errors [chip away at] trust in the figures.",
         "note": "Use for a gradual loss. Keep at before the object, even when the object is a pronoun.",
-        "practice": "Repeated contradictions [chip away at] the credibility of the report."
+        "practice": "Repeated contradictions [chip away at] the credibility of the report.",
+        "plain": "Small errors [gradually reduce] trust in the figures."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use seem with bear out in the present to make a cautious inference.",
+      "sentence": "These results [seem to bear out] our prediction.",
+      "foil": "seems to bear out",
+      "reason": "The plural results take seem. The infinitive marks apparent support while leaving the conclusion open to challenge.",
+      "variants": []
+    }
   },
   {
     "id": "recover",
@@ -539,7 +695,8 @@
         "when": "recover quickly",
         "example": "Small firms can [bounce back] after a difficult quarter.",
         "note": "Suggests resilience and a return to a former level. Often followed by from.",
-        "practice": "It took the team a month to [bounce back] from defeat."
+        "practice": "It took the team a month to [bounce back] from defeat.",
+        "plain": "Small firms can [recover quickly] after a difficult quarter."
       },
       {
         "phrase": "shore up",
@@ -547,7 +704,8 @@
         "when": "reinforce a weak position",
         "example": "The measures aim to [shore up] confidence in the bank.",
         "note": "Strengthens something that might fail. It does not imply that a recovery is complete.",
-        "practice": "The owners injected cash to [shore up] the business."
+        "practice": "The owners injected cash to [shore up] the business.",
+        "plain": "The measures aim to [strengthen] confidence in the bank."
       },
       {
         "phrase": "ride out",
@@ -555,9 +713,17 @@
         "when": "survive without giving in",
         "example": "They had enough savings to [ride out] the downturn.",
         "note": "The difficult period is the object. The emphasis is on lasting until it ends.",
-        "practice": "The crew decided to [ride out] the storm in port."
+        "practice": "The crew decided to [ride out] the storm in port.",
+        "plain": "They had enough savings to [survive] the downturn."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use a perfect infinitive of bounce back to refer to an earlier recovery.",
+      "sentence": "The sector seems [to have bounced back] after last winter’s losses.",
+      "foil": "to be bouncing back",
+      "reason": "The perfect infinitive presents the recovery as already achieved. The continuous would leave it in progress.",
+      "variants": []
+    }
   },
   {
     "id": "uncertain",
@@ -574,7 +740,8 @@
         "when": "a plan still undecided",
         "example": "Our travel dates are still [up in the air].",
         "note": "Use be or remain. This describes an unsettled arrangement, often outside your control.",
-        "practice": "The location of the final is still [up in the air]."
+        "practice": "The location of the final is still [up in the air].",
+        "plain": "Our travel dates are still [uncertain]."
       },
       {
         "phrase": "on the fence",
@@ -582,7 +749,8 @@
         "when": "a person undecided",
         "example": "I’m still [on the fence] about moving abroad.",
         "note": "Someone has yet to choose a side. Use about for the issue.",
-        "practice": "Most voters are still [on the fence] about the proposal."
+        "practice": "Most voters are still [on the fence] about the proposal.",
+        "plain": "I’m still [undecided] about moving abroad."
       },
       {
         "phrase": "a grey area",
@@ -590,9 +758,17 @@
         "when": "an unclear boundary",
         "example": "Ownership of the drafts is [a grey area].",
         "note": "The rule or boundary is hard to interpret, even when everyone knows the facts.",
-        "practice": "The policy leaves freelance work in [a grey area]."
+        "practice": "The policy leaves freelance work in [a grey area].",
+        "plain": "[It’s unclear who owns] the drafts."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use might and change to leave the future outcome open.",
+      "sentence": "The venue is still up in the air, so the date [might change] too.",
+      "foil": "must change",
+      "reason": "Might leaves room for a change without predicting it. Must would imply necessity or a strong inference.",
+      "variants": []
+    }
   },
   {
     "id": "agree",
@@ -608,8 +784,9 @@
         "register": "Conversational",
         "when": "a shared understanding",
         "example": "Let’s check we’re [on the same page] about the budget.",
-        "note": "A useful alignment check. People can understand the same plan and still dislike it.",
-        "practice": "Before we start, are we [on the same page] about the deadline?"
+        "note": "Check for a shared understanding. People can understand the same plan and still dislike it.",
+        "practice": "Before we start, are we [on the same page] about the deadline?",
+        "plain": "Let’s check we [understand each other] about the budget."
       },
       {
         "phrase": "see eye to eye",
@@ -617,7 +794,8 @@
         "when": "share an opinion",
         "example": "We don’t always [see eye to eye] on priorities.",
         "note": "Often used in the negative with on or about. With introduces the other person.",
-        "practice": "For once, the directors [see eye to eye] on strategy."
+        "practice": "For once, the directors [see eye to eye] on strategy.",
+        "plain": "We don’t always [agree] on priorities."
       },
       {
         "phrase": "meet halfway",
@@ -625,9 +803,17 @@
         "when": "make mutual concessions",
         "example": "We both moved our deadlines so we could [meet halfway].",
         "note": "Both sides give up something. With an object, say meet someone halfway.",
-        "practice": "If each side compromises, we can [meet halfway]."
+        "practice": "If each side compromises, we can [meet halfway].",
+        "plain": "We both moved our deadlines so we could [reach a compromise]."
       }
-    ]
+    ],
+    "application": {
+      "task": "Concede a known disagreement on price using even though and the subject we.",
+      "sentence": "[Even though we disagree] on price, we see eye to eye on quality.",
+      "foil": "Despite we disagree",
+      "reason": "Even though takes a full clause. Despite would require a noun phrase or an -ing clause.",
+      "variants": []
+    }
   },
   {
     "id": "busy",
@@ -643,8 +829,9 @@
         "register": "Conversational",
         "when": "overloaded now",
         "example": "I’m [snowed under] with requests this week.",
-        "note": "Follow with with to name the workload. It describes a temporary excess.",
-        "practice": "The support team is [snowed under] with enquiries."
+        "note": "Use with before the source of the workload. Snowed under describes a temporary excess.",
+        "practice": "The support team is [snowed under] with enquiries.",
+        "plain": "I [have too many] requests this week."
       },
       {
         "phrase": "against the clock",
@@ -652,7 +839,8 @@
         "when": "racing a deadline",
         "example": "We’re working [against the clock] to reopen the line.",
         "note": "The limit is time. Pair with work or race.",
-        "practice": "The technicians raced [against the clock] to restore power."
+        "practice": "The technicians raced [against the clock] to restore power.",
+        "plain": "We’re working [to a very tight deadline] to reopen the line."
       },
       {
         "phrase": "on the back burner",
@@ -660,9 +848,17 @@
         "when": "a lower priority",
         "example": "We’ve put the redesign [on the back burner] for now.",
         "note": "The work is deferred while other tasks take priority. It may resume later.",
-        "practice": "The move is [on the back burner] until prices settle."
+        "practice": "The move is [on the back burner] until prices settle.",
+        "plain": "We’ve [delayed the redesign] for now."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use clear in the future perfect to promise completion by Friday.",
+      "sentence": "We’re snowed under, but by Friday we [will have cleared] the backlog.",
+      "foil": "will be clearing",
+      "reason": "The future perfect commits to a result by the deadline. The continuous would describe work still in progress.",
+      "variants": []
+    }
   },
   {
     "id": "risk",
@@ -679,7 +875,8 @@
         "when": "a precarious position",
         "example": "After two warnings, he’s [on thin ice].",
         "note": "A further mistake could have consequences. Addressing someone directly can sound threatening.",
-        "practice": "With another payment overdue, we’re [on thin ice]."
+        "practice": "With another payment overdue, we’re [on thin ice].",
+        "plain": "After two warnings, he’s [close to getting into trouble]."
       },
       {
         "phrase": "at stake",
@@ -687,7 +884,8 @@
         "when": "what could be lost",
         "example": "Thousands of jobs are [at stake].",
         "note": "Name the valued thing first. Common with reputation, money or lives.",
-        "practice": "Our credibility is [at stake] in this negotiation."
+        "practice": "Our credibility is [at stake] in this negotiation.",
+        "plain": "Thousands of jobs are [at risk]."
       },
       {
         "phrase": "a calculated risk",
@@ -695,9 +893,17 @@
         "when": "a deliberate gamble",
         "example": "Opening in winter was [a calculated risk].",
         "note": "Suggests that someone considered the potential cost before acting.",
-        "practice": "Launching early is [a calculated risk] we can afford."
+        "practice": "Launching early is [a calculated risk] we can afford.",
+        "plain": "Opening in winter was [a risk we had thought through]."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use risk and lose with the object everything.",
+      "sentence": "With so much at stake, we cannot risk [losing everything].",
+      "foil": "to lose everything",
+      "reason": "Risk takes an -ing complement when it introduces a possible unwanted action or outcome.",
+      "variants": []
+    }
   },
   {
     "id": "expensive",
@@ -714,7 +920,8 @@
         "when": "a high price",
         "example": "The repairs will [cost a fortune].",
         "note": "An expressive exaggeration. Give a figure in a formal estimate.",
-        "practice": "Replacing that roof would [cost a fortune]."
+        "practice": "Replacing that roof would [cost a fortune].",
+        "plain": "The repairs will [be very expensive]."
       },
       {
         "phrase": "break even",
@@ -722,7 +929,8 @@
         "when": "cover the costs",
         "example": "We need to sell eighty tickets to [break even].",
         "note": "Revenue equals total cost. The verb takes no direct object here.",
-        "practice": "The restaurant took six months to [break even]."
+        "practice": "The restaurant took six months to [break even].",
+        "plain": "We need to sell eighty tickets to [cover our costs]."
       },
       {
         "phrase": "cut corners",
@@ -730,9 +938,17 @@
         "when": "sacrifice standards",
         "example": "We won’t [cut corners] on safety.",
         "note": "Implies taking shortcuts at the expense of quality. It carries criticism.",
-        "practice": "The contractor was accused of trying to [cut corners]."
+        "practice": "The contractor was accused of trying to [cut corners].",
+        "plain": "We won’t [lower our safety standards to save time or money]."
       }
-    ]
+    ],
+    "application": {
+      "task": "Qualify rarely with a two-word phrase allowing for zero occurrences.",
+      "sentence": "Small venues rarely, [if ever], break even in January.",
+      "foil": "if at all",
+      "reason": "Rarely sets up a question of frequency. If ever leaves open the possibility that it never happens.",
+      "variants": []
+    }
   },
   {
     "id": "secret",
@@ -749,7 +965,8 @@
         "when": "keep something secret",
         "example": "Keep the design [under wraps] until launch day.",
         "note": "Often used with keep or remain for news that will eventually become public.",
-        "practice": "The title is still [under wraps]."
+        "practice": "The title is still [under wraps].",
+        "plain": "Keep the design [secret] until launch day."
       },
       {
         "phrase": "in the loop",
@@ -757,17 +974,26 @@
         "when": "kept informed",
         "example": "Please keep me [in the loop] on the negotiations.",
         "note": "A request for updates. Replace it with keep me informed in formal correspondence.",
-        "practice": "We need to keep the rest of the team [in the loop]."
+        "practice": "We need to keep the rest of the team [in the loop].",
+        "plain": "Please keep me [informed] about the negotiations."
       },
       {
         "phrase": "off the record",
         "register": "Professional",
         "when": "a reporting restriction",
-        "example": "We agreed to speak [off the record] before the interview.",
+        "example": "Before the interview, we agreed to speak [off the record].",
         "note": "In journalism, agree on the precise terms before disclosing anything sensitive.",
-        "practice": "The briefing was explicitly [off the record]."
+        "practice": "The briefing was explicitly [off the record].",
+        "plain": "Before the interview, we agreed [that our comments could not be published]."
       }
-    ]
+    ],
+    "application": {
+      "task": "Keep the restriction explicitly current using be in the present and still.",
+      "sentence": "The editor told me the figures [are still] under wraps, and they remain confidential today.",
+      "foil": "were still",
+      "reason": "The present makes continuing validity explicit. Backshift is also grammatical but leaves the current situation less clear.",
+      "variants": []
+    }
   },
   {
     "id": "progress",
@@ -784,7 +1010,8 @@
         "when": "gradual acceptance",
         "example": "The idea began to [gain ground] among local businesses.",
         "note": "A view or proposal becomes more popular. Against introduces a competitor.",
-        "practice": "The alternative plan continues to [gain ground]."
+        "practice": "The alternative plan continues to [gain ground].",
+        "plain": "The idea began to [win support] among local businesses."
       },
       {
         "phrase": "hit a snag",
@@ -792,7 +1019,8 @@
         "when": "encounter a specific problem",
         "example": "We [hit a snag] when the licence expired.",
         "note": "A snag is usually a practical obstacle that may be solvable.",
-        "practice": "The renovation has [hit a snag] over planning permission."
+        "practice": "The renovation has [hit a snag] over planning permission.",
+        "plain": "We [ran into a problem] when the licence expired."
       },
       {
         "phrase": "go round in circles",
@@ -800,9 +1028,17 @@
         "when": "repeat without progress",
         "example": "We [go round in circles] whenever we discuss fees.",
         "note": "Useful for a repetitive discussion. In American English, around is also common.",
-        "practice": "Without a decision, we’ll just [go round in circles]."
+        "practice": "Without a decision, we’ll just [go round in circles].",
+        "plain": "We [repeat ourselves without getting anywhere] whenever we discuss fees."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use gain ground in the past perfect continuous to describe the lead-up to a setback.",
+      "sentence": "The proposal [had been gaining ground] for months when we hit a snag.",
+      "foil": "has been gaining ground",
+      "reason": "The earlier trend is viewed from the moment of the setback. The simple past then resumes the story.",
+      "variants": []
+    }
   },
   {
     "id": "misjudge",
@@ -819,7 +1055,8 @@
         "when": "overlook the main idea",
         "example": "Critics who focus only on cost [miss the point].",
         "note": "Targets the relevance of an argument. Soften direct criticism with may.",
-        "practice": "That comparison seems to [miss the point]."
+        "practice": "That comparison seems to [miss the point].",
+        "plain": "Critics who focus only on cost [overlook the main idea]."
       },
       {
         "phrase": "jump to conclusions",
@@ -827,7 +1064,8 @@
         "when": "decide too early",
         "example": "Let’s avoid the temptation to [jump to conclusions].",
         "note": "Suggests the evidence is incomplete. Often paired with before or without.",
-        "practice": "It would be unwise to [jump to conclusions] after one trial."
+        "practice": "It would be unwise to [jump to conclusions] after one trial.",
+        "plain": "Let’s avoid the temptation to [decide too quickly]."
       },
       {
         "phrase": "bark up the wrong tree",
@@ -835,17 +1073,25 @@
         "when": "pursue the wrong explanation",
         "example": "If we blame the weather, we may [bark up the wrong tree].",
         "note": "Usually heard in the progressive, as in you’re barking up the wrong tree. Best kept for informal talk.",
-        "practice": "We could [bark up the wrong tree] for weeks unless we check the dates."
+        "practice": "We may [bark up the wrong tree] if we assume the fault is electrical.",
+        "plain": "If we blame the weather, we may [be looking in the wrong place]."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use some and may to limit both the group and the certainty. Keep critics as the subject noun.",
+      "sentence": "[Some critics may] miss the point when they focus on cost alone.",
+      "foil": "All critics must",
+      "reason": "Some restricts the group. May limits the strength of the claim. Both choices matter when the evidence is incomplete.",
+      "variants": []
+    }
   },
   {
     "id": "contrast",
     "level": "B2",
     "title": "But",
     "focus": "Compare, contradict or qualify",
-    "lesson": "concession",
-    "keywords": "but difference contrary contrast however",
+    "lesson": "negation-scope",
+    "keywords": "but difference contrary contrast however difference however instead contrary",
     "group": "Connectors & linkers",
     "options": [
       {
@@ -854,7 +1100,8 @@
         "when": "compare two cases",
         "example": "Sales grew in Spain. In France, [by contrast], they fell.",
         "note": "Both statements can be true. By contrast draws attention to the difference between two things.",
-        "practice": "The north was dry. The south, [by contrast], saw heavy rain."
+        "practice": "The north was dry. The south, [by contrast], saw heavy rain.",
+        "plain": "Sales grew in Spain, [but] they fell in France."
       },
       {
         "phrase": "on the contrary",
@@ -862,7 +1109,8 @@
         "when": "reject a suggestion",
         "example": "The move did not cut costs. [On the contrary], it doubled them.",
         "note": "Use this to correct a claim or assumption, often after a negative statement. Give evidence for the opposite.",
-        "practice": "I’m not bored. [On the contrary], I’ve never been more engaged."
+        "practice": "I’m not bored. [On the contrary], I’ve never been more engaged.",
+        "plain": "The move did not cut costs. [It did the opposite and] doubled them."
       },
       {
         "phrase": "that said",
@@ -870,9 +1118,17 @@
         "when": "qualify your last point",
         "example": "I like the idea. [That said], it needs a budget.",
         "note": "Lets your previous point stand while adding a reservation. Common in discussions and less formal writing.",
-        "practice": "The flat is lovely. [That said], we’d need to check the lease."
+        "practice": "The flat is lovely. [That said], we’d need to check the lease.",
+        "plain": "I like the idea, [but] it needs a budget."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use not all and the subject fares to deny a universal increase.",
+      "sentence": "All rents rose. By contrast, [not all fares] went up.",
+      "foil": "no fares",
+      "reason": "Not all leaves room for some fares to have risen. No fares would rule out any increase.",
+      "variants": []
+    }
   },
   {
     "id": "although",
@@ -889,7 +1145,8 @@
         "when": "a compact qualification",
         "example": "We made progress, [albeit] slowly.",
         "note": "Best with a short phrase such as at a cost or an adjective. For a full clause, although is usually clearer.",
-        "practice": "The system is working, [albeit] at reduced capacity."
+        "practice": "The system is working, [albeit] at reduced capacity.",
+        "plain": "We made progress, [although it was slow]."
       },
       {
         "phrase": "even though",
@@ -897,7 +1154,8 @@
         "when": "an unexpected fact in a subordinate clause",
         "example": "We stayed [even though] our flight had been cancelled.",
         "note": "Introduces something you present as true. Even if can leave the outcome open.",
-        "practice": "She completed the course [even though] she had a full-time job."
+        "practice": "She completed the course [even though] she had a full-time job.",
+        "plain": "We stayed [although] our flight had been cancelled."
       },
       {
         "phrase": "nevertheless",
@@ -905,9 +1163,17 @@
         "when": "a surprising outcome in a new sentence",
         "example": "The sample was small. [Nevertheless], the trend was clear.",
         "note": "A sentence adverb. Start a new sentence or use a semicolon before it when joining two independent clauses.",
-        "practice": "The risks were substantial. [Nevertheless], the board approved the plan."
+        "practice": "The risks were substantial. [Nevertheless], the board approved the plan.",
+        "plain": "The sample was small, [but] the trend was clear."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use however with the adjective small to introduce a concession.",
+      "sentence": "[However small] the gain may be, we are making progress, albeit slowly.",
+      "foil": "Although small may",
+      "reason": "However plus an adjective comes before the subject and verb. Albeit adds a second, shorter qualification.",
+      "variants": []
+    }
   },
   {
     "id": "because",
@@ -924,7 +1190,8 @@
         "when": "a fact your reader can accept",
         "example": "[Given that] demand is rising, we need more space.",
         "note": "Follow with a clause. Given on its own can take a noun phrase, as in given the delay.",
-        "practice": "[Given that] the bridge is closed, we’ll have to take the ferry."
+        "practice": "[Given that] the bridge is closed, we’ll have to take the ferry.",
+        "plain": "[Because] demand is rising, we need more space."
       },
       {
         "phrase": "owing to",
@@ -932,7 +1199,8 @@
         "when": "a cause expressed as a noun phrase",
         "example": "The match was delayed [owing to] fog.",
         "note": "Often used in official announcements. A full clause needs a different frame such as because.",
-        "practice": "The museum is closed [owing to] urgent repairs."
+        "practice": "The museum is closed [owing to] urgent repairs.",
+        "plain": "The match was delayed [because of] fog."
       },
       {
         "phrase": "after all",
@@ -940,9 +1208,17 @@
         "when": "a reminder that justifies a point",
         "example": "Let’s give him a chance. He did, [after all], warn us.",
         "note": "Appeals to a reason the listener already knows. In end position it can also signal a change of mind.",
-        "practice": "Let her decide. She is, [after all], the owner."
+        "practice": "Let her decide. She is, [after all], the owner.",
+        "plain": "Let’s give him a chance. [Remember that] he did warn us."
       }
-    ]
+    ],
+    "application": {
+      "task": "Set the introductory clause off with a comma. Use given that and “the road is closed”.",
+      "sentence": "[Given that the road is closed,] we’ll take the train.",
+      "foil": "Given that the road is closed.",
+      "reason": "The reason is a subordinate clause. A comma marks its boundary with the main clause.",
+      "variants": []
+    }
   },
   {
     "id": "result",
@@ -959,7 +1235,8 @@
         "when": "a consequence in a new sentence",
         "example": "The pipes froze. [Consequently], the building had no water.",
         "note": "Use when a later event follows from an earlier cause. Sequence alone is insufficient.",
-        "practice": "Costs rose sharply. [Consequently], several factories closed."
+        "practice": "Costs rose sharply. [Consequently], several factories closed.",
+        "plain": "The pipes froze, [so] the building had no water."
       },
       {
         "phrase": "thereby",
@@ -967,17 +1244,26 @@
         "when": "a result in an -ing phrase",
         "example": "We shared the raw data, [thereby] enabling replication.",
         "note": "The result follows directly from the preceding action. A comma and thereby plus an -ing form keep the link compact.",
-        "practice": "They merged the queues, [thereby] reducing waiting times."
+        "practice": "They merged the queues, [thereby] reducing waiting times.",
+        "plain": "We shared the raw data, [which made it possible to repeat the study]."
       },
       {
         "phrase": "which is why",
         "register": "Conversational",
         "when": "explain a decision in the same sentence",
         "example": "I missed the train, [which is why] I called you.",
-        "note": "Refers back to the whole preceding clause. Useful for giving a reason first in a conversation.",
-        "practice": "The last bus leaves at ten, [which is why] I’m leaving now."
+        "note": "Refers back to the whole preceding clause. Useful for giving a reason first in conversation.",
+        "practice": "The last bus leaves at ten, [which is why] I’m leaving now.",
+        "plain": "I missed the train, [so] I called you."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use thereby with reduce to express the direct result in an -ing phrase.",
+      "sentence": "We shortened the route, [thereby reducing] fuel consumption.",
+      "foil": "thereby reduced",
+      "reason": "The -ing phrase expresses the outcome of the preceding action without starting another independent clause.",
+      "variants": []
+    }
   },
   {
     "id": "addition",
@@ -994,7 +1280,8 @@
         "when": "reinforce an argument",
         "example": "The route is shorter. [Moreover], it avoids the toll.",
         "note": "Gives another reason supporting the same conclusion. Repeated use can sound mechanical.",
-        "practice": "The process saves time. [Moreover], it reduces waste."
+        "practice": "The process saves time. [Moreover], it reduces waste.",
+        "plain": "The route is shorter [and] it avoids the toll."
       },
       {
         "phrase": "on top of that",
@@ -1002,7 +1289,8 @@
         "when": "pile on another development",
         "example": "My laptop died. [On top of that], the train was late.",
         "note": "Highlights the cumulative effect, often with frustration or surprise.",
-        "practice": "I lost my keys. [On top of that], my phone went missing."
+        "practice": "I lost my keys. [On top of that], my phone went missing.",
+        "plain": "My laptop died, [and the train was late too]."
       },
       {
         "phrase": "let alone",
@@ -1010,9 +1298,17 @@
         "when": "add a more extreme case after a negative",
         "example": "I can’t afford the deposit, [let alone] the rent.",
         "note": "Move from a less demanding case to a more demanding one. Keep the two parts grammatically parallel.",
-        "practice": "He could barely walk, [let alone] run a marathon."
+        "practice": "He could barely walk, [let alone] run a marathon.",
+        "plain": "I can’t afford the deposit, [so I certainly can’t afford] the rent."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use let alone with the more demanding activity “write a novel”.",
+      "sentence": "I can barely finish a page, [let alone write a novel].",
+      "foil": "let alone writing a novel",
+      "reason": "The scale rises from a page to a whole novel. Write matches the plain verb finish after can.",
+      "variants": []
+    }
   },
   {
     "id": "examples",
@@ -1027,9 +1323,10 @@
         "phrase": "for instance",
         "register": "Neutral",
         "when": "give one freely chosen illustration",
-        "example": "Some activities cost nothing. Walking, [for instance], is free.",
+        "example": "Some activities cost nothing. A walk in the park, [for instance], is free.",
         "note": "Leaves other examples open. Mid-sentence, commas mark the aside.",
-        "practice": "Many herbs thrive indoors. Mint, [for instance], grows well on a windowsill."
+        "practice": "Many herbs thrive indoors. Mint, [for instance], grows well on a windowsill.",
+        "plain": "Some activities cost nothing. A walk in the park is [one example]."
       },
       {
         "phrase": "namely",
@@ -1037,7 +1334,8 @@
         "when": "identify exactly what you mean",
         "example": "Two ports remain open, [namely] Hull and Dover.",
         "note": "Names the precise people or things just mentioned. The reader expects the whole set.",
-        "practice": "Only one issue remains, [namely] how to fund the move."
+        "practice": "Only one issue remains, [namely] how to fund the move.",
+        "plain": "Two ports remain open. [They are] Hull and Dover."
       },
       {
         "phrase": "a case in point",
@@ -1045,9 +1343,17 @@
         "when": "introduce a concrete case as evidence",
         "example": "The station is [a case in point]. Its new lifts have already failed twice.",
         "note": "A noun phrase. Use a verb such as is to connect the example to a wider argument.",
-        "practice": "Cheap repairs often cost more in the long run. Our roof is [a case in point]."
+        "practice": "Cheap repairs often cost more in the long run. Our roof is [a case in point].",
+        "plain": "The station is [a good example]. Its new lifts have already failed twice."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use this with the noun case as a precise reference back to the example.",
+      "sentence": "The station is a case in point. [This case] shows how cheap repairs can backfire.",
+      "foil": "These repairs shows",
+      "reason": "A singular summary noun points to the example as a whole and agrees with shows.",
+      "variants": []
+    }
   },
   {
     "id": "condition",
@@ -1064,7 +1370,8 @@
         "when": "a condition that must be met",
         "example": "You can cancel [provided that] you give a week’s notice.",
         "note": "Introduces a specific condition for permission or agreement. Providing that is also common.",
-        "practice": "Guests may enter [provided that] they show valid ID."
+        "practice": "Guests may enter [provided that] they show valid ID.",
+        "plain": "You can cancel [as long as] you give a week’s notice."
       },
       {
         "phrase": "insofar as",
@@ -1072,7 +1379,8 @@
         "when": "limit the extent of a claim",
         "example": "The estimate is useful [insofar as] it reflects current prices.",
         "note": "Means to the extent that. Choose it when a claim holds only within a particular scope.",
-        "practice": "The analogy holds only [insofar as] both systems rely on trust."
+        "practice": "The analogy holds only [insofar as] both systems rely on trust.",
+        "plain": "The estimate is useful [to the extent that] it reflects current prices."
       },
       {
         "phrase": "otherwise",
@@ -1080,9 +1388,17 @@
         "when": "a consequence if a condition is unmet",
         "example": "Please confirm by noon. [Otherwise], we’ll release your seat.",
         "note": "States what happens if the preceding instruction is ignored. It can also mean in other respects.",
-        "practice": "Keep the lid on. [Otherwise], the paint will dry out."
+        "practice": "Keep the lid on. [Otherwise], the paint will dry out.",
+        "plain": "Please confirm by noon. [If you don’t], we’ll release your seat."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use provided that and “you give notice” to specify the condition.",
+      "sentence": "You may leave early [provided that you give notice].",
+      "foil": "provided that giving notice",
+      "reason": "The conjunction introduces a finite clause with its own subject and verb.",
+      "variants": []
+    }
   },
   {
     "id": "reframe",
@@ -1099,15 +1415,17 @@
         "when": "make technical detail accessible",
         "example": "The rate has doubled. [Put simply], we now pay twice as much.",
         "note": "Promises a plainer restatement. Avoid it if the next sentence is just as technical.",
-        "practice": "The process is irreversible. [Put simply], we can’t undo it."
+        "practice": "The process is irreversible. [Put simply], we can’t undo it.",
+        "plain": "The rate has doubled. [That means] we now pay twice as much."
       },
       {
         "phrase": "or rather",
         "register": "Neutral",
         "when": "correct your own wording",
-        "example": "The office closes today, [or rather], at midnight tonight.",
+        "example": "We lost the bid, [or rather], we withdrew it.",
         "note": "Signals a repair to the previous expression, often to be more accurate.",
-        "practice": "We agreed, [or rather], we agreed to keep talking."
+        "practice": "We agreed, [or rather], we agreed to keep talking.",
+        "plain": "We lost the bid. [Let me correct that]. We withdrew it."
       },
       {
         "phrase": "in effect",
@@ -1115,9 +1433,17 @@
         "when": "identify the practical consequence",
         "example": "The fee is, [in effect], a tax on commuters.",
         "note": "Describes what something amounts to in practice, even if it has a different official name.",
-        "practice": "By retaining a veto, the founder has, [in effect], kept control."
+        "practice": "By retaining a veto, the founder has, [in effect], kept control.",
+        "plain": "The fee [works like] a tax on commuters."
       }
-    ]
+    ],
+    "application": {
+      "task": "Replace the label “a fee” with “a tax” using the pattern with so much.",
+      "sentence": "In effect, it is [not so much a fee as] a tax.",
+      "foil": "not so much a fee than",
+      "reason": "The as-phrase supplies the more accurate description. In effect focuses on the practical consequences.",
+      "variants": []
+    }
   },
   {
     "id": "good",
@@ -1134,7 +1460,8 @@
         "when": "based on solid reasoning",
         "example": "The proposal rests on [sound] principles.",
         "note": "Pairs with advice, judgement and reasoning. Focuses on reliability rather than excitement.",
-        "practice": "It was a [sound] decision, backed by years of evidence."
+        "practice": "It was a [sound] decision, backed by years of evidence.",
+        "plain": "The proposal rests on [good] principles."
       },
       {
         "phrase": "compelling",
@@ -1142,7 +1469,8 @@
         "when": "persuasive enough to hold attention",
         "example": "She made a [compelling] case for change.",
         "note": "Use with a case, argument or account that draws the audience in.",
-        "practice": "There is a [compelling] reason to act now."
+        "practice": "There is a [compelling] reason to act now.",
+        "plain": "She made a [very good] case for change."
       },
       {
         "phrase": "seamless",
@@ -1150,9 +1478,17 @@
         "when": "free of visible interruptions",
         "example": "Customers expect a [seamless] transition.",
         "note": "Works with handovers, transitions and experiences where separate steps fit together smoothly.",
-        "practice": "A single login made the switch between devices [seamless]."
+        "practice": "A single login made the switch between devices [seamless].",
+        "plain": "Customers expect a [smooth] transition."
       }
-    ]
+    ],
+    "application": {
+      "task": "Turn a finding into a recommendation using we, recommend and a that-clause with the board.",
+      "sentence": "The evidence is compelling. [We recommend that the board] approve the plan.",
+      "foil": "We recommend the board to",
+      "reason": "Recommend that plus a subject and base form is suitable for a formal proposal. Name the decision-maker explicitly.",
+      "variants": []
+    }
   },
   {
     "id": "bad",
@@ -1169,7 +1505,8 @@
         "when": "defective reasoning or design",
         "example": "The model relies on a [flawed] assumption.",
         "note": "Points to an underlying defect. Explain what the flaw is to make criticism useful.",
-        "practice": "The conclusion rests on [flawed] logic."
+        "practice": "The conclusion rests on [flawed] logic.",
+        "plain": "The model relies on [an assumption that doesn’t hold up]."
       },
       {
         "phrase": "detrimental",
@@ -1177,7 +1514,8 @@
         "when": "causing harm",
         "example": "The cuts are [detrimental] to public health.",
         "note": "Follow with to and the person or thing affected. Adverse is natural before effects.",
-        "practice": "Chronic stress can be [detrimental] to sleep."
+        "practice": "Chronic stress can be [detrimental] to sleep.",
+        "plain": "The cuts are [bad for] public health."
       },
       {
         "phrase": "counterproductive",
@@ -1185,9 +1523,17 @@
         "when": "producing the opposite effect",
         "example": "Adding more rules proved [counterproductive].",
         "note": "Reserve it for actions that undermine the very aim they were meant to achieve.",
-        "practice": "Pressuring her to relax was [counterproductive]."
+        "practice": "Pressuring her to relax was [counterproductive].",
+        "plain": "Adding more rules [made the problem worse]."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use may and be to avoid claiming that harm is certain.",
+      "sentence": "Long delays [may be] detrimental to recovery.",
+      "foil": "will always be",
+      "reason": "May leaves room for cases where no harm occurs. Always would make a universal claim.",
+      "variants": []
+    }
   },
   {
     "id": "big",
@@ -1204,7 +1550,8 @@
         "when": "a considerable amount",
         "example": "The repairs required a [substantial] investment.",
         "note": "Use with measurable quantities such as sums, savings and increases.",
-        "practice": "Switching suppliers led to [substantial] savings."
+        "practice": "Switching suppliers led to [substantial] savings.",
+        "plain": "The repairs required a [large] investment."
       },
       {
         "phrase": "far-reaching",
@@ -1212,7 +1559,8 @@
         "when": "wide effects over time or space",
         "example": "The ruling has [far-reaching] implications.",
         "note": "Emphasises how widely consequences spread. Keep the hyphen in the adjective.",
-        "practice": "The treaty will have [far-reaching] consequences for trade."
+        "practice": "The treaty will have [far-reaching] consequences for trade.",
+        "plain": "The ruling [will affect many areas of life]."
       },
       {
         "phrase": "acute",
@@ -1220,9 +1568,17 @@
         "when": "a severe or urgent problem",
         "example": "The region faces an [acute] shortage of nurses.",
         "note": "Often signals pressing need. A chronic problem, by comparison, persists over time.",
-        "practice": "There is an [acute] need for emergency housing."
+        "practice": "There is an [acute] need for emergency housing.",
+        "plain": "The region faces a [serious] shortage of nurses."
       }
-    ]
+    ],
+    "application": {
+      "task": "Add an appositive with “a substantial investment” between the commas.",
+      "sentence": "The new rail link, [a substantial investment], will serve six towns.",
+      "foil": "a substantially invest",
+      "reason": "Investment is the head noun. The adjective substantial modifies it and the phrase identifies the rail link.",
+      "variants": []
+    }
   },
   {
     "id": "important",
@@ -1239,7 +1595,8 @@
         "when": "directly relevant",
         "example": "Her question is [pertinent] to our discussion.",
         "note": "Use with to for a topic. Particularly useful when bringing a discussion back on track.",
-        "practice": "Only comments [pertinent] to the appeal will be considered."
+        "practice": "Only comments [pertinent] to the appeal will be considered.",
+        "plain": "Her question is [closely related] to our discussion."
       },
       {
         "phrase": "indispensable",
@@ -1247,7 +1604,8 @@
         "when": "impossible to do without",
         "example": "Local knowledge proved [indispensable] to the rescue.",
         "note": "A strong claim. Choose useful or valuable if you could still manage without it.",
-        "practice": "For a diver at that depth, a reliable air supply is [indispensable]."
+        "practice": "For a diver at that depth, a reliable air supply is [indispensable].",
+        "plain": "Local knowledge [was essential] to the rescue."
       },
       {
         "phrase": "pivotal",
@@ -1255,9 +1613,17 @@
         "when": "decisive in changing an outcome",
         "example": "That interview marked a [pivotal] moment in her career.",
         "note": "Pairs with role, point and moment. It suggests a turning point.",
-        "practice": "The union played a [pivotal] role in securing the deal."
+        "practice": "The union played a [pivotal] role in securing the deal.",
+        "plain": "That interview was [a turning point] in her career."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use a two-word qualification with anything to correct an understatement.",
+      "sentence": "The question is hardly irrelevant. [If anything], it is more pertinent today.",
+      "foil": "If ever",
+      "reason": "If anything reverses the expected direction of a judgement. If ever concerns frequency.",
+      "variants": []
+    }
   },
   {
     "id": "say",
@@ -1274,7 +1640,8 @@
         "when": "advance a disputed position",
         "example": "The authors [contend] that the policy is unfair.",
         "note": "Often followed by that. Signals argument without committing you to the position.",
-        "practice": "Critics [contend] that the ban is unlawful."
+        "practice": "Critics [contend] that the ban is unlawful.",
+        "plain": "The authors [say] that the policy is unfair."
       },
       {
         "phrase": "acknowledge",
@@ -1282,7 +1649,8 @@
         "when": "accept a fact or limitation",
         "example": "We [acknowledge] that the sample was small.",
         "note": "Use for recognising a fact, a contribution or a concern. It can sound more measured than admit.",
-        "practice": "The authors [acknowledge] the limitations of their method."
+        "practice": "The authors [acknowledge] the limitations of their method.",
+        "plain": "We [accept] that the sample was small."
       },
       {
         "phrase": "reiterate",
@@ -1290,9 +1658,17 @@
         "when": "repeat for emphasis",
         "example": "We [reiterate] our commitment to free access.",
         "note": "Implies a previous statement. Adding again is usually redundant.",
-        "practice": "Let me [reiterate] the point I made at the outset."
+        "practice": "Let me [reiterate] the point I made at the outset.",
+        "plain": "We [repeat] our commitment to free access."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use acknowledge with an -ing clause about an earlier omission. Use the perfect form of omit.",
+      "sentence": "The authors acknowledge [having omitted] two cases.",
+      "foil": "to have omitted",
+      "reason": "Acknowledge can take a perfect -ing clause for a prior action by the same subject.",
+      "variants": []
+    }
   },
   {
     "id": "show",
@@ -1309,7 +1685,8 @@
         "when": "point towards a conclusion",
         "example": "Early returns [indicate] a narrow win.",
         "note": "Useful for emerging patterns. Add may when the inference is especially tentative.",
-        "practice": "Initial readings [indicate] a possible leak."
+        "practice": "Initial readings [indicate] a possible leak.",
+        "plain": "Early returns [point to] a narrow win."
       },
       {
         "phrase": "corroborate",
@@ -1317,7 +1694,8 @@
         "when": "independently support an account",
         "example": "The receipts [corroborate] her account of the trip.",
         "note": "Takes a direct object. The new evidence supports something already claimed.",
-        "practice": "Independent witnesses [corroborate] his version of events."
+        "practice": "Independent witnesses [corroborate] his version of events.",
+        "plain": "The receipts [support] her account of the trip."
       },
       {
         "phrase": "substantiate",
@@ -1325,9 +1703,17 @@
         "when": "supply a basis for a claim",
         "example": "The firm failed to [substantiate] its claims.",
         "note": "Often used when someone is asked to back an allegation with facts or documents.",
-        "practice": "Please attach invoices to [substantiate] your expenses."
+        "practice": "Please attach invoices to [substantiate] your expenses.",
+        "plain": "The firm failed to [provide evidence for] its claims."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use appear and corroborate to distance the writer from a firm conclusion.",
+      "sentence": "The new records [appear to corroborate] her account.",
+      "foil": "appears to corroborate",
+      "reason": "Records is plural. Appear marks an inference from the available evidence.",
+      "variants": []
+    }
   },
   {
     "id": "think",
@@ -1344,7 +1730,8 @@
         "when": "draw a conclusion from clues",
         "example": "We can [infer] from the silence that talks are continuing.",
         "note": "Speakers imply something. Listeners infer it from the evidence available.",
-        "practice": "What can we [infer] from the change in tone?"
+        "practice": "What can we [infer] from the change in tone?",
+        "plain": "We can [tell] from the silence that talks are continuing."
       },
       {
         "phrase": "anticipate",
@@ -1352,7 +1739,8 @@
         "when": "expect a future event",
         "example": "We [anticipate] a surge in demand.",
         "note": "Takes a noun, an -ing form or a that-clause. Avoid anticipate to see.",
-        "practice": "We [anticipate] receiving the final report in May."
+        "practice": "We [anticipate] receiving the final report in May.",
+        "plain": "We [expect] a surge in demand."
       },
       {
         "phrase": "suspect",
@@ -1360,9 +1748,19 @@
         "when": "express an unconfirmed hunch",
         "example": "I [suspect] there’s more to the story.",
         "note": "Can signal a private judgement with limited evidence. In crime reporting it carries a stronger implication.",
-        "practice": "I [suspect] he already knows, but I have no proof."
+        "practice": "I [suspect] he already knows, but I have no proof.",
+        "plain": "I [think] there’s more to the story."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use cannot and infer to reject a conclusion that goes beyond the evidence.",
+      "sentence": "From these figures alone, we [cannot infer] that demand will rise.",
+      "foil": "must infer",
+      "reason": "Cannot infer challenges what the evidence warrants. It leaves open whether demand will rise.",
+      "variants": [
+        "can’t infer"
+      ]
+    }
   },
   {
     "id": "change",
@@ -1379,7 +1777,8 @@
         "when": "improve details",
         "example": "We need to [refine] the wording of the invitation.",
         "note": "Implies that the basic idea is sound and finer details need attention.",
-        "practice": "A final reading will help us [refine] the phrasing."
+        "practice": "A final reading will help us [refine] the phrasing.",
+        "plain": "We need to [make small improvements to] the wording of the invitation."
       },
       {
         "phrase": "overhaul",
@@ -1387,7 +1786,8 @@
         "when": "rework a system thoroughly",
         "example": "We must [overhaul] the entire booking system.",
         "note": "Signals extensive repairs or reform. As a noun, it often follows a major or a complete.",
-        "practice": "The audit prompted us to [overhaul] our outdated procedures from scratch."
+        "practice": "The audit prompted us to [overhaul] our outdated procedures from scratch.",
+        "plain": "We must [make major changes to] the entire booking system."
       },
       {
         "phrase": "reverse",
@@ -1395,9 +1795,17 @@
         "when": "go in the opposite direction",
         "example": "The aim is to [reverse] the decline in attendance.",
         "note": "With a policy or decision, this means undoing it. With a trend, it means changing its direction.",
-        "practice": "The court may [reverse] its earlier decision on appeal."
+        "practice": "The court may [reverse] its earlier decision on appeal.",
+        "plain": "The aim is to [get attendance rising again]."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use an active clause naming the council and overhaul in the simple past.",
+      "sentence": "[The council overhauled] the booking system last spring.",
+      "foil": "The booking system was overhauled",
+      "reason": "The active subject makes the council responsible and the existing noun phrase supplies the object.",
+      "variants": []
+    }
   },
   {
     "id": "work",
@@ -1414,7 +1822,8 @@
         "when": "finish on time",
         "example": "It helps to set milestones when you have to [meet a deadline].",
         "note": "Meet is the usual verb for fulfilling a time requirement. Miss expresses failure to do so.",
-        "practice": "We worked late to [meet a deadline] set by our client."
+        "practice": "We worked late to [meet a deadline] set by our client.",
+        "plain": "It helps to set milestones when you have to [finish on time]."
       },
       {
         "phrase": "delegate tasks",
@@ -1422,7 +1831,8 @@
         "when": "assign work to others",
         "example": "It took me years to learn how to [delegate tasks].",
         "note": "Delegate a task to someone. Assign is also natural when allocating work from scratch.",
-        "practice": "Good managers [delegate tasks] to colleagues with the right skills."
+        "practice": "Good managers [delegate tasks] to colleagues with the right skills.",
+        "plain": "It took me years to learn how to [give others responsibility for work]."
       },
       {
         "phrase": "fall behind schedule",
@@ -1430,9 +1840,17 @@
         "when": "make slower progress than planned",
         "example": "A missing part could make us [fall behind schedule].",
         "note": "Behind schedule describes the state. Fall marks the change and get back on track describes recovery.",
-        "practice": "If the parts arrive late, we’ll [fall behind schedule] by a week."
+        "practice": "If the parts arrive late, we’ll [fall behind schedule] by a week.",
+        "plain": "A missing part could make us [run late]."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use delegate in the future perfect with “all the tasks”.",
+      "sentence": "By the time the site opens, we [will have delegated all the tasks].",
+      "foil": "will be delegating all the tasks",
+      "reason": "Looking back from the opening date presents the allocation as complete by then.",
+      "variants": []
+    }
   },
   {
     "id": "feedback",
@@ -1449,7 +1867,8 @@
         "when": "flag a potential problem",
         "example": "May I [raise a concern] about the proposed timings?",
         "note": "A measured opening for a sensitive topic. Follow with about or over and the issue.",
-        "practice": "Before we sign, I’d like to [raise a concern] about liability."
+        "practice": "Before we sign, I’d like to [raise a concern] about liability.",
+        "plain": "May I [mention a possible problem] with the proposed timings?"
       },
       {
         "phrase": "offer constructive feedback",
@@ -1457,7 +1876,8 @@
         "when": "give practical suggestions for improvement",
         "example": "Reviewers should [offer constructive feedback] on early drafts.",
         "note": "Feedback is normally uncountable. Use a piece of feedback for a single comment.",
-        "practice": "A mentor can [offer constructive feedback] on how to improve your pitch."
+        "practice": "A mentor can [offer constructive feedback] on how to improve your pitch.",
+        "plain": "Reviewers should [suggest ways to improve] early drafts."
       },
       {
         "phrase": "take issue with",
@@ -1465,9 +1885,17 @@
         "when": "disagree with a specific point",
         "example": "I [take issue with] the assumption that all delays are avoidable.",
         "note": "Stronger than have reservations about. Identify the claim precisely to keep the exchange focused.",
-        "practice": "I agree with the conclusion but [take issue with] the way we got there."
+        "practice": "I agree with the conclusion but [take issue with] the way we got there.",
+        "plain": "I [disagree with] the assumption that all delays are avoidable."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use could and I to ask permission to raise a sensitive issue.",
+      "sentence": "[Could I] raise a concern about the cost?",
+      "foil": "I could",
+      "reason": "Modal–subject inversion makes a direct question. Could adds a measure of interpersonal distance.",
+      "variants": []
+    }
   },
   {
     "id": "decisions",
@@ -1484,7 +1912,8 @@
         "when": "compare the merits",
         "example": "We need time to [weigh up] the pros and cons.",
         "note": "Common in British English. With an object pronoun, say weigh them up.",
-        "practice": "Before you choose, [weigh up] the costs and benefits."
+        "practice": "Before you choose, [weigh up] the costs and benefits.",
+        "plain": "We need time to [consider] the pros and cons."
       },
       {
         "phrase": "reach a consensus",
@@ -1492,7 +1921,8 @@
         "when": "arrive at a shared position",
         "example": "It took three meetings to [reach a consensus].",
         "note": "Often followed by on or about. Reach consensus without the article is also common.",
-        "practice": "The panel needs to [reach a consensus] on the shortlist."
+        "practice": "The panel needs to [reach a consensus] on the shortlist.",
+        "plain": "It took three meetings to [agree]."
       },
       {
         "phrase": "put into practice",
@@ -1500,9 +1930,19 @@
         "when": "apply an idea",
         "example": "The advice was hard to [put into practice].",
         "note": "With an expressed object, place it after put, as in put the plan into practice.",
-        "practice": "Some principles are easier to state than to [put into practice]."
+        "practice": "Some principles are easier to state than to [put into practice].",
+        "plain": "The advice was hard to [apply]."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use expect in the present passive before reach to report a prediction.",
+      "sentence": "The panel [is expected to reach] a consensus by noon.",
+      "foil": "is expected that it reaches",
+      "reason": "A personal reporting passive takes an infinitive after the subject and passive verb.",
+      "variants": [
+        "are expected to reach"
+      ]
+    }
   },
   {
     "id": "negotiation",
@@ -1519,7 +1959,8 @@
         "when": "give something up",
         "example": "Both parties must [make concessions] on price.",
         "note": "Make a concession to a party or on an issue. The plural is natural for a series of compromises.",
-        "practice": "Neither side was prepared to [make concessions] on working hours."
+        "practice": "Neither side was prepared to [make concessions] on working hours.",
+        "plain": "Both parties must [give a little] on price."
       },
       {
         "phrase": "break the deadlock",
@@ -1527,7 +1968,8 @@
         "when": "restart stalled negotiations",
         "example": "A mediator helped [break the deadlock].",
         "note": "A deadlock implies no side can move forward. Break it by proposing a way out.",
-        "practice": "After weeks of stalemate, a fresh offer could [break the deadlock]."
+        "practice": "After weeks of stalemate, a fresh offer could [break the deadlock].",
+        "plain": "A mediator helped [get the talks moving again]."
       },
       {
         "phrase": "strike a deal",
@@ -1535,9 +1977,17 @@
         "when": "conclude an agreement",
         "example": "The two firms hope to [strike a deal] by Friday.",
         "note": "Use with for a party and on or over for the terms. Past tense struck.",
-        "practice": "Can we [strike a deal] with the landlord before the lease expires?"
+        "practice": "Can we [strike a deal] with the landlord before the lease expires?",
+        "plain": "The two firms hope to [reach an agreement] by Friday."
       }
-    ]
+    ],
+    "application": {
+      "task": "Replace “If both parties should” with the inverted form.",
+      "sentence": "[Should both parties] make concessions, we may break the deadlock.",
+      "foil": "Should both parties to",
+      "reason": "Should comes before the subject in this conditional. The following verb takes its plain form.",
+      "variants": []
+    }
   },
   {
     "id": "data",
@@ -1554,7 +2004,8 @@
         "when": "a noticeable rise",
         "example": "The survey revealed [a marked increase] in remote working.",
         "note": "Marked means conspicuous. It makes no claim about statistical significance.",
-        "practice": "Visitor numbers rose sharply in May, with [a marked increase] in weekend visits."
+        "practice": "Visitor numbers rose sharply in May, with [a marked increase] in weekend visits.",
+        "plain": "The survey revealed [a clear rise] in remote working."
       },
       {
         "phrase": "a negligible difference",
@@ -1562,7 +2013,8 @@
         "when": "a gap too small to matter",
         "example": "We found [a negligible difference] between the two estimates.",
         "note": "Negligible makes a judgement about practical importance. Explain your threshold.",
-        "practice": "The models differ by a penny, [a negligible difference] for this budget."
+        "practice": "The models differ by a penny, [a negligible difference] for this budget.",
+        "plain": "We found [very little difference] between the two estimates."
       },
       {
         "phrase": "a causal link",
@@ -1570,9 +2022,19 @@
         "when": "a cause-and-effect relationship",
         "example": "The study cannot establish [a causal link].",
         "note": "Pair with establish or demonstrate. Correlation alone provides insufficient evidence of causation.",
-        "practice": "A shared trend is insufficient to prove [a causal link] between the two events."
+        "practice": "One shared trend cannot establish [a causal link] between the two events.",
+        "plain": "The study cannot [show that one thing caused the other]."
       }
-    ]
+    ],
+    "application": {
+      "task": "Make a comparison with higher, than and the subject we. Use expect in the simple past.",
+      "sentence": "After a marked increase, demand was [higher than we expected].",
+      "foil": "higher that we expected",
+      "reason": "Than introduces a comparative clause. Its missing object is understood from the comparison.",
+      "variants": [
+        "higher than we had expected"
+      ]
+    }
   },
   {
     "id": "risk-management",
@@ -1589,7 +2051,8 @@
         "when": "create a danger",
         "example": "Late frosts [pose a threat] to this year’s harvest.",
         "note": "The source of danger is the subject. Follow with to for the party at risk.",
-        "practice": "Unstable cliffs [pose a threat] to walkers below."
+        "practice": "Unstable cliffs [pose a threat] to walkers below.",
+        "plain": "Late frosts [are a danger] to this year’s harvest."
       },
       {
         "phrase": "mitigate the impact",
@@ -1597,7 +2060,8 @@
         "when": "reduce the severity of an effect",
         "example": "Trees help [mitigate the impact] of heatwaves.",
         "note": "Mitigate takes a direct object. Avoid confusing it with militate against, which means work against.",
-        "practice": "Emergency grants can [mitigate the impact] of a sudden loss of income."
+        "practice": "Emergency grants can [mitigate the impact] of a sudden loss of income.",
+        "plain": "Trees help [reduce the effects] of heatwaves."
       },
       {
         "phrase": "bear responsibility",
@@ -1605,9 +2069,17 @@
         "when": "be accountable",
         "example": "Directors [bear responsibility] for the accuracy of the accounts.",
         "note": "Bear describes accountability. Take often signals a decision to accept it.",
-        "practice": "Who should [bear responsibility] for the damage already done?"
+        "practice": "Who should [bear responsibility] for the damage already done?",
+        "plain": "Directors [are responsible] for the accuracy of the accounts."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use prevent with “the spill”, from and spread.",
+      "sentence": "To mitigate the impact, we must [prevent the spill from spreading].",
+      "foil": "prevent the spill to spread",
+      "reason": "The object is followed by from plus an -ing form. The spill is the understood subject of spreading.",
+      "variants": []
+    }
   },
   {
     "id": "make-do",
@@ -1624,15 +2096,17 @@
         "when": "try hard",
         "example": "Please [make an effort] to arrive on time.",
         "note": "Follow effort with to and the base verb. Effort can also be uncountable in put effort into.",
-        "practice": "We should [make an effort] to include quieter voices."
+        "practice": "We should [make an effort] to include quieter voices.",
+        "plain": "Please [try hard] to arrive on time."
       },
       {
         "phrase": "do someone a favour",
         "register": "Conversational",
         "when": "help another person",
         "example": "It feels good to [do someone a favour].",
-        "note": "Replace someone with the recipient, as in Could you do me a favour? Use favor in US spelling.",
-        "practice": "A small gesture is a chance to [do someone a favour] without expecting anything back."
+        "note": "Replace someone with the recipient, as in Could you do me a favour? The US spelling is favor.",
+        "practice": "A small gesture is a chance to [do someone a favour] without expecting anything back.",
+        "plain": "It feels good to [help someone out]."
       },
       {
         "phrase": "do research",
@@ -1640,9 +2114,17 @@
         "when": "investigate a topic",
         "example": "I need to [do research] on local rents.",
         "note": "Research usually takes no article. Conduct research is a more formal option.",
-        "practice": "Writers often [do research] before starting a historical novel."
+        "practice": "Writers often [do research] before starting a historical novel.",
+        "plain": "I need to [find out more about] local rents."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use remember and do research to describe a memory of an earlier action.",
+      "sentence": "I [remember doing research] on that building years ago.",
+      "foil": "remember to do research",
+      "reason": "The -ing form recalls an experience. A to-infinitive would focus on remembering a duty.",
+      "variants": []
+    }
   },
   {
     "id": "travel",
@@ -1659,7 +2141,8 @@
         "when": "organise practical details",
         "example": "We’ll [make arrangements] for a taxi to collect you.",
         "note": "Use for a noun or for someone to do something. Arrangements is normally plural here.",
-        "practice": "Could you [make arrangements] for our luggage to be stored?"
+        "practice": "Could you [make arrangements] for our luggage to be stored?",
+        "plain": "We’ll [organise] a taxi to collect you."
       },
       {
         "phrase": "catch a connecting flight",
@@ -1667,7 +2150,8 @@
         "when": "board the next plane on a journey",
         "example": "We had an hour to [catch a connecting flight].",
         "note": "Catch highlights getting there in time. Make a connection also works across modes of transport.",
-        "practice": "I had to sprint across the terminal to [catch a connecting flight] to Dublin."
+        "practice": "I had to sprint across the terminal to [catch a connecting flight] to Dublin.",
+        "plain": "We had an hour to [get on the next plane]."
       },
       {
         "phrase": "cut the trip short",
@@ -1675,8 +2159,16 @@
         "when": "return sooner than intended",
         "example": "We had to [cut the trip short] when the storm hit.",
         "note": "Place the object between cut and short, including pronouns such as it.",
-        "practice": "A family emergency forced us to [cut the trip short] by three days."
+        "practice": "A family emergency forced us to [cut the trip short] by three days.",
+        "plain": "We had to [end the trip early] when the storm hit."
       }
-    ]
+    ],
+    "application": {
+      "task": "Use be going to with cut the trip short to describe an abandoned plan.",
+      "sentence": "We [were going to cut the trip short], but the weather improved.",
+      "foil": "are going to cut the trip short",
+      "reason": "Were going to places the intention at an earlier viewpoint. The final clause suggests a change of plan.",
+      "variants": []
+    }
   }
 ]

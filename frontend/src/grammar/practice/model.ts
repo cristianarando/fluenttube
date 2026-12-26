@@ -22,18 +22,28 @@ export function splitGap(sentence: string) {
   return { before, answer, after };
 }
 
-const grammar: Prompt[] = Object.entries(drills).map(([id, d]) => {
-  const lesson = lessons.find((l) => l.id === id)!;
+function transformation(id: string, topic: string, d: (typeof drills)[keyof typeof drills]): Prompt {
+  const lesson = lessons.find((l) => l.id === topic)!;
   return {
     id,
-    topic: id,
+    topic,
     track: 'Grammar',
     level: lesson.level,
     category: lesson.title,
     ...d,
     choices: [splitGap(d.sentence).answer, d.foil],
   };
-});
+}
+const grammar = Object.entries(drills).map(([id, d]) => transformation(id, id, d));
+const applications = guides.map((g) => transformation('apply/' + g.id, g.lesson, g.application));
+const spellingVariants: Record<string, string[]> = {
+  'a grey area': ['a gray area'],
+  'do someone a favour': ['do someone a favor'],
+  'go round in circles': ['go around in circles'],
+  'reach a consensus': ['reach consensus'],
+  'provided that': ['provided'],
+  'insofar as': ['in so far as'],
+};
 const vocabulary: Prompt[] = guides.flatMap((guide) =>
   guide.options.map((option) => ({
     id: usagePosition(guide).id + '/' + option.phrase,
@@ -45,11 +55,11 @@ const vocabulary: Prompt[] = guides.flatMap((guide) =>
     sentence: option.practice,
     reason: option.note,
     choices: guide.options.map((o) => o.phrase),
-    variants: [],
+    variants: spellingVariants[option.phrase] ?? [],
   })),
 );
 
-export const prompts = [...grammar, ...vocabulary];
+export const prompts = [...grammar, ...applications, ...vocabulary];
 
 function canonical(text: string) {
   return text
@@ -103,7 +113,12 @@ export function mixed(pool: Prompt[], schedule: Schedule, now: number) {
   const candidates = shuffled(pool)
     .filter((p) => !schedule[p.id] || schedule[p.id].due > now)
     .sort((a, b) => Number(!!schedule[a.id]) - Number(!!schedule[b.id]));
-  const order = [...due, ...candidates];
-  const unique = order.filter((p, i) => order.findIndex((q) => p.topic === q.topic) === i);
-  return [...unique, ...order.filter((p) => !unique.includes(p))].slice(0, 6);
+  const seen = new Set<string>();
+  const unique: Prompt[] = [],
+    extra: Prompt[] = [];
+  for (const card of [...due, ...candidates]) {
+    (seen.has(card.topic) ? extra : unique).push(card);
+    seen.add(card.topic);
+  }
+  return [...unique, ...extra].slice(0, 6);
 }
