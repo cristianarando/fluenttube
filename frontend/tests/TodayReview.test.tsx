@@ -5,7 +5,7 @@ import { apiClient } from '../src/api/client';
 import type { ReviewQueueDTO, ReviewItemDTO, VideoDetailDTO } from '../src/api/types';
 import { TodayReview } from '../src/components/TodayReview';
 import { InterviewPractice } from '../src/components/InterviewPractice';
-import { SavePhrase } from '../src/components/ReviewActions';
+import { SavePhrase, ExpressionPicker } from '../src/components/ReviewActions';
 
 const video: VideoDetailDTO = {
   id: 1, source_type: 'local', source_key: 'local:1', title: 'Interview',
@@ -46,6 +46,7 @@ async function open() {
 describe('Review across the library', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    localStorage.clear();
     vi.spyOn(apiClient, 'getReviews').mockResolvedValue(queue);
     vi.spyOn(apiClient, 'createSession').mockImplementation(async segment_id => ({
       id: 'fresh', segment_id, hinted_display_indices: [], last_input: '',
@@ -146,4 +147,72 @@ describe('Review across the library', () => {
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('still practise in writing'));
     expect(check).not.toHaveBeenCalled();
   });
+});
+
+it('saves the exact original expression using keyboard-accessible range selectors', async()=>{
+  const save=vi.spyOn(apiClient,'savePhrase').mockResolvedValue({ok:true});
+  renderWithQueryClient(<ExpressionPicker segmentId={18} text="They could’ve, in fact, won."/>);
+  fireEvent.click(screen.getByText('Save an expression'));
+  fireEvent.change(screen.getByLabelText('From word'),{target:{value:1}});
+  fireEvent.change(screen.getByLabelText('Through word'),{target:{value:3}});
+  fireEvent.click(screen.getByText('Save selected phrase'));
+  await waitFor(()=>expect(save).toHaveBeenCalledWith(18,'could’ve, in fact'));
+});
+
+it('groups repeated omissions, explains the form, and resolves a checked sentence',async()=>{
+  const mistake={...item,attempt_id:3,word:'have',operation:'omission' as const,answer:'We could caught it.',sentence:video.segments[0].text};
+  vi.spyOn(apiClient,'getNotebook').mockResolvedValue({cards:[],mistakes:[mistake,{...mistake,video_id:2,segment_id:20,attempt_id:4}]});
+  const change=vi.spyOn(apiClient,'changeReview').mockResolvedValue({ok:true});
+  renderWithQueryClient(<TodayReview videos={[video,second]}/>);
+  fireEvent.click(screen.getByText('Notebook'));
+  fireEvent.click(await screen.findByText(/Missing · have · 2 sentences · 2 clips/));
+  expect(screen.getByText(/After a modal/)).toBeVisible();
+  fireEvent.change(screen.getByRole('textbox'),{target:{value:'have'}});
+  fireEvent.click(screen.getByText('Check missing word'));
+  expect(screen.getByRole('status')).toHaveTextContent('Correct.');
+  fireEvent.click(screen.getAllByText('Resolve sentence')[0]);
+  await waitFor(()=>expect(change).toHaveBeenCalledWith('resolve',mistake));
+});
+
+it('edits the example and starts a matching context from a card without showing its transcript',async()=>{
+  const card={...item,id:'card',sentence:video.segments[0].text,example:''};
+  vi.spyOn(apiClient,'getNotebook').mockResolvedValue({cards:[card],mistakes:[]});
+  const update=vi.spyOn(apiClient,'updateExample').mockResolvedValue({ok:true});
+  vi.spyOn(apiClient,'getMatches').mockResolvedValue([{...item,video_id:2,segment_id:20,title:second.title}]);
+  const pair=vi.spyOn(apiClient,'pairExpression').mockResolvedValue({ok:true});
+  renderWithQueryClient(<TodayReview videos={[video,second]}/>);
+  fireEvent.click(screen.getByText('Notebook'));
+  fireEvent.click(await screen.findByText('Expressions'));
+  fireEvent.change(await screen.findByLabelText('My example'),{target:{value:'I could have called.'}});
+  fireEvent.click(screen.getByText('Save example'));
+  await waitFor(()=>expect(update).toHaveBeenCalledWith('card','I could have called.'));
+  fireEvent.click(screen.getByText('Find other clips'));
+  fireEvent.click(await screen.findByText(/Practise · Retrospective/));
+  expect(await screen.findByLabelText('Review answer')).toHaveFocus();
+  expect(screen.queryByText(second.segments[0].text)).toBeNull();
+  expect(pair).toHaveBeenCalledWith('card',20);
+});
+
+it('limits the day, postpones without a check and compares optional confidence after a result',async()=>{
+  localStorage.clear();
+  vi.spyOn(apiClient,'getReviews').mockResolvedValue({...queue,items:[item,{...item,segment_id:20}]});
+  vi.spyOn(apiClient,'createSession').mockResolvedValue({id:'fresh',segment_id:10,hinted_display_indices:[],last_input:'',answer_revealed:false,created_at:'2026-01-01'});
+  const check=vi.spyOn(apiClient,'checkDictation').mockResolvedValue(result);
+  const change=vi.spyOn(apiClient,'changeReview').mockResolvedValue({ok:true});
+  renderWithQueryClient(<TodayReview videos={[video]}/>);
+  await open();
+  fireEvent.change(await screen.findByLabelText('Daily review limit'),{target:{value:1}});
+  expect(screen.getAllByText('Review sentence')).toHaveLength(1);
+  fireEvent.click(screen.getByText('Postpone one day'));
+  await waitFor(()=>expect(change).toHaveBeenCalledWith('postpone',item));
+  expect(check).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByText('Review sentence'));
+  fireEvent.click(screen.getByText('Sure'));
+  fireEvent.change(screen.getByLabelText('Review answer'),{target:{value:'We could'}});
+  fireEvent.click(screen.getByText('Check answer'));
+  expect(await screen.findByText(/1 missed out of 1 marked/)).toBeVisible();
+  fireEvent.click(screen.getByText('Back to reviews'));
+  expect(screen.getByText(/0 left today/)).toBeVisible();
+  fireEvent.click(screen.getByText('Show all reviews'));
+  expect(screen.getAllByText('Review sentence')).toHaveLength(2);
 });

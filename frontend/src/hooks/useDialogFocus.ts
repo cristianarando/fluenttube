@@ -13,7 +13,9 @@ export function useDialogFocus(
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     const selector = 'button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),summary,a[href],audio[controls],[tabindex="0"]';
-    (initial?.current ?? dialog.querySelector<HTMLElement>(selector) ?? dialog).focus();
+    if (initial?.current || !dialog.contains(document.activeElement)) {
+      (initial?.current ?? dialog.querySelector<HTMLElement>(selector) ?? dialog).focus();
+    }
     function onKey(event: KeyboardEvent) {
       if (event.defaultPrevented || dialog?.closest('[inert]') || document.querySelector('dialog[open]')) return;
       if (event.altKey && ['ArrowLeft','ArrowRight'].includes(event.key)) {

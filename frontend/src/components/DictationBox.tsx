@@ -17,7 +17,7 @@ import {
   BookOpen,
 } from 'lucide-react';
 import { Switch } from './ui/Switch';
-import { DismissMistake, SavePhrase } from './ReviewActions';
+import { DismissMistake, ExpressionPicker, SavePhrase } from './ReviewActions';
 import { SentenceIpa } from './SentenceIpa';
 import { useQueryClient } from '@tanstack/react-query';
 import { SegmentDTO } from '../api/types';
@@ -337,6 +337,7 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
       <DictationWords tokens={targetNorm.display_tokens} matchedDisplayTokens={wordFeedback.matched} wrong={wordFeedback.wrong}
         isAnswerVisible={isAnswerVisible} isCompleted={isCompleted} session={session} onSelectWord={onSelectWord}/>
       {isAnswerVisible && <>
+        <ExpressionPicker key={segment.id+segment.text} segmentId={segment.id} text={segment.text}/>
         <button type="button" className="quiet-button text-xs" aria-expanded={showIpa}
           onClick={() => setShowIpa(value => !value)}>{showIpa ? 'Hide British IPA' : 'Show British IPA'}</button>
         {showIpa && <SentenceIpa segmentId={segment.id} text={segment.text}/>}

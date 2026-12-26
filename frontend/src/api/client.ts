@@ -123,6 +123,19 @@ export const apiClient = {
   getThumbnailUrl: (id: number) => API_BASE_URL + '/videos/' + id + '/thumbnail',
   getMistakes: (id: number) => request<{segment_ids: number[]}>('/videos/' + id + '/mistakes'),
   getReviews: () => request<import('./types').ReviewQueueDTO>('/reviews'),
+  getNotebook: () => request<import('./types').NotebookDTO>('/reviews/notebook'),
+  getMatches: (id: string) => request<import('./types').ReviewContextDTO[]>('/reviews/cards/' + encodeURIComponent(id) + '/matches'),
+  pairExpression: (id: string, context_segment_id: number) => request<{ok: true}>('/reviews/cards/' + encodeURIComponent(id) + '/pair', {
+    method: 'POST', body: JSON.stringify({context_segment_id}),
+  }),
+  updateExample: (id: string, example: string) => request<{ok: true}>('/reviews/cards/' + encodeURIComponent(id), {
+    method: 'PATCH', body: JSON.stringify({example}),
+  }),
+  deleteExpression: (id: string) => request<{ok: true}>('/reviews/cards/' + encodeURIComponent(id), {method: 'DELETE'}),
+  changeReview: (action: 'resolve' | 'postpone', {segment_id, attempt_id, revision_id}: import('./types').ReviewVersion) =>
+    request<{ok: true}>('/reviews/' + action, {
+      method: 'POST', body: JSON.stringify({segment_id, attempt_id, revision_id}),
+    }),
   savePhrase: (segment_id: number, phrase?: string) => request<{ok: true}>('/reviews/save', {
     method: 'POST', body: JSON.stringify({segment_id, phrase}),
   }),

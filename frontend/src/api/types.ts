@@ -180,6 +180,38 @@ export interface ReviewQueueDTO {
   stats: Record<'assisted' | 'repeated' | 'first_unseen', { attempts: number; correct: number }>;
 }
 
+export interface ReviewVersion {
+  segment_id: number;
+  revision_id: number;
+  attempt_id: number | null;
+}
+
+export interface MistakeDTO extends ReviewVersion {
+  attempt_id: number;
+  video_id: number;
+  title: string;
+  position: number;
+  sentence: string;
+  answer: string;
+  operation: 'omission' | 'insertion' | 'substitution';
+  word: string;
+}
+
+export interface ExpressionDTO {
+  id: string;
+  segment_id: number;
+  title: string;
+  position: number;
+  sentence: string;
+  phrase: string;
+  example: string;
+}
+
+export interface NotebookDTO {
+  mistakes: MistakeDTO[];
+  cards: ExpressionDTO[];
+}
+
 export interface AlignmentOpDTO {
   op: 'match' | 'substitution' | 'insertion' | 'omission';
   target_index?: number | null;
