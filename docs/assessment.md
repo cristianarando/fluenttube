@@ -2,6 +2,18 @@
 
 A dictation check answers one question. How closely did the words you entered match the saved transcript? A speaking check compares the words the recogniser returned against the same reference. Either transcript can be wrong. Listen again before deciding what to practise.
 
+## Grammar and vocabulary
+
+**Compare wording** pairs an alternative with an expression suited to a particular context. The difference can involve formality, strength, attitude or grammatical structure. A longer expression can change the claim. Read the usage note before reusing it.
+
+Each gap checks a target expression and any listed variants. Matching ignores capitalisation, curly apostrophes, extra spaces and final sentence punctuation. Internal punctuation can matter. Another valid paraphrase may fall outside the key. The app does not grade a personal example. B2, C1 and C2 identify the intended practice level.
+
+- A correct answer from memory advances through intervals of 1, 3, 7, 14 and 30 days.
+- A correct answer after a hint or choices schedules one day. Early successes keep the existing due date.
+- Revealing the answer or missing the target schedules ten minutes. **Retry missed** allows immediate practice without extending that interval.
+
+The browser stores question identifiers, review dates and interval steps. It discards the words typed into gaps. **Save example** stores the sentence you explicitly save. If the browser blocks storage, changes last only while Grammar stays open.
+
 ## Where a number comes from
 
 - **Word match.** Both aligners use [shared rules](../shared/normalization-rules.json) for punctuation, case and listed contractions. Internal hyphens can separate comparison tokens while the display keeps the word intact. If the reference contains `N` normalised tokens and the minimum number of substitutions, omissions and insertions is `E`, the score is `100 × max(0, 1 − E/N)`, rounded half up. One extra word against four reference tokens gives 75. An exact match requires zero edits. A good paraphrase can score poorly.

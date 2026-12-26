@@ -16,7 +16,16 @@ Choose **Work**, **Travel**, **Leisure** or **Conversation**. Each goal has a B2
 
 **Save drafts** keeps both written responses in this browser. **Delete saved drafts** clears both. Closing the exercise clears its recording. Starting another take replaces it. Goals, saved responses, scheduled free practice, reading preferences, review limits and confidence counts stay in this browser profile and are outside the library ZIP.
 
-**Grammar** contains 108 lessons, including 24 at C1 and 22 at C2. The 12 lessons linked from English practice include 24 interactive contrasts with explanations. **More levels** keeps earlier topics accessible. British IPA, definitions, **Phonetics Lab** and eight collections of words and patterns complement the reference.
+### Grammar and vocabulary
+
+Open **Grammar** with an empty library. All lessons, examples and questions are bundled with the app.
+
+- **Lessons** covers 108 topics. Each of the 20 B2, 24 C1 and 22 C2 lessons offers written practice. **Highlight changes** shows how the wording differs between paired examples. The 12 lessons linked from English practice also include 24 interactive contrasts. **More levels** opens earlier material.
+- **Words & patterns → Usage guides** compares 144 expressions across 48 guides. Search for *very*, *deal with* or *on the contrary*. Compare the wording, register and examples, then use a phrase in a new sentence. Browse adverbs, phrasal verbs, idioms, connectors and linkers, word choice or collocations. **Pattern index** retains the eight reference collections.
+- **Practice** offers a mixed round by level, focused vocabulary rounds and separate due reviews for grammar and vocabulary. The 258 prompts include 66 transformations, 48 applications of grammar in context and 144 vocabulary gaps. See [how feedback works](docs/assessment.md#grammar-and-vocabulary).
+- **Save topic** and **Write an example** add material to **My notes**. Saved examples, bookmarks and review dates stay in this browser profile, outside the library backup. Use **Edit example** to change or remove a sentence.
+
+![Comparing adverbs by register and meaning in FluentTube](docs/screenshots/usage-adverbs.png)
 
 ### Video practice
 
