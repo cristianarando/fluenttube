@@ -1,3 +1,4 @@
+import { useReading, defaults } from '../src/stores/useReading';
 import { screen, fireEvent, waitFor, act } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderWithQueryClient } from './testUtils';
@@ -342,9 +343,9 @@ describe('StudyPage Workspace Integration', () => {
     fireEvent.change(draft, { target: { value: 'My unfinished answer' } });
     expect(screen.queryByRole('region', { name: 'British Study Inspector' })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('tab', { name: '1. Listen' }));
-    expect(screen.getByRole('heading', { name: 'First, just listen.' })).toBeVisible();
+    expect(screen.getByRole('heading', { name: 'Listening' })).toBeVisible();
     expect(draft).not.toBeVisible();
-    fireEvent.click(screen.getByRole('button', { name: 'I’m ready to write' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Open dictation' }));
     expect(draft).toBeVisible();
     expect(draft).toHaveValue('My unfinished answer');
     fireEvent.click(screen.getByRole('tab', { name: '3. Speak' }));
@@ -360,15 +361,30 @@ describe('StudyPage Workspace Integration', () => {
     fireEvent.click(screen.getByRole('tab', { name: '1. Listen' }));
     expect(screen.getByRole('tab', { name: '2. Write' })).toHaveAttribute('aria-selected', 'true');
     fireEvent.click(screen.getByRole('button', { name: 'Stop Recording & Discard' }));
-    expect(screen.getByRole('heading', { name: 'First, just listen.' })).toBeVisible();
+    expect(screen.getByRole('heading', { name: 'Listening' })).toBeVisible();
     expect(useStudyStore.getState().isRecording).toBe(false);
   });
 
-  it('starts a fresh video with a listening guide', async () => {
+  it('opens a fresh video directly in dictation', async () => {
     vi.spyOn(apiClient, 'getVideo').mockResolvedValue({ ...mockVideoDetail, last_segment_id: null, completed_count: 0, segments: mockSegments.map(s => ({ ...s, completed: false, revealed: false, shadowing_unlocked: false })) });
     renderWithQueryClient(<StudyPage videoId={5} onBackToLibrary={vi.fn()} />);
-    expect(await screen.findByRole('heading', { name: 'First, just listen.' })).toBeVisible();
-    expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
+    expect(await screen.findByLabelText('Type what you hear')).toBeVisible();
+    expect(screen.getByRole('tab', {name: '2. Write'})).toHaveAttribute('aria-selected','true');
+  });
+
+  it('limits optional subtitles to unlocked sentences and hides them while retrying', async () => {
+    vi.spyOn(apiClient, 'getVideo').mockResolvedValue(mockVideoDetail);
+    vi.spyOn(apiClient, 'updateVideoProgress').mockResolvedValue({last_segment_id:501,last_opened_at:'2026-01-01'});
+    useReading.getState().change({subtitles:true});
+    const page=renderWithQueryClient(<StudyPage videoId={5} onBackToLibrary={vi.fn()}/>);
+    await screen.findByText('Sentence 2 of 2');
+    const subtitle=()=>page.container.querySelector('.clip-subtitle');
+    expect(subtitle()).toBeNull();
+    fireEvent.click(screen.getByRole('button',{name:/previous sentence/i}));
+    expect(subtitle()).toHaveTextContent('First practice sentence.');
+    act(()=>useStudyStore.getState().setRetryingSegmentId(501));
+    expect(subtitle()).toBeNull();
+    act(()=>useReading.getState().change(defaults));
   });
 
   it('preserves the active sentence and draft after correction without automatically grading the new reference', async () => {

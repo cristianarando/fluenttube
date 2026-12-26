@@ -584,16 +584,7 @@ export const ShadowingStudio: React.FC<ShadowingStudioProps> = ({
           </div>}
           </div>
           <div className="shadow-feedback-slot space-y-3 min-w-0">
-            {(audioUrl || currentEval) ? (
-              <SpeechFeedback result={currentEval} />
-            ) : (
-              <div className="rounded-control border border-dashed border-border/80 bg-background/40 p-4 space-y-2 text-xs text-text-secondary">
-                <h4 className="font-semibold uppercase tracking-wider text-text-primary text-[11px]">Speaking guide</h4>
-                <p className="leading-relaxed">1. Listen to the original speaker and scan the stress &amp; IPA guide on the left.</p>
-                <p className="leading-relaxed">2. Click <strong className="text-text-primary">Start Recording</strong> and repeat the sentence naturally at a steady pace.</p>
-                <p className="leading-relaxed">3. Evaluate your take to inspect recognized words, timing similarity, and pitch contour.</p>
-              </div>
-            )}
+            {(audioUrl || currentEval) && <SpeechFeedback result={currentEval} />}
           </div>
         </div>
       )}

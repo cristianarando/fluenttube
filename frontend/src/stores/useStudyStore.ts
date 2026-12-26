@@ -131,7 +131,7 @@ export const useStudyStore = create<StudyState>()(persist((set, get) => ({
       video,
       activeSegmentId: initial ? initial.id : null,
       activePosition: initial ? initial.position : 0,
-      activeStep: restored && saved ? saved.step : video.last_segment_id || video.segments.some(s => s.completed || s.revealed) ? 'dictate' : 'listen',
+      activeStep: restored && saved ? saved.step : 'dictate',
       resumeView: undefined,
       isTutorOpen: false,
     });

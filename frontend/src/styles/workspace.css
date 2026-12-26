@@ -333,3 +333,55 @@
   .task-meta svg { display:none; }
   .section-heading [aria-pressed] { padding-inline:.45rem; font-size:.82rem; }
 }
+
+/* Reading controls affect learning material while keeping the controls compact. */
+:root[data-high-contrast=true] {
+  --rgb-bg-base: 0 0 0;
+  --rgb-bg-surface: 15 15 15;
+  --rgb-bg-surface-raised: 24 24 24;
+  --rgb-border: 139 147 156;
+  --rgb-border-subtle: 105 114 124;
+  --rgb-text-primary: 255 255 255;
+  --rgb-text-secondary: 234 239 245;
+  --rgb-text-muted: 201 210 223;
+  --rgb-accent: 138 200 255;
+}
+:root[data-reading-size=large] { --reading-size:1.125rem; }
+:root[data-reading-size=larger] { --reading-size:1.3rem; }
+:root[data-wide-spacing=true] { --reading-space:.18em; }
+:root:is([data-reading-size=large],[data-reading-size=larger],[data-wide-spacing=true])
+  :is(.clip-subtitle,.reading-sample,.dictation-box textarea,.dictation-box [data-word-chip],
+    .grammar-article p,.grammar-article blockquote,.grammar-form span,
+    .practice-dialog p,.practice-dialog textarea,.practice-dialog label,.practice-dialog blockquote) {
+  font-size:var(--reading-size,1rem);
+  line-height:1.65;
+  word-spacing:var(--reading-space,normal);
+  overflow-wrap:anywhere;
+}
+.clip-subtitle {
+  background:var(--color-bg-surface);
+  color:var(--color-text-primary);
+  padding:.5rem .75rem;
+  border-radius:8px;
+  text-align:center;
+  overflow-wrap:anywhere;
+  max-height:14dvh;
+  overflow:auto;
+}
+.practice-dialog :is(button,summary,textarea,input,select) { scroll-margin-block:4rem; }
+.practice-dialog :is(p,button,summary,h2,h3,blockquote) { overflow-wrap:anywhere; }
+@media (max-width:760px) {
+  #dictation-input { scroll-margin-bottom:4rem; min-height:4rem; }
+  .dictation-toolbar, .dictation-actions { width:100%; }
+  .dictation-actions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.4rem; }
+  .dictation-actions > button {
+    margin-left:0!important;
+    justify-content:center;
+    padding:.55rem .25rem;
+    min-height:44px;
+    font-size:.82rem;
+  }
+  .dictation-actions > button:nth-child(n+4) { grid-column:1/-1; }
+  .dictation-actions > button:nth-child(-n+3) svg { display:none; }
+  .practice-dialog :is(textarea,input,select) { font-size:1rem; }
+}

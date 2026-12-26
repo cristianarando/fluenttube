@@ -1,3 +1,4 @@
+import { useReading } from '../stores/useReading';
 import {useMistakeReview} from '../hooks/useMistakeReview';
 import { useDialogFocus } from '../hooks/useDialogFocus';
 import React, { useEffect, useRef, useState, useCallback, useContext } from 'react';
@@ -145,6 +146,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
 
   const currentVideo = video?.id === videoId ? video : null;
   const activeSegment = currentVideo?.segments.find((s) => s.id === activeSegmentId) ?? null;
+  const subtitles = useReading(state=>state.reading.subtitles);
   const isRetrying = useStudyStore(s => s.retryingSegmentId) === activeSegmentId;
   const isSegmentUnlocked = activeSegment ? Boolean((activeSegment.completed || activeSegment.revealed) && !isRetrying) : false;
   const totalSegments = currentVideo?.segments.length ?? 0;
@@ -445,6 +447,8 @@ export const StudyPage: React.FC<StudyPageProps> = ({
                 nextStartSeconds={video.segments[activePosition + 1]?.start_seconds ?? undefined}
                 customAdapter={customPlayerAdapter}
               />
+              {subtitles && activeSegment && isSegmentUnlocked &&
+                <p className="clip-subtitle" aria-live="polite">{activeSegment.text}</p>}
             </section>
 
             {/* COLUMN 2: CENTER (Active Dictation & Unified Shadowing Studio) */}
@@ -570,8 +574,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
               <div id="practice-panel" role="tabpanel" aria-labelledby={`step-${activeStep}`} className="space-y-4">
               {activeStep === 'listen' && activeSegment && <div className="listen-panel space-y-4">
                 <div className="space-y-1.5">
-                  <h2><Headphones size={20}/> First, just listen.</h2>
-                  <p className="m-0">Listen for the rhythm, stress, and linked sounds of the sentence before you write.</p>
+                  <h2><Headphones size={20}/> Listening</h2>
                 </div>
                 {video.source_type === 'local' && (
                   <OriginalWaveform
@@ -611,7 +614,7 @@ export const StudyPage: React.FC<StudyPageProps> = ({
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <button type="button" className="secondary-button" onClick={() => playerRef.current?.replay()}><Play size={16}/>Listen to this sentence</button>
-                    <button type="button" className="primary-button" onClick={() => changeStep('dictate')}>I’m ready to write<ChevronRight size={16}/></button>
+                    <button type="button" className="primary-button" onClick={() => changeStep('dictate')}>Open dictation<ChevronRight size={16}/></button>
                   </div>
                 </div>
               </div>}

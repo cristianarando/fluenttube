@@ -1,3 +1,5 @@
+import { ReadingSettings } from '../src/components/ReadingSettings';
+import { loadReading, defaults } from '../src/stores/useReading';
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -130,4 +132,18 @@ describe('SettingsPage Component', () => {
 
     expect(handleBack).toHaveBeenCalledTimes(1);
   });
+});
+
+it('persists reading adjustments separately and rejects malformed options',()=>{
+  render(<ReadingSettings/>);
+  fireEvent.click(screen.getByText('Large'));
+  fireEvent.click(screen.getByText('High contrast'));
+  fireEvent.click(screen.getByText('Wider word spacing'));
+  fireEvent.click(screen.getByText('Subtitles for completed or revealed sentences'));
+  expect(loadReading()).toEqual({size:'large',contrast:true,spacing:true,subtitles:true});
+  fireEvent.click(screen.getByText('Reset reading settings'));
+  expect(loadReading()).toEqual(defaults);
+  localStorage.setItem('fluenttube.reading','{"size":"no","spacing":"yes","contrast":5}');
+  expect(loadReading()).toEqual(defaults);
+  localStorage.removeItem('fluenttube.reading');
 });

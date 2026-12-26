@@ -279,6 +279,24 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
     return () => document.removeEventListener('keydown', onTab, true);
   }, [isActive, requestHint]);
 
+  // Keep the active input and its actions together as the software keyboard opens.
+  useEffect(() => {
+    const field=textareaRef.current;
+    if (!field || !isActive) return;
+    const viewport=window.visualViewport;
+    function position() {
+      if (window.innerWidth<=760 && field && document.activeElement===field) {
+        field.scrollIntoView?.({block:'center',inline:'nearest'});
+      }
+    }
+    field.addEventListener('focus',position);
+    viewport?.addEventListener('resize',position);
+    return ()=>{
+      field.removeEventListener('focus',position);
+      viewport?.removeEventListener('resize',position);
+    };
+  },[isActive]);
+
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter') {
       if (e.nativeEvent.isComposing) return;
@@ -316,7 +334,7 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
             ariaLabel="Automatically play the next sentence after a correct answer"
           />
           {hintMessage && (
-            <span className="text-[11px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded animate-pulse">
+            <span role="status" className="text-[11px] font-mono text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded animate-pulse">
               {hintMessage}
             </span>
           )}
@@ -348,7 +366,7 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
       </p>}
       {/* Evaluation Feedback Panel */}
       {result && !isStale && (
-        <div className="p-3.5 rounded-control bg-surface-raised border border-border text-xs space-y-2 animate-in fade-in duration-150">
+        <div aria-live="polite" className="p-3.5 rounded-control bg-surface-raised border border-border text-xs space-y-2 animate-in fade-in duration-150">
           <div className="flex items-center justify-between font-semibold">
             <span className={result.is_exact ? 'text-emerald-400' : 'text-amber-400'}>
               {result.is_exact ? 'Dictation completed!' : 'Needs practice'}
@@ -415,7 +433,7 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
           rows={3}
           className="w-full bg-background border border-border focus:border-accent rounded-control p-4 text-base text-text-primary placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-accent/20 transition resize-y font-sans leading-relaxed disabled:opacity-50"
         />
-        <p id="dictation-input-help" className="text-xs text-text-secondary">Enter to check · Shift+Enter for a new line · Alt+R to listen again</p>
+        <p id="dictation-input-help" className="max-sm:sr-only text-xs text-text-secondary">Enter to check · Shift+Enter for a new line · Alt+R to listen again</p>
         {selectedText && (
           <div className="flex flex-wrap items-center justify-between px-3 py-1.5 rounded-md bg-accent/10 border border-accent/30 text-xs text-text-primary animate-in fade-in duration-100">
             <span className="truncate">
@@ -435,7 +453,7 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
       </div>
 
       {/* Contextual Dictation Action Bar */}
-      <div className="flex items-center justify-between gap-3 flex-wrap pt-1">
+      <div className="dictation-toolbar flex items-center justify-between gap-3 flex-wrap pt-1">
         {isAnswerVisible ? (
           <>
             <div className="flex items-center space-x-2.5 flex-wrap gap-y-2">
@@ -490,7 +508,10 @@ export const DictationBox: React.FC<DictationBoxProps> = ({
             )}
           </>
         ) : (
-          <div className="flex items-center space-x-2.5 flex-wrap gap-y-2">
+          <div className="dictation-actions flex items-center space-x-2.5 flex-wrap gap-y-2"
+            onMouseDown={event=>{
+              if (window.innerWidth<=760 && document.activeElement===textareaRef.current) event.preventDefault();
+            }}>
             {/* Check Button */}
             <button
               type="button"

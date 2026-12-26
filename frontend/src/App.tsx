@@ -4,6 +4,7 @@ import { queryClient } from './api/queryClient';
 import { LibraryPage, type LibrarySection, type LibrarySnapshot } from './pages/LibraryPage';
 import { StudyPage } from './pages/StudyPage';
 import { OpenWordAtlas, type WordReading } from './components/phoneticsNavigation';
+import { useReading } from './stores/useReading';
 import { useStudyStore } from './stores/useStudyStore';
 import { OpenGrammar } from './grammar/GrammarButton';
 const GrammarReader = React.lazy(() => import('./grammar/GrammarReader'));
@@ -31,6 +32,7 @@ function parseHashRoute(): ViewState {
 }
 
 export const AppContent: React.FC = () => {
+  const display = useReading(state=>state.reading);
   const [workspace, setWorkspace] = useState<'phonetics'|'grammar'|null>(null);
   const trigger = React.useRef<HTMLElement | null>(null);
   const [lessonId, setLessonId] = useState<string>();
@@ -83,6 +85,14 @@ export const AppContent: React.FC = () => {
       : currentView.type === 'settings'
       ? 'Return to settings'
       : 'Return to study';
+
+  React.useLayoutEffect(() => {
+    const root = document.documentElement.dataset;
+    root.readingSize = display.size;
+    root.wideSpacing = String(display.spacing);
+    root.highContrast = String(display.contrast);
+    return () => {delete root.readingSize;delete root.wideSpacing;delete root.highContrast;};
+  }, [display]);
 
   return <OpenWordAtlas.Provider value={isRecording ? null : openLab}><OpenGrammar.Provider value={(opener,id)=>{setLessonId(id);openReference('grammar',opener);}}>
     <div ref={node => { if (node) node.inert = workspace!==null; }}>

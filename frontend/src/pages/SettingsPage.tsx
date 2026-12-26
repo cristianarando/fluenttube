@@ -1,3 +1,4 @@
+import { ReadingSettings } from '../components/ReadingSettings';
 import { OpenWordAtlas } from '../components/phoneticsNavigation';
 import { GrammarButton } from '../grammar/GrammarButton';
 import React from 'react';
@@ -170,6 +171,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({ onBackToLibrary }) =
               </div>
             </div>
           </section>
+          <ReadingSettings/>
 
           <BackupControls />
           <StorageControls />
