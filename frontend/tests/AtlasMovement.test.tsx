@@ -91,3 +91,21 @@ it.each(['ship','sheep'])('replays %s from the start with its gesture and pauses
   rerender(<ArticulationLesson {...lesson} model={lesson.diagram} inventory={inventory} reducedMotion recording src={src}/>);
   expect(screen.getByRole('button',{name:'Play movement'})).toBeDisabled();
 });
+
+it('enlarges a selected gesture without restarting it or playing the example',()=>{
+  const lesson=lessons.find(item=>item.ipa==='θ')!;
+  const {container}=render(<ArticulationLesson {...lesson} model={lesson.diagram} inventory={inventory} reducedMotion recording={false} src="/thin"/>);
+  const play=vi.spyOn(HTMLMediaElement.prototype,'play').mockResolvedValue(undefined);
+  fireEvent.click(screen.getByRole('radio',{name:'/θ/ only'}));
+  const slider=screen.getByRole('slider',{name:'Inspect movement'});
+  fireEvent.change(slider,{target:{value:'475'}});
+  const tongue=container.querySelector('[data-articulator="tongue"]')!;
+  const before=tongue.getAttribute('d');
+  fireEvent.click(screen.getByRole('button',{name:'Enlarge diagram'}));
+  expect(container.querySelector('.movement-panel')).toHaveAttribute('data-large','true');
+  expect(slider).toHaveValue('475');
+  expect(tongue).toHaveAttribute('d',before);
+  fireEvent.click(screen.getByRole('button',{name:'Shrink diagram'}));
+  expect(play).not.toHaveBeenCalled();
+  play.mockRestore();
+});
