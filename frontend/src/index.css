@@ -87,8 +87,6 @@ body {
 .articulation-plate figcaption { padding: .7rem 1rem; background: var(--color-bg-surface); display:flex; align-items:center; justify-content:space-between; color:var(--color-text-secondary); font:600 10px/1.2 system-ui; letter-spacing:.17em; }
 .articulation-plate figcaption strong { color:var(--color-accent); font:500 26px/1.2 Georgia,serif; }
 .articulation-plate svg { width:100%; display:block; }
-.plate-kicker { fill:var(--color-text-muted); font:600 9px system-ui; letter-spacing:1.4px; }
-.plate-label { fill:var(--color-text-secondary); font:11px system-ui; }
 .notation-plate { display:flex; flex-wrap:wrap; padding:1.5rem .7rem; gap:5px; }
 .notation-plate div { display:grid; gap:.7rem; padding:.5rem; border-bottom:2px solid var(--color-border); }
 .notation-plate small { font:10px system-ui; color:var(--color-text-secondary); }

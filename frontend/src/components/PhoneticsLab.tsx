@@ -223,9 +223,8 @@ export function PhoneticsLab({ onClose, reading, returnLabel = 'Return to study'
         <ChoiceGroup className="lesson-mobile-nav" label="Lesson section" value={panel} onChange={setPanel} disabled={busyRecording}
           options={[{value:'movement',label:'How to form it'},...(contrastFor(selected) ? [{value:'contrast' as const,label:'Contrast'}] : []),{value:'practice',label:'Practise'}]}/>
         <div className="lesson-columns">
-          <section className="lesson-panel movement-panel"><ArticulationLesson inventory={inventory} word={lesson.word} ipa={lesson.ipa} model={lesson.diagram}
+          <ArticulationLesson inventory={inventory} word={lesson.word} ipa={lesson.ipa} model={lesson.diagram}
               reducedMotion={reducedMotion} recording={busyRecording} src={phoneticsAudioUrl('/audio/'+selected)}/>
-          </section>
           {contrastFor(selected) && <section className="lesson-panel contrast-panel"><ContrastPractice lessonId={selected} recorder={recorder}/></section>}
           <section className="lesson-panel practice-panel">
           <VoiceComparison recorder={recorder} lessonId={selected} word={lesson.word}/>
